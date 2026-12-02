@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../../App";
-import type { MtfDeck, MtfGameState } from "../../shared/types";
+import type { MtfDeck, MtfGameState, MtfMode } from "../../shared/types";
 import {
   DEFAULT_ROUNDS,
   MAX_CHARS,
@@ -18,6 +18,7 @@ import {
   ROUND_OPTIONS,
   awards,
   endEarly,
+  isOriginal,
   isRight,
   newGame,
   nextRound,
@@ -30,6 +31,9 @@ import {
 } from "./logic/engine";
 import MatchBoard from "./components/MatchBoard";
 import Paper from "./components/Paper";
+import { InkPad, InkView } from "./components/Ink";
+import CheekMeter, { isCheeky } from "./components/CheekMeter";
+import ModePick from "./components/ModePick";
 import { HAND, MF, penOf } from "./theme";
 import HandOff, { type HandOffTheme } from "../../shared/passPhone/HandOff";
 import { addLocalPoints, useLocalPlayers } from "../../shared/passPhone/useLocalPlayers";
@@ -61,6 +65,7 @@ export default function MtfPassScreen({ navigation }: Props) {
   const [step, setStep] = useState<Step>({ at: "setup" });
   const [rounds, setRounds] = useState<number>(DEFAULT_ROUNDS);
   const [deck, setDeck] = useState<MtfDeck>("wholesome");
+  const [mode, setMode] = useState<MtfMode>("type");
   const [gs, setGs] = useState<MtfGameState | null>(null);
   const saved = useRef(false);
 
@@ -116,7 +121,7 @@ export default function MtfPassScreen({ navigation }: Props) {
               style={[styles.primary, tooFew && styles.off]}
               disabled={tooFew}
               onPress={() => {
-                setGs(newGame(players, rounds, deck, Date.now()));
+                setGs(newGame(players, rounds, deck, Date.now(), Math.random, undefined, mode));
                 setStep({ at: "prompt" });
               }}
             >
@@ -132,11 +137,19 @@ export default function MtfPassScreen({ navigation }: Props) {
         <Text style={styles.sub}>{players.length} players, one phone. Everyone answers the same situation, then matches the answers to the names.</Text>
         <Text style={styles.label}>QUESTIONS</Text>
         {DECKS.map((d) => (
-          <TouchableOpacity key={d.id} style={[styles.choice, deck === d.id && styles.choiceOn]} onPress={() => setDeck(d.id)}>
-            <Text style={styles.choiceTitle}>{d.title}</Text>
-            <Text style={styles.choiceSub}>{d.sub}</Text>
-          </TouchableOpacity>
+          <View key={d.id} style={{ gap: 8 }}>
+            <TouchableOpacity
+              style={[styles.choice, (deck === d.id || (d.id === "cheeky" && isCheeky(deck))) && styles.choiceOn]}
+              onPress={() => setDeck(d.id === "cheeky" && isCheeky(deck) ? deck : d.id)}
+            >
+              <Text style={styles.choiceTitle}>{d.title}</Text>
+              <Text style={styles.choiceSub}>{d.sub}</Text>
+            </TouchableOpacity>
+            {d.id === "cheeky" && <CheekMeter deck={deck} onPick={setDeck} />}
+          </View>
         ))}
+        <Text style={styles.label}>ANSWERS</Text>
+        <ModePick mode={mode} onPick={setMode} />
         <Text style={styles.label}>ROUNDS</Text>
         <View style={styles.row}>
           {ROUND_OPTIONS.map((n) => (
@@ -287,7 +300,7 @@ export default function MtfPassScreen({ navigation }: Props) {
       >
         <Text style={styles.promptSmall}>{gs.prompt}</Text>
         <View style={styles.answerCard}>
-          <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>
+          {answer?.ink ? <InkView ink={answer.ink} /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
         </View>
         <Text style={styles.label}>YOU ALL SAID…</Text>
         <View style={{ gap: 8 }}>
@@ -318,6 +331,13 @@ export default function MtfPassScreen({ navigation }: Props) {
                     ? "📖 Everyone saw it coming"
                     : `${rightCount} of ${guesses.length} got it`}
             </Text>
+            {gs.answers[author] && !isOriginal(gs, author) ? (
+              <Text style={styles.starNote}>Someone else wrote the same, so no ⭐</Text>
+            ) : (gs.last?.known?.[author] ?? 0) > 0 ? (
+              <Text style={styles.starNote}>
+                ⭐ +{gs.last?.known?.[author]} for {author}: an answer only they'd give
+              </Text>
+            ) : null}
           </View>
         )}
       </Paper>
@@ -362,6 +382,7 @@ export default function MtfPassScreen({ navigation }: Props) {
             <Text style={[styles.scoreName, { color: pen(r.playerId) }]}>{r.playerId}</Text>
             <Text style={styles.scoreRound}>
               +{last.correct[r.playerId] ?? 0}/{last.lines[r.playerId] ?? 0}
+              {(last.known?.[r.playerId] ?? 0) > 0 && <Text style={styles.starPts}>  ⭐+{last.known?.[r.playerId]}</Text>}
             </Text>
             <Text style={styles.scoreTotal}>{r.score}</Text>
           </View>
@@ -373,7 +394,7 @@ export default function MtfPassScreen({ navigation }: Props) {
   // ── Final results ─────────────────────────────────────────────────
   const table = standings(gs);
   const prize = awards(gs);
-  const podium: PodiumEntry[] = table[0]?.score > 0 ? table.filter((r) => r.rank <= 3 && r.score > 0).map((r) => ({ id: r.playerId, name: r.playerId, rank: r.rank, score: `${r.score} right` })) : [];
+  const podium: PodiumEntry[] = table[0]?.score > 0 ? table.filter((r) => r.rank <= 3 && r.score > 0).map((r) => ({ id: r.playerId, name: r.playerId, rank: r.rank, score: `${r.score} pts` })) : [];
   return (
     <Paper
       kicker="Final results"
@@ -411,11 +432,35 @@ function AnswerPage({ gs, who, kicker, onDone }: { gs: MtfGameState; who: string
   const [text, setText] = useState("");
   const [presets, setPresets] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const send = (input: { text: string } | { preset: number }) => {
+  const [ink, setInk] = useState("");
+  const [drawing, setDrawing] = useState(false);
+  const writing = gs.mode === "write";
+  const send = (input: { text: string } | { preset: number } | { ink: string }) => {
     const r = submitAnswer(gs, who, input, Date.now());
     if (!r.ok) return setErr(r.reason);
     onDone(r.gs);
   };
+  if (writing) {
+    // ✍️ Write it with a finger; no quick answers in this mode
+    return (
+      <Paper
+        kicker={`${kicker} · ${who}`}
+        scrollLock={drawing}
+        footer={
+          <TouchableOpacity style={[styles.primary, !ink && styles.off]} disabled={!ink} onPress={() => send({ ink })}>
+            <Text style={styles.primaryText}>Hand it in & pass →</Text>
+          </TouchableOpacity>
+        }
+      >
+        <View style={styles.promptCard}>
+          <Text style={styles.prompt}>{gs.prompt}</Text>
+        </View>
+        <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} />
+        <Text style={styles.chars}>✍️ Your handwriting is a clue too.</Text>
+        {err && <Text style={styles.err}>{err}</Text>}
+      </Paper>
+    );
+  }
   return (
     <Paper
       kicker={`${kicker} · ${who}`}
@@ -497,7 +542,7 @@ function MatchPage({
       <Text style={styles.sub}>Tap a name, then the answer you think they wrote.</Text>
       <MatchBoard
         names={names.map((id) => ({ id, label: id, color: pen(id) }))}
-        answers={(gs.order[who] ?? []).map((id) => ({ id, text: gs.answers[id]?.text ?? "", empty: !gs.answers[id] }))}
+        answers={(gs.order[who] ?? []).map((id) => ({ id, text: gs.answers[id]?.text ?? "", ink: gs.answers[id]?.ink, empty: !gs.answers[id] }))}
         lines={lines}
         onChange={setLines}
       />
@@ -546,6 +591,8 @@ const styles = StyleSheet.create({
   scoreRank: { width: 30, fontSize: 18, fontWeight: "900", color: MF.muted, textAlign: "center" },
   scoreName: { flex: 1, fontSize: 17, fontWeight: "900" },
   scoreRound: { color: MF.right, fontSize: 14, fontWeight: "800" },
+  starNote: { color: "#B7791F", fontSize: 14, fontWeight: "800", textAlign: "center", marginTop: 6 },
+  starPts: { color: "#B7791F", fontWeight: "900" },
   scoreTotal: { color: MF.ink, fontSize: 20, fontWeight: "900", minWidth: 30, textAlign: "right" },
   pts: { color: MF.right, fontSize: 13, fontWeight: "900" },
   award: { color: MF.pencil, fontSize: 15, fontWeight: "800" },

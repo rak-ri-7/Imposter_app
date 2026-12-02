@@ -1029,15 +1029,17 @@ export type CotGameState = {
 // then each phone draws lines between names and answers, like the school
 // exam section. See games/match-the-following/logic/engine.ts.
 export type MtfPhase = 'answer' | 'match' | 'reveal' | 'roundEnd' | 'over';
-export type MtfSpice = 1 | 2;               // a question's level: wholesome · cheeky
-export type MtfDeck = 'wholesome' | 'cheeky' | 'tricky'; // the host's pick (cheeky includes wholesome; tricky = only the dilemmas)
-export type MtfAnswer = { text: string; preset?: boolean; at: number };
+export type MtfSpice = 1 | 2 | 3;           // a question's level: wholesome · cheeky · no filter (bold)
+export type MtfDeck = 'wholesome' | 'cheeky' | 'nofilter' | 'tricky'; // the host's pick (cheeky includes wholesome; no filter adds the bold ones; tricky = only the dilemmas)
+export type MtfAnswer = { text: string; preset?: boolean; ink?: string; at: number }; // ink: a handwritten answer (see match-the-following/logic/ink)
+export type MtfMode = 'type' | 'write';       // ⌨️ typed answers or ✍️ handwritten ones
 export type MtfRoundResult = {
     round: number;
     questionId: string;
     prompt: string;
     answers: Record<string, MtfAnswer | null>;      // null = no answer in time
     correct: Record<string, number>;                // viewer -> correct lines this round
+    known?: Record<string, number>;                 // ⭐ author -> friends who read their (one-of-a-kind) answer right
     lines: Record<string, number>;                  // viewer -> lines they had to draw
     fooled: Record<string, number>;                 // author -> people who matched them wrong
     readBy: Record<string, number>;                 // author -> people who matched them right
@@ -1049,6 +1051,7 @@ export type MtfGameState = {
     round: number;
     roundsTotal: number;
     deck: MtfDeck;
+    mode?: MtfMode;                                 // missing = 'type'
     seats: string[];                                // the players, in colour order
     questionId: string;
     prompt: string;

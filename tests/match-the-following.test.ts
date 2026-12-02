@@ -2,6 +2,7 @@
 // Firestore). Run with:  npm run test:mtf
 import * as E from '../src/games/match-the-following/logic/engine';
 import { QUESTIONS } from '../src/games/match-the-following/data/questions';
+import { decodeInk, encodeInk, isInk } from '../src/games/match-the-following/logic/ink';
 import type { MtfGameState } from '../src/shared/types';
 
 let failed = 0;
@@ -35,7 +36,8 @@ check(QUESTIONS.every((q) => new Set(q.presets.map((p) => p.toLowerCase())).size
     for (let i = 0; i < 30; i++) used.push(E.pickQuestion(QUESTIONS, 'wholesome', used, rng).id);
     check(new Set(used).size === 30 && used.every((id) => QUESTIONS.find((q) => q.id === id)!.spice === 1), 'wholesome games: no repeats, no cheeky questions');
 }
-check(QUESTIONS.every((q) => q.spice === 1 || q.spice === 2), 'no savage questions left');
+check(QUESTIONS.every((q) => q.spice === 1 || q.spice === 2 || q.spice === 3), 'every question has a known level');
+check(QUESTIONS.filter((q) => q.spice === 3).every((q) => !q.tricky), 'no-filter questions are never tricky');
 check(QUESTIONS.filter((q) => q.tricky).every((q) => q.spice === 1), 'tricky questions are all wholesome');
 {
     const trickyCount = QUESTIONS.filter((q) => q.tricky).length;
@@ -43,8 +45,10 @@ check(QUESTIONS.filter((q) => q.tricky).every((q) => q.spice === 1), 'tricky que
     for (let i = 0; i < trickyCount; i++) used.push(E.pickQuestion(QUESTIONS, 'tricky', used, rng).id);
     check(used.every((id) => QUESTIONS.find((q) => q.id === id)!.tricky) && new Set(used).size === trickyCount, 'tricky games: only the dilemmas, no repeats');
     check(E.pickQuestion(QUESTIONS, 'tricky', used, rng).tricky, 'tricky deck run dry: repeats, still tricky');
-    const cheeky = QUESTIONS.filter((q) => E.inDeck(q, 'cheeky')).length;
-    check(cheeky === QUESTIONS.length, 'cheeky games draw from the whole bank');
+    const cheeky = QUESTIONS.filter((q) => E.inDeck(q, 'cheeky'));
+    check(cheeky.length === QUESTIONS.filter((q) => q.spice <= 2).length && cheeky.every((q) => q.spice <= 2), 'cheeky games: wholesome and cheeky, never the bold ones');
+    check(QUESTIONS.filter((q) => E.inDeck(q, 'nofilter')).length === QUESTIONS.length, 'no filter: the whole bank, bold ones included');
+    check(QUESTIONS.some((q) => q.spice === 3), 'there are bold questions to deal');
 }
 
 section('answering');
@@ -88,7 +92,10 @@ check(res.correct.d === 0, 'd drew nothing');
 check(res.fooled.c === 1 && res.fooled.d === 1, 'fooled counts wrong lines on you');
 check(res.readBy.b === 1 && res.fooled.b === 1, 'read right by one, fooled another');
 check((res.fooled.a ?? 0) + (res.readBy.a ?? 0) === 2, 'a was on 3 boards; the empty one neither fools nor reads');
-check(gs.score.b === 3 && gs.seenTotal.a === 3, 'scores and appearances add up');
+check(res.known?.b === 1, '⭐ b wrote something only b wrote, and a read it right: +1 to b');
+check(!res.known?.a && !res.known?.c, '⭐ a and c wrote the same thing: no writer points for either');
+check(!res.known?.d, '⭐ no answer, no writer points');
+check(gs.score.b === 4 && gs.seenTotal.a === 3, 'scores (right lines + ⭐) and appearances add up');
 check(new Set(res.revealOrder).size === P.length, 'every answer gets a reveal');
 check(E.revealStep(gs, gs.revealAt!) === 0 && E.revealStep(gs, gs.revealAt! + E.REVEAL_STEP_MS * P.length) === 'board', 'reveal steps on the clock');
 check(!E.isDue(gs, gs.revealAt! + 1000, P) && E.isDue(gs, gs.phaseEndsAt!, P), 'reveal ends on time only');
@@ -169,6 +176,30 @@ section('joining and leaving');
     r = E.nextRound(r, ['a', 'b', 'c', 'newbie'], 300, rng);
     check(r.seats.includes('newbie') && r.score.newbie === 0, 'a late joiner comes in at the next question, from 0');
     check(!r.seats.includes('d'), 'and the leaver stays out');
+}
+
+section('✍️ write mode');
+{
+    const strokes: [number, number][][] = [[[0, 0], [450, 150], [900, 300]], [[10, 290]]];
+    const ink = encodeInk(strokes);
+    check(JSON.stringify(decodeInk(ink)) === JSON.stringify(strokes), 'a drawing survives saving and loading');
+    check(isInk(ink) && !isInk('') && !isInk('<script>') && !isInk('A'.repeat(9001)), 'only real, small drawings are accepted');
+    const ink2 = encodeInk([[[100, 100], [200, 120]]]);
+    let g = E.newGame(P, 3, 'cheeky', 0, rng, undefined, 'write');
+    check(g.mode === 'write' && g.phaseEndsAt === E.ANSWER_WRITE_MS, 'write mode: 75 s to answer');
+    check(!E.submitAnswer(g, 'a', { text: 'hi' }, 1).ok, 'write mode: typing refused');
+    check(!E.submitAnswer(g, 'a', { preset: 0 }, 1).ok, 'write mode: no quick answers');
+    check(!E.submitAnswer(g, 'a', { ink: '' }, 1).ok, 'write mode: a blank pad is refused');
+    check(!E.submitAnswer(E.newGame(P, 3, 'cheeky', 0, rng), 'a', { ink }, 1).ok, 'type mode: drawings refused');
+    g = ok(E.submitAnswer(g, 'a', { ink }, 1), 'a');
+    g = ok(E.submitAnswer(g, 'b', { ink }, 1), 'b');   // the very same strokes (only possible in a test)
+    g = ok(E.submitAnswer(g, 'c', { ink: ink2 }, 1), 'c');
+    check(g.answers.a.ink === ink && g.answers.a.text === '', 'the drawing is the answer');
+    check(E.isOriginal(g, 'c') && !E.isRight(g, 'a', 'c'), 'every handwritten answer is one of a kind');
+    g = E.toRoundEnd(E.toReveal(E.toMatch(g, 10, rng), 100, rng), 200);
+    const past = g.history![g.history!.length - 1].answers;
+    check(!past.a?.ink && past.a?.text === '✍️', 'past rounds keep no drawings (the save stays small)');
+    check(E.nextRound(g, P, 300, rng).phaseEndsAt === 300 + E.ANSWER_WRITE_MS, 'every round of a write game gets 75 s');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

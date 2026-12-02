@@ -12,9 +12,10 @@ type Props = {
   children: ReactNode;
   footer?: ReactNode;           // pinned under the scroll (buttons)
   scroll?: boolean;
+  scrollLock?: boolean;         // freeze scrolling (while writing on the pad)
 };
 
-export default function Paper({ kicker, right, urgent, children, footer, scroll = true }: Props) {
+export default function Paper({ kicker, right, urgent, children, footer, scroll = true, scrollLock = false }: Props) {
   const body = <View style={styles.body}>{children}</View>;
   // Keep the last thing on the page clear of the phone's bottom bar
   const bottomInset = useBottomInset();
@@ -27,7 +28,7 @@ export default function Paper({ kicker, right, urgent, children, footer, scroll 
         {right ? <Text style={[styles.timer, urgent && { color: MF.wrong }]}>{right}</Text> : null}
       </View>
       {scroll ? (
-        <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.scroll, { paddingBottom: 24 + tail }]} keyboardShouldPersistTaps="handled">
+        <ScrollView style={{ flex: 1 }} scrollEnabled={!scrollLock} contentContainerStyle={[styles.scroll, { paddingBottom: 24 + tail }]} keyboardShouldPersistTaps="handled">
           {body}
         </ScrollView>
       ) : (

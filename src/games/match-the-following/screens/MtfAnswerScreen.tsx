@@ -1,12 +1,15 @@
 // The situation. Type your answer (max 50 characters, spelling and all).
 // Typing is the point, so the 4 preset answers stay hidden until a player
 // asks for them ("Stuck?"). You can change your answer until time's up.
+// ✍️ In Write mode you write on a pad with your finger instead (no quick
+// answers: they'd stand out in print among the handwriting).
 import { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
 import type { Group, MtfGameState } from "../../../shared/types";
 import { MAX_CHARS } from "../logic/engine";
 import { mtfAnswer } from "../logic/game";
 import Paper, { clock } from "../components/Paper";
+import { InkPad, InkView } from "../components/Ink";
 import { HAND, MF } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
 
@@ -20,12 +23,15 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
   const [showPresets, setShowPresets] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [ink, setInk] = useState("");
+  const [drawing, setDrawing] = useState(false);
+  const writing = gs.mode === "write";
   const left = (gs.phaseEndsAt ?? now) - now;
   const done = gs.seats.filter((id) => !!gs.answers[id]).length;
   const chars = [...text].length;
   const showForm = !mine || editing;
 
-  const send = async (input: { text: string } | { preset: number }) => {
+  const send = async (input: { text: string } | { preset: number } | { ink: string }) => {
     if (busy) return;
     setBusy(true);
     setErr(null);
@@ -36,6 +42,7 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
         setEditing(false);
         setShowPresets(false);
         setText("");
+        setInk("");
       }
     } finally {
       setBusy(false);
@@ -43,10 +50,23 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
   };
 
   return (
-    <Paper kicker={`Q${gs.round} of ${gs.roundsTotal}`} right={clock(left)} urgent={left < 10000}>
+    <Paper kicker={`Q${gs.round} of ${gs.roundsTotal}`} right={clock(left)} urgent={left < 10000} scrollLock={drawing}>
       <Text style={styles.prompt}>{gs.prompt}</Text>
 
-      {showForm ? (
+      {showForm && writing ? (
+        <>
+          <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} />
+          <TouchableOpacity style={[styles.sendBtn, (!ink || busy) && styles.dim]} disabled={!ink || busy} onPress={() => send({ ink })}>
+            <Text style={styles.sendText}>{busy ? "Sending…" : "Hand it in"}</Text>
+          </TouchableOpacity>
+          <Text style={styles.nudge}>✍️ Your handwriting is a clue too. Disguise it if you dare.</Text>
+          {mine && (
+            <TouchableOpacity onPress={() => setEditing(false)}>
+              <Text style={styles.link}>Keep my answer</Text>
+            </TouchableOpacity>
+          )}
+        </>
+      ) : showForm ? (
         <>
           <View style={styles.inputBox}>
             <TextInput
@@ -99,7 +119,7 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
       ) : (
         <View style={styles.doneCard}>
           <Text style={styles.doneLabel}>YOUR ANSWER</Text>
-          <Text style={styles.doneText}>{mine.text}</Text>
+          {mine.ink ? <InkView ink={mine.ink} lines /> : <Text style={styles.doneText}>{mine.text}</Text>}
           {mine.preset && <Text style={styles.doneNote}>(a preset)</Text>}
           <TouchableOpacity onPress={() => setEditing(true)}>
             <Text style={styles.link}>Change it</Text>

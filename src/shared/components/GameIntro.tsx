@@ -15,7 +15,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { games } from "../../games/registry";
 import type { GameType } from "../types";
-import { POSTER_BY_GAME } from "../assets/posters";
+import { NOW_PLAYING_BY_GAME, POSTER_BY_GAME } from "../assets/posters";
 import { GAME_COLOR } from "./MiniGame";
 import { playSound } from "../audio/sounds";
 import { haptics } from "../haptics";
@@ -179,7 +179,8 @@ export default function GameIntro({ route }: { route: CurrentRoute }) {
 
   if (!game) return null;
   const def = games.find((x) => x.id === game);
-  const poster = POSTER_BY_GAME[game];
+  const print = NOW_PLAYING_BY_GAME[game]; // riso print, title included
+  const poster = print ?? POSTER_BY_GAME[game];
   const color = GAME_COLOR[game] ?? "#FFC83D";
 
   return (
@@ -201,6 +202,7 @@ export default function GameIntro({ route }: { route: CurrentRoute }) {
         )}
 
         {/* Darken the bottom so the title reads on any poster */}
+        {!print && (
         <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
           <Defs>
             <LinearGradient id="introShade" x1="0" y1="0" x2="0" y2="1">
@@ -212,6 +214,7 @@ export default function GameIntro({ route }: { route: CurrentRoute }) {
           </Defs>
           <Rect x="0" y="0" width="100%" height="100%" fill="url(#introShade)" />
         </Svg>
+        )}
 
         <View style={[styles.content, { paddingBottom: insets.bottom + 92 }]}>
           <Animated.View
@@ -227,11 +230,15 @@ export default function GameIntro({ route }: { route: CurrentRoute }) {
             <View style={[styles.nowChip, { backgroundColor: color }]}>
               <Text style={styles.nowText}>NOW PLAYING</Text>
             </View>
-            <Text style={styles.emoji}>{def?.emoji}</Text>
-            <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit>
-              {def?.name}
-            </Text>
-            {!!def?.hook && <Text style={styles.hook}>{def.hook}</Text>}
+            {!print && (
+              <>
+                <Text style={styles.emoji}>{def?.emoji}</Text>
+                <Text style={styles.title} numberOfLines={2} adjustsFontSizeToFit>
+                  {def?.name}
+                </Text>
+              </>
+            )}
+            {!!def?.hook && <Text style={[styles.hook, !!print && styles.hookPrint]}>{def.hook}</Text>}
           </Animated.View>
         </View>
 
@@ -277,6 +284,15 @@ const styles = StyleSheet.create({
     textShadowRadius: 10,
   },
   hook: { color: "rgba(255,255,255,0.88)", fontSize: 16, lineHeight: 22, textAlign: "center", marginTop: 8, ...displaySemi },
+  // On the riso print: ink-blue text on a paper-coloured card
+  hookPrint: {
+    color: "#123A6B",
+    backgroundColor: "rgba(244,236,221,0.94)",
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    overflow: "hidden",
+  },
   track: { position: "absolute", left: 0, right: 0, height: 76, justifyContent: "flex-end" },
   ground: { position: "absolute", left: 0, right: 0, bottom: 6, height: 3, opacity: 0.55 },
   band: { position: "absolute", left: 0, bottom: 7, flexDirection: "row-reverse", alignItems: "flex-end", gap: 6 },

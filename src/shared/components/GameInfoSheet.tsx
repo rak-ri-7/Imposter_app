@@ -7,7 +7,7 @@ import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import type { Group } from '../types';
 import { GameDefinition, KIND_LABEL, fitFor, minutesLabel, playersLabel } from '../../games/registry';
-import { POSTER_BY_GAME } from '../assets/posters';
+import { POSTER_BY_GAME, WIDE_POSTER_BY_GAME, WIDE_POSTER_RATIO } from '../assets/posters';
 import { sendChatMessage } from '../firebase/chat';
 import StepSlides from './StepSlides';
 import { display } from '../theme/fonts';
@@ -38,7 +38,8 @@ export default function GameInfoSheet({ game, onClose, group, playerId, onPlay }
               : fit === 'best'
                 ? `Great for your ${n} players.`
                 : `Works with ${n}. Best with ${game.bestFor[0]}–${game.bestFor[1]}.`;
-    const poster = POSTER_BY_GAME[game.id];
+    const wide = WIDE_POSTER_BY_GAME[game.id];
+    const poster = wide ?? POSTER_BY_GAME[game.id];
     const canStart = isHost && fit !== 'short' && game.available !== false;
 
     const ask = () => {
@@ -53,12 +54,13 @@ export default function GameInfoSheet({ game, onClose, group, playerId, onPlay }
                 <Pressable style={styles.dismiss} onPress={onClose} />
                 <View style={[styles.sheet, padBottom(styles.sheet, bottomInset)]}>
                     <ScrollView bounces={false} contentContainerStyle={{ paddingBottom: 12 }}>
-                        <View style={styles.banner}>
+                        <View style={[styles.banner, !!wide && { height: undefined, aspectRatio: WIDE_POSTER_RATIO }]}>
                             {poster ? (
                                 <Image source={poster} style={styles.poster} resizeMode="cover" />
                             ) : (
                                 <View style={[styles.poster, { backgroundColor: '#1A1A2E' }]} />
                             )}
+                            {!wide && (
                             <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
                                 <Defs>
                                     <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
@@ -68,17 +70,30 @@ export default function GameInfoSheet({ game, onClose, group, playerId, onPlay }
                                 </Defs>
                                 <Rect x="0" y="0" width="100%" height="100%" fill="url(#fade)" />
                             </Svg>
+                            )}
                             <TouchableOpacity style={styles.closeBtn} onPress={onClose} hitSlop={10}>
                                 <Text style={styles.closeText}>✕</Text>
                             </TouchableOpacity>
-                            <View style={styles.bannerText}>
+                            {!wide && (
+                                <View style={styles.bannerText}>
+                                    {game.isNew && <Text style={styles.newTag}>NEW</Text>}
+                                    <Text style={styles.name}>
+                                        {game.emoji} {game.name}
+                                    </Text>
+                                    <Text style={styles.desc}>{game.description}</Text>
+                                </View>
+                            )}
+                        </View>
+                        {/* The wide poster already carries the title: name + blurb go below */}
+                        {wide && (
+                            <View style={styles.underText}>
                                 {game.isNew && <Text style={styles.newTag}>NEW</Text>}
-                                <Text style={styles.name}>
+                                <Text style={styles.underName}>
                                     {game.emoji} {game.name}
                                 </Text>
-                                <Text style={styles.desc}>{game.description}</Text>
+                                <Text style={styles.underDesc}>{game.description}</Text>
                             </View>
-                        </View>
+                        )}
 
                         <View style={styles.body}>
                             <View style={styles.facts}>
@@ -158,6 +173,9 @@ const styles = StyleSheet.create({
     closeBtn: { position: 'absolute', top: 12, right: 12, width: 32, height: 32, borderRadius: 16, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
     closeText: { color: '#fff', fontSize: 15, fontWeight: '800' },
     bannerText: { padding: 18, gap: 4 },
+    underText: { paddingHorizontal: 18, paddingTop: 14, gap: 4 },
+    underName: { color: NAVY, fontSize: 22, ...display },
+    underDesc: { color: '#55556A', fontSize: 14, lineHeight: 20 },
     newTag: { alignSelf: 'flex-start', backgroundColor: '#C9A45C', color: '#121110', fontSize: 11, fontWeight: '900', letterSpacing: 1, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
     name: { color: '#fff', fontSize: 24, ...display },
     desc: { color: '#D9D6CF', fontSize: 14 },

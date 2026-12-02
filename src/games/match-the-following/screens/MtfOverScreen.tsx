@@ -1,4 +1,4 @@
-// Results: most right lines wins, plus 🎭 Poker Face and 📖 Open Book.
+// Results: most points wins (right lines + ⭐), plus 🎭 Poker Face and 📖 Open Book.
 import { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { Group, MtfGameState } from "../../../shared/types";
@@ -21,7 +21,7 @@ export default function MtfOverScreen({ group, gs, playerId }: Props) {
   const champs = rows.filter((r) => r.rank === 1);
   const nobody = rows.length === 0 || rows[0].score === 0;
   const title = nobody
-    ? "Pens down! Nobody got a line right 😅"
+    ? "Pens down! Nobody scored 😅"
     : champs.length === 1
       ? `${nameOf(champs[0].playerId)} ${champs[0].playerId === playerId ? "know" : "knows"} everyone best!`
       : champs.length === 2
@@ -30,7 +30,7 @@ export default function MtfOverScreen({ group, gs, playerId }: Props) {
   const played = roundsPlayed(gs);
   const noPoints = played < (gs.endedEarly ? MIN_ROUNDS_FOR_POINTS : 1);
 
-  const podium = nobody ? [] : podiumEntries(rows.filter((r) => r.score > 0), group.players, (r) => `${r.score} right`);
+  const podium = nobody ? [] : podiumEntries(rows.filter((r) => r.score > 0), group.players, (r) => `${r.score} pts`);
   return (
     <Paper
       kicker="Results"
@@ -61,7 +61,7 @@ export default function MtfOverScreen({ group, gs, playerId }: Props) {
         {title}
       </Text>
       <Text style={styles.sub}>
-        {gs.endedEarly ? `Ended early after ${played} question${played === 1 ? "" : "s"}` : `${played} questions`} · most right lines wins
+        {gs.endedEarly ? `Ended early after ${played} question${played === 1 ? "" : "s"}` : `${played} questions`} · most points wins
       </Text>
       {noPoints && (
         <Text style={styles.note}>

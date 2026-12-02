@@ -1,12 +1,14 @@
 // Host picks how many rounds and how spicy the situations get.
 import { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from "react-native";
-import type { Group, MtfDeck } from "../../../shared/types";
+import type { Group, MtfDeck, MtfMode } from "../../../shared/types";
 import { DEFAULT_ROUNDS, MAX_CHARS, MIN_PLAYERS, ROUND_OPTIONS } from "../logic/engine";
 import { startMtf } from "../logic/game";
 import Paper from "../components/Paper";
 import { HAND, MF } from "../theme";
 import HowToPlay from "../../../shared/components/HowToPlay";
+import CheekMeter, { isCheeky } from "../components/CheekMeter";
+import ModePick from "../components/ModePick";
 
 type Props = { group: Group; playerId: string };
 
@@ -21,7 +23,9 @@ const RULES = [
   `Type how you'd really react (max ${MAX_CHARS} characters, 60 seconds). Spelling, emojis and style all count: they're clues. Stuck? You can ask for quick answers, but they're easy to spot.`,
   "Then match the following: draw a line from every name to the answer you think they wrote. Tap a name, then an answer. Every line must be drawn before you lock in.",
   "The reveal: each answer, who everyone joined it to, and who really wrote it.",
-  "A point for every right line. Two answers that are exactly the same: either line counts.",
+  "✍️ Write mode: instead of typing, everyone writes their answer on the screen with a finger. No quick answers, 75 seconds, and handwriting is a clue.",
+  "A point for every right line. Two answers that are exactly the same: either line counts (typed answers only).",
+  "⭐ A point for you each time a friend matches your answer to you, but only if nobody else wrote the same thing. Safe answers everyone would give earn nothing, so be yourself.",
   "🏆 Most points wins: 10 pts, 2nd 5 pts, everyone else 2. Plus 🎭 Poker Face (fooled the most) and 📖 Open Book (easiest to read).",
 ];
 
@@ -29,6 +33,7 @@ export default function MtfLobbyScreen({ group, playerId }: Props) {
   const isHost = group.hostId === playerId;
   const [rounds, setRounds] = useState<number>(DEFAULT_ROUNDS);
   const [deck, setDeck] = useState<MtfDeck>("wholesome");
+  const [mode, setMode] = useState<MtfMode>("type");
   const [starting, setStarting] = useState(false);
   const enough = group.players.length >= MIN_PLAYERS;
 
@@ -37,7 +42,7 @@ export default function MtfLobbyScreen({ group, playerId }: Props) {
     if (!enough) return Alert.alert(`Needs at least ${MIN_PLAYERS} players`);
     setStarting(true);
     try {
-      await startMtf(group, rounds, deck);
+      await startMtf(group, rounds, deck, mode);
     } finally {
       setStarting(false);
     }
@@ -59,6 +64,9 @@ export default function MtfLobbyScreen({ group, playerId }: Props) {
       <Text style={styles.title}>Match the Following</Text>
       <HowToPlay game="match-the-following" details={RULES} theme={{ text: MF.pencil, muted: MF.muted, accent: MF.ink, sheet: MF.paper, panel: MF.card, sheetText: MF.pencil, sheetMuted: MF.muted, numberText: "#FFFFFF" }} />
 
+      <Text style={styles.label}>ANSWERS</Text>
+      <ModePick mode={mode} onPick={setMode} disabled={!isHost} />
+
       <Text style={styles.label}>ROUNDS</Text>
       <View style={styles.row}>
         {ROUND_OPTIONS.map((n) => {
@@ -74,12 +82,20 @@ export default function MtfLobbyScreen({ group, playerId }: Props) {
       <Text style={styles.label}>SITUATIONS</Text>
       <View style={{ gap: 8 }}>
         {DECKS.map((s) => {
-          const on = deck === s.id;
+          // The Cheeky card stays picked at either cheeky level
+          const on = deck === s.id || (s.id === "cheeky" && isCheeky(deck));
           return (
-            <TouchableOpacity key={s.id} style={[styles.spice, on && styles.tileOn]} onPress={() => isHost && setDeck(s.id)} disabled={!isHost}>
-              <Text style={[styles.spiceTitle, on && styles.on]}>{s.title}</Text>
-              <Text style={styles.spiceSub}>{s.sub}</Text>
-            </TouchableOpacity>
+            <View key={s.id} style={{ gap: 8 }}>
+              <TouchableOpacity
+                style={[styles.spice, on && styles.tileOn]}
+                onPress={() => isHost && setDeck(s.id === "cheeky" && isCheeky(deck) ? deck : s.id)}
+                disabled={!isHost}
+              >
+                <Text style={[styles.spiceTitle, on && styles.on]}>{s.title}</Text>
+                <Text style={styles.spiceSub}>{s.sub}</Text>
+              </TouchableOpacity>
+              {s.id === "cheeky" && <CheekMeter deck={deck} onPick={setDeck} disabled={!isHost} />}
+            </View>
           );
         })}
       </View>

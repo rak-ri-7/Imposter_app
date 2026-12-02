@@ -5,9 +5,10 @@
 import { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { Group, MtfGameState } from "../../../shared/types";
-import { REVEAL_STEP_MS, isRight, revealStep } from "../logic/engine";
+import { REVEAL_STEP_MS, isOriginal, isRight, revealStep } from "../logic/engine";
 import { mtfToRoundEnd } from "../logic/game";
 import MatchBoard from "../components/MatchBoard";
+import { InkView } from "../components/Ink";
 import Paper from "../components/Paper";
 import { HAND, MF, penOf } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
@@ -53,9 +54,12 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
           {last.correct[playerId] ?? 0}/{last.lines[playerId] ?? names.length}
         </Text>
         <Text style={styles.scoreSub}>right lines this round</Text>
+        {(last.known?.[playerId] ?? 0) > 0 && (
+          <Text style={styles.starNote}>⭐ +{last.known?.[playerId]}: friends knew your answer was yours</Text>
+        )}
         <MatchBoard
           names={names.map((id) => ({ id, label: nameOf(id), color: penOf(gs.seats, id) }))}
-          answers={(gs.order[playerId] ?? []).map((id) => ({ id, text: gs.answers[id]?.text ?? "", empty: !gs.answers[id] }))}
+          answers={(gs.order[playerId] ?? []).map((id) => ({ id, text: gs.answers[id]?.text ?? "", ink: gs.answers[id]?.ink, empty: !gs.answers[id] }))}
           lines={board}
           marks={marks}
         />
@@ -82,7 +86,7 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
     <Paper kicker={`Q${gs.round} · Answer ${step + 1} of ${last.revealOrder.length}`} footer={skip}>
       <Text style={styles.prompt}>{gs.prompt}</Text>
       <View style={styles.answerCard}>
-        <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>
+        {answer?.ink ? <InkView ink={answer.ink} /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
       </View>
 
       <Text style={styles.label}>YOU ALL SAID…</Text>
@@ -118,6 +122,13 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
                     ? "📖 Everyone saw it coming"
                     : `${rightCount} of ${guesses.length} got it`}
             </Text>
+            {answer && !isOriginal(gs, author) ? (
+              <Text style={styles.starNote}>Someone else wrote the same, so no ⭐</Text>
+            ) : (last.known?.[author] ?? 0) > 0 ? (
+              <Text style={styles.starNote}>
+                ⭐ +{last.known?.[author]} for {nameOf(author)}: an answer only they'd give
+              </Text>
+            ) : null}
           </>
         ) : (
           <Text style={styles.drum}>🥁 And it was written by…</Text>
@@ -128,6 +139,7 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
+  starNote: { color: "#B7791F", fontSize: 14, fontWeight: "800", textAlign: "center", marginTop: 6 },
   skipBtn: { borderWidth: 2, borderColor: MF.ink, borderRadius: 14, paddingVertical: 12, alignItems: "center" },
   skipText: { color: MF.ink, fontSize: 15, fontWeight: "900" },
   prompt: { color: MF.muted, fontSize: 15, fontWeight: "700", fontFamily: HAND },

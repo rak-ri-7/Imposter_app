@@ -7,9 +7,10 @@ import { useState } from "react";
 import { View, Text, Pressable, StyleSheet, type LayoutChangeEvent } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 import { MF } from "../theme";
+import { InkView } from "./Ink";
 
 export type BoardName = { id: string; label: string; color: string };
-export type BoardAnswer = { id: string; text: string; empty?: boolean };
+export type BoardAnswer = { id: string; text: string; ink?: string; empty?: boolean };
 
 type Props = {
   names: BoardName[];
@@ -92,7 +93,7 @@ export default function MatchBoard({ names, answers, lines, onChange, marks }: P
                 onPress={() => tapAns(a.id)}
                 style={[styles.answer, joined && { borderColor: colorOf(joined) }, on && styles.answerOn]}
               >
-                <Text style={[styles.answerText, a.empty && styles.answerEmpty]}>{a.empty ? "…(no answer)" : a.text}</Text>
+                {a.ink ? <InkView ink={a.ink} /> : <Text style={[styles.answerText, a.empty && styles.answerEmpty]}>{a.empty ? "…(no answer)" : a.text}</Text>}
               </Pressable>
             );
           })}

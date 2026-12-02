@@ -93,7 +93,7 @@ export default function MtfMatchScreen({ group, gs, playerId }: Props) {
       <Text style={styles.help}>{locked ? "Your lines are in." : "Tap a name, then the answer you think they wrote."}</Text>
       <MatchBoard
         names={names.map((id) => ({ id, label: nameOf(id), color: penOf(gs.seats, id) }))}
-        answers={order.map((id) => ({ id, text: gs.answers[id]?.text ?? "", empty: !gs.answers[id] }))}
+        answers={order.map((id) => ({ id, text: gs.answers[id]?.text ?? "", ink: gs.answers[id]?.ink, empty: !gs.answers[id] }))}
         lines={locked ? gs.lines[playerId] ?? lines : lines}
         onChange={locked ? undefined : change}
       />

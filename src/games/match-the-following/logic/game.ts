@@ -6,7 +6,7 @@ import { doc, runTransaction, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
-import type { Group, MtfDeck, MtfGameState } from '../../../shared/types';
+import type { Group, MtfDeck, MtfGameState, MtfMode } from '../../../shared/types';
 import * as E from './engine';
 
 export const isMtfState = (gs: unknown): gs is MtfGameState =>
@@ -56,7 +56,7 @@ const present = (data: Group) => data.players.map((p) => p.id);
 const due = (gs: MtfGameState, data: Group) => E.isDue(gs, getServerNow(), present(data));
 
 // ── Start ────────────────────────────────────────────────────────────
-export const startMtf = async (group: Group, roundsTotal: number, deck: MtfDeck): Promise<void> => {
+export const startMtf = async (group: Group, roundsTotal: number, deck: MtfDeck, mode: MtfMode = 'type'): Promise<void> => {
     // Deadlines are set from this phone's clock: check it against the server's first.
     if (!isTimeSynced()) await syncServerTimeOffset(group.id);
     await runTransaction(db, async (tx) => {
@@ -66,7 +66,7 @@ export const startMtf = async (group: Group, roundsTotal: number, deck: MtfDeck)
         const data = snap.data() as Group;
         if (isMtfState(data.gameState) && data.gameState.phase !== 'over') return; // already running
         if (data.players.length < E.MIN_PLAYERS) return;
-        const gs = E.newGame(data.players.map((p) => p.id), roundsTotal, deck, getServerNow());
+        const gs = E.newGame(data.players.map((p) => p.id), roundsTotal, deck, getServerNow(), Math.random, undefined, mode);
         tx.update(groupRef, { gameState: clean(gs), status: 'playing' });
     });
 };

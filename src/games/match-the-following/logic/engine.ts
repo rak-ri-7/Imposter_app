@@ -8,19 +8,29 @@
 // board holds a random 6 of the others. Every line must be drawn to lock in.
 //
 // Scoring: a point for each right line. Two identical answers are
-// interchangeable (either line counts). Over the game we also count how
+// interchangeable (either line counts). ⭐ And the writer gets a point for
+// every friend who joined their name to their answer, but only if nobody
+// else wrote the same thing: a safe, everyone-would-say-it answer earns
+// its writer nothing, a true-to-you one does. Over the game we also count how
 // often each player fooled people and how often they were read right, for
 // the 🎭 Poker Face and 📖 Open Book awards.
 //
 // Everything here is deterministic given `rng` and the times passed in, so
 // it's tested without Firestore (logic/game.ts wraps it in transactions).
-import type { MtfAnswer, MtfDeck, MtfGameState, MtfRoundResult } from '../../../shared/types';
+//
+// ✍️ Write mode: answers are drawn with a finger instead of typed (no quick
+// answers, a longer timer). The app can't compare drawings, so every
+// handwritten answer counts as one of a kind.
+import type { MtfAnswer, MtfDeck, MtfGameState, MtfMode, MtfRoundResult } from '../../../shared/types';
 import { QUESTIONS, type MtfQuestion } from '../data/questions';
+import { isInk } from './ink';
 
 // ── Numbers to tune ─────────────────────────────────────────────────
 export const MIN_PLAYERS = 3;
 export const MAX_CHARS = 50;
 export const ANSWER_MS = 60000;
+export const ANSWER_WRITE_MS = 75000;    // ✍️ writing takes longer than typing
+export const answerMs = (gs: Pick<MtfGameState, 'mode'>): number => (gs.mode === 'write' ? ANSWER_WRITE_MS : ANSWER_MS);
 export const MATCH_BASE_MS = 30000;
 export const MATCH_PER_LINE_MS = 12000;
 export const MATCH_MAX_MS = 100000;
@@ -48,9 +58,13 @@ const shuffle = <T,>(arr: T[], rng: Rng): T[] => {
 
 // ── Questions ───────────────────────────────────────────────────────
 // Which questions a deck plays: Wholesome = level 1 (tricky ones too),
-// Cheeky = levels 1 and 2, Tricky = only the 🧠 dilemmas.
+// Cheeky = levels 1 and 2, No filter = everything incl. the bold level 3,
+// Tricky = only the 🧠 dilemmas.
 export const inDeck = (q: MtfQuestion, deck: MtfDeck): boolean =>
-    deck === 'tricky' ? !!q.tricky : deck === 'wholesome' ? q.spice === 1 : q.spice <= 2;
+    deck === 'tricky' ? !!q.tricky
+    : deck === 'wholesome' ? q.spice === 1
+    : deck === 'nofilter' ? true
+    : q.spice <= 2;
 
 // A question from the deck, not used yet this game (the bank is big
 // enough; if it runs dry, repeats are allowed).
@@ -68,7 +82,8 @@ export const newGame = (
     deck: MtfDeck,
     now: number,
     rng: Rng = Math.random,
-    bank: MtfQuestion[] = QUESTIONS
+    bank: MtfQuestion[] = QUESTIONS,
+    mode: MtfMode = 'type'
 ): MtfGameState => {
     const seats = shuffle(players, rng);
     const base: MtfGameState = {
@@ -77,6 +92,7 @@ export const newGame = (
         round: 0,
         roundsTotal,
         deck,
+        mode,
         seats,
         questionId: '',
         prompt: '',
@@ -125,7 +141,7 @@ export const startRound = (
         order: {},
         lines: {},
         locked: {},
-        phaseEndsAt: now + ANSWER_MS,
+        phaseEndsAt: now + answerMs(gs),
         revealAt: undefined,
         last: undefined,
         seq: gs.seq + 1,
@@ -136,7 +152,7 @@ export const startRound = (
 // Typed answers keep their spelling and case; only spaces are tidied.
 export const cleanAnswer = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
-export type AnswerInput = { text: string } | { preset: number };
+export type AnswerInput = { text: string } | { preset: number } | { ink: string };
 
 export const submitAnswer = (
     gs: MtfGameState,
@@ -147,7 +163,13 @@ export const submitAnswer = (
     if (gs.phase !== 'answer') return { ok: false, reason: "Time's up." };
     if (!gs.seats.includes(who)) return { ok: false, reason: "You're not in this game." };
     let answer: MtfAnswer;
-    if ('preset' in input) {
+    if (gs.mode === 'write') {
+        // ✍️ Only handwriting counts here: no typing, no quick answers
+        if (!('ink' in input) || !isInk(input.ink)) return { ok: false, reason: 'Write your answer first.' };
+        answer = { text: '', ink: input.ink, at: now };
+    } else if ('ink' in input) {
+        return { ok: false, reason: 'Type an answer.' };
+    } else if ('preset' in input) {
         const p = gs.presets[input.preset];
         if (!Number.isInteger(input.preset) || p === undefined) return { ok: false, reason: 'Pick an answer.' };
         answer = { text: p, preset: true, at: now };
@@ -233,15 +255,23 @@ export const allLocked = (gs: MtfGameState, present: string[]): boolean =>
     gs.seats.filter((id) => present.includes(id)).every((id) => !!gs.locked[id]);
 
 // ── Scoring ─────────────────────────────────────────────────────────
-const norm = (a: MtfAnswer | undefined) => (a ? cleanAnswer(a.text).toLowerCase() : '');
+// Handwritten answers never count as the same as another (the drawing itself is the key).
+const norm = (a: MtfAnswer | undefined) => (a ? (a.ink ? '✍' + a.ink : cleanAnswer(a.text).toLowerCase()) : '');
 
 // Joining `name` to `author`'s answer is right if it's their answer, or an
 // answer word-for-word the same (no answer at all counts as the same too).
 export const isRight = (gs: MtfGameState, name: string, author: string): boolean =>
     name === author || norm(gs.answers[name]) === norm(gs.answers[author]);
 
+// Nobody else this round wrote the same (non-empty) answer.
+export const isOriginal = (gs: MtfGameState, author: string): boolean => {
+    const mine = norm(gs.answers[author]);
+    return !!mine && !gs.seats.some((id) => id !== author && norm(gs.answers[id]) === mine);
+};
+
 export const scoreRound = (gs: MtfGameState): MtfRoundResult => {
     const correct: Record<string, number> = {};
+    const known: Record<string, number> = {};
     const lines: Record<string, number> = {};
     const fooled: Record<string, number> = {};
     const readBy: Record<string, number> = {};
@@ -256,6 +286,7 @@ export const scoreRound = (gs: MtfGameState): MtfRoundResult => {
             if (isRight(gs, name, author)) {
                 correct[viewer]++;
                 readBy[name] = (readBy[name] ?? 0) + 1;
+                if (author === name && isOriginal(gs, name)) known[name] = (known[name] ?? 0) + 1;
             } else fooled[name] = (fooled[name] ?? 0) + 1;
         }
     }
@@ -265,6 +296,7 @@ export const scoreRound = (gs: MtfGameState): MtfRoundResult => {
         prompt: gs.prompt,
         answers: Object.fromEntries(gs.seats.map((id) => [id, gs.answers[id] ?? null])),
         correct,
+        known,
         lines,
         fooled,
         readBy,
@@ -294,7 +326,7 @@ export const toReveal = (gs: MtfGameState, now: number, rng: Rng = Math.random):
         revealAt: now,
         revealStepMs: revealStepMs(gs.seats.length),
         phaseEndsAt: now + revealMs(gs),
-        score: bump(gs.score, result.correct),
+        score: bump(bump(gs.score, result.correct), result.known ?? {}),
         fooledTotal: bump(gs.fooledTotal, result.fooled),
         readByTotal: bump(gs.readByTotal, result.readBy),
         seenTotal: bump(gs.seenTotal, seen),
@@ -316,10 +348,17 @@ export const toRoundEnd = (gs: MtfGameState, now: number): MtfGameState => {
         ...gs,
         phase: 'roundEnd',
         phaseEndsAt: now + ROUND_END_MS,
-        history: [...(gs.history ?? []), ...(gs.last ? [gs.last] : [])],
+        history: [...(gs.history ?? []), ...(gs.last ? [slim(gs.last)] : [])],
         seq: gs.seq + 1,
     };
 };
+
+// Past rounds keep no drawings (they'd make the game save heavy); a
+// handwritten answer is remembered as "✍️".
+const slim = (r: MtfRoundResult): MtfRoundResult => ({
+    ...r,
+    answers: Object.fromEntries(Object.entries(r.answers).map(([id, a]) => [id, a && a.ink ? { text: '✍️', at: a.at } : a])),
+});
 
 export const nextRound = (
     gs: MtfGameState,
@@ -338,7 +377,7 @@ export const nextRound = (
 // points haven't been added yet); one being revealed counts.
 export const endEarly = (gs: MtfGameState): MtfGameState => {
     if (gs.phase === 'over') return gs;
-    const history = gs.phase === 'reveal' && gs.last ? [...(gs.history ?? []), gs.last] : gs.history ?? [];
+    const history = gs.phase === 'reveal' && gs.last ? [...(gs.history ?? []), slim(gs.last)] : gs.history ?? [];
     return { ...gs, phase: 'over', endedEarly: true, phaseEndsAt: undefined, history, seq: gs.seq + 1 };
 };
 

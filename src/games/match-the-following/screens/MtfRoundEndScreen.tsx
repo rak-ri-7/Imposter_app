@@ -55,13 +55,14 @@ export default function MtfRoundEndScreen({ group, gs, playerId }: Props) {
             {last && (
               <Text style={styles.round}>
                 +{last.correct[id] ?? 0}/{last.lines[id] ?? 0}
+                {(last.known?.[id] ?? 0) > 0 && <Text style={styles.star}>  ⭐+{last.known?.[id]}</Text>}
               </Text>
             )}
             <Text style={styles.total}>{gs.score[id] ?? 0}</Text>
           </View>
         ))}
       </View>
-      <Text style={styles.note}>+ right lines this round · total</Text>
+      <Text style={styles.note}>+ right lines · ⭐ friends who knew your answer · total</Text>
     </Paper>
   );
 }
@@ -72,6 +73,7 @@ const styles = StyleSheet.create({
   pos: { color: MF.muted, fontSize: 15, fontWeight: "900", width: 24 },
   name: { fontSize: 16, fontWeight: "900", flex: 1 },
   round: { color: MF.right, fontSize: 14, fontWeight: "800" },
+  star: { color: "#B7791F", fontWeight: "900" },
   total: { color: MF.ink, fontSize: 20, fontWeight: "900", minWidth: 32, textAlign: "right" },
   note: { color: MF.faint, fontSize: 12, textAlign: "right" },
   btn: { backgroundColor: MF.ink, borderRadius: 16, paddingVertical: 16, alignItems: "center" },
