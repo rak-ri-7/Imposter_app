@@ -16,7 +16,7 @@ const RULES = [
   "🔦 Then the lights go out for a random time. Only the Thief can move: sneak to a bag, take money (₹500 a second), plant money in someone else's bag to frame them, and get home.",
   "👣 Walking leaves coloured footprints that fade in 3 s. Tiptoeing leaves none but is slow. ⚡ Lightning may flash a shadow for everyone.",
   "👀 One or two players get their lights back 3 s early and see the Thief's glove and footprints. The Thief gets a 3-second warning at the same moment.",
-  "🚨 Not back in your seat when the lights come on, or still busy? Caught red-handed: the money goes back, each witness earns ₹500, and the Thief pays a ₹1,000 fine from their real money.",
+  "🧤 Not back in your seat when the lights come on? The glove is left out in the lit room, but nobody's caught unless someone spots it and taps it. The Police can arrest on the spot, the Judge can convict on the spot or demand money, anyone else can demand money or tip off the Police. Caught on the spot: the money goes back, the spotter earns ₹500, and the Thief pays a ₹1,000 fine from their real money.",
   `🤝 Then the deal phase: send template messages to a role ("the Thief"), "the witness", or a player. Offer hush money, make demands, sell tips, or pay ₹500 to learn who someone is. You can deal with ${MAX_PARTNERS} people a round.`,
   "💸 The Thief pays 2 parts real to 1 part fake. Hush money can be taken now, or 'on acquittal': paid at the end of the round, unless whoever promised it is convicted.",
   "🚨 Then everyone secretly points at a suspect. Only the Police's pick is an arrest (and reveals them). Arrest an innocent: the Police pays them ₹1,000. Guess the Thief right yourself: +₹200.",

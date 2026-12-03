@@ -12,6 +12,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { getServerNow } from "../firebase/time";
+import NoticeTab from "./NoticeTab";
 
 type Props = {
   // 'pause': nothing can happen while they're gone, so cover the screen.
@@ -86,12 +87,11 @@ export default function AwayOverlay({
     const key = awayIds.join(",");
     if (!isHost || keptPlaying === key) {
       return (
-        <View pointerEvents="none" style={styles.banner}>
-          <Text style={styles.bannerText}>
-            ⚠️ {list} dropped out
-            {isHost ? "" : " – waiting for the host"}
-          </Text>
-        </View>
+        <NoticeTab
+          text={`${list} dropped out${isHost ? "." : ". Waiting for the host."}`}
+          badge={String(awayIds.length)}
+          resetKey={key}
+        />
       );
     }
     return (

@@ -27,9 +27,11 @@ export const CC = {
 };
 
 // Frame foil per deck: [edge, shine, edge].
-export const FRAME: Record<'countries' | 'animals', { foil: [string, string, string]; band: string }> = {
+export const FRAME: Record<'countries' | 'animals' | 'rulers' | 'legends', { foil: [string, string, string]; band: string }> = {
     countries: { foil: ['#0E3A8A', '#5DB7F2', '#0E3A8A'], band: '#123F8F' },
     animals: { foil: ['#14532D', '#6CCB6F', '#14532D'], band: '#17602F' },
+    rulers: { foil: ['#5B0F1A', '#E0566B', '#5B0F1A'], band: '#6E1423' },
+    legends: { foil: ['#3B1D6E', '#A67CFF', '#3B1D6E'], band: '#4A2585' },
 };
 
 // Printed rarity (from the card's stats): just the gem in the footer.

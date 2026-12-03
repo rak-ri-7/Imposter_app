@@ -15,6 +15,8 @@ import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 const SHOWCASE: Record<ClashDeckId, { id: string; stat: string; value: string }> = {
   countries: { id: "c-np", stat: "⛰️ Highest point", value: "8,849 m" },
   animals: { id: "a-cheetah", stat: "⚡ Top speed", value: "112 km/h" },
+  rulers: { id: "r-genghis-khan", stat: "🗺️ Empire", value: "13.5M km²" },
+  legends: { id: "l-albert-einstein", stat: "🧠 Genius", value: "100/100" },
 };
 
 type Props = { group: Group; playerId: string };
@@ -29,7 +31,7 @@ const RULES = [
   "🏁 The host can call time at any point: the game finishes in 5 or 10 more clashes, then most cards wins.",
   "A tie at the top? A ★ gold card wins it. Otherwise 🎲 the die picks the winner.",
   "★ Everyone starts with one GOLD card. Beat a gold card with a normal one and it gets a ⚡ Gold Defence: its owner picks a new stat and you must win again. Win twice and the gold moves to your card.",
-  "Lifelines, once a game each: ⏭️ Skip sends your top card to the bottom of your pile (anyone, before the call). 🔍 Hint, on your call, shows each opponent's continent (countries) or animal group.",
+  "Lifelines, once a game each: ⏭️ Skip sends your top card to the bottom of your pile (anyone, before the call). 🔍 Hint, on your call, shows each opponent's continent (countries), animal group, region (rulers) or field (legends).",
   "In a clash with a gold card, the other cards stay hidden: only the called number shows.",
   "🃏 Once a game, on your call, play your Wildcard: a surprise hidden stat.",
   "Run out of cards and you're out. Last one standing wins.",
@@ -65,7 +67,7 @@ export default function ClashLobbyScreen({ group, playerId }: Props) {
       <HowToPlay game="card-clash" details={RULES} theme={{ text: CC.text, muted: CC.textMuted, accent: CC.gold, sheet: CC.bg, panel: CC.panel, sheetText: CC.text, sheetMuted: CC.textMuted }} />
 
       <Text style={styles.label}>DECK</Text>
-      <View style={styles.row}>
+      <View style={styles.deckGrid}>
         {(Object.keys(DECKS) as ClashDeckId[]).map((id) => {
           const d = DECKS[id];
           const on = deck === id;
@@ -161,8 +163,10 @@ const styles = StyleSheet.create({
   sub: { color: CC.textMuted, textAlign: "center", marginTop: 4 },
   label: { color: CC.textMuted, fontSize: 12, fontWeight: "800", letterSpacing: 1.5, marginTop: 22, marginBottom: 8 },
   row: { flexDirection: "row", gap: 10 },
+  deckGrid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   deckTile: {
-    flex: 1,
+    flexBasis: "47%",
+    flexGrow: 1,
     backgroundColor: CC.panel,
     borderRadius: 16,
     borderWidth: 2,

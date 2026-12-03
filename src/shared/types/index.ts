@@ -798,7 +798,7 @@ export type ClashDefence = {
 };
 export type ClashGameState = {
     game: 'card-clash';
-    deck: 'countries' | 'animals';
+    deck: 'countries' | 'animals' | 'rulers' | 'legends';
     phase: ClashPhase;
     round: number;
     piles: Record<string, string[]>; // playerId -> card ids, top card first
@@ -856,7 +856,7 @@ export type HoldemHandResult = {
 };
 export type HoldemGameState = {
     game: 'clash-holdem';
-    deck: 'countries' | 'animals';
+    deck: 'countries' | 'animals' | 'rulers' | 'legends';
     phase: HoldemPhase;
     modeSetting: 'choice' | 'draw' | 'scratch';
     mode?: HoldemMode;
@@ -973,7 +973,9 @@ export type CotPayout = { id: string; amount: number; why: string };   // + gain
 export type CotRoundResult = {
     round: number;
     thiefId: string;
-    caught: boolean;                  // red-handed
+    caught: boolean;                  // red-handed (someone flagged them and the Police / Judge acted on it)
+    stranded?: boolean;               // still out of their seat at lights-on (the game doesn't call it)
+    caughtBy?: string;                // who spotted and arrested / convicted them
     seen: boolean;                    // the thief was visible in the early-lights window
     witnessIds: string[];
     stolen: Record<string, number>;   // victim -> rupees taken (net, after the round)
@@ -1016,6 +1018,8 @@ export type CotGameState = {
     picks?: Record<string, string>;   // everyone's secret suspect ('none' = nobody); only the Police's arrests
     trial?: CotTrial;
     roundStartPurse?: Record<string, CotMoney>; // before this round's payday (to undo an abandoned round)
+    preHeistPurse?: Record<string, CotMoney>;   // before the heist, while a stranded Thief may still be flagged
+    flags?: { by: string; choice: 'arrest' | 'convict' | 'bribe' | 'tip'; at: number }[]; // who spotted a stranded Thief, and what they did
     last?: CotRoundResult;
     history?: CotRoundResult[];
     seq: number;

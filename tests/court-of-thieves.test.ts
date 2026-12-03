@@ -80,15 +80,32 @@ let r = E.resolveOutage({ ...heistDone, lightsAt: t + 10000 }, t + 10000);
 check(r.phase === 'lights' && !r.last!.caught && !r.last!.seen, 'home in time, long before the window: not caught, not seen');
 check(r.purse[victim].real === 3800 && r.purse[thief].fake === 4700, 'money moved');
 const midTiptoe = heistDone.heist![4].at + 200;
-const caught = E.resolveOutage({ ...heistDone, lightsAt: midTiptoe }, midTiptoe);
-check(caught.last!.caught && caught.phase === 'roundEnd', 'still tiptoeing at lights-on: caught red-handed');
+const out = E.resolveOutage({ ...heistDone, lightsAt: midTiptoe }, midTiptoe);
+check(out.phase === 'lights' && !out.last!.caught && out.last!.stranded, 'still tiptoeing at lights-on: stranded, but the game doesn’t call it');
+check(out.phaseEndsAt === midTiptoe + E.LIGHTS_STRANDED_MS, 'stranded: longer lights so people can spot the glove');
+check(out.purse[victim].real === 3800, 'unflagged: the heist stands');
+const role = (r: string) => out.seats.find((id) => out.roles[id] === r)!;
+check(!E.flagThief(out, thief, 'tip', midTiptoe).ok, 'the Thief can’t flag themselves');
+check(!E.flagThief(out, role('citizen') ?? role('advocate'), 'arrest', midTiptoe).ok, 'only the Police can arrest on the spot');
+check(!E.flagThief(out, role('police'), 'convict', midTiptoe).ok, 'only the Judge can convict on the spot');
+check(!E.flagThief(r, role('police'), 'arrest', t + 10000).ok, 'nothing to flag when the Thief made it home');
+const squeezed = (E.flagThief(out, role('advocate'), 'bribe', midTiptoe + 100) as { ok: true; gs: CotGameState }).gs;
+check(squeezed.phase === 'lights' && squeezed.flags!.length === 1, 'the Advocate squeezes them: the round goes on to the deals');
+check(!E.flagThief(squeezed, role('advocate'), 'tip', midTiptoe + 200).ok, 'one move each');
+const caught = (E.flagThief(squeezed, role('police'), 'arrest', midTiptoe + 300) as { ok: true; gs: CotGameState }).gs;
+check(caught.last!.caught && caught.last!.caughtBy === role('police') && caught.phase === 'roundEnd', 'the Police spots them: arrested on the spot');
 check(caught.purse[victim].real === 5000, 'caught: money goes back');
-check(caught.purse[caught.witnessIds![0]].real >= 5500, 'caught: witness earns ₹500');
-check(caught.phaseEndsAt === midTiptoe + E.ROUND_END_MS, 'caught: summary moves on by itself');
+check(caught.purse[role('police')].real === 5000 + E.SPOT_REWARD, 'caught: whoever spotted them earns ₹500');
+check(caught.phaseEndsAt === midTiptoe + 300 + E.ROUND_END_MS, 'caught: summary moves on by itself');
+{
+    const j = (E.flagThief(out, role('judge'), 'convict', midTiptoe) as { ok: true; gs: CotGameState }).gs;
+    check(j.last!.caught && j.last!.caughtBy === role('judge'), 'the Judge can convict on the spot');
+}
 {
     // a Thief with real money (from an earlier round) pays the fine from it
     const rich = { ...heistDone, purse: { ...heistDone.purse, [thief]: { real: 3000, fake: 5000 } } };
-    const c2 = E.resolveOutage({ ...rich, lightsAt: midTiptoe }, midTiptoe);
+    const o2 = E.resolveOutage({ ...rich, lightsAt: midTiptoe }, midTiptoe);
+    const c2 = (E.flagThief(o2, role('police'), 'arrest', midTiptoe) as { ok: true; gs: CotGameState }).gs;
     check(c2.purse[thief].real === 3000 - E.CAUGHT_FINE && c2.purse[thief].fake === 5000, 'caught: fine comes from real money only');
 }
 check(caught.purse[thief].real === 0, 'caught with no real money: no fine to pay');

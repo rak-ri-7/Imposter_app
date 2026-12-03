@@ -27,6 +27,7 @@ type Props = {
   bagAmounts?: Record<string, number>;           // the Thief's live view of each bag
   highlight?: string;                            // a bag the Thief is at / aiming for
   onPressSpot?: (spot: CotSpot) => void;         // Thief: tap a bag, or your seat to go home
+  onPressGlove?: () => void;                     // lights on: someone taps a glove left out
 };
 
 type Pt = { x: number; y: number };
@@ -88,7 +89,7 @@ const Glove = ({ x, y, color, scale }: { x: number; y: number; color: string; sc
   </G>
 );
 
-export default function Room({ gs, group, playerId, size, look, now, balances, deltas, bagAmounts, highlight, onPressSpot }: Props) {
+export default function Room({ gs, group, playerId, size, look, now, balances, deltas, bagAmounts, highlight, onPressSpot, onPressGlove }: Props) {
   const g = roomGeometry(gs, size);
   const thief = thiefOf(gs);
   const thiefColor = thief ? seatColor(gs.seats, thief) : CT.gold;
@@ -194,6 +195,14 @@ export default function Room({ gs, group, playerId, size, look, now, balances, d
         })}
         {glovePt && <Glove x={glovePt.x} y={glovePt.y} color={gloveColor} scale={s} />}
       </Svg>
+      {onPressGlove && glovePt && (
+        <Pressable
+          accessibilityLabel="The glove"
+          onPress={onPressGlove}
+          hitSlop={10}
+          style={[styles.tap, { left: glovePt.x - 32 * s, top: glovePt.y - 36 * s, width: 64 * s, height: 64 * s }]}
+        />
+      )}
       {onPressSpot && (
         <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
           {gs.seats

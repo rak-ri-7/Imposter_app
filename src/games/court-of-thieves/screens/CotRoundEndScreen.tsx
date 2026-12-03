@@ -52,7 +52,10 @@ export default function CotRoundEndScreen({ group, gs, playerId }: Props) {
           <Text style={styles.big}>🚨</Text>
           <Text style={styles.title}>Caught red-handed!</Text>
           <Text style={styles.body}>
-            {name(thief)} {thief === playerId ? "were" : "was"} still out when the lights came on. Every rupee went back, and the Thief pays a fine.
+            {last.caughtBy
+              ? `${last.caughtBy === playerId ? "You" : name(last.caughtBy)} spotted ${thief === playerId ? "you" : name(thief)} out of their seat when the lights came on, and ${gs.roles[last.caughtBy] === "judge" ? "convicted them on the spot" : "made the arrest"}.`
+              : `${name(thief)} ${thief === playerId ? "were" : "was"} still out when the lights came on.`}{" "}
+            Every rupee went back, and the Thief pays a fine.
           </Text>
         </>
       ) : (

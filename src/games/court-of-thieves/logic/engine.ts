@@ -11,8 +11,11 @@
 // own purse), and get home. Walking leaves footprints that fade in 3 s;
 // tiptoeing leaves none but is slow. One or two witnesses get their lights
 // back 3 s early (the Thief gets a 3-second warning at the same moment).
-// Anyone not home when the lights come back, or still in the middle of
-// something, is caught red-handed.
+// A Thief not home when the lights come back (or still mid-move) is left
+// standing out in the lit room, but the game doesn't call it: someone has
+// to spot the glove and tap it. The Police can arrest on the spot, the
+// Judge can convict on the spot or squeeze them for money, and anyone else
+// can squeeze them or tip off the Police. Nobody taps: they slip home.
 //
 // ⚖️ The court: after the deals everyone secretly points at a suspect;
 // only the Police's pick is an arrest (and reveals them). At the trial the
@@ -62,6 +65,8 @@ export const WALK_MS_PER_STEP = 250;
 export const WALK_BASE_MS = 150;
 export const TIPTOE_MS_PER_STEP = 1000;
 export const LIGHTS_MS = 9000;          // the lit room before the deals open
+export const LIGHTS_STRANDED_MS = 15000; // …longer when the Thief is still out: time to spot them
+export const SPOT_REWARD = 500;         // spotted the Thief and had them arrested or convicted on the spot
 export const DEAL_OPTIONS = [90000, 150000, 240000] as const;
 export const DEFAULT_DEAL_MS = 150000;
 export const ROUND_OPTIONS = [3, 5, 7] as const;
@@ -224,6 +229,8 @@ export const startRound = (gs: CotGameState, present: string[], now: number, rng
         thiefPaid: {},
         picks: {},
         trial: undefined,
+        flags: [],
+        preHeistPurse: undefined,
         roundStartPurse,
         last: undefined,
         seq: gs.seq + 1,
@@ -403,7 +410,8 @@ const outIntervals = (gs: CotGameState): [number, number][] => {
     return res;
 };
 
-// The lights come back: work out what happened.
+// The lights come back: work out what happened. A Thief caught out isn't
+// arrested by the game; they're "stranded" until someone flags them.
 export const resolveOutage = (gs: CotGameState, now: number): CotGameState => {
     if (gs.phase !== 'outage') return gs;
     const lightsAt = gs.lightsAt!;
@@ -413,61 +421,94 @@ export const resolveOutage = (gs: CotGameState, now: number): CotGameState => {
     const finalSpot = simulate({ ...gs, heist: log }, log).spot;
     const lastMoveTo = [...log].reverse().find((a) => a.k === 'move') as Extract<CotHeistAction, { k: 'move' }> | undefined;
     const outAtEnd = (lastMoveTo ? lastMoveTo.to : 'home') !== 'home' || finalSpot !== 'home';
-    const caught = !!last && (last.until > lightsAt || outAtEnd);
+    const stranded = !!last && (last.until > lightsAt || outAtEnd);
     const windowStart = lightsAt - EARLY_MS;
     const seenOut = outIntervals({ ...gs, heist: log }).some(([s, e]) => s <= lightsAt && e >= windowStart);
     const seenPrints = log.some((a) => a.k === 'move' && a.mode === 'walk' && a.until >= windowStart - PRINT_FADE_MS);
-    const seen = caught || seenOut || seenPrints;
+    const seen = stranded || seenOut || seenPrints;
     const witnessIds = gs.witnessIds ?? [];
     const before = shown(gs);
     const notes: string[] = [];
-    let purse: Record<string, CotMoney>;
-    let stolen: Record<string, number> = {};
-    let planted: Record<string, CotMoney> = {};
-    let loot: CotMoney = { ...ZERO };
-    const payouts: { id: string; amount: number; why: string }[] = [];
-    if (caught) {
-        purse = Object.fromEntries(Object.entries(gs.purse).map(([k, v]) => [k, { ...v }]));
-        for (const w of witnessIds) {
-            purse[w] = add(purse[w] ?? ZERO, { real: WITNESS_REWARD, fake: 0 });
-            payouts.push({ id: w, amount: WITNESS_REWARD, why: 'Caught the Thief in the act' });
-        }
-        // The fine comes out of real money only: fake notes wouldn't hurt.
-        const fine = Math.min(CAUGHT_FINE, purse[thief]?.real ?? 0);
-        if (fine > 0) {
-            purse[thief] = sub(purse[thief], { real: fine, fake: 0 });
-            payouts.push({ id: thief, amount: -fine, why: 'Fine for being caught red-handed' });
-        }
-        notes.push('caught');
-    } else {
-        const sim = simulate({ ...gs, heist: log }, log);
-        purse = sim.purse;
-        stolen = Object.fromEntries(Object.entries(sim.stolen).map(([k, v]) => [k, total(v)]));
-        planted = sim.planted;
-        loot = Object.values(sim.stolen).reduce(add, { ...ZERO });
-        if (log.length === 0) notes.push('nothing');
-    }
-    const next: CotGameState = { ...gs, heist: log, purse };
+    // What's done is done: anything finished by lights-on stands. A stranded
+    // Thief's glove still holds what they took; if nobody flags them, they
+    // slip home with it.
+    const sim = simulate({ ...gs, heist: log }, log, stranded ? lightsAt : Infinity);
+    const purse = sim.purse;
+    if (stranded) purse[thief] = add(purse[thief] ?? ZERO, sim.glove);
+    const stolen = Object.fromEntries(Object.entries(sim.stolen).map(([k, v]) => [k, total(v)]));
+    const loot = Object.values(sim.stolen).reduce(add, { ...ZERO });
+    if (log.length === 0) notes.push('nothing');
+    if (stranded) notes.push('stranded');
+    const next: CotGameState = {
+        ...gs,
+        heist: log,
+        purse,
+        preHeistPurse: stranded ? Object.fromEntries(Object.entries(gs.purse).map(([k, v]) => [k, { ...v }])) : undefined,
+        flags: [],
+    };
     const result: CotRoundResult = {
         round: gs.round,
         thiefId: thief,
-        caught,
+        caught: false,
+        stranded,
         seen,
         witnessIds,
         stolen,
-        planted,
+        planted: sim.planted,
         loot,
         before,
         after: shown(next),
         notes,
-        ...(caught ? { payouts, accused: null } : {}),
     };
     return {
         ...next,
-        phase: caught ? 'roundEnd' : 'lights',
-        phaseEndsAt: now + (caught ? ROUND_END_MS : LIGHTS_MS),
+        phase: 'lights',
+        phaseEndsAt: now + (stranded ? LIGHTS_STRANDED_MS : LIGHTS_MS),
         last: result,
         seq: gs.seq + 1,
+    };
+};
+
+// ── Spotting a stranded Thief ───────────────────────────────────────
+export type FlagChoice = 'arrest' | 'convict' | 'bribe' | 'tip';
+export const FLAG_CHOICES: Record<CotRole, FlagChoice[]> = {
+    police: ['arrest'],
+    judge: ['convict', 'bribe'],
+    advocate: ['bribe', 'tip'],
+    citizen: ['bribe', 'tip'],
+    thief: [],
+};
+
+/** Someone tapped the glove left out in the lit room. */
+export const flagThief = (gs: CotGameState, who: string, choice: FlagChoice, now: number): { ok: true; gs: CotGameState } | { ok: false; reason: string } => {
+    if (gs.phase !== 'lights' || !gs.last?.stranded) return { ok: false, reason: 'Nothing to flag.' };
+    const thief = thiefOf(gs)!;
+    if (!gs.seats.includes(who) || who === thief) return { ok: false, reason: 'You can’t flag that.' };
+    if ((gs.flags ?? []).some((f) => f.by === who)) return { ok: false, reason: 'You’ve already made your move.' };
+    if (!FLAG_CHOICES[gs.roles[who]].includes(choice)) return { ok: false, reason: 'Your role can’t do that.' };
+    const flags = [...(gs.flags ?? []), { by: who, choice, at: now }];
+    if (choice === 'bribe' || choice === 'tip') return { ok: true, gs: { ...gs, flags, seq: gs.seq + 1 } };
+    // Arrest (Police) or convict (Judge) on the spot: the heist is undone,
+    // whoever spotted them is paid, and the Thief pays a fine from real money.
+    const purse: Record<string, CotMoney> = Object.fromEntries(Object.entries(gs.preHeistPurse ?? gs.purse).map(([k, v]) => [k, { ...v }]));
+    const payouts: { id: string; amount: number; why: string }[] = [];
+    purse[who] = add(purse[who] ?? ZERO, { real: SPOT_REWARD, fake: 0 });
+    payouts.push({ id: who, amount: SPOT_REWARD, why: choice === 'arrest' ? 'Arrested the Thief red-handed' : 'Convicted the Thief on the spot' });
+    const fine = Math.min(CAUGHT_FINE, purse[thief]?.real ?? 0);
+    if (fine > 0) {
+        purse[thief] = sub(purse[thief], { real: fine, fake: 0 });
+        payouts.push({ id: thief, amount: -fine, why: 'Fine for being caught red-handed' });
+    }
+    const caughtGs: CotGameState = { ...gs, purse, flags, preHeistPurse: undefined };
+    return {
+        ok: true,
+        gs: {
+            ...caughtGs,
+            phase: 'roundEnd',
+            phaseEndsAt: now + ROUND_END_MS,
+            last: { ...gs.last, caught: true, caughtBy: who, notes: [...gs.last.notes, 'caught'], after: shown(caughtGs), payouts, accused: null },
+            seq: gs.seq + 1,
+        },
     };
 };
 

@@ -44,7 +44,8 @@ const GROUPS: { id: CotTemplate["group"]; label: string }[] = [
   { id: "talk", label: "💬 Talk" },
 ];
 
-type Compose = { mode: "new" } | { mode: "reply"; thread: CotThread };
+type Preset = { target: CotTarget; tpl: string; about?: string };
+type Compose = { mode: "new"; preset?: Preset } | { mode: "reply"; thread: CotThread };
 
 export default function CotDealScreen({ group, gs, playerId }: Props) {
   const bottomInset = useBottomInset(); // clear of the phone's bottom bar
@@ -65,6 +66,8 @@ export default function CotDealScreen({ group, gs, playerId }: Props) {
   const cooldown = Math.max(0, MSG_COOLDOWN_MS - (now - (gs.lastSentAt?.[playerId] ?? 0)));
   const partners = partnersOf(gs, playerId).length;
   const seen = gs.last?.seen;
+  const myFlag = (gs.flags ?? []).find((f) => f.by === playerId);
+  const spotted = myFlag && gs.last?.stranded && !gs.last.caught ? { thief: gs.last.thiefId, choice: myFlag.choice } : null;
   const wCount = gs.last?.witnessIds.length ?? 0;
 
   // My conversations, newest first, and a stable "Anonymous N" for each
@@ -122,6 +125,29 @@ export default function CotDealScreen({ group, gs, playerId }: Props) {
       </View>
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.list}>
+        {spotted && (
+          // 🧤 I caught the Thief out at lights-on and chose to keep it for the deals
+          <View style={styles.spotted}>
+            <Text style={styles.spottedTitle}>🧤 You caught {name(spotted.thief)} out of their seat</Text>
+            <Text style={styles.spottedSub}>Nobody else knows what you saw. Use it.</Text>
+            <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+              <TouchableOpacity
+                style={styles.spottedBtn}
+                onPress={() => setCompose({ mode: "new", preset: { target: { kind: "player", id: spotted.thief }, tpl: "sawpay" } })}
+              >
+                <Text style={styles.spottedBtnText}>🤫 Make them pay</Text>
+              </TouchableOpacity>
+              {gs.roles[playerId] !== "judge" && (
+                <TouchableOpacity
+                  style={styles.spottedBtn}
+                  onPress={() => setCompose({ mode: "new", preset: { target: { kind: "role", role: "police" }, tpl: "itwas", about: spotted.thief } })}
+                >
+                  <Text style={styles.spottedBtnText}>🔎 Tell the Police</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          </View>
+        )}
         {mine.sorted.length === 0 && (
           <View style={styles.empty}>
             <Text style={styles.emptyEmoji}>📨</Text>
@@ -258,11 +284,13 @@ function ComposeSheet({
   onClose: () => void;
   onSend: (target: CotTarget | null, input: { tpl: string; amount?: number; about?: string }) => void;
 }) {
-  const [target, setTarget] = useState<CotTarget | null>(null);
-  const [tab, setTab] = useState<CotTemplate["group"]>("offer");
-  const [tpl, setTpl] = useState<CotTemplate | null>(null);
-  const [amount, setAmount] = useState(500);
-  const [about, setAbout] = useState<string | null>(null);
+  const preset = compose.mode === "new" ? compose.preset : undefined;
+  const presetTpl = preset ? TEMPLATES.find((t) => t.id === preset.tpl) ?? null : null;
+  const [target, setTarget] = useState<CotTarget | null>(preset?.target ?? null);
+  const [tab, setTab] = useState<CotTemplate["group"]>(presetTpl?.group ?? "offer");
+  const [tpl, setTpl] = useState<CotTemplate | null>(presetTpl);
+  const [amount, setAmount] = useState(presetTpl?.suggest ?? 500);
+  const [about, setAbout] = useState<string | null>(preset?.about ?? null);
   const others = gs.seats.filter((id) => id !== playerId);
   const name = (id: string) => group.players.find((p) => p.id === id)?.name ?? "?";
   const needTarget = compose.mode === "new";
@@ -417,6 +445,11 @@ const styles = StyleSheet.create({
   offerBtnStrong: { backgroundColor: CT.gold, borderColor: CT.gold },
   offerBtnText: { color: CT.text, fontSize: 13, fontWeight: "800" },
   toast: { color: CT.gold, textAlign: "center", fontSize: 14, fontWeight: "800", paddingVertical: 6 },
+  spotted: { backgroundColor: "#3A2A0E", borderRadius: 18, padding: 14, gap: 6, borderWidth: 1.5, borderColor: CT.gold },
+  spottedTitle: { color: CT.gold, fontSize: 16, fontWeight: "900" },
+  spottedSub: { color: CT.textMuted, fontSize: 13, fontWeight: "700" },
+  spottedBtn: { backgroundColor: CT.gold, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
+  spottedBtnText: { color: CT.ink, fontSize: 14, fontWeight: "900" },
   newBtn: { margin: 16, marginTop: 4, backgroundColor: CT.gold, borderRadius: 16, paddingVertical: 16, alignItems: "center" },
   newText: { color: CT.ink, fontSize: 17, fontWeight: "900" },
   dim: { opacity: 0.45 },

@@ -1,6 +1,8 @@
 import type { ClashCard, ClashDeck, ClashDeckId, ClashStat } from './types';
 import { COUNTRY_CARDS } from './countries';
 import { ANIMAL_CARDS } from './animals';
+import { RULER_CARDS } from './rulers';
+import { LEGEND_CARDS } from './legends';
 
 export const DECKS: Record<ClashDeckId, ClashDeck> = {
     countries: {
@@ -47,15 +49,61 @@ export const DECKS: Record<ClashDeckId, ClashDeck> = {
             { key: 'deadly', emoji: '☠️', label: 'Deadly to humans', unit: '/100' },
         ],
     },
+    rulers: {
+        id: 'rulers',
+        name: 'Rulers',
+        emoji: '👑',
+        blurb: '86 kings, queens & emperors',
+        stats: [
+            { key: 'reign', emoji: '⏳', label: 'Reign', unit: 'yrs' },
+            { key: 'empire', emoji: '🗺️', label: 'Empire at peak', unit: 'km²', compact: true },
+            { key: 'people', emoji: '👥', label: 'People ruled', compact: true },
+            { key: 'age', emoji: '🎂', label: 'Age reached', unit: 'yrs' },
+            { key: 'military', emoji: '⚔️', label: 'Military', unit: '/100' },
+            { key: 'battleIq', emoji: '🧠', label: 'Battle IQ', unit: '/100' },
+            { key: 'riches', emoji: '💰', label: 'Riches', unit: '/100' },
+            { key: 'builder', emoji: '🏛️', label: 'Builder', unit: '/100' },
+            { key: 'cunning', emoji: '🦊', label: 'Cunning', unit: '/100' },
+            { key: 'fame', emoji: '⭐', label: 'Fame today', unit: '/100' },
+        ],
+        wildcards: [
+            { key: 'spouses', emoji: '💍', label: 'Spouses' },
+            { key: 'children', emoji: '👶', label: 'Children' },
+        ],
+    },
+    legends: {
+        id: 'legends',
+        name: 'Legends',
+        emoji: '🌟',
+        blurb: '94 minds, makers & icons',
+        stats: [
+            { key: 'age', emoji: '🎂', label: 'Age reached', unit: 'yrs' },
+            { key: 'genius', emoji: '🧠', label: 'Genius', unit: '/100' },
+            { key: 'influence', emoji: '🌍', label: 'Influence', unit: '/100' },
+            { key: 'fame', emoji: '⭐', label: 'Fame today', unit: '/100' },
+            { key: 'charisma', emoji: '✨', label: 'Charisma', unit: '/100' },
+            { key: 'rebel', emoji: '😤', label: 'Rebel', unit: '/100' },
+            { key: 'riches', emoji: '💰', label: 'Riches', unit: '/100' },
+            { key: 'grit', emoji: '💪', label: 'Grit', unit: '/100' },
+            { key: 'travel', emoji: '🧭', label: 'Travel', unit: '/100' },
+            { key: 'party', emoji: '🎉', label: 'Party guest', unit: '/100' },
+        ],
+        wildcards: [
+            { key: 'drama', emoji: '🎭', label: 'Drama', unit: '/100' },
+            { key: 'quotable', emoji: '🗣️', label: 'Quotable', unit: '/100' },
+        ],
+    },
 };
 
 export const DECK_CARDS: Record<ClashDeckId, ClashCard[]> = {
     countries: COUNTRY_CARDS,
     animals: ANIMAL_CARDS,
+    rulers: RULER_CARDS,
+    legends: LEGEND_CARDS,
 };
 
 const CARD_INDEX: Record<string, ClashCard> = Object.fromEntries(
-    [...COUNTRY_CARDS, ...ANIMAL_CARDS].map((c) => [c.id, c])
+    [...COUNTRY_CARDS, ...ANIMAL_CARDS, ...RULER_CARDS, ...LEGEND_CARDS].map((c) => [c.id, c])
 );
 
 export const cardById = (id: string): ClashCard | undefined => CARD_INDEX[id];
@@ -83,4 +131,5 @@ for (const deckId of Object.keys(DECK_CARDS) as ClashDeckId[]) {
     });
 }
 export const cardMeta = (id: string) => CARD_META[id] ?? { setNo: 0, setSize: 0, rarity: 'bronze' as Rarity };
-export const deckOfCard = (id: string): ClashDeckId => (id.startsWith('c-') ? 'countries' : 'animals');
+const PREFIX_DECK: Record<string, ClashDeckId> = { c: 'countries', a: 'animals', r: 'rulers', l: 'legends' };
+export const deckOfCard = (id: string): ClashDeckId => PREFIX_DECK[id.charAt(0)] ?? 'animals';

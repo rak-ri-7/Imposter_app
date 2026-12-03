@@ -136,6 +136,10 @@ export const cotNextRound = (groupId: string, round: number, playerId?: string) 
 export const cotHeistAct = (groupId: string, playerId: string, input: E.HeistInput) =>
     step(groupId, (gs) => E.heistAct(gs, playerId, input, getServerNow()));
 
+// ── Spotting a Thief left out when the lights came on ───────────────
+export const cotFlag = (groupId: string, playerId: string, choice: E.FlagChoice) =>
+    step(groupId, (gs) => E.flagThief(gs, playerId, choice, getServerNow()));
+
 // ── Deals ────────────────────────────────────────────────────────────
 export const cotSend = (groupId: string, playerId: string, target: E.CotTarget, input: E.SendInput) =>
     step(groupId, (gs) => E.sendNew(gs, playerId, target, input, getServerNow()));

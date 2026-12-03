@@ -2,15 +2,15 @@
 // Every stat is "higher wins". 10 main stats are printed on each card; the
 // 2 backup stats stay hidden until someone plays their 🃏 Wildcard.
 
-export type ClashDeckId = 'countries' | 'animals';
+export type ClashDeckId = 'countries' | 'animals' | 'rulers' | 'legends';
 
 export type ClashCard = {
     id: string;
     name: string;
     stats: Record<string, number>;
     image?: string;   // countries: key into FLAG_IMAGES
-    emoji?: string;   // animals: fallback picture
-    wiki?: string;    // animals: Wikipedia article for the photo
+    emoji?: string;   // animals, rulers, legends: fallback picture
+    wiki?: string;    // animals, rulers, legends: Wikipedia article for the photo
 };
 
 export type ClashStat = {
