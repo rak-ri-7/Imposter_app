@@ -29,6 +29,7 @@ import FlyingCards, { Flight } from "../components/FlyingCards";
 import { FoilFill } from "../components/Foil";
 import { CC, SERIF } from "../theme";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
+import type { ViewRef } from "../../../shared/utils/refs";
 
 type Props = { group: Group; gs: ClashGameState; playerId: string };
 
@@ -52,7 +53,7 @@ function ClashSlot({
   winner: boolean;
   loser: boolean;
   badge?: string | null; // 🛡️ / 💥 popped over the card
-  slotRef: (v: View | null) => void;
+  slotRef: (v: ViewRef | null) => void;
 }) {
   const badgePop = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -234,7 +235,7 @@ export default function ClashRevealScreen({ group, gs, playerId }: Props) {
   }, [shieldUp]);
 
   // Card positions, for the flight to the winner's pile.
-  const slotRefs = useRef<Record<string, View | null>>({});
+  const slotRefs = useRef<Record<string, ViewRef | null>>({});
   const chipRects = useRef<Record<string, Rect>>({});
   const [flights, setFlights] = useState<Flight[]>([]);
   useEffect(() => {

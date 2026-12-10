@@ -19,6 +19,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { display, displaySemi } from "../theme/fonts";
 import { haptics } from "../haptics";
+import type { ViewRef } from "../utils/refs";
 
 export type CoachStep = {
   target: RefObject<any>;
@@ -55,7 +56,7 @@ const measure = (ref: RefObject<any>): Promise<Box | null> =>
 
 export default function CoachMarks({ storageKey, steps, paused = false, delayMs = 1200 }: Props) {
   const { width: winW, height: winH } = useWindowDimensions();
-  const root = useRef<View>(null);
+  const root = useRef<ViewRef>(null);
   const [ready, setReady] = useState(false); // not seen before
   const [index, setIndex] = useState(0);
   const [box, setBox] = useState<Box | null>(null);

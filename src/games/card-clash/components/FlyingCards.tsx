@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
 import CardBack from "./CardBack";
 import type { Rect } from "./PileBar";
+import type { ViewRef } from "../../../shared/utils/refs";
 
 export type Flight = { id: string; from: Rect; to: Rect; delay: number };
 
@@ -56,7 +57,7 @@ function Flyer({ f, origin, onDone }: { f: Flight; origin: { x: number; y: numbe
 }
 
 export default function FlyingCards({ flights, onAllDone }: { flights: Flight[]; onAllDone?: () => void }) {
-  const ref = useRef<View>(null);
+  const ref = useRef<ViewRef>(null);
   const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
   const left = useRef(flights.length);
   useEffect(() => {

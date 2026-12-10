@@ -21,6 +21,7 @@ import {
 import { displaySemi } from "../theme/fonts";
 import { haptics } from "../haptics";
 import { useVoice } from "./VoiceProvider";
+import type { ViewRef } from "../utils/refs";
 
 type Props = {
   groupId: string;
@@ -35,7 +36,7 @@ const MENU_W = 220;
 export default function TalkButton({ groupId, unread, onChat, style, textStyle }: Props) {
   const v = useVoice();
   const { width: winW } = useWindowDimensions();
-  const btn = useRef<View>(null);
+  const btn = useRef<ViewRef>(null);
   const [menu, setMenu] = useState<null | { x: number; y: number }>(null);
 
   const inVoice = v.groupId === groupId && v.status !== "off" && v.status !== "error";

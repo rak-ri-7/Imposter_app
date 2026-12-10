@@ -45,6 +45,7 @@ import FlyingCards, { Flight } from "../components/FlyingCards";
 import { CC, SERIF } from "../theme";
 import { haptics } from "../../../shared/haptics";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
+import type { ViewRef } from "../../../shared/utils/refs";
 
 type Props = { group: Group; gs: ClashGameState; playerId: string };
 
@@ -191,7 +192,7 @@ export default function ClashCallScreen({ group, gs, playerId }: Props) {
 
   // The opening deal: card backs fly from the middle to every pile.
   const chipRects = useRef<Record<string, Rect>>({});
-  const deckRef = useRef<View>(null);
+  const deckRef = useRef<ViewRef>(null);
   const [deal, setDeal] = useState<Flight[] | null>(null);
   const dealt = useRef(false);
   useEffect(() => {

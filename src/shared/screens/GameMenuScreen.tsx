@@ -60,6 +60,7 @@ import BackLink from "../components/BackLink";
 import { haptics } from "../haptics";
 import { useBottomInset } from "../hooks/useSafeBottom";
 import CoachMarks from "../components/CoachMarks";
+import type { ViewRef, ScrollRef } from "../utils/refs";
 
 // Leaderboard slides: 🏆 Session → one per game played this session →
 // 🌍 All-time (everyone you've played with, across sessions, merged by
@@ -89,12 +90,12 @@ export default function GameMenuScreen({ navigation, route }: Props) {
   // The game whose details are open, and the filter chip picked.
   const [info, setInfo] = useState<GameDefinition | null>(null);
   // 👉 First-time tour: what each button up top does
-  const tourMe = useRef<View>(null);
-  const tourTheme = useRef<View>(null);
-  const tourInvite = useRef<View>(null);
-  const tourBoard = useRef<View>(null);
-  const tourTalk = useRef<View>(null);
-  const tourTile = useRef<View>(null);
+  const tourMe = useRef<ViewRef>(null);
+  const tourTheme = useRef<ViewRef>(null);
+  const tourInvite = useRef<ViewRef>(null);
+  const tourBoard = useRef<ViewRef>(null);
+  const tourTalk = useRef<ViewRef>(null);
+  const tourTile = useRef<ViewRef>(null);
   const [filter, setFilter] = useState<"all" | "fit" | "quick" | GameKind>("all");
   const anyBest = !!group && games.some((g) => fitFor(g, group.players.length) === "best");
   // Players left and the "Best for" chip went away while it was picked.
@@ -105,7 +106,7 @@ export default function GameMenuScreen({ navigation, route }: Props) {
   // Leaderboard slides
   const [slide, setSlide] = useState(0);
   const [pageW, setPageW] = useState(0);
-  const pager = useRef<ScrollView>(null);
+  const pager = useRef<ScrollRef>(null);
   const [allTime, setAllTime] = useState<AllTimeRow[] | null>(null);
   const [allTimeError, setAllTimeError] = useState(false);
   const [allTimeLoading, setAllTimeLoading] = useState(false);

@@ -18,6 +18,7 @@ import BombBetSheet, { betPickLabel } from "./BombBetSheet";
 import { settleBets } from "../../logic/timer/betEngine";
 import { liarOffset } from "../../logic/timer/liarClock";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import type { ScrollRef } from "../../../../shared/utils/refs";
 
 type Props = {
   group: Group;
@@ -66,7 +67,7 @@ export default function BombReplayScreen({ group, playerId }: Props) {
   const gameState = group.gameState as BombGameState;
   const isHost = group.hostId === playerId;
   const [fadeAnim] = useState(new Animated.Value(0));
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollRef>(null);
   const itemOffsetsRef = useRef<Record<number, number>>({});
   // Callouts this player has dismissed ("Let it slide") — never prompted again.
   const [dismissedDisputes, setDismissedDisputes] = useState<number[]>([]);

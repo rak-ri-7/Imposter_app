@@ -79,7 +79,7 @@ export default function LeaveGroupSheet({ visible, onClose, group, playerId, ton
   };
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={() => !busy && onClose()}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={() => { if (!busy) onClose(); }}>
       <Pressable style={styles.overlay} onPress={() => !busy && onClose()}>
         <Animated.View
           style={[

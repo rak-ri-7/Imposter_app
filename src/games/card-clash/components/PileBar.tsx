@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { View, Text, ScrollView, StyleSheet, Animated, Easing } from "react-native";
 import type { ClashGameState, Group } from "../../../shared/types";
 import { CC, SERIF } from "../theme";
+import type { ViewRef } from "../../../shared/utils/refs";
 
 export type Rect = { x: number; y: number; w: number; h: number };
 
@@ -32,7 +33,7 @@ function Chip({
   calling: boolean;
   onRect?: (r: Rect) => void;
 }) {
-  const ref = useRef<View>(null);
+  const ref = useRef<ViewRef>(null);
   const bump = useRef(new Animated.Value(1)).current;
   const crack = useRef(new Animated.Value(count > 0 ? 0 : 1)).current;
   const prev = useRef(count);
