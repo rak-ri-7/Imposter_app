@@ -378,6 +378,28 @@ export const sendHostHeartbeat = async (groupId: string, playerId: string): Prom
     }
 };
 
+// 👑 The host hands the group to another player. Only the current host can,
+// and only to someone still in the group (both re-checked inside the
+// transaction). A fresh heartbeat gives the new host's phone time to start
+// its own before anyone thinks the host has gone quiet.
+export const transferHost = async (groupId: string, fromId: string, toId: string): Promise<boolean> => {
+    const groupRef = doc(db, 'groups', groupId);
+    return runTransaction(db, async (tx) => {
+        const snap = await tx.get(groupRef);
+        if (!snap.exists()) return false;
+        const g = snap.data() as Group;
+        if (g.hostId !== fromId || fromId === toId) return false;
+        if (!g.players.some((p) => p.id === toId)) return false;
+        tx.update(groupRef, {
+            hostId: toId,
+            players: g.players.map((p) => ({ ...p, isHost: p.id === toId })),
+            hostHeartbeatAt: Date.now(),
+            ...freshness(),
+        });
+        return true;
+    });
+};
+
 // Takes over as host only if the current host's heartbeat is still stale
 // when re-checked inside the transaction — so two phones can't both win,
 // and a host that's actually alive can't be replaced.
@@ -395,7 +417,11 @@ export const claimHostIfStale = async (
             if (g.hostId === playerId) return;
             if (!g.players.some((p) => p.id === playerId)) return;
             if (!g.hostHeartbeatAt || Date.now() - g.hostHeartbeatAt < staleMs) return;
-            transaction.update(groupRef, { hostId: playerId, hostHeartbeatAt: Date.now() });
+            transaction.update(groupRef, {
+                hostId: playerId,
+                players: g.players.map((p) => ({ ...p, isHost: p.id === playerId })),
+                hostHeartbeatAt: Date.now(),
+            });
         });
     } catch {
         // contention — the watcher retries
@@ -418,4 +444,4 @@ export const setBombLobby = async (
     } catch {
         // cosmetic only — the next change re-sends it
     }
-};
+};

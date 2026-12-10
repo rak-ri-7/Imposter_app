@@ -13,13 +13,14 @@ import { RouteProp, useIsFocused } from "@react-navigation/native";
 import { RootStackParamList } from "../../../App";
 import { useGroup } from "../hooks/useGroup";
 import QRCodeDisplay from "./QRCodeDisplay";
-import { leaveGroup, removePlayer, setPlayerAvatar, touchGroup } from "../firebase/groups";
+import { leaveGroup, removePlayer, setPlayerAvatar, transferHost, touchGroup } from "../firebase/groups";
 import { clearSession, saveAvatar } from "../utils/session";
 import { BackHandler } from "react-native";
 import PixelAvatar from "../avatars/PixelAvatar";
 import AvatarPicker from "../avatars/AvatarPicker";
 import MiniGame, { useMinimizedRoute } from "../components/MiniGame";
 import LeaveGroupSheet from "../components/LeaveGroupSheet";
+import { CrewCard, CrewSheet, useCrew } from "../records/CrewViews";
 import { ThemeWallpaper, menuThemeById, menuThemeStyles } from "../themes/menuThemes";
 import { display, displaySemi } from "../theme/fonts";
 import { routeForGame } from "../hooks/useMinimizableGame";
@@ -39,6 +40,8 @@ type Props = {
 export default function GroupLobbyScreen({ navigation, route }: Props) {
   const { groupId, playerId } = route.params;
   const { group, loading } = useGroup(groupId);
+  const crew = useCrew(group?.crewId); // 🏆 "Welcome back" when this table has played before
+  const [crewOpen, setCrewOpen] = useState(false);
   const isFocused = useIsFocused();
   const isHost = group?.hostId === playerId;
   const [showQR, setShowQR] = useState(false);
@@ -85,6 +88,29 @@ export default function GroupLobbyScreen({ navigation, route }: Props) {
       message: inviteMessage(group.code, host),
       url: inviteUrl(group.code), // iOS shows a link preview from this
     });
+  };
+
+  // 👑 Hand the host role to someone else.
+  const handleMakeHost = (targetId: string, targetName: string) => {
+    if (!group) return;
+    Alert.alert(
+      `Make ${targetName} the host?`,
+      `${targetName} will pick the games and run the group from now on. You'll be a regular player.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Make host",
+          onPress: async () => {
+            try {
+              const ok = await transferHost(group.id, playerId, targetId);
+              if (!ok) Alert.alert("Couldn't hand over", `${targetName} may have left the group.`);
+            } catch {
+              Alert.alert("Couldn't hand over", "Check your connection and try again.");
+            }
+          },
+        },
+      ],
+    );
   };
 
   const handleKick = (targetId: string, targetName: string) => {
@@ -171,6 +197,7 @@ export default function GroupLobbyScreen({ navigation, route }: Props) {
       {/* Above the Continue button, which sits at the bottom when the list is long */}
       <MiniGame group={group} playerId={playerId} bottom={bottomSpace + 70} />
       <LeaveGroupSheet visible={leaving} onClose={() => setLeaving(false)} group={group} playerId={playerId} tone="light" />
+      {crew && <CrewSheet crew={crew} group={group} playerId={playerId} visible={crewOpen} onClose={() => setCrewOpen(false)} />}
       <AvatarPicker
         visible={picking}
         selected={me?.avatar}
@@ -178,6 +205,9 @@ export default function GroupLobbyScreen({ navigation, route }: Props) {
         onPick={pickAvatar}
         onClose={() => setPicking(false)}
       />
+
+      {/* 🏆 Same core people as before: welcome back, with the crew's records */}
+      {crew && <CrewCard crew={crew} group={group} onPress={() => setCrewOpen(true)} />}
 
       <View style={styles.playersHead}>
         <Text style={[styles.playersTitle, T.sectionLabel]}>PLAYERS ({group.players.length})</Text>
@@ -241,10 +271,20 @@ export default function GroupLobbyScreen({ navigation, route }: Props) {
                   {mine ? "You · tap your avatar to change it" : statusLabel[st]}
                 </Text>
               </View>
-              {item.isHost && (
+              {item.id === group.hostId && (
                 <View style={styles.hostBadge}>
                   <Text style={styles.hostText}>Host</Text>
                 </View>
+              )}
+              {isHost && !mine && (
+                <TouchableOpacity
+                  style={styles.crownBtn}
+                  onPress={() => handleMakeHost(item.id, item.name)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Make ${item.name} the host`}
+                >
+                  <Text style={styles.crownBtnText}>👑</Text>
+                </TouchableOpacity>
               )}
               {isHost && !mine && (
                 <TouchableOpacity
@@ -531,6 +571,17 @@ const styles = StyleSheet.create({
   },
   leaveBtnText: {
     color: MUTED,
+    fontSize: 14,
+  },
+  crownBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: "#FFF4D6",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  crownBtnText: {
     fontSize: 14,
   },
   kickBtn: {

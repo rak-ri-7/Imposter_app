@@ -24,6 +24,7 @@ const RULES = [
   "Then match the following: draw a line from every name to the answer you think they wrote. Tap a name, then an answer. Every line must be drawn before you lock in.",
   "The reveal: each answer, who everyone joined it to, and who really wrote it.",
   "✍️ Write mode: instead of typing, everyone writes their answer on the screen with a finger. No quick answers, 75 seconds, and handwriting is a clue.",
+  "🎨 Draw mode: no situations. Everyone gets the same thing to draw (\"Draw the host as an animal\") and 90 seconds, then you match each drawing to who drew it.",
   "A point for every right line. Two answers that are exactly the same: either line counts (typed answers only).",
   "⭐ A point for you each time a friend matches your answer to you, but only if nobody else wrote the same thing. Safe answers everyone would give earn nothing, so be yourself.",
   "🏆 Most points wins: 10 pts, 2nd 5 pts, everyone else 2. Plus 🎭 Poker Face (fooled the most) and 📖 Open Book (easiest to read).",

@@ -21,8 +21,12 @@
 // ✍️ Write mode: answers are drawn with a finger instead of typed (no quick
 // answers, a longer timer). The app can't compare drawings, so every
 // handwritten answer counts as one of a kind.
+//
+// 🎨 Draw mode: the same, but the round is a draw prompt ("Draw your dream
+// house") from data/drawPrompts.ts instead of a situation, with more time.
 import type { MtfAnswer, MtfDeck, MtfGameState, MtfMode, MtfRoundResult } from '../../../shared/types';
 import { QUESTIONS, type MtfQuestion } from '../data/questions';
+import { DRAW_PROMPTS } from '../data/drawPrompts';
 import { isInk } from './ink';
 
 // ── Numbers to tune ─────────────────────────────────────────────────
@@ -30,7 +34,11 @@ export const MIN_PLAYERS = 3;
 export const MAX_CHARS = 50;
 export const ANSWER_MS = 60000;
 export const ANSWER_WRITE_MS = 75000;    // ✍️ writing takes longer than typing
-export const answerMs = (gs: Pick<MtfGameState, 'mode'>): number => (gs.mode === 'write' ? ANSWER_WRITE_MS : ANSWER_MS);
+export const ANSWER_DRAW_MS = 90000;     // 🎨 drawing takes longer still
+export const answerMs = (gs: Pick<MtfGameState, 'mode'>): number =>
+    gs.mode === 'draw' ? ANSWER_DRAW_MS : gs.mode === 'write' ? ANSWER_WRITE_MS : ANSWER_MS;
+/** ✍️ / 🎨: answers are drawn with a finger. */
+export const usesInk = (mode: MtfMode | undefined): boolean => mode === 'write' || mode === 'draw';
 export const MATCH_BASE_MS = 30000;
 export const MATCH_PER_LINE_MS = 12000;
 export const MATCH_MAX_MS = 100000;
@@ -125,7 +133,9 @@ export const startRound = (
     const seats = [...gs.seats.filter((id) => present.includes(id)), ...present.filter((id) => !gs.seats.includes(id))];
     const score = { ...gs.score };
     for (const id of seats) score[id] = score[id] ?? 0;
-    const q = pickQuestion(bank, gs.deck, gs.usedQuestionIds, rng);
+    // 🎨 Draw mode plays the draw prompts (a test can still pass its own bank)
+    const src = gs.mode === 'draw' && bank === QUESTIONS ? DRAW_PROMPTS : bank;
+    const q = pickQuestion(src, gs.deck, gs.usedQuestionIds, rng);
     return {
         ...gs,
         phase: 'answer',
@@ -163,9 +173,9 @@ export const submitAnswer = (
     if (gs.phase !== 'answer') return { ok: false, reason: "Time's up." };
     if (!gs.seats.includes(who)) return { ok: false, reason: "You're not in this game." };
     let answer: MtfAnswer;
-    if (gs.mode === 'write') {
-        // ✍️ Only handwriting counts here: no typing, no quick answers
-        if (!('ink' in input) || !isInk(input.ink)) return { ok: false, reason: 'Write your answer first.' };
+    if (usesInk(gs.mode)) {
+        // ✍️ / 🎨 Only the finger counts here: no typing, no quick answers
+        if (!('ink' in input) || !isInk(input.ink)) return { ok: false, reason: gs.mode === 'draw' ? 'Draw it first.' : 'Write your answer first.' };
         answer = { text: '', ink: input.ink, at: now };
     } else if ('ink' in input) {
         return { ok: false, reason: 'Type an answer.' };

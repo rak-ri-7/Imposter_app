@@ -2,6 +2,7 @@
 // Firestore). Run with:  npm run test:mtf
 import * as E from '../src/games/match-the-following/logic/engine';
 import { QUESTIONS } from '../src/games/match-the-following/data/questions';
+import { DRAW_PROMPTS } from '../src/games/match-the-following/data/drawPrompts';
 import { decodeInk, encodeInk, isInk } from '../src/games/match-the-following/logic/ink';
 import type { MtfGameState } from '../src/shared/types';
 
@@ -200,6 +201,33 @@ section('✍️ write mode');
     const past = g.history![g.history!.length - 1].answers;
     check(!past.a?.ink && past.a?.text === '✍️', 'past rounds keep no drawings (the save stays small)');
     check(E.nextRound(g, P, 300, rng).phaseEndsAt === 300 + E.ANSWER_WRITE_MS, 'every round of a write game gets 75 s');
+}
+
+section('🎨 draw mode');
+{
+    const ink = encodeInk([[[100, 100], [300, 200]]]);
+    const ids = new Set(DRAW_PROMPTS.map((q) => q.id));
+    check(ids.size === DRAW_PROMPTS.length && DRAW_PROMPTS.every((q) => !QUESTIONS.some((x) => x.id === q.id)), 'draw prompt ids are unique');
+    check(DRAW_PROMPTS.every((q) => q.text.startsWith('Draw ') && q.presets.length === 0), 'every draw prompt starts with "Draw" and has no quick answers');
+    for (const d of ['wholesome', 'cheeky', 'nofilter', 'tricky'] as const)
+        check(DRAW_PROMPTS.filter((q) => E.inDeck(q, d)).length >= 10, `enough draw prompts for a 10-round ${d} game`);
+    let g = E.newGame(P, 10, 'wholesome', 0, rng, undefined, 'draw');
+    check(g.mode === 'draw' && g.phaseEndsAt === E.ANSWER_DRAW_MS, 'draw mode: 90 s to draw');
+    check(ids.has(g.questionId) && g.presets.length === 0, 'draw mode plays a draw prompt');
+    check(!E.submitAnswer(g, 'a', { text: 'hi' }, 1).ok && !E.submitAnswer(g, 'a', { ink: '' }, 1).ok, 'draw mode: only a drawing is accepted');
+    g = ok(E.submitAnswer(g, 'a', { ink }, 1), 'a');
+    check(g.answers.a.ink === ink, 'the drawing is the answer');
+    const seen = new Set<string>([g.questionId]);
+    for (let r = 1; r < 10; r++) {
+        g = E.startRound(g, P, r * 1000, rng);
+        seen.add(g.questionId);
+        check(ids.has(g.questionId), `round ${r + 1}: a draw prompt`);
+        check(E.inDeck(DRAW_PROMPTS.find((q) => q.id === g.questionId)!, 'wholesome'), `round ${r + 1}: from the host's deck`);
+    }
+    check(seen.size === 10, 'no prompt repeats in a game');
+    const t = E.newGame(P, 3, 'tricky', 0, rng, undefined, 'draw');
+    check(!!DRAW_PROMPTS.find((q) => q.id === t.questionId)?.tricky, 'tricky deck: an abstract prompt');
+    check(!ids.has(E.newGame(P, 3, 'cheeky', 0, rng, undefined, 'write').questionId), 'write mode still plays the situations');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

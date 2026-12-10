@@ -7,6 +7,7 @@ import { doc, runTransaction, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type { CotGameState, Group } from '../../../shared/types';
 import * as E from './engine';
 
@@ -164,9 +165,13 @@ export const finishCot = async (group: Group): Promise<void> => {
         if (gs.pointsAwarded) return;
         const updates: Record<string, unknown> = { 'gameState.pointsAwarded': true };
         if (gs.phase === 'over') {
-            for (const s of E.standings(gs, data.players.map((p) => p.id))) {
+            const rows = E.standings(gs, data.players.map((p) => p.id));
+            for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('court-of-thieves', s.playerId, s.points));
             }
+            // 🏆 For records: real money is the score
+            if (rows.some((s) => s.points > 0))
+                Object.assign(updates, resultFields('court-of-thieves', rows.map((s) => ({ id: s.playerId, score: s.real, rank: s.rank })), data.players));
         }
         tx.update(groupRef, updates);
     });

@@ -4,6 +4,7 @@ import { db } from '../../../shared/firebase/config';
 import { Group, TeamSide, TimerGameState } from '../../../shared/types';
 import { rankTeams, sessionTeamSides } from '../../../shared/utils/teams';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import { generateQuestionForRound } from '../data/questions';
 
 export const COUNTDOWN_SECONDS = 10;
@@ -123,18 +124,42 @@ const buildAwardUpdates = (data: Group, gameState: TimerGameState) => {
         'gameState.pointsAwardedRound': gameState.roundNumber,
     };
     const teams = teamsStillPlaying(gameState.teams, data.players);
+    const stops = gameState.finalStops ?? {};
+    // 🏆 For records: how far off each stop was (closer is better)
+    const gapOf = (id: string) => {
+        const raw = stops[id];
+        return typeof raw === 'number' && raw < MAX_TIMER_MS ? Math.abs(raw - gameState.answer * 1000) : null;
+    };
     if (teams) {
         // Team mode: every member gets their team's points.
-        for (const t of teamRanking(gameState.finalStops ?? {}, gameState.answer, teams)) {
+        const ranked = teamRanking(stops, gameState.answer, teams);
+        for (const t of ranked) {
             if (t.points <= 0 || !t.anyStopped) continue;
             for (const id of t.team.memberIds) Object.assign(updates, scoreFields('stop-the-timer', id, t.points));
         }
+        const inGame = new Set(data.players.map((p) => p.id));
+        const rows = ranked.flatMap((t) =>
+            t.team.memberIds.filter((id) => inGame.has(id)).map((id) => {
+                const gap = gapOf(id);
+                return { id, score: gap ?? 0, rank: t.place, ...(gap === null ? { noScore: true } : {}) };
+            }),
+        );
+        if (ranked.some((t) => t.anyStopped)) Object.assign(updates, resultFields('stop-the-timer', rows, data.players));
         return updates;
     }
-    const ranking = calculateRanking(gameState.finalStops ?? {}, gameState.answer, data.players);
+    const ranking = calculateRanking(stops, gameState.answer, data.players);
     for (const r of ranking) {
         if (r.points > 0) Object.assign(updates, scoreFields('stop-the-timer', r.playerId, r.points));
     }
+    if (ranking.some((r) => !r.didNotStop))
+        Object.assign(
+            updates,
+            resultFields(
+                'stop-the-timer',
+                ranking.map((r) => ({ id: r.playerId, score: r.didNotStop ? 0 : r.diff, rank: r.rank, ...(r.didNotStop ? { noScore: true } : {}) })),
+                data.players,
+            ),
+        );
     return updates;
 };
 

@@ -4,6 +4,7 @@
 import { deleteField, doc, runTransaction, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type { ClashCall, ClashDefence, ClashFold, ClashGameState, ClashResult, Group } from '../../../shared/types';
 import { DECKS, DECK_CARDS, cardById } from '../data/decks';
 import type { ClashDeckId } from '../data/types';
@@ -1130,9 +1131,13 @@ export const finishCardClash = async (group: Group): Promise<void> => {
         if (gs.pointsAwarded) return;
         const updates: Record<string, unknown> = { 'gameState.pointsAwarded': true };
         if (gs.phase === 'over' && clashesPlayed(gs) > 0) {
-            for (const s of clashStandings(gs, data.players)) {
+            const rows = clashStandings(gs, data.players);
+            for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('card-clash', s.playerId, s.points));
             }
+            // 🏆 For records: cards in hand at the end is the score
+            if (rows.some((s) => s.points > 0))
+                Object.assign(updates, resultFields('card-clash', rows.map((s) => ({ id: s.playerId, score: s.cards, rank: s.rank })), data.players));
         }
         tx.update(groupRef, updates);
     });

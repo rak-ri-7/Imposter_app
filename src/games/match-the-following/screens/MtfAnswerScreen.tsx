@@ -25,7 +25,8 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
   const [err, setErr] = useState<string | null>(null);
   const [ink, setInk] = useState("");
   const [drawing, setDrawing] = useState(false);
-  const writing = gs.mode === "write";
+  const drawMode = gs.mode === "draw";
+  const writing = gs.mode === "write" || drawMode;
   const left = (gs.phaseEndsAt ?? now) - now;
   const done = gs.seats.filter((id) => !!gs.answers[id]).length;
   const chars = [...text].length;
@@ -55,11 +56,13 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
 
       {showForm && writing ? (
         <>
-          <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} />
+          <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} hint={drawMode ? "Draw here with your finger" : undefined} title={gs.prompt} />
           <TouchableOpacity style={[styles.sendBtn, (!ink || busy) && styles.dim]} disabled={!ink || busy} onPress={() => send({ ink })}>
             <Text style={styles.sendText}>{busy ? "Sending…" : "Hand it in"}</Text>
           </TouchableOpacity>
-          <Text style={styles.nudge}>✍️ Your handwriting is a clue too. Disguise it if you dare.</Text>
+          <Text style={styles.nudge}>
+            {drawMode ? "🎨 Your drawing style is a clue. Draw like someone else if you dare." : "✍️ Your handwriting is a clue too. Disguise it if you dare."}
+          </Text>
           {mine && (
             <TouchableOpacity onPress={() => setEditing(false)}>
               <Text style={styles.link}>Keep my answer</Text>
@@ -119,7 +122,7 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
       ) : (
         <View style={styles.doneCard}>
           <Text style={styles.doneLabel}>YOUR ANSWER</Text>
-          {mine.ink ? <InkView ink={mine.ink} lines /> : <Text style={styles.doneText}>{mine.text}</Text>}
+          {mine.ink ? <InkView ink={mine.ink} lines zoomable /> : <Text style={styles.doneText}>{mine.text}</Text>}
           {mine.preset && <Text style={styles.doneNote}>(a preset)</Text>}
           <TouchableOpacity onPress={() => setEditing(true)}>
             <Text style={styles.link}>Change it</Text>

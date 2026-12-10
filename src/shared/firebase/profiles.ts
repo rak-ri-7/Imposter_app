@@ -26,6 +26,7 @@ import {
 } from 'firebase/firestore';
 import { db } from './config';
 import type { GameType, Group } from '../types';
+import { applyCrewRecord, applyToRecords, type PersonalBest, type Records } from '../records/logic';
 
 type GamePoints = Partial<Record<GameType, number>>;
 
@@ -39,6 +40,8 @@ export type Profile = {
     synced: Record<string, { total: number; games: GamePoints }>; // groupId -> already counted
     circle: Record<string, boolean>;
     updatedAt: number;
+    records?: Records;   // 🏆 bests, wins, awards, game nights (shared/records)
+    movedTo?: string;    // 🏷️ moved to a new phone with the player tag: that uid has it all now
 };
 
 export const nameKeyOf = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -54,8 +57,11 @@ const emptyProfile = (uid: string): Profile => ({
     updatedAt: 0,
 });
 
-// The profile after counting this group's points, or null if nothing changed.
-export const nextProfile = (prev: Profile | null, group: Group, uid: string): Profile | null => {
+// The profile after counting this group's points (and its last game's
+// result), or null if nothing changed. `best`: a personal best just beaten.
+export const nextProfile = (prev: Profile | null, group: Group, uid: string): Profile | null => nextProfileWithNews(prev, group, uid).profile;
+
+export const nextProfileWithNews = (prev: Profile | null, group: Group, uid: string): { profile: Profile | null; best?: PersonalBest } => {
     const p: Profile = prev
         ? { ...emptyProfile(uid), ...prev, games: { ...(prev.games ?? {}) }, synced: { ...(prev.synced ?? {}) }, circle: { ...(prev.circle ?? {}) } }
         : emptyProfile(uid);
@@ -92,18 +98,35 @@ export const nextProfile = (prev: Profile | null, group: Group, uid: string): Pr
         p.lastName = myName;
         changed = true;
     }
-    if (!changed) return null;
+    // 🏆 The last game's result and any crew record of mine
+    let best: PersonalBest | undefined;
+    if (group.lastResult) {
+        const r = applyToRecords(p.records ?? {}, group.lastResult, uid);
+        if (r) {
+            p.records = r.rec;
+            best = r.best;
+            changed = true;
+        }
+    }
+    const cr = applyCrewRecord(p.records ?? {}, group.recordNews, uid);
+    if (cr) {
+        p.records = cr;
+        changed = true;
+    }
+    if (!changed) return { profile: null };
     p.updatedAt = Date.now();
-    return p;
+    return { profile: p, best };
 };
 
-export const syncAllTime = async (group: Group, uid: string): Promise<void> => {
+// Returns a personal best this sync just set, if any (for a toast).
+export const syncAllTime = async (group: Group, uid: string): Promise<PersonalBest | undefined> => {
     if (!uid || !group?.id) return;
     try {
-        await runTransaction(db, async (tx) => {
+        return await runTransaction(db, async (tx) => {
             const snap = await tx.get(profileRef(uid));
-            const next = nextProfile(snap.exists() ? (snap.data() as Profile) : null, group, uid);
-            if (next) tx.set(profileRef(uid), next);
+            const { profile, best } = nextProfileWithNews(snap.exists() ? (snap.data() as Profile) : null, group, uid);
+            if (profile) tx.set(profileRef(uid), profile);
+            return best;
         });
     } catch (e) {
         if (__DEV__) console.warn('[profiles] sync failed (check the Firestore rule for /profiles)', e);
@@ -140,7 +163,7 @@ export const mergeProfiles = (profiles: Profile[], myUid: string): AllTimeRow[] 
     const rows = new Map<string, AllTimeRow>();
     const seen = new Set<string>();
     for (const p of profiles) {
-        if (!p?.uid || seen.has(p.uid)) continue;
+        if (!p?.uid || seen.has(p.uid) || p.movedTo) continue; // moved records live on under their new phone
         seen.add(p.uid);
         const key = p.nameKey ? `name:${p.nameKey}` : `uid:${p.uid}`;
         const row = rows.get(key) ?? {

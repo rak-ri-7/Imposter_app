@@ -36,9 +36,35 @@ service cloud.firestore {
     }
 
     // All-time board: everyone can read, each phone writes only its own.
+    // 🏷️ One exception: moving to a new phone. Whoever holds the player tag
+    // may mark the old record as moved to them, in the same write that
+    // points the tag at their phone (checked with getAfter).
     match /profiles/{uid} {
       allow read: if signedIn();
       allow write: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn()
+        && request.resource.data.movedTo == request.auth.uid
+        && request.resource.data.claim is string
+        && getAfter(/databases/$(database)/documents/tags/$(request.resource.data.claim)).data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/tags/$(request.resource.data.claim)).data.prev == uid;
+    }
+
+    // 🏷️ Player tags: tags/{sha256 of the tag} = { uid }. Only fetched by id
+    // (you must know the tag); never listed. Made by its own phone; moved to
+    // a new phone by whoever knows the tag.
+    match /tags/{tagId} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.prev == resource.data.uid;
+    }
+
+    // 🏆 Crews: the same core people playing again, their Hall of Fame and
+    // rivalries. Written by the host's phone after each game.
+    match /crews/{crewId} {
+      allow read, create, update: if signedIn();
     }
   }
 }

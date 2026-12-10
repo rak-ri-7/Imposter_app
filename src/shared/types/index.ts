@@ -97,6 +97,38 @@ export type Group = {
     bombLobby?: { mode: 'timer' | 'pass' | null; passBudget: number; passAsTeams: boolean; hiddenPasses?: boolean; } | null;
     // Pass the Bomb: the group's setup answers, remembered between games.
     bombProfile?: BombGroupProfile;
+    // 🏆 Records (see shared/records): the last finished game's result, the
+    // crew this group belongs to, and the latest crew record to celebrate.
+    lastResult?: GameResult;
+    crewId?: string | null;
+    recordNews?: RecordNews | null;
+};
+
+// 🏆 One finished game, written once by the game's own finish step. Each
+// phone folds it into its own profile (bests, wins, trophies); the host's
+// phone folds it into the crew's Hall of Fame and marks it `crewDone`.
+// score: the game's own number (see RECORDS in shared/records/logic);
+// noScore: this player has no score to compare (e.g. never stopped the timer);
+// counts: things they did this game, added up over time (e.g. { defused: 2 }).
+export type GameResultRow = { id: string; score: number; rank: number; noScore?: boolean; counts?: Record<string, number> };
+export type GameResult = {
+    key: string;                        // unique: game + time + random
+    game: GameType;
+    at: number;
+    rows: GameResultRow[];              // everyone who finished, rank 1 = winner (ties share)
+    awards?: Record<string, string>;    // award id -> player id (e.g. pokerFace)
+    names?: Record<string, string>;     // player id -> name at the time
+    crewDone?: boolean;
+};
+// A crew record broken in the last game, shown on every phone once.
+export type RecordNews = {
+    key: string;                        // the result's key
+    at: number;
+    game: GameType;
+    uid: string;
+    name: string;
+    score: number;
+    prev?: { uid: string; name: string; score: number; at: number };
 };
 
 export type ImposterGameState = {
@@ -1036,7 +1068,7 @@ export type MtfPhase = 'answer' | 'match' | 'reveal' | 'roundEnd' | 'over';
 export type MtfSpice = 1 | 2 | 3;           // a question's level: wholesome · cheeky · no filter (bold)
 export type MtfDeck = 'wholesome' | 'cheeky' | 'nofilter' | 'tricky'; // the host's pick (cheeky includes wholesome; no filter adds the bold ones; tricky = only the dilemmas)
 export type MtfAnswer = { text: string; preset?: boolean; ink?: string; at: number }; // ink: a handwritten answer (see match-the-following/logic/ink)
-export type MtfMode = 'type' | 'write';       // ⌨️ typed answers or ✍️ handwritten ones
+export type MtfMode = 'type' | 'write' | 'draw'; // ⌨️ typed answers, ✍️ handwritten ones, or 🎨 drawings of a draw prompt
 export type MtfRoundResult = {
     round: number;
     questionId: string;

@@ -10,6 +10,7 @@ import { doc, runTransaction, serverTimestamp, updateDoc } from 'firebase/firest
 import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type { Group, RrfGameState, RrfTeam, RrfTeamId } from '../../../shared/types';
 import * as E from './engine';
 
@@ -197,9 +198,13 @@ export const finishRrf = async (group: Group): Promise<void> => {
             const updates: Record<string, unknown> = { 'gameState.pointsAwarded': true };
             if (gs.phase === 'over') {
                 // Everyone still in the group scores, dropped phones included.
-                for (const [pid, pts] of Object.entries(E.playerPoints(gs, data.players.map((p) => p.id)))) {
-                    if (pts > 0) Object.assign(updates, scoreFields('roof-race', pid, pts));
+                const pts = E.playerPoints(gs, data.players.map((p) => p.id));
+                for (const [pid, n] of Object.entries(pts)) {
+                    if (n > 0) Object.assign(updates, scoreFields('roof-race', pid, n));
                 }
+                // 🏆 For records: the winning team ranks 1st (a draw: everyone 1st)
+                const top = Math.max(0, ...Object.values(pts));
+                Object.assign(updates, resultFields('roof-race', Object.entries(pts).map(([id, n]) => ({ id, score: n, rank: n === top ? 1 : 2 })), data.players));
             }
             tx.update(groupRef(group.id), updates);
         });

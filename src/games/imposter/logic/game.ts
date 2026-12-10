@@ -2,6 +2,7 @@ import { doc, updateDoc, runTransaction } from "firebase/firestore";
 import { db } from "../../../shared/firebase/config";
 import { Group, ImposterGameState, ImposterSettings } from "../../../shared/types";
 import { addScore, returnToMenu } from "../../../shared/firebase/groups";
+import { resultFields } from "../../../shared/records/store";
 import { pickRandomWordEntry, getHint, findWordEntry } from '../data/words';
 
 const pickImposters = (playerIds: string[], count: number): string[] => {
@@ -218,6 +219,21 @@ export const awardPointsAndReturnToMenu = async (
       }
     }
   }
+
+  // 🏆 For records: who won the round, who was the Imposter, who escaped,
+  // who caught them. No score to compare in this game, just wins and counts.
+  const escaped = imposterIds.filter((id) => !eliminatedPlayers.includes(id));
+  const rows = group.players.map((p) => {
+    const imp = imposterIds.includes(p.id);
+    const won = allCaught ? !imp : imp && escaped.includes(p.id);
+    const counts: Record<string, number> = {};
+    if (imp) counts.imposter = 1;
+    if (imp && escaped.includes(p.id)) counts.escaped = 1;
+    if (imp && allCaught && imposterGuessCorrect) counts.guessed = 1;
+    if (!imp && allCaught) counts.caught = 1;
+    return { id: p.id, score: 0, rank: won ? 1 : 2, noScore: true, counts };
+  });
+  await updateDoc(doc(db, "groups", group.id), resultFields("imposter", rows, group.players)).catch(() => {});
 
   await returnToMenu(group.id, {
     currentPlayers: group.players,

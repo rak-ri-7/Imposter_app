@@ -93,7 +93,7 @@ export default function MatchBoard({ names, answers, lines, onChange, marks }: P
                 onPress={() => tapAns(a.id)}
                 style={[styles.answer, joined && { borderColor: colorOf(joined) }, on && styles.answerOn]}
               >
-                {a.ink ? <InkView ink={a.ink} /> : <Text style={[styles.answerText, a.empty && styles.answerEmpty]}>{a.empty ? "…(no answer)" : a.text}</Text>}
+                {a.ink ? <InkView ink={a.ink} zoomable /> : <Text style={[styles.answerText, a.empty && styles.answerEmpty]}>{a.empty ? "…(no answer)" : a.text}</Text>}
               </Pressable>
             );
           })}

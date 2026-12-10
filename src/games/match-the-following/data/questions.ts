@@ -6,7 +6,8 @@
 import type { MtfSpice } from '../../../shared/types';
 
 // tricky: a real dilemma with no obvious right answer (harder to predict).
-export type MtfQuestion = { id: string; text: string; spice: MtfSpice; tricky?: boolean; presets: [string, string, string, string] };
+// presets: none for the 🎨 draw prompts (data/drawPrompts.ts).
+export type MtfQuestion = { id: string; text: string; spice: MtfSpice; tricky?: boolean; presets: [string, string, string, string] | [] };
 
 export const QUESTIONS: MtfQuestion[] = [
     // ── 1 · wholesome ─────────────────────────────────────────────────

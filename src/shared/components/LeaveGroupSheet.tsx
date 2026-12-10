@@ -55,7 +55,8 @@ export default function LeaveGroupSheet({ visible, onClose, group, playerId, ton
 
   const lines: string[] = [];
   if (others.length === 0) lines.push("You're the only one here, so the group closes when you leave.");
-  else if (nextHost) lines.push(`You're the host. ${nextHost.name} takes over as host.`);
+  else if (nextHost)
+    lines.push(`You're the host. ${nextHost.name} takes over as host. Want someone else? Tap 👑 next to them in 👥 Players first.`);
   if (running) lines.push(`You'll drop out of ${running.emoji} ${running.name} too.`);
   if (others.length > 0) lines.push(`You can come back any time with code ${group.code}.`);
 

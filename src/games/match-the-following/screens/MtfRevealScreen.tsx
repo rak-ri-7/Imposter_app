@@ -86,7 +86,7 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
     <Paper kicker={`Q${gs.round} · Answer ${step + 1} of ${last.revealOrder.length}`} footer={skip}>
       <Text style={styles.prompt}>{gs.prompt}</Text>
       <View style={styles.answerCard}>
-        {answer?.ink ? <InkView ink={answer.ink} /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
+        {answer?.ink ? <InkView ink={answer.ink} zoomable /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
       </View>
 
       <Text style={styles.label}>YOU ALL SAID…</Text>

@@ -10,7 +10,6 @@ import { formatStat } from "../../card-clash/data/types";
 import { MiniCard } from "../../card-clash/components/ClashCardView";
 import { CC, SERIF } from "../../card-clash/theme";
 import { BIG_BLIND, deckPercentile, legalActions, maxRaiseTo, minRaiseTo, potTotal, toCall } from "../logic/engine";
-import { DECKS } from "../../card-clash/data/decks";
 import { CHOOSE_MS, TURN_MS, chooseHoldemMode, holdemAct, holdemNextHand, showdownMs } from "../logic/game";
 
 type Props = { group: Group; gs: HoldemGameState; playerId: string; stepSeenAt: number };
@@ -160,43 +159,14 @@ export default function HoldemTableScreen({ group, gs, playerId, stepSeenAt }: P
     </View>
   );
 
-  // Pre-flop: no stats yet; your card's three strongest, to bet on.
-  const myBest =
-    myCard && inHand
-      ? DECKS[gs.deck].stats
-          .map((st) => ({ st, pct: deckPercentile(gs.deck, myCard.id, st.key) }))
-          .sort((a, b) => b.pct - a.pct)
-          .slice(0, 3)
-      : [];
+  // Pre-flop: no stats in play yet, so no per-stat hints (they'd describe
+  // stats the hand may never use). The flop draws 3 for everyone.
   const preflopRows = gs.street === "preflop" && (gs.phase === "betting" || gs.phase === "choosing") && (
     <View style={styles.statList}>
       <Text style={styles.streetLabel}>
         PRE-FLOP{gs.mode ? ` · ${gs.mode === "scratch" ? "✂️ SCRATCH" : "🎴 DRAW"}` : ""}
       </Text>
-      {myBest.length > 0 && !iFolded ? (
-        <>
-          <Text style={styles.preSub}>Your strongest stats:</Text>
-          {myBest.map(({ st, pct }) => (
-            <View
-              key={st.key}
-              style={styles.statRow}
-              accessible
-              accessibilityLabel={`${st.label}, ${formatStat(st, myCard!.stats[st.key] ?? 0)}, ${pctWords(pct)}`}
-            >
-              <Text style={styles.statName} numberOfLines={1}>
-                {st.emoji} {st.label}
-              </Text>
-              <View style={styles.statRight}>
-                <Text style={styles.statVal} numberOfLines={1}>{formatStat(st, myCard!.stats[st.key] ?? 0)}</Text>
-                <View style={[styles.pctPill, { backgroundColor: pctColor(pct) }]}>
-                  <Text style={styles.pctText}>{pctWords(pct)}</Text>
-                </View>
-              </View>
-            </View>
-          ))}
-        </>
-      ) : null}
-      <Text style={styles.preSub}>No stats yet: bet on your card. 3 stats come on the flop.</Text>
+      <Text style={styles.preSub}>No stats in play yet. Bet on your card: the flop draws 3 stats at random, the same for everyone.</Text>
     </View>
   );
 

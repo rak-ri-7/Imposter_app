@@ -13,7 +13,8 @@ import {
 } from "react-native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../../../App";
-import { createGroup, joinGroup, checkGroupExists } from "../firebase/groups";
+import { createGroup, joinGroup, checkGroupExists, getCurrentUser } from "../firebase/groups";
+import RestoreSheet from "../records/RestoreSheet";
 import {
   saveSession,
   getSession,
@@ -46,6 +47,7 @@ export default function HomeScreen({ navigation, route }: Props) {
   const [namePrefilled, setNamePrefilled] = useState(false);
   const [groupCode, setGroupCode] = useState("");
   const [loading, setLoading] = useState(false);
+  const [restoreUid, setRestoreUid] = useState<string | null>(null); // 🏷️ the restore sheet, for this phone
   const [mode, setMode] = useState<"create" | "join" | null>(null);
   const [savedSession, setSavedSession] = useState<{
     groupId: string;
@@ -286,6 +288,14 @@ export default function HomeScreen({ navigation, route }: Props) {
                 <Text style={styles.quickPlayText}>⚡ Quick Play</Text>
                 <Text style={styles.quickPlaySub}>· one phone, no internet</Text>
               </TouchableOpacity>
+
+              {/* 🏷️ Records from an old phone (the player tag) */}
+              <TouchableOpacity
+                onPress={() => getCurrentUser().then((u) => setRestoreUid(u.uid)).catch(() => {})}
+                style={styles.restoreBtn}
+              >
+                <Text style={styles.restoreText}>📲 New phone? Bring your records over</Text>
+              </TouchableOpacity>
             </>
           )}
 
@@ -325,6 +335,9 @@ export default function HomeScreen({ navigation, route }: Props) {
         </View>
       )}
     </KeyboardAvoidingView>
+    {restoreUid && (
+      <RestoreSheet visible playerId={restoreUid} onClose={() => setRestoreUid(null)} onDone={() => setRestoreUid(null)} />
+    )}
     </View>
   );
 }
@@ -457,6 +470,8 @@ const styles = StyleSheet.create({
     marginTop: 4,
     paddingVertical: 6,
   },
+  restoreBtn: { alignSelf: "center", paddingVertical: 6 },
+  restoreText: { color: MUTED, fontSize: 13, fontWeight: "600", textDecorationLine: "underline" },
   backText: {
     color: MUTED,
     fontSize: 14,

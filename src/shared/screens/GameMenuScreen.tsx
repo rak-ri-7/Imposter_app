@@ -39,6 +39,7 @@ import {
   dissolveTeams,
   leaveGroup,
   removePlayer,
+  transferHost,
   returnToMenu,
   setActivePlayersForGame,
   touchGroup,
@@ -54,6 +55,7 @@ import { BackHandler } from "react-native";
 import PlayerSelectModal from "../components/PlayerSelectModal";
 import { denseRanks, rankMedal } from "../utils/ranking";
 import { AllTimeRow, getProfile, loadAllTime, setRealName } from "../firebase/profiles";
+import { BestToast, CrewCard, CrewSheet, RecordMoment, useCrew } from "../records/CrewViews";
 import BackLink from "../components/BackLink";
 import { haptics } from "../haptics";
 import { useBottomInset } from "../hooks/useSafeBottom";
@@ -71,7 +73,9 @@ type Props = {
 
 export default function GameMenuScreen({ navigation, route }: Props) {
   const { groupId, playerId } = route.params;
-  const { group, loading } = useGroup(groupId);
+  const { group, loading, personalBest, clearPersonalBest } = useGroup(groupId);
+  const crew = useCrew(group?.crewId); // 🏆 this table's crew, if it's played before
+  const [crewOpen, setCrewOpen] = useState(false);
   const [showModeModal, setShowModeModal] = useState(false);
   const [showPlayerSelect, setShowPlayerSelect] = useState(false);
   const [pendingGameId, setPendingGameId] = useState<GameType | null>(null);
@@ -295,6 +299,29 @@ export default function GameMenuScreen({ navigation, route }: Props) {
   // The app's own "Leave the group?" prompt (LeaveGroupSheet does the rest).
   const handleLeave = () => setLeaving(true);
 
+  // 👑 Hand the host role to someone else.
+  const handleMakeHost = (targetId: string, targetName: string) => {
+    if (!group) return;
+    Alert.alert(
+      `Make ${targetName} the host?`,
+      `${targetName} will pick the games and run the group from now on. You'll be a regular player.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Make host",
+          onPress: async () => {
+            try {
+              const ok = await transferHost(group.id, playerId, targetId);
+              if (!ok) Alert.alert("Couldn't hand over", `${targetName} may have left the group.`);
+            } catch {
+              Alert.alert("Couldn't hand over", "Check your connection and try again.");
+            }
+          },
+        },
+      ],
+    );
+  };
+
   const handleKick = (targetId: string, targetName: string) => {
     if (!group) return;
     Alert.alert(
@@ -471,6 +498,9 @@ export default function GameMenuScreen({ navigation, route }: Props) {
           </View>
         </View>
       </View>
+
+      {/* 🏆 The crew's Hall of Fame, once this table has history */}
+      {crew && <CrewCard crew={crew} group={group} compact onPress={() => setCrewOpen(true)} />}
 
       {!isHost && (() => {
         const host = group.players.find((p) => p.id === group.hostId);
@@ -747,10 +777,20 @@ export default function GameMenuScreen({ navigation, route }: Props) {
                 {player.name}
                 {player.id === playerId ? " (you)" : ""}
               </Text>
-              {player.isHost && (
+              {player.id === group.hostId && (
                 <View style={styles.hostBadge}>
                   <Text style={styles.hostBadgeText}>Host</Text>
                 </View>
+              )}
+              {isHost && player.id !== playerId && (
+                <TouchableOpacity
+                  style={styles.crownBtn}
+                  onPress={() => handleMakeHost(player.id, player.name)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Make ${player.name} the host`}
+                >
+                  <Text style={styles.crownBtnText}>👑</Text>
+                </TouchableOpacity>
               )}
               {isHost && player.id !== playerId && (
                 <TouchableOpacity
@@ -877,6 +917,11 @@ export default function GameMenuScreen({ navigation, route }: Props) {
       />
 
       <LeaveGroupSheet visible={leaving} onClose={() => setLeaving(false)} group={group} playerId={playerId} tone="light" />
+
+      {/* 🏆 Records: the crew sheet, a crew record just broken, my new best */}
+      {crew && <CrewSheet crew={crew} group={group} playerId={playerId} visible={crewOpen} onClose={() => setCrewOpen(false)} />}
+      <RecordMoment news={group.recordNews} group={group} />
+      <BestToast best={personalBest} onDone={clearPersonalBest} />
 
       {/* Player selection modal — host picks who's actually playing before start */}
       <PlayerSelectModal
@@ -1463,6 +1508,18 @@ const styles = StyleSheet.create({
     color: "#9A7432",
     fontSize: 10,
     fontWeight: "800",
+  },
+  crownBtn: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: "#FFF4D6",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 6,
+  },
+  crownBtnText: {
+    fontSize: 13,
   },
   kickBtn: {
     width: 26,

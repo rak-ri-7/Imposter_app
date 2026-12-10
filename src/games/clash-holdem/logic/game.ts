@@ -4,6 +4,7 @@
 import { doc, runTransaction, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type { Group, HoldemGameState, HoldemMode } from '../../../shared/types';
 import type { ClashDeckId } from '../../card-clash/data/types';
 import * as E from './engine';
@@ -142,9 +143,13 @@ export const finishHoldem = async (group: Group): Promise<void> => {
         if (gs.pointsAwarded) return;
         const updates: Record<string, unknown> = { 'gameState.pointsAwarded': true };
         if (gs.phase === 'over' && E.handsPlayed(gs) >= 1) {
-            for (const s of E.holdemStandings(gs, data.players)) {
+            const rows = E.holdemStandings(gs, data.players);
+            for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('clash-holdem', s.playerId, s.points));
             }
+            // 🏆 For records: the final stack is the score
+            if (rows.some((s) => s.points > 0))
+                Object.assign(updates, resultFields('clash-holdem', rows.map((s) => ({ id: s.playerId, score: s.chips, rank: s.rank })), data.players));
         }
         tx.update(groupRef, updates);
     });

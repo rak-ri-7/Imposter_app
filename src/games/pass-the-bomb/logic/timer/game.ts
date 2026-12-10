@@ -57,6 +57,7 @@ import { payGhostStipends } from './ghostEconomy';
 import { isBoomerangPass } from './boomerang';
 import { getRunnerUp } from './placings';
 import { addScore } from '../../../../shared/firebase/groups';
+import { resultFields } from '../../../../shared/records/store';
 import { buildHotPotatoStart, hotPotatoResetFields } from './hotPotatoDuel';
 import { startDuelFastestFinger } from './duelFastestFinger';
 import { startHotSeatDuel } from './hotSeatDuel';
@@ -2353,6 +2354,22 @@ export const endBombGame = async (group: Group): Promise<void> => {
         if (winnerId) {
             applyFusePoints(endUpdates, gameState, winnerId, FUSE_POINTS.GAME_WIN, 'Last one standing!');
         }
+        // 🏆 For records (basic for now): last one standing wins, the
+        // runner-up is 2nd; bombs defused and explosions caused add up.
+        Object.assign(
+            endUpdates,
+            resultFields(
+                'pass-the-bomb',
+                group.players.map((p) => {
+                    const prog = gameState.achievements?.[p.id]?.p;
+                    const counts: Record<string, number> = {};
+                    if (prog?.defuses) counts.defused = prog.defuses;
+                    if (prog?.booms) counts.booms = prog.booms;
+                    return { id: p.id, score: 0, rank: p.id === winnerId ? 1 : p.id === runnerUpId ? 2 : 3, noScore: true, counts };
+                }),
+                group.players,
+            ),
+        );
         transaction.update(groupRef, endUpdates);
         claimed = true;
     });

@@ -2,16 +2,24 @@ import { useEffect, useRef, useState } from 'react';
 import { listenToGroup } from '../firebase/groups';
 import { auth } from '../firebase/config';
 import { syncAllTime } from '../firebase/profiles';
+import { matchGroupCrew, processResult } from '../records/store';
+import type { PersonalBest } from '../records/logic';
 import { Group } from '../types';
 
 // The group doc, live. Also keeps this phone's 🌍 All-time record up to date
 // (see firebase/profiles.ts): a sync runs shortly after this player's points,
-// per-game points or the player list change.
+// per-game points, the player list or the last game's result change.
+// 🏆 On the host's phone it also keeps the group's crew in step
+// (shared/records): which crew this table is, and each finished game folded
+// into the crew's Hall of Fame.
 export const useGroup = (groupId: string) => {
     const [group, setGroup] = useState<Group | null>(null);
     const [loading, setLoading] = useState(true);
+    const [personalBest, setPersonalBest] = useState<PersonalBest | null>(null);
     const lastSig = useRef('');
+    const lastCrewSig = useRef('');
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const crewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         if (!groupId) return;
@@ -22,22 +30,43 @@ export const useGroup = (groupId: string) => {
 
             const uid = auth.currentUser?.uid;
             if (!uid) return;
+
+            // 🏆 Host: crew upkeep
+            if (updatedGroup.hostId === uid) {
+                const res = updatedGroup.lastResult;
+                const crewSig = JSON.stringify([res && !res.crewDone ? res.key : '', updatedGroup.players.map((p) => p.id).sort(), updatedGroup.crewId ?? '']);
+                if (crewSig !== lastCrewSig.current) {
+                    lastCrewSig.current = crewSig;
+                    if (crewTimer.current) clearTimeout(crewTimer.current);
+                    crewTimer.current = setTimeout(() => {
+                        const job = res && !res.crewDone ? processResult(updatedGroup) : matchGroupCrew(updatedGroup);
+                        job.catch((e) => __DEV__ && console.warn('[records] crew upkeep failed', e));
+                    }, 1200);
+                }
+            }
+
             const sig = JSON.stringify([
                 updatedGroup.scores?.[uid] ?? 0,
                 Object.entries(updatedGroup.gameScores ?? {}).map(([g, s]) => [g, s?.[uid] ?? 0]),
                 updatedGroup.players.map((p) => p.id + p.name),
+                updatedGroup.lastResult?.key ?? '',
+                updatedGroup.recordNews?.key ?? '',
             ]);
             if (sig === lastSig.current) return;
             lastSig.current = sig;
             if (timer.current) clearTimeout(timer.current);
-            timer.current = setTimeout(() => syncAllTime(updatedGroup, uid), 1500);
+            timer.current = setTimeout(async () => {
+                const best = await syncAllTime(updatedGroup, uid);
+                if (best) setPersonalBest(best);
+            }, 1500);
         });
 
         return () => {
             unsubscribe();
             if (timer.current) clearTimeout(timer.current);
+            if (crewTimer.current) clearTimeout(crewTimer.current);
         };
     }, [groupId]);
 
-    return { group, loading };
+    return { group, loading, personalBest, clearPersonalBest: () => setPersonalBest(null) };
 };

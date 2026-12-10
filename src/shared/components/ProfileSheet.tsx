@@ -1,7 +1,8 @@
 // src/shared/components/ProfileSheet.tsx
 // 👤 "You": opened from your avatar at the top of the game menu. Change your
 // avatar and the name you go by here, set the real name the all-time board
-// uses, switch sounds on or off, or leave the group.
+// uses, switch sounds on or off, or leave the group. 🏆 Your records (all-time
+// numbers, trophies, personal bests, player tag) are shown here too.
 import { useEffect, useMemo, useState } from 'react';
 import {
     Alert,
@@ -26,6 +27,7 @@ import { saveAvatar, savePlayerName, saveSession } from '../utils/session';
 import { isMuted, setMuted } from '../audio/sounds';
 import { display } from '../theme/fonts';
 import { padBottom, useBottomInset } from "../hooks/useSafeBottom";
+import RecordsPanel from '../records/RecordsPanel';
 
 type Props = {
     visible: boolean;
@@ -132,6 +134,9 @@ export default function ProfileSheet({ visible, onClose, group, playerId, realNa
                                 {avatarById(me.avatar)?.name ?? 'Tap to pick an avatar'} · {group.scores?.[playerId] ?? 0} pts this session
                             </Text>
                         </View>
+
+                        {/* 🏆 Records that follow you across groups */}
+                        <RecordsPanel playerId={playerId} open={visible} />
 
                         <Text style={styles.label}>YOUR NAME IN THIS GROUP</Text>
                         <View style={styles.inputRow}>

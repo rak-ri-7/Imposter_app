@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type {
     Group,
     QuizBoardGameState,
@@ -728,15 +729,21 @@ export const finishQuizBoard = async (group: Group): Promise<void> => {
         // Only award a game that was actually played.
         if ((gs.rounds ?? []).some((r) => !r.voided) && gs.teams?.length) {
             const inGame = new Set(data.players.map((p) => p.id));
-            for (const t of teamStandings(gs.money, gs.teams)) {
+            const teams = teamStandings(gs.money, gs.teams);
+            for (const t of teams) {
                 if (t.points <= 0) continue;
                 for (const id of t.team.memberIds)
                     if (inGame.has(id)) Object.assign(updates, scoreFields('quiz-board', id, t.points));
             }
+            // 🏆 For records: each player gets their team's total and place
+            const rows = teams.flatMap((t) => t.team.memberIds.filter((id) => inGame.has(id)).map((id) => ({ id, score: t.money, rank: t.rank })));
+            Object.assign(updates, resultFields('quiz-board', rows, data.players));
         } else if ((gs.rounds ?? []).some((r) => !r.voided)) {
-            for (const s of standings(gs.money, data.players)) {
+            const rows = standings(gs.money, data.players);
+            for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('quiz-board', s.playerId, s.points));
             }
+            Object.assign(updates, resultFields('quiz-board', rows.map((s) => ({ id: s.playerId, score: s.money, rank: s.rank })), data.players));
         }
         tx.update(groupRef, updates);
     });

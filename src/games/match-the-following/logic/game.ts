@@ -6,6 +6,7 @@ import { doc, runTransaction, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
+import { resultFields } from '../../../shared/records/store';
 import type { Group, MtfDeck, MtfGameState, MtfMode } from '../../../shared/types';
 import * as E from './engine';
 
@@ -115,9 +116,13 @@ export const finishMtf = async (group: Group): Promise<void> => {
         if (gs.pointsAwarded) return;
         const updates: Record<string, unknown> = { 'gameState.pointsAwarded': true };
         if (gs.phase === 'over') {
-            for (const s of E.standings(gs, present(data))) {
+            const rows = E.standings(gs, present(data));
+            for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('match-the-following', s.playerId, s.points));
             }
+            // 🏆 For records (bests, wins, trophies, the crew's Hall of Fame)
+            if (rows.some((s) => s.points > 0))
+                Object.assign(updates, resultFields('match-the-following', rows.map((s) => ({ id: s.playerId, score: s.score, rank: s.rank })), data.players, E.awards(gs, present(data))));
         }
         tx.update(groupRef, updates);
     });

@@ -1,5 +1,6 @@
 import { doc, updateDoc, runTransaction } from 'firebase/firestore';
 import { scoreFields } from '../../../../shared/firebase/groups';
+import { resultFields } from '../../../../shared/records/store';
 import { db } from '../../../../shared/firebase/config';
 import { Group, PassGameState, PassSide, PassTurn, PassReceipt } from '../../../../shared/types';
 import {
@@ -715,9 +716,14 @@ export const continuePassGame = async (group: Group): Promise<void> => {
                 award(winnerId, PASS_WIN_SCORE);
                 // Runner-up = the last side knocked out. With only 2 sides that's
                 // just the loser, so it only counts with 3 or more.
-                if (gs.sideIds.length >= 3) {
-                    award(gs.eliminationOrder[gs.eliminationOrder.length - 1], PASS_RUNNER_UP_SCORE);
-                }
+                const runnerUp = gs.sideIds.length >= 3 ? gs.eliminationOrder[gs.eliminationOrder.length - 1] : undefined;
+                if (runnerUp) award(runnerUp, PASS_RUNNER_UP_SCORE);
+                // 🏆 For records (basic for now): the last side standing wins
+                const players = ((snap.data() as { players?: { id: string; name: string }[] }).players ?? []);
+                const rows = gs.sideIds.flatMap((sid) =>
+                    (sideById(gs, sid)?.memberIds ?? []).map((id) => ({ id, score: 0, rank: sid === winnerId ? 1 : sid === runnerUp ? 2 : 3, noScore: true })),
+                );
+                Object.assign(updates, resultFields('pass-the-bomb', rows, players));
                 tx.update(groupRef, updates);
                 return;
             }

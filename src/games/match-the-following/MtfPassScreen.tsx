@@ -182,7 +182,9 @@ export default function MtfPassScreen({ navigation }: Props) {
           <Text style={styles.prompt}>{gs.prompt}</Text>
         </View>
         <Text style={styles.sub}>
-          The phone goes round and each of you writes how you'd really react, in private. Spelling, emojis and style all count: they're clues.
+          {gs.mode === "draw"
+            ? "The phone goes round and each of you draws it, in private. Your drawing style is a clue."
+            : "The phone goes round and each of you writes how you'd really react, in private. Spelling, emojis and style all count: they're clues."}
         </Text>
       </Paper>
     );
@@ -300,7 +302,7 @@ export default function MtfPassScreen({ navigation }: Props) {
       >
         <Text style={styles.promptSmall}>{gs.prompt}</Text>
         <View style={styles.answerCard}>
-          {answer?.ink ? <InkView ink={answer.ink} /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
+          {answer?.ink ? <InkView ink={answer.ink} zoomable /> : <Text style={[styles.answerText, !answer && styles.empty]}>{answer ? `“${answer.text}”` : "…(no answer)"}</Text>}
         </View>
         <Text style={styles.label}>YOU ALL SAID…</Text>
         <View style={{ gap: 8 }}>
@@ -434,7 +436,8 @@ function AnswerPage({ gs, who, kicker, onDone }: { gs: MtfGameState; who: string
   const [err, setErr] = useState<string | null>(null);
   const [ink, setInk] = useState("");
   const [drawing, setDrawing] = useState(false);
-  const writing = gs.mode === "write";
+  const drawMode = gs.mode === "draw";
+  const writing = gs.mode === "write" || drawMode;
   const send = (input: { text: string } | { preset: number } | { ink: string }) => {
     const r = submitAnswer(gs, who, input, Date.now());
     if (!r.ok) return setErr(r.reason);
@@ -455,8 +458,8 @@ function AnswerPage({ gs, who, kicker, onDone }: { gs: MtfGameState; who: string
         <View style={styles.promptCard}>
           <Text style={styles.prompt}>{gs.prompt}</Text>
         </View>
-        <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} />
-        <Text style={styles.chars}>✍️ Your handwriting is a clue too.</Text>
+        <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} hint={drawMode ? "Draw here with your finger" : undefined} title={gs.prompt} />
+        <Text style={styles.chars}>{drawMode ? "🎨 Your drawing style is a clue too." : "✍️ Your handwriting is a clue too."}</Text>
         {err && <Text style={styles.err}>{err}</Text>}
       </Paper>
     );
