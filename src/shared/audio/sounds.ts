@@ -12,6 +12,22 @@ AsyncStorage.getItem(MUTE_KEY)
     })
     .catch(() => {});
 export const isMuted = () => muted;
+
+// ⏸ While the host has the game paused, no sound plays on any phone.
+let gamePaused = false;
+const stopAllHooks: (() => void)[] = [];
+export const onStopAll = (fn: () => void) => {
+    stopAllHooks.push(fn);
+};
+export const isSilenced = () => muted || gamePaused;
+export const setGamePaused = (on: boolean) => {
+    if (gamePaused === on) return;
+    gamePaused = on;
+    if (on) {
+        (Object.keys(players) as SoundName[]).forEach((n) => stopSound(n));
+        stopAllHooks.forEach((fn) => fn());
+    }
+};
 export const setMuted = (on: boolean) => {
     muted = on;
     if (on) (Object.keys(players) as SoundName[]).forEach((n) => stopSound(n));
@@ -62,7 +78,7 @@ export const preloadSounds = async () => {
 };
 
 export const playSound = (name: SoundName) => {
-    if (muted) return;
+    if (isSilenced()) return;
     const player = players[name];
     if (!player) {
         console.warn(`sound not loaded: ${name}`);

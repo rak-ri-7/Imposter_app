@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { Group, MtfGameState } from "../../../shared/types";
 import { mtfSaveBoard } from "../logic/game";
+import { boardOf, isLockedIn } from "../logic/engine";
 import MatchBoard from "../components/MatchBoard";
 import Paper, { clock } from "../components/Paper";
 import { HAND, MF, penOf } from "../theme";
@@ -18,8 +19,8 @@ const FINAL_SAVE_MS = 1500;   // one last save when this little time is left
 
 export default function MtfMatchScreen({ group, gs, playerId }: Props) {
   const now = useServerNow();
-  const locked = !!gs.locked[playerId];
-  const [lines, setLines] = useState<Record<string, string>>(gs.lines[playerId] ?? {});
+  const locked = isLockedIn(gs, playerId);
+  const [lines, setLines] = useState<Record<string, string>>(boardOf(gs, playerId));
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const names = gs.targets[playerId] ?? [];
@@ -27,7 +28,7 @@ export default function MtfMatchScreen({ group, gs, playerId }: Props) {
   const nameOf = (id: string) => group.players.find((p) => p.id === id)?.name ?? "Someone";
   const left = (gs.phaseEndsAt ?? now) - now;
   const complete = names.length > 0 && names.every((n) => !!lines[n]);
-  const lockedCount = gs.seats.filter((id) => gs.locked[id]).length;
+  const lockedCount = gs.seats.filter((id) => isLockedIn(gs, id)).length;
 
   // Saves carry a rising number: the newest board always wins.
   const rev = useRef(0);
@@ -36,10 +37,15 @@ export default function MtfMatchScreen({ group, gs, playerId }: Props) {
   latest.current = lines;
   const lockedRef = useRef(locked);
   lockedRef.current = locked;
+  const gsRef = useRef(gs);
+  gsRef.current = gs;
   const finalSent = useRef(false);
   const save = (board: Record<string, string>) => {
     if (lockedRef.current) return;
-    mtfSaveBoard(group.id, playerId, board, false, nextRev());
+    mtfSaveBoard(group.id, playerId, gsRef.current, board, false, nextRev()).then((r) => {
+      if (!r.success && r.reason && r.reason !== "stale" && r.reason !== "Time's up.") setErr(r.reason);
+      else if (r.success) setErr(null);
+    });
   };
 
   const change = (next: Record<string, string>) => {
@@ -55,15 +61,15 @@ export default function MtfMatchScreen({ group, gs, playerId }: Props) {
     }
   }, [left, locked]);
 
-  // And when the screen closes (time's up, or everyone else locked in).
-  useEffect(() => () => save(latest.current), []);
+  // No save when the screen closes: by then the round has moved on, and
+  // every change has already been saved the moment it was made.
 
   const lockIn = async () => {
     if (busy || !complete) return;
     setBusy(true);
     setErr(null);
     try {
-      const r = await mtfSaveBoard(group.id, playerId, lines, true, nextRev());
+      const r = await mtfSaveBoard(group.id, playerId, gs, lines, true, nextRev());
       if (!r.success && r.reason && r.reason !== "stale") setErr(r.reason);
     } finally {
       setBusy(false);
@@ -94,7 +100,7 @@ export default function MtfMatchScreen({ group, gs, playerId }: Props) {
       <MatchBoard
         names={names.map((id) => ({ id, label: nameOf(id), color: penOf(gs.seats, id) }))}
         answers={order.map((id) => ({ id, text: gs.answers[id]?.text ?? "", ink: gs.answers[id]?.ink, empty: !gs.answers[id] }))}
-        lines={locked ? gs.lines[playerId] ?? lines : lines}
+        lines={locked ? boardOf(gs, playerId) : lines}
         onChange={locked ? undefined : change}
       />
       {err && <Text style={styles.err}>{err}</Text>}

@@ -16,7 +16,7 @@ import {
 } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import type { GameResult, GameResultRow, GameType, Group } from '../types';
-import { applyToCrew, cleanTag, makeTag, mergeRecords, MIN_CREW, moveMember, newCrew, pickCrew, type Crew } from './logic';
+import { applyToCrew, cleanTag, isLegacyTag, makeTag, mergeRecords, MIN_CREW, moveMember, newCrew, pickCrew, type Crew } from './logic';
 import { sha256Hex } from './sha256';
 import type { Profile } from '../firebase/profiles';
 
@@ -108,20 +108,54 @@ const TAG_KEY = 'playerTag';
 const tagId = (tag: string) => sha256Hex(`wgawpt-tag:${tag}`);
 const tagRef = (tag: string) => doc(db, 'tags', tagId(tag));
 
-/** This phone's tag, made the first time it's asked for. */
-export const myTag = async (uid: string): Promise<string> => {
-    const saved = await AsyncStorage.getItem(TAG_KEY);
-    if (saved) {
-        const [tag, owner] = saved.split('|');
-        if (owner === uid && tag) return tag;
+// Secure random bytes from expo-crypto. It's native code: Expo Go has it,
+// and so does any APK built after it was added. An older APK that gets this
+// code over the air doesn't, so it falls back to Math.random, which is not
+// secure: a tag made that way is marked weak and swapped for a strong one
+// as soon as the phone can make one.
+const secureBytes = (): ((n: number) => Uint8Array) | null => {
+    try {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const c = require('expo-crypto') as { getRandomBytes?: (n: number) => Uint8Array };
+        if (typeof c.getRandomBytes !== 'function') return null;
+        c.getRandomBytes(1); // throws here if the native side is missing
+        return c.getRandomBytes;
+    } catch {
+        return null;
     }
-    const tag = makeTag();
+};
+const weakBytes = (n: number) => Uint8Array.from({ length: n }, () => Math.floor(Math.random() * 256));
+
+// Saved on the phone as "tag|uid|strong" (older phones saved "tag|uid").
+const readSaved = async () => {
+    const saved = await AsyncStorage.getItem(TAG_KEY);
+    if (!saved) return null;
+    const [tag, owner, strong] = saved.split('|');
+    return tag && owner ? { tag, owner, strong: strong === 'strong' } : null;
+};
+
+/** Set when this phone's tag was just replaced (old ones stop working),
+ *  so the profile can say "your tag changed, save the new one". */
+export const TAG_CHANGED_KEY = 'playerTagChanged';
+
+/** This phone's tag, made the first time it's asked for. A short (old) or
+ *  weak tag is replaced by a long, strong one, and the old one retired. */
+export const myTag = async (uid: string): Promise<string> => {
+    const saved = await readSaved();
+    const rng = secureBytes();
+    const current = saved && saved.owner === uid ? saved : null;
+    if (current && ((!isLegacyTag(current.tag) && current.strong) || !rng)) return current.tag;
+
+    const tag = makeTag(rng ?? weakBytes);
     await runTransaction(db, async (tx) => {
         const t = await tx.get(tagRef(tag));
         if (t.exists()) throw new Error('tag clash');
         tx.set(tagRef(tag), { uid, createdAt: Date.now() });
+        // the old tag no longer opens these records
+        if (current) tx.update(tagRef(current.tag), { uid, prev: uid, retired: true, retiredAt: Date.now() });
     });
-    await AsyncStorage.setItem(TAG_KEY, `${tag}|${uid}`);
+    await AsyncStorage.setItem(TAG_KEY, `${tag}|${uid}|${rng ? 'strong' : 'weak'}`);
+    if (current) await AsyncStorage.setItem(TAG_CHANGED_KEY, '1');
     return tag;
 };
 
@@ -131,7 +165,7 @@ export const lookupTag = async (raw: string): Promise<TagLookup> => {
     const tag = cleanTag(raw);
     if (!tag) return null;
     const t = await getDoc(tagRef(tag));
-    if (!t.exists()) return null;
+    if (!t.exists() || (t.data() as { retired?: boolean }).retired) return null; // a replaced tag opens nothing
     const uid = (t.data() as { uid: string }).uid;
     const p = await getDoc(doc(db, 'profiles', uid));
     return { uid, profile: p.exists() ? (p.data() as Profile) : null };
@@ -153,7 +187,7 @@ export const claimTag = async (raw: string, myUid: string): Promise<'ok' | 'miss
     let oldUid = '';
     const result = await runTransaction(db, async (tx) => {
         const t = await tx.get(ref);
-        if (!t.exists()) return 'missing' as const;
+        if (!t.exists() || (t.data() as { retired?: boolean }).retired) return 'missing' as const;
         oldUid = (t.data() as { uid: string }).uid;
         if (oldUid === myUid) return 'mine' as const;
         const oldRef = doc(db, 'profiles', oldUid);
@@ -181,7 +215,9 @@ export const claimTag = async (raw: string, myUid: string): Promise<'ok' | 'miss
         return 'ok' as const;
     });
     if (result !== 'ok') return result;
-    await AsyncStorage.setItem(TAG_KEY, `${tag}|${myUid}`);
+    // The claimed tag now opens this phone's records. If it was a short or
+    // weak one, it's saved as weak so it gets swapped for a strong one.
+    await AsyncStorage.setItem(TAG_KEY, `${tag}|${myUid}|${isLegacyTag(tag) ? 'weak' : 'strong'}`);
     // Crews that knew the old phone now know this one
     try {
         const snap = await getDocs(query(collection(db, 'crews'), where('members', 'array-contains', oldUid), limit(30)));

@@ -24,9 +24,11 @@ import TimerPassScreen from "./src/games/stop-the-timer/TimerPassScreen";
 import MtfPassScreen from "./src/games/match-the-following/MtfPassScreen";
 import QuizPassScreen from "./src/games/quiz-board/QuizPassScreen";
 import { preloadSounds } from "./src/shared/audio/sounds";
+import { startContentSync } from "./src/shared/content";
 import { useFonts } from "expo-font";
 import { FONT_FILES } from "./src/shared/theme/fonts";
 import GameIntro, { type CurrentRoute } from "./src/shared/components/GameIntro";
+import GamePauseLayer, { type PauseRoute } from "./src/shared/components/GamePauseLayer";
 import { VoiceProvider } from "./src/shared/voice/VoiceProvider";
 import VoiceBar from "./src/shared/voice/VoiceBar";
 
@@ -73,6 +75,8 @@ const linking = {
 export default function App() {
   useEffect(() => {
     preloadSounds();
+    // 🌐 Fresh questions from the online bank (quietly; offline is fine)
+    startContentSync();
   }, []);
   // The display font (Fredoka). A blink at start-up; if it ever fails to
   // load, the app carries on with the phone's own font.
@@ -80,9 +84,19 @@ export default function App() {
   // Which screen is showing, so the "now playing" intro knows when a game begins.
   const navRef = useNavigationContainerRef<RootStackParamList>();
   const [route, setRoute] = useState<CurrentRoute>();
+  // ⏸ Which group and player the screen is for, for the host's pause.
+  const [pauseRoute, setPauseRoute] = useState<PauseRoute>();
   const trackRoute = () => {
     const r = navRef.getCurrentRoute();
     setRoute(r ? { name: r.name, key: r.key } : undefined);
+    const params = r?.params as { groupId?: string; playerId?: string } | undefined;
+    setPauseRoute((prev) =>
+      r && prev?.name === r.name && prev.params?.groupId === params?.groupId && prev.params?.playerId === params?.playerId
+        ? prev
+        : r
+          ? { name: r.name, params: { groupId: params?.groupId, playerId: params?.playerId } }
+          : undefined,
+    );
   };
   if (!fontsLoaded && !fontError) return null;
 
@@ -132,6 +146,8 @@ export default function App() {
         </Stack.Navigator>
         <VoiceBar />
         <GameIntro route={route} />
+        {/* ⏸ The host's pause, over every game */}
+        <GamePauseLayer route={pauseRoute} />
       </NavigationContainer>
       </VoiceProvider>
     </PaperProvider>

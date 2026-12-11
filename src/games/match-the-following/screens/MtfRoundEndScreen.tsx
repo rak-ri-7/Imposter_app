@@ -4,6 +4,7 @@ import { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import type { Group, MtfGameState } from "../../../shared/types";
 import { mtfNextRound } from "../logic/game";
+import { rankRows } from "../logic/engine";
 import Paper from "../components/Paper";
 import { HAND, MF, penOf } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
@@ -17,7 +18,13 @@ export default function MtfRoundEndScreen({ group, gs, playerId }: Props) {
   const secs = Math.max(0, Math.ceil(((gs.phaseEndsAt ?? now) - now) / 1000));
   const last = gs.last;
   const nameOf = (id: string) => (id === playerId ? "You" : group.players.find((p) => p.id === id)?.name ?? "Someone");
-  const rows = [...gs.seats].sort((a, b) => (gs.score[b] ?? 0) - (gs.score[a] ?? 0));
+  // Level on points: more ⭐ first, then more right lines; level on all three = shared place.
+  const ranked = rankRows(gs, gs.seats);
+  const rows = ranked.map((r) => r.playerId);
+  const posOf = (id: string) => {
+    const r = ranked.find((x) => x.playerId === id)!;
+    return ranked.filter((x) => x.rank === r.rank).length > 1 ? `${r.rank}=` : `${r.rank}.`;
+  };
   const lastRound = gs.round >= gs.roundsTotal;
 
   return (
@@ -50,7 +57,7 @@ export default function MtfRoundEndScreen({ group, gs, playerId }: Props) {
       <View style={{ gap: 8 }}>
         {rows.map((id, i) => (
           <View key={id} style={styles.row}>
-            <Text style={styles.pos}>{i + 1}.</Text>
+            <Text style={styles.pos}>{posOf(id)}</Text>
             <Text style={[styles.name, { color: penOf(gs.seats, id) }]}>{nameOf(id)}</Text>
             {last && (
               <Text style={styles.round}>

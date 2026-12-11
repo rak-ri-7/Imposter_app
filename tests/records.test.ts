@@ -77,12 +77,19 @@ section('👥 crews');
 
 section('🏷️ tags and merging');
 {
-    let seed = 7;
-    const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const t = R.makeTag(rng);
-    check(/^[A-Z2-9]{3}-[A-Z2-9]{3}$/.test(t) && !/[01OIL]/.test(t), 'tag: ABC-DEF, no look-alikes');
-    check(R.cleanTag(t.toLowerCase().replace('-', ' ')) === t, 'typed loosely, read right');
-    check(R.cleanTag('AB') === '' && R.cleanTag('ABC-DE0') === '', 'not a tag: empty');
+    const bytes = (n: number) => Uint8Array.from(require('crypto').randomBytes(n));
+    const t = R.makeTag(bytes);
+    check(/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(t) && !/[01OIL]/.test(t), 'tag: ABCD-EFGH-JKMN (12 symbols), no look-alikes');
+    check(R.cleanTag(t.toLowerCase().replace(/-/g, ' ')) === t, 'typed loosely, read right');
+    check(R.cleanTag('AB') === '' && R.cleanTag('ABC-DE0') === '' && R.cleanTag('ABCD-EFGH-JKM') === '', 'not a tag: empty');
+    check(R.cleanTag('abc def') === 'ABC-DEF' && R.isLegacyTag('ABC-DEF') && !R.isLegacyTag(t), 'old 6-symbol tags still read');
+    // every symbol equally likely (bytes 248-255 are skipped, not wrapped round)
+    const counts: Record<string, number> = {};
+    for (let i = 0; i < 20000; i++) for (const ch of R.makeTag(bytes).replace(/-/g, '')) counts[ch] = (counts[ch] ?? 0) + 1;
+    const vals = Object.values(counts), mean = (20000 * 12) / 31;
+    check(Object.keys(counts).length === 31 && vals.every((v) => Math.abs(v - mean) < mean * 0.05), 'no symbol is noticeably more likely than another');
+    const seen = new Set(Array.from({ length: 5000 }, () => R.makeTag(bytes)));
+    check(seen.size === 5000, '5,000 tags, no repeats');
     const m = R.mergeRecords({ wins: { 'quiz-board': 2 }, bests: { 'quiz-board': { score: 10, at: 1 } }, nights: 3, streak: { cur: 1, best: 4 } }, { wins: { 'quiz-board': 1, 'card-clash': 1 }, bests: { 'quiz-board': { score: 20, at: 2 } }, nights: 1, streak: { cur: 2, best: 2 } });
     check(m.wins?.['quiz-board'] === 3 && m.wins?.['card-clash'] === 1 && m.bests?.['quiz-board']?.score === 20 && m.nights === 4 && m.streak?.best === 4, 'two phones of records add up');
 }

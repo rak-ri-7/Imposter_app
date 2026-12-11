@@ -5,6 +5,8 @@
 // invalid (null, non-integer, out of range) is simply re-rolled, so a
 // template never has to call itself recursively.
 
+import { mergeById } from '../../../shared/content/merge';
+
 export type Difficulty = 'easy' | 'medium' | 'hard';
 
 export type Question = {
@@ -648,6 +650,22 @@ const ALL: Template[] = [
     ...WORDY_Q,
     ...FIXED_Q,
 ];
+
+// 🌐 The online bank's Stop the Timer pack (see shared/content): extra
+// facts for the "How many…?" questions and extra fixed riddles. Rebuilt
+// from the built-in lists each time, so applying twice is harmless.
+const BUILTIN_FACTS = [...FACTS];
+const BUILTIN_TEMPLATES = ALL.filter((t) => !t.id.startsWith('riddle:'));
+export const applyTimerPack = (pack: {
+    facts: { label: string; value: number }[];
+    riddles: { id: string; d: Difficulty; q: string; a: number }[];
+    retire: string[];
+}): void => {
+    const retire = pack.retire.map((r) => r.toLowerCase());
+    FACTS.splice(0, FACTS.length, ...mergeById(BUILTIN_FACTS, pack.facts, retire, (f) => f.label.toLowerCase()));
+    const riddles = mergeById(FIXED, pack.riddles, pack.retire, (f) => f.id);
+    ALL.splice(0, ALL.length, ...BUILTIN_TEMPLATES, ...riddles.map((f) => T(`riddle:${f.id}`, f.d, () => ({ q: f.q, a: f.a }))));
+};
 
 const family = (id: string) => id.split(':')[0];
 

@@ -158,31 +158,46 @@ export type AllTimeRow = {
     phones: number;
 };
 
-// Records sharing a real name become one row; the rest stand alone.
+// Same real name usually means the same person on another phone, so those
+// records share a row. But two people who have played in a game TOGETHER
+// (one is in the other's circle) can't be one person, so they stay apart
+// even with the same name.
 export const mergeProfiles = (profiles: Profile[], myUid: string): AllTimeRow[] => {
-    const rows = new Map<string, AllTimeRow>();
+    type Row = AllTimeRow & { uids: string[] };
+    const rows: Row[] = [];
     const seen = new Set<string>();
+    const metEachOther = (p: Profile, row: Row, byUid: Map<string, Profile>) =>
+        row.uids.some((u) => !!p.circle?.[u] || !!byUid.get(u)?.circle?.[p.uid]);
+    const byUid = new Map(profiles.filter((p) => p?.uid).map((p) => [p.uid, p]));
     for (const p of profiles) {
         if (!p?.uid || seen.has(p.uid) || p.movedTo) continue; // moved records live on under their new phone
         seen.add(p.uid);
-        const key = p.nameKey ? `name:${p.nameKey}` : `uid:${p.uid}`;
-        const row = rows.get(key) ?? {
-            key,
-            name: p.realName || p.lastName || 'Player',
-            total: 0,
-            games: {},
-            isMe: false,
-            phones: 0,
-        };
+        const name = p.nameKey ? `name:${p.nameKey}` : null;
+        let row = name ? rows.find((r) => r.key.split('#')[0] === name && !metEachOther(p, r, byUid)) : undefined;
+        if (!row) {
+            const twins = name ? rows.filter((r) => r.key.split('#')[0] === name).length : 0;
+            row = {
+                key: name ? (twins ? `${name}#${twins + 1}` : name) : `uid:${p.uid}`,
+                name: p.realName || p.lastName || 'Player',
+                total: 0,
+                games: {},
+                isMe: false,
+                phones: 0,
+                uids: [],
+            };
+            rows.push(row);
+        }
         row.total += p.total ?? 0;
         for (const [g, v] of Object.entries(p.games ?? {})) {
             row.games[g as GameType] = (row.games[g as GameType] ?? 0) + (v ?? 0);
         }
         row.phones += 1;
+        row.uids.push(p.uid);
         if (p.uid === myUid) row.isMe = true;
-        rows.set(key, row);
     }
-    return [...rows.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
+    return rows
+        .map(({ uids: _uids, ...r }) => r)
+        .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
 };
 
 const chunks = <T,>(arr: T[], n: number): T[][] => {
@@ -191,8 +206,9 @@ const chunks = <T,>(arr: T[], n: number): T[][] => {
     return out;
 };
 
-// Me + everyone I've played with, plus any other phones using the same
-// real names (so a second phone of someone in my circle still merges in).
+// Me + everyone I've played with: nobody else. (It used to add every phone
+// in the app with the same name as someone here, which pulled strangers'
+// points in. Moving records to a new phone is what player tags are for.)
 export const loadAllTime = async (myUid: string): Promise<AllTimeRow[]> => {
     const col = collection(db, 'profiles');
     const me = await getProfile(myUid);
@@ -200,11 +216,6 @@ export const loadAllTime = async (myUid: string): Promise<AllTimeRow[]> => {
     const found: Profile[] = [];
     for (const part of chunks(ids, 30)) {
         const snap = await getDocs(query(col, where(documentId(), 'in', part)));
-        snap.forEach((d) => found.push(d.data() as Profile));
-    }
-    const keys = [...new Set(found.map((p) => p.nameKey).filter((k): k is string => !!k))];
-    for (const part of chunks(keys, 30)) {
-        const snap = await getDocs(query(col, where('nameKey', 'in', part)));
         snap.forEach((d) => found.push(d.data() as Profile));
     }
     return mergeProfiles(found, myUid);

@@ -271,7 +271,7 @@ export default function MtfPassScreen({ navigation }: Props) {
     const answer = gs.answers[author];
     const guesses = gs.seats
       .filter((v) => (gs.order[v] ?? []).includes(author))
-      .map((v) => ({ viewer: v, name: Object.entries(gs.lines[v] ?? {}).find(([, a]) => a === author)?.[0] }));
+      .map((v) => ({ viewer: v, name: Object.entries((gs.last?.boards ?? gs.lines)[v] ?? {}).find(([, a]) => a === author)?.[0] }));
     const byName = new Map<string, string[]>();
     for (const g of guesses) byName.set(g.name ?? "—", [...(byName.get(g.name ?? "—") ?? []), g.viewer]);
     const rightCount = guesses.filter((g) => g.name && isRight(gs, g.name, author)).length;

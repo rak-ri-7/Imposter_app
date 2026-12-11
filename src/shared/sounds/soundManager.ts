@@ -1,5 +1,5 @@
 import { createAudioPlayer, AudioPlayer, setAudioModeAsync } from 'expo-audio';
-import { isMuted } from '../audio/sounds';
+import { isSilenced, onStopAll } from '../audio/sounds';
 
 export type SoundKey =
     | 'reveal-1' | 'reveal-2'
@@ -53,7 +53,7 @@ export const preloadSounds = async (): Promise<void> => {
 };
 
 export const playSound = (key: SoundKey): void => {
-    if (isMuted()) return; // the player's "Sounds" switch
+    if (isSilenced()) return; // the player's "Sounds" switch, or the game is paused
     const player = players[key];
     if (!player) return;
     try {
@@ -75,6 +75,11 @@ export const stopSound = (key: SoundKey): void => {
         console.warn(`Failed to stop sound "${key}":`, err);
     }
 };
+
+// ⏸ The host paused the game: cut every sound off.
+onStopAll(() => {
+    for (const key of Object.keys(players) as SoundKey[]) stopSound(key);
+});
 
 export const unloadSounds = (): void => {
     for (const key of Object.keys(players) as SoundKey[]) {

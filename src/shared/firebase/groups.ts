@@ -313,6 +313,11 @@ export const returnToMenu = async (
             currentGame: 'menu',
             status: 'menu',
             gameState: emptyImposterState,
+            // ⏸ Ending the game also ends any pause. The Firestore rules let
+            // the host change the game while paused only in the write that
+            // lifts the pause, so without this the host couldn't end a
+            // paused game.
+            pause: null,
             ...freshness(),
         };
 

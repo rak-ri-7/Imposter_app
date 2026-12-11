@@ -24,7 +24,7 @@ import {
   instanceForTile,
   randomCategories,
 } from "./logic/board";
-import { RetroButton } from "./components";
+import { PurseStrip, RetroButton } from "./components";
 import { QB, bevel, digitText, displayText } from "./theme";
 import { addLocalPoints, useLocalPlayers } from "../../shared/passPhone/useLocalPlayers";
 import HandOff from "../../shared/passPhone/HandOff";
@@ -239,20 +239,11 @@ export default function QuizPassScreen({ navigation }: Props) {
     );
   }
 
+  // Everyone stays on screen: purses wrap and shrink, tap for full standings.
   const strip = (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={styles.strip}>
-      {[...players]
-        .sort((a, b) => (money[b] ?? 0) - (money[a] ?? 0))
-        .map((p) => (
-          <View key={p} style={[styles.podium, p === picker && styles.podiumPick]}>
-            <Text numberOfLines={1} style={displayText(11, QB.dim)}>
-              {p === picker ? "▶ " : ""}
-              {p}
-            </Text>
-            <Text style={digitText(15, (money[p] ?? 0) < 0 ? QB.red : QB.gold)}>{formatRupees(money[p] ?? 0)}</Text>
-          </View>
-        ))}
-    </ScrollView>
+    <PurseStrip
+      purses={players.map((p) => ({ key: p, name: p, money: money[p] ?? 0, mine: false, picking: p === picker }))}
+    />
   );
 
   // ── The board ─────────────────────────────────────────────────────

@@ -87,6 +87,9 @@ export type Group = {
     // Quiz Board: question ids this group has already played, newest last,
     // so later boards prefer fresh questions. Survives between games.
     quizSeenIds?: string[];
+    // ✏️ Match the Following situations this group has already played,
+    // oldest first, so new games serve unseen ones first.
+    mtfSeenIds?: string[];
     // Quiz Board: code version each phone last opened it with (see
     // QB_CLIENT_VERSION), so the lobby can flag phones that need a reload.
     quizClientVersions?: Record<string, number>;
@@ -102,6 +105,8 @@ export type Group = {
     lastResult?: GameResult;
     crewId?: string | null;
     recordNews?: RecordNews | null;
+    // ⏸ The host's pause (any game). See shared/firebase/pause.ts.
+    pause?: { on: true; at: number; by: string } | null;
 };
 
 // 🏆 One finished game, written once by the game's own finish step. Each
@@ -173,6 +178,15 @@ export type TimerGameState = {
     recentTemplates?: string[];
     // Team mode: the teams playing (null / missing = everyone for themselves).
     teams?: TeamSide[] | null;
+    // 🏆 This game so far, for records: written to records ONCE, when the
+    // game ends (every other game counts a game, not a round, as a play).
+    tally?: TimerTally;
+    resultWritten?: boolean;
+};
+export type TimerTally = {
+    points: Record<string, number>;   // points earned this game
+    bestGap: Record<string, number>;  // closest stop this game, ms off
+    rounds: number;                   // rounds scored this game
 };
 
 export const emptyImposterState: ImposterGameState = {
@@ -950,7 +964,9 @@ export type QuizBoardGameState = {
     clockFor?: number | null;         // the endsAt / lockEndsAt that stamp belongs to
     forceEnded?: boolean;
     buzzes: Record<string, Timestamp | number | null>;  // player -> server time
-    picks: Record<string, { option: number; at: Timestamp | number | null }>;
+    // q = the tile this pick was for, so a pick that arrives late can't count
+    // towards the next question.
+    picks: Record<string, { option: number; at: Timestamp | number | null; q?: number }>;
     money: Record<string, number>;    // this game's rupees per player
     rounds: QuizBoardRound[];
     pointsAwarded?: boolean;
@@ -1076,6 +1092,7 @@ export type MtfRoundResult = {
     answers: Record<string, MtfAnswer | null>;      // null = no answer in time
     correct: Record<string, number>;                // viewer -> correct lines this round
     known?: Record<string, number>;                 // ⭐ author -> friends who read their (one-of-a-kind) answer right
+    boards?: Record<string, Record<string, string>>; // viewer -> name -> author, as scored
     lines: Record<string, number>;                  // viewer -> lines they had to draw
     fooled: Record<string, number>;                 // author -> people who matched them wrong
     readBy: Record<string, number>;                 // author -> people who matched them right
@@ -1093,12 +1110,14 @@ export type MtfGameState = {
     prompt: string;
     presets: string[];
     usedQuestionIds: string[];
+    seenBefore?: string[];                          // the group's played situations when this game began (oldest first)
     answers: Record<string, MtfAnswer>;
     targets: Record<string, string[]>;              // viewer -> whose names are on their board
     order: Record<string, string[]>;                // viewer -> the answer column's order (author ids)
     lines: Record<string, Record<string, string>>;  // viewer -> name -> answer (author id)
     locked: Record<string, boolean>;
     boardRev?: Record<string, number>;              // viewer -> the newest board save applied (older saves are ignored)
+    boardRound?: Record<string, number>;            // viewer -> the round their saved board is from (a late save from an earlier round is ignored)
     phaseEndsAt?: number;                           // server-clock ms
     revealAt?: number;                              // the reveal's start (steps are timed from it)
     revealStepMs?: number;                          // each answer's reveal (shorter in big groups)
@@ -1106,6 +1125,8 @@ export type MtfGameState = {
     fooledTotal: Record<string, number>;
     readByTotal: Record<string, number>;
     seenTotal: Record<string, number>;              // how many boards each author appeared on
+    starTotal?: Record<string, number>;             // ⭐ points this game (first tie-break)
+    rightTotal?: Record<string, number>;            // right lines this game (second tie-break)
     last?: MtfRoundResult;
     history?: MtfRoundResult[];
     seq: number;

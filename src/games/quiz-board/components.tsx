@@ -69,6 +69,22 @@ export function RetroButton({
 }
 
 // ── Money strip ───────────────────────────────────────────────────
+// Every player (or team) is always on screen, never scrolled off to the
+// side: the purses wrap into a grid of up to three rows, and get smaller
+// (shorter money like ₹12.5K) as more people play. Tap the strip to see
+// everyone's full standings.
+const compactRupees = (amount: number): string => {
+  const sign = amount < 0 ? "-" : "";
+  const a = Math.abs(Math.round(amount));
+  const trim = (n: number) => (n >= 100 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, ""));
+  if (a < 1000) return `${sign}₹${a}`;
+  if (a < 100000) return `${sign}₹${trim(a / 1000)}K`;
+  if (a < 10000000) return `${sign}₹${trim(a / 100000)}L`;
+  return `${sign}₹${trim(a / 10000000)}Cr`;
+};
+
+export type Purse = { key: string; name: string; money: number; mine: boolean; picking: boolean; color?: string };
+
 export function MoneyStrip({
   group,
   ctx,
@@ -79,69 +95,99 @@ export function MoneyStrip({
   playerId: string;
 }) {
   const money = ctx.gs?.money ?? {};
-  // Team mode: one pot per team (its members' money added up).
-  if (ctx.teams) {
-    const pots = ctx.teams
-      .map((t) => ({ t, m: t.memberIds.reduce((s, id) => s + (money[id] ?? 0), 0) }))
-      .sort((a, b) => b.m - a.m);
-    return (
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.strip}
+  const purses: Purse[] = ctx.teams
+    ? ctx.teams.map((t) => ({
+        key: t.id,
+        name: t.name,
+        money: t.memberIds.reduce((s, id) => s + (money[id] ?? 0), 0),
+        mine: ctx.myTeam?.id === t.id,
+        picking: !!ctx.gs && t.memberIds.includes(ctx.gs.pickerId),
+        color: t.color,
+      }))
+    : group.players.map((p) => ({
+        key: p.id,
+        name: p.name,
+        money: money[p.id] ?? 0,
+        mine: p.id === playerId,
+        picking: ctx.gs?.pickerId === p.id,
+      }));
+  return <PurseStrip purses={purses} teams={!!ctx.teams} />;
+}
+
+export function PurseStrip({ purses: input, teams }: { purses: Purse[]; teams?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const purses = [...input].sort((a, b) => b.money - a.money);
+
+  const n = purses.length;
+  // 1–4 on one line; more wrap onto up to three lines.
+  const cols = n <= 4 ? Math.max(n, 1) : Math.max(4, Math.ceil(n / 3));
+  const tight = cols >= 4;
+  const tiny = cols >= 6;
+
+  return (
+    <>
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => setOpen(true)}
+        accessibilityLabel="Show everyone's money"
+        style={styles.strip}
       >
-        {pots.map(({ t, m }) => {
-          const picking = !!ctx.gs && t.memberIds.includes(ctx.gs.pickerId);
-          return (
+        {purses.map((p) => (
+          <View key={p.key} style={{ width: `${100 / cols}%`, padding: 3 }}>
             <View
-              key={t.id}
               style={[
                 styles.podium,
-                { borderLeftWidth: 4, borderLeftColor: t.color },
-                ctx.myTeam?.id === t.id && styles.podiumMe,
+                tight && styles.podiumTight,
+                p.color ? { borderLeftWidth: 4, borderLeftColor: p.color } : null,
+                p.mine && styles.podiumMe,
               ]}
             >
-              <Text numberOfLines={1} style={displayText(11, QB.dim)}>
-                {picking ? "▶ " : ""}
-                {t.name}
+              <Text numberOfLines={1} style={displayText(tiny ? 9 : tight ? 10 : 11, QB.dim)}>
+                {p.picking ? "▶ " : ""}
+                {p.name}
               </Text>
-              <Text style={digitText(15, m < 0 ? QB.red : QB.gold)}>
-                {formatRupees(m)}
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+                style={digitText(tiny ? 12 : tight ? 13 : 15, p.money < 0 ? QB.red : QB.gold)}
+              >
+                {tight ? compactRupees(p.money) : formatRupees(p.money)}
               </Text>
             </View>
-          );
-        })}
-      </ScrollView>
-    );
-  }
-  const rows = [...group.players].sort(
-    (a, b) => (money[b.id] ?? 0) - (money[a.id] ?? 0),
-  );
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.strip}
-    >
-      {rows.map((p) => {
-        const m = money[p.id] ?? 0;
-        const isPicker = ctx.gs?.pickerId === p.id;
-        return (
-          <View
-            key={p.id}
-            style={[styles.podium, p.id === playerId && styles.podiumMe]}
-          >
-            <Text numberOfLines={1} style={displayText(11, QB.dim)}>
-              {isPicker ? "▶ " : ""}
-              {p.name}
-            </Text>
-            <Text style={digitText(15, m < 0 ? QB.red : QB.gold)}>
-              {formatRupees(m)}
-            </Text>
           </View>
-        );
-      })}
-    </ScrollView>
+        ))}
+      </TouchableOpacity>
+
+      <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+        <TouchableOpacity activeOpacity={1} style={styles.standingsBackdrop} onPress={() => setOpen(false)}>
+          <View style={styles.standingsCard}>
+            <Text style={[displayText(18, QB.gold), { textAlign: "center" }]}>Standings</Text>
+            <ScrollView style={{ maxHeight: 420 }} contentContainerStyle={{ gap: 6 }}>
+              {purses.map((p, i) => (
+                <View
+                  key={p.key}
+                  style={[
+                    styles.standingsRow,
+                    p.color ? { borderLeftWidth: 4, borderLeftColor: p.color } : null,
+                    p.mine && styles.podiumMe,
+                  ]}
+                >
+                  <Text style={[displayText(14, QB.dim), { width: 28 }]}>{i + 1}.</Text>
+                  <Text numberOfLines={1} style={[displayText(15), styles.flex]}>
+                    {p.picking ? "▶ " : ""}
+                    {p.name}
+                    {p.mine ? (teams ? " (your team)" : " (you)") : ""}
+                  </Text>
+                  <Text style={digitText(16, p.money < 0 ? QB.red : QB.gold)}>{formatRupees(p.money)}</Text>
+                </View>
+              ))}
+            </ScrollView>
+            <RetroButton label="Close" variant="blue" onPress={() => setOpen(false)} />
+          </View>
+        </TouchableOpacity>
+      </Modal>
+    </>
   );
 }
 
@@ -367,14 +413,34 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   btnGhost: { borderWidth: 2, borderColor: QB.dim },
-  strip: { gap: 6, paddingHorizontal: 12, paddingVertical: 6 },
+  strip: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
   podium: {
     backgroundColor: QB.panel,
-    paddingHorizontal: 10,
+    paddingHorizontal: 6,
     paddingVertical: 6,
-    minWidth: 82,
     alignItems: "center",
     ...bevel,
+  },
+  podiumTight: { paddingHorizontal: 3, paddingVertical: 4 },
+  standingsBackdrop: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.7)",
+    justifyContent: "center",
+    padding: 20,
+  },
+  standingsCard: { backgroundColor: QB.frame, padding: 16, gap: 12, borderWidth: 3, borderColor: QB.gold },
+  standingsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    backgroundColor: QB.panel,
   },
   podiumMe: { borderTopColor: QB.gold, borderLeftColor: QB.gold },
   outcome: { gap: 10, alignItems: "stretch" },

@@ -8,6 +8,7 @@ import type {
 } from './types';
 import { QUIZ_CATEGORIES } from './types';
 import { quizQuestions } from './bank';
+import { mergeById } from '../content/merge';
 
 export * from './types';
 export { quizQuestions };
@@ -19,6 +20,12 @@ export const setQuestionBank = (questions: QuizQuestion[]): void => {
     if (questions.length > 0) activeBank = questions;
 };
 export const getQuestionBank = (): QuizQuestion[] => activeBank;
+
+// 🌐 The online bank's quiz pack: built-in questions, minus retired ones,
+// with fixes swapped in and new questions added (see shared/content).
+export const applyQuizPack = (pack: { add: QuizQuestion[]; retire: string[] }): void => {
+    activeBank = mergeById(quizQuestions, pack.add, pack.retire, (q) => q.id);
+};
 
 // Fisher-Yates — every ordering is equally likely
 const shuffle = <T,>(arr: T[]): T[] => {

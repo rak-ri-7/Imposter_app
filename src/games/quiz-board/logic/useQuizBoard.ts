@@ -16,6 +16,7 @@ import {
     toMillis,
 } from './game';
 import { teamOfPlayer } from '../../../shared/utils/teams';
+import { currentPicks } from './board';
 
 // Other phones step in if the host's phone hasn't acted this long after
 // a deadline (asleep, backgrounded, dropped).
@@ -77,8 +78,11 @@ export const useQuizBoard = (group: Group | null, playerId: string) => {
 
     const queue = gs ? buzzOrder(gs.buzzes) : [];
     const hasBuzzed = !!gs && playerId in (gs.buzzes ?? {});
-    const myPick = gs?.picks?.[playerId]?.option;
-    const answeredCount = gs ? Object.keys(gs.picks ?? {}).length : 0;
+    // Only answers for the question on screen count (a late one from the
+    // previous question is ignored; see currentPicks).
+    const picks = gs ? currentPicks(gs) : {};
+    const myPick = picks[playerId]?.option;
+    const answeredCount = Object.keys(picks).length;
     const lastRound = gs?.rounds?.[gs.rounds.length - 1];
     const canPick = !!gs && phase === 'board' && (playerId === gs.pickerId || isHost);
 
@@ -90,10 +94,10 @@ export const useQuizBoard = (group: Group | null, playerId: string) => {
     const answeredForMe =
         (myTeam &&
             myTeam.memberIds.find(
-                (id) => id !== playerId && (id in (gs?.picks ?? {}) || id in (gs?.buzzes ?? {}))
+                (id) => id !== playerId && (id in picks || id in (gs?.buzzes ?? {}))
             )) ||
         null;
-    const teamsAnswered = teams ? teams.filter((t) => t.memberIds.some((id) => id in (gs?.picks ?? {}))).length : 0;
+    const teamsAnswered = teams ? teams.filter((t) => t.memberIds.some((id) => id in picks)).length : 0;
 
     // ── host automation (with backup from other phones) ──────────────
     const actedRef = useRef<string | null>(null);
@@ -131,18 +135,18 @@ export const useQuizBoard = (group: Group | null, playerId: string) => {
                 const everyoneAnswered =
                     gs.mode === 'options' &&
                     (golden
-                        ? golden.playerId in (gs.picks ?? {})
+                        ? golden.playerId in picks
                         : gs.teams?.length
-                          ? gs.teams.every((t) => t.memberIds.some((id) => id in (gs.picks ?? {})))
+                          ? gs.teams.every((t) => t.memberIds.some((id) => id in picks))
                           : players.length > 0 &&
-                            players.every((p) => p.id in (gs.picks ?? {})));
+                            players.every((p) => p.id in picks));
                 if (t >= endsAt + grace || (isHost && everyoneAnswered)) {
                     actedRef.current = key;
                     if (__DEV__)
                         console.log(
                             `[quiz-clock] CLOSING by ${playerId.slice(0, 5)} host=${isHost} ` +
                                 `reason=${t >= endsAt + grace ? 'timeout' : 'everyone-answered'} ` +
-                                `secsPastDeadline=${Math.round((t - endsAt) / 1000)} picks=${Object.keys(gs.picks ?? {}).length}/${players.length}`
+                                `secsPastDeadline=${Math.round((t - endsAt) / 1000)} picks=${Object.keys(picks).length}/${players.length}`
                         );
                     closeQuestion(group.id, t, false, rawEndsAt).catch(() => {
                         actedRef.current = null;

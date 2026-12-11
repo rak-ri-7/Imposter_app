@@ -46,7 +46,7 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
 
   if (step === "board") {
     const names = gs.targets[playerId] ?? [];
-    const board = gs.lines[playerId] ?? {};
+    const board = (last?.boards ?? gs.lines)[playerId] ?? {};
     const marks = Object.fromEntries(names.filter((n) => board[n]).map((n) => [n, isRight(gs, n, board[n])]));
     return (
       <Paper kicker={`Q${gs.round} · Your paper, marked`} footer={skip}>
@@ -74,7 +74,7 @@ export default function MtfRevealScreen({ group, gs, playerId }: Props) {
   // Everyone whose board had this answer: which name they joined it to.
   const guesses: { viewer: string; name?: string }[] = gs.seats
     .filter((v) => (gs.order[v] ?? []).includes(author))
-    .map((v) => ({ viewer: v, name: Object.entries(gs.lines[v] ?? {}).find(([, a]) => a === author)?.[0] }));
+    .map((v) => ({ viewer: v, name: Object.entries((last?.boards ?? gs.lines)[v] ?? {}).find(([, a]) => a === author)?.[0] }));
   const byName = new Map<string, string[]>();
   for (const g of guesses) {
     const key = g.name ?? "—";

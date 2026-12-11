@@ -92,7 +92,10 @@ export default function QuizQuestionScreen({ group, playerId, ctx }: Props) {
   const onOption = (i: number) => {
     if (myPick !== undefined || paused || (teamBlocked && !golden)) return;
     haptics.press();
-    pickOption(group.id, playerId, i).catch(console.error);
+    pickOption(group.id, playerId, i, gs).catch((e) => {
+      console.error(e);
+      Alert.alert("Answer not sent", "Check your connection and tap again.");
+    });
   };
 
   const confirmForceEnd = () =>
@@ -199,7 +202,7 @@ export default function QuizQuestionScreen({ group, playerId, ctx }: Props) {
         {revealed && (
           <View style={styles.answerBox}>
             <Text style={displayText(11, QB.dim)}>ANSWER</Text>
-            <Text style={[displayText(26, QB.gold), styles.center]}>{current.answer}</Text>
+            <Text style={[displayText(26, QB.gold), styles.center, styles.answerText]}>{current.answer}</Text>
             {gs.mode === "buzzer" && !!current.alsoAccepted?.length && (
               <Text style={styles.note}>
                 Also accepted: {current.alsoAccepted.join(", ")}
@@ -243,15 +246,22 @@ export default function QuizQuestionScreen({ group, playerId, ctx }: Props) {
                   ]}
                 >
                   <Text style={digitText(18)}>{LETTERS[i]}</Text>
-                  <Text style={[displayText(16), styles.flex]}>{o.text}</Text>
-                  {round?.picks &&
-                    Object.entries(round.picks)
-                      .filter(([, p]) => p === i)
-                      .map(([id]) => (
-                        <Text key={id} style={styles.pickName}>
-                          {nameOf(id)}
+                  {/* The answer keeps the full width; who picked it goes on
+                      its own wrapping line underneath, so a crowd of names
+                      can't squeeze the answer into one letter per line. */}
+                  <View style={styles.optionBody}>
+                    <Text style={displayText(16)}>{o.text}</Text>
+                    {(() => {
+                      const pickers = round?.picks
+                        ? Object.entries(round.picks).filter(([, p]) => p === i).map(([id]) => nameOf(id))
+                        : [];
+                      return pickers.length > 0 ? (
+                        <Text style={styles.pickName} numberOfLines={2}>
+                          {pickers.join(" · ")}
                         </Text>
-                      ))}
+                      ) : null;
+                    })()}
+                  </View>
                 </TouchableOpacity>
               );
             })}
@@ -430,8 +440,10 @@ const styles = StyleSheet.create({
     borderWidth: 5,
   },
   center: { textAlign: "center" },
+  answerText: { alignSelf: "stretch" },
   answerBox: {
     alignItems: "center",
+    paddingHorizontal: 12,
     gap: 4,
     paddingVertical: 12,
     borderWidth: 3,
@@ -452,7 +464,8 @@ const styles = StyleSheet.create({
   optionRight: { backgroundColor: "#11603A" },
   optionWrong: { backgroundColor: QB.redDark },
   dim: { opacity: 0.5 },
-  pickName: { color: QB.white, fontSize: 11 },
+  pickName: { color: QB.white, fontSize: 11, opacity: 0.85 },
+  optionBody: { flex: 1, minWidth: 0, gap: 3 },
   note: { color: QB.dim, fontSize: 12, textAlign: "center" },
   buzzArea: { gap: 8, alignItems: "stretch" },
   buzzer: {

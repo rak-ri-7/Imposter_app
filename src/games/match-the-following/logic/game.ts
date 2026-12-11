@@ -2,7 +2,7 @@
 // (engine.ts) inside a transaction. Timed steps re-check, inside the
 // transaction, that their time is really up on the server clock (or that
 // everyone still here is done), so a fast phone can't cut a phase short.
-import { doc, runTransaction, Transaction } from 'firebase/firestore';
+import { doc, runTransaction, Transaction, updateDoc } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
@@ -43,7 +43,11 @@ const step = async (
                 result = { success: false, reason: r.reason };
                 return;
             }
-            tx.update(cur.groupRef, { gameState: clean(r.gs) });
+            const update: Record<string, unknown> = { gameState: clean(r.gs) };
+            // A new situation came up: remember that this group has played it.
+            if (r.gs.questionId && r.gs.questionId !== cur.gs.questionId)
+                update.mtfSeenIds = appendSeen(cur.data.mtfSeenIds, r.gs.questionId);
+            tx.update(cur.groupRef, update);
             result = { success: true };
         });
     } catch (e) {
@@ -52,6 +56,11 @@ const step = async (
     }
     return result;
 };
+
+// The group's played situations, oldest first (enough to cover the bank).
+const SEEN_LIMIT = 1500;
+const appendSeen = (seen: string[] | undefined, id: string): string[] =>
+    [...(seen ?? []).filter((x) => x !== id), id].slice(-SEEN_LIMIT);
 
 const present = (data: Group) => data.players.map((p) => p.id);
 const due = (gs: MtfGameState, data: Group) => E.isDue(gs, getServerNow(), present(data));
@@ -67,8 +76,8 @@ export const startMtf = async (group: Group, roundsTotal: number, deck: MtfDeck,
         const data = snap.data() as Group;
         if (isMtfState(data.gameState) && data.gameState.phase !== 'over') return; // already running
         if (data.players.length < E.MIN_PLAYERS) return;
-        const gs = E.newGame(data.players.map((p) => p.id), roundsTotal, deck, getServerNow(), Math.random, undefined, mode);
-        tx.update(groupRef, { gameState: clean(gs), status: 'playing' });
+        const gs = E.newGame(data.players.map((p) => p.id), roundsTotal, deck, getServerNow(), Math.random, undefined, mode, data.mtfSeenIds ?? []);
+        tx.update(groupRef, { gameState: clean(gs), status: 'playing', mtfSeenIds: appendSeen(data.mtfSeenIds, gs.questionId) });
     });
 };
 
@@ -76,8 +85,40 @@ export const startMtf = async (group: Group, roundsTotal: number, deck: MtfDeck,
 export const mtfAnswer = (groupId: string, playerId: string, input: E.AnswerInput) =>
     step(groupId, (gs) => E.submitAnswer(gs, playerId, input, getServerNow()));
 
-export const mtfSaveBoard = (groupId: string, playerId: string, lines: Record<string, string>, lock: boolean, rev: number) =>
-    step(groupId, (gs) => E.submitBoard(gs, playerId, lines, lock, rev));
+// A board is saved as a plain write to this player's own slots, not a
+// transaction that rewrites the whole game. With everyone drawing lines at
+// once, whole-game transactions collided and retried, and a save that ran
+// out of retries was dropped: the board that got scored was an older one
+// than the player could see. A plain write lands on this phone at once,
+// waits out a network blip, never collides with other players' boards, and
+// one phone's writes reach the server in order, so the newest board wins.
+// The checks use the latest state this phone has.
+export const mtfSaveBoard = async (
+    groupId: string,
+    playerId: string,
+    gs: MtfGameState,
+    lines: Record<string, string>,
+    lock: boolean,
+    rev: number
+): Promise<Result> => {
+    const r = E.submitBoard(gs, playerId, lines, lock, rev);
+    if (!r.ok) return { success: false, reason: r.reason };
+    const update: Record<string, unknown> = {
+        [`gameState.lines.${playerId}`]: r.gs.lines[playerId] ?? {},
+        [`gameState.boardRev.${playerId}`]: rev,
+        // the round this board is for: a save that arrives late, after the
+        // next round has begun, is then ignored instead of locking them in
+        [`gameState.boardRound.${playerId}`]: gs.round,
+        [`gameState.locked.${playerId}`]: lock,
+    };
+    try {
+        await updateDoc(doc(db, 'groups', groupId), update);
+        return { success: true };
+    } catch (e) {
+        if (__DEV__) console.warn('[match-the-following] board save failed', e);
+        return { success: false, reason: 'Network trouble. Try again.' };
+    }
+};
 
 // ── Timed steps (host first, everyone else as backup) ────────────────
 export const mtfToMatch = (groupId: string, seq: number) =>

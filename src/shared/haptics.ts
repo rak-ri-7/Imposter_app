@@ -9,7 +9,7 @@
 // They follow the player's Sounds switch: muting sounds also stops buzzes.
 // Never throws (some phones, and the web preview, have no vibration).
 import * as Haptics from 'expo-haptics';
-import { isMuted } from './audio/sounds';
+import { isSilenced as isMuted } from './audio/sounds';
 
 const safe = (fn: () => Promise<unknown>) => {
     if (isMuted()) return;

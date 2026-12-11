@@ -19,6 +19,7 @@ import type {
 } from '../../../shared/quiz';
 import type {
     QuizBoardCurrent,
+    QuizBoardGameState,
     QuizBoardMode,
     QuizBoardSize,
     QuizBoardTile,
@@ -59,7 +60,8 @@ export const BOARD_SIZES: Record<
             { value: 2000, difficulties: ['easy', 'medium'], fallback: ['hard'] },
             { value: 3000, difficulties: ['medium'], fallback: ['easy', 'hard'] },
             { value: 4000, difficulties: ['medium', 'hard'], fallback: ['easy'] },
-            { value: 5000, difficulties: ['hard'], fallback: ['medium'] },
+            // the top prize draws only from the hardest tier (tagged level 6)
+            { value: 5000, level: 6 },
         ],
     },
     full: {
@@ -275,4 +277,12 @@ export const instanceForTile = (tile: QuizBoardTile, tileIndex: number): QuizBoa
 export const appendSeen = (seen: string[] | undefined, ids: string[]): string[] => {
     const set = new Set(ids);
     return [...(seen ?? []).filter((id) => !set.has(id)), ...ids].slice(-SEEN_HISTORY_LIMIT);
+};
+
+// The answers given for the question on screen now. Answers are plain
+// writes, so one held up by the network can land after the next question
+// has started; it carries its tile (`q`) and is ignored there.
+export const currentPicks = (gs: QuizBoardGameState): QuizBoardGameState['picks'] => {
+    const tile = gs.current?.tileIndex;
+    return Object.fromEntries(Object.entries(gs.picks ?? {}).filter(([, p]) => p.q === undefined || p.q === tile));
 };

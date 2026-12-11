@@ -82,7 +82,7 @@ export default function RestoreSheet({ visible, playerId, onClose, onDone }: Pro
                                     setFound(undefined);
                                     setErr(null);
                                 }}
-                                placeholder="ABC-DEF"
+                                placeholder="ABCD-EFGH-JKMN"
                                 placeholderTextColor="#BBB"
                                 autoCapitalize="characters"
                                 autoCorrect={false}

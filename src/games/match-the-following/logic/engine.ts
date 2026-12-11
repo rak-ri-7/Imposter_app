@@ -76,10 +76,20 @@ export const inDeck = (q: MtfQuestion, deck: MtfDeck): boolean =>
 
 // A question from the deck, not used yet this game (the bank is big
 // enough; if it runs dry, repeats are allowed).
-export const pickQuestion = (bank: MtfQuestion[], deck: MtfDeck, used: string[], rng: Rng): MtfQuestion => {
+// Picks a situation nobody in this game has had yet. Among those, ones this
+// group has never played come first; once the group has played them all,
+// the ones played longest ago come back first.
+export const pickQuestion = (bank: MtfQuestion[], deck: MtfDeck, used: string[], rng: Rng, seenBefore: string[] = []): MtfQuestion => {
     const fit = bank.filter((q) => inDeck(q, deck));
-    const fresh = fit.filter((q) => !used.includes(q.id));
-    const pool = fresh.length ? fresh : fit.length ? fit : bank;
+    const notUsed = fit.filter((q) => !used.includes(q.id));
+    const seenAt = new Map(seenBefore.map((id, i) => [id, i]));
+    const fresh = notUsed.filter((q) => !seenAt.has(q.id));
+    if (fresh.length) return fresh[Math.floor(rng() * fresh.length)];
+    if (notUsed.length) {
+        const oldest = [...notUsed].sort((a, b) => (seenAt.get(a.id) ?? 0) - (seenAt.get(b.id) ?? 0)).slice(0, 8);
+        return oldest[Math.floor(rng() * oldest.length)];
+    }
+    const pool = fit.length ? fit : bank;
     return pool[Math.floor(rng() * pool.length)];
 };
 
@@ -91,7 +101,8 @@ export const newGame = (
     now: number,
     rng: Rng = Math.random,
     bank: MtfQuestion[] = QUESTIONS,
-    mode: MtfMode = 'type'
+    mode: MtfMode = 'type',
+    seenBefore: string[] = []
 ): MtfGameState => {
     const seats = shuffle(players, rng);
     const base: MtfGameState = {
@@ -101,6 +112,7 @@ export const newGame = (
         roundsTotal,
         deck,
         mode,
+        seenBefore,
         seats,
         questionId: '',
         prompt: '',
@@ -135,7 +147,7 @@ export const startRound = (
     for (const id of seats) score[id] = score[id] ?? 0;
     // 🎨 Draw mode plays the draw prompts (a test can still pass its own bank)
     const src = gs.mode === 'draw' && bank === QUESTIONS ? DRAW_PROMPTS : bank;
-    const q = pickQuestion(src, gs.deck, gs.usedQuestionIds, rng);
+    const q = pickQuestion(src, gs.deck, gs.usedQuestionIds, rng, gs.seenBefore ?? []);
     return {
         ...gs,
         phase: 'answer',
@@ -222,8 +234,23 @@ export const toMatch = (gs: MtfGameState, now: number, rng: Rng = Math.random, p
         order[viewer] = shuffle(others, rng);
     }
     const lines = Math.max(...Object.values(targets).map((t) => t.length), 1);
-    return { ...gs, phase: 'match', targets, order, lines: {}, locked: {}, boardRev: {}, phaseEndsAt: now + matchMs(lines), seq: gs.seq + 1 };
+    return { ...gs, phase: 'match', targets, order, lines: {}, locked: {}, boardRev: {}, boardRound: {}, phaseEndsAt: now + matchMs(lines), seq: gs.seq + 1 };
 };
+
+// A board saved this round? Boards are saved as plain writes (see
+// logic/game.ts), so one held up by the network can arrive after the next
+// round has started. Each save carries its round; anything from another
+// round counts as no board at all. (Games started before this existed
+// have no boardRound: every board counts.)
+const boardIsCurrent = (gs: MtfGameState, viewer: string): boolean =>
+    !gs.boardRound || gs.boardRound[viewer] === gs.round;
+export const boardOf = (gs: MtfGameState, viewer: string): Record<string, string> =>
+    boardIsCurrent(gs, viewer) ? gs.lines[viewer] ?? {} : {};
+export const isLockedIn = (gs: MtfGameState, viewer: string): boolean =>
+    boardIsCurrent(gs, viewer) && !!gs.locked[viewer];
+// Every board saved this round (for scoring and the reveal).
+export const currentBoards = (gs: MtfGameState): Record<string, Record<string, string>> =>
+    Object.fromEntries(gs.seats.filter((v) => boardIsCurrent(gs, v) && gs.lines[v]).map((v) => [v, gs.lines[v]]));
 
 // Save a board (names → the author of the answer they're joined to).
 // `lock` = done: every name needs a line. `rev` is the phone's own
@@ -237,8 +264,9 @@ export const submitBoard = (
     rev = 0
 ): { ok: true; gs: MtfGameState } | { ok: false; reason: string } => {
     if (gs.phase !== 'match') return { ok: false, reason: "Time's up." };
-    if (gs.locked[viewer]) return { ok: false, reason: 'Already locked in.' };
-    if (!Number.isFinite(rev) || rev < (gs.boardRev?.[viewer] ?? 0)) return { ok: false, reason: 'stale' };
+    if (isLockedIn(gs, viewer)) return { ok: false, reason: 'Already locked in.' };
+    const lastRev = boardIsCurrent(gs, viewer) ? gs.boardRev?.[viewer] ?? 0 : 0;
+    if (!Number.isFinite(rev) || rev < lastRev) return { ok: false, reason: 'stale' };
     const names = gs.targets[viewer] ?? [];
     const answers = gs.order[viewer] ?? [];
     const used = new Set<string>();
@@ -255,14 +283,15 @@ export const submitBoard = (
         gs: {
             ...gs,
             lines: { ...gs.lines, [viewer]: clean },
-            locked: lock ? { ...gs.locked, [viewer]: true } : gs.locked,
+            locked: { ...gs.locked, [viewer]: lock },
             boardRev: { ...(gs.boardRev ?? {}), [viewer]: rev },
+            boardRound: { ...(gs.boardRound ?? {}), [viewer]: gs.round },
         },
     };
 };
 
 export const allLocked = (gs: MtfGameState, present: string[]): boolean =>
-    gs.seats.filter((id) => present.includes(id)).every((id) => !!gs.locked[id]);
+    gs.seats.filter((id) => present.includes(id)).every((id) => isLockedIn(gs, id));
 
 // ── Scoring ─────────────────────────────────────────────────────────
 // Handwritten answers never count as the same as another (the drawing itself is the key).
@@ -287,7 +316,7 @@ export const scoreRound = (gs: MtfGameState): MtfRoundResult => {
     const readBy: Record<string, number> = {};
     for (const viewer of gs.seats) {
         const names = gs.targets[viewer] ?? [];
-        const board = gs.lines[viewer] ?? {};
+        const board = boardOf(gs, viewer);
         lines[viewer] = names.length;
         correct[viewer] = 0;
         for (const name of names) {
@@ -340,7 +369,11 @@ export const toReveal = (gs: MtfGameState, now: number, rng: Rng = Math.random):
         fooledTotal: bump(gs.fooledTotal, result.fooled),
         readByTotal: bump(gs.readByTotal, result.readBy),
         seenTotal: bump(gs.seenTotal, seen),
-        last: result,
+        starTotal: bump(gs.starTotal ?? {}, result.known ?? {}),
+        rightTotal: bump(gs.rightTotal ?? {}, result.correct),
+        // The boards exactly as scored, so the reveal shows what was marked
+        // even if a late save lands afterwards.
+        last: { ...result, boards: currentBoards(gs) },
         seq: gs.seq + 1,
     };
 };
@@ -404,15 +437,28 @@ export const isDue = (gs: MtfGameState, now: number, present: string[]): boolean
 // ── The end ─────────────────────────────────────────────────────────
 export const roundsPlayed = (gs: MtfGameState): number => (gs.history ?? []).length;
 
-export type MtfStanding = { playerId: string; score: number; rank: number; points: number };
+export type MtfStanding = { playerId: string; score: number; rank: number; points: number; stars: number; right: number };
+
+// Most points wins. Level on points: more ⭐ (friends who knew your answer)
+// goes higher, then more right lines. Level on all three: a shared place.
+export const rankRows = (gs: MtfGameState, ids: string[]) => {
+    const rows = ids.map((id) => ({
+        playerId: id,
+        score: gs.score[id] ?? 0,
+        stars: gs.starTotal?.[id] ?? 0,
+        right: gs.rightTotal?.[id] ?? 0,
+        rank: 0,
+    }));
+    rows.sort((a, b) => b.score - a.score || b.stars - a.stars || b.right - a.right);
+    const level = (a: (typeof rows)[number], b: (typeof rows)[number]) => a.score === b.score && a.stars === b.stars && a.right === b.right;
+    rows.forEach((r, i) => (r.rank = i === 0 ? 1 : level(r, rows[i - 1]) ? rows[i - 1].rank : i + 1));
+    return rows;
+};
+
 export const standings = (gs: MtfGameState, present?: string[]): MtfStanding[] => {
     const seats = present ? gs.seats.filter((id) => present.includes(id)) : gs.seats;
-    const rows = seats.map((id) => ({ playerId: id, score: gs.score[id] ?? 0, rank: 0, points: 0 }));
-    rows.sort((a, b) => b.score - a.score);
-    rows.forEach((r, i) => (r.rank = i === 0 ? 1 : r.score === rows[i - 1].score ? rows[i - 1].rank : rows[i - 1].rank + 1));
     const scores = roundsPlayed(gs) >= (gs.endedEarly ? MIN_ROUNDS_FOR_POINTS : 1);
-    for (const r of rows) r.points = !scores ? 0 : r.rank === 1 ? 10 : r.rank === 2 ? 5 : 2;
-    return rows;
+    return rankRows(gs, seats).map((r) => ({ ...r, points: !scores ? 0 : r.rank === 1 ? 10 : r.rank === 2 ? 5 : 2 }));
 };
 
 // 🎭 Poker Face: fooled the biggest share of the boards they were on.

@@ -360,17 +360,31 @@ export const mergeRecords = (a: Records, b: Records): Records => {
     };
 };
 
-// A player tag: 6 random letters/digits with no look-alikes (no 0/O, 1/I/L),
-// shown as ABC-DEF. It's the key to your records on a new phone, so it's
-// random rather than made from your name.
+// A player tag: 12 random letters/digits with no look-alikes (no 0/O,
+// 1/I/L), shown as ABCD-EFGH-JKMN. It's the key to your records on a new
+// phone, so it must be impossible to guess: 31^12 (about 8 × 10^17)
+// possibilities, drawn from a secure random source (see store.ts).
+// Older phones made 6-character tags (ABC-DEF); those still work until the
+// phone swaps them for a long one.
 export const TAG_ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const makeTag = (rng: () => number = Math.random): string => {
+export const TAG_LEN = 12;
+const LEGACY_LEN = 6;
+const group = (s: string) => (s.length === LEGACY_LEN ? `${s.slice(0, 3)}-${s.slice(3)}` : s.match(/.{1,4}/g)!.join('-'));
+
+// `randomBytes(n)` must return n random bytes. Each byte is used only if
+// it's below 248 (= 8 × 31), so every symbol is exactly equally likely.
+export const makeTag = (randomBytes: (n: number) => Uint8Array): string => {
     let s = '';
-    while (s.length < 6) s += TAG_ABC[Math.floor(rng() * TAG_ABC.length)];
-    return `${s.slice(0, 3)}-${s.slice(3)}`;
+    while (s.length < TAG_LEN) {
+        for (const b of randomBytes(32)) {
+            if (b < 248 && s.length < TAG_LEN) s += TAG_ABC[b % 31];
+        }
+    }
+    return group(s);
 };
-/** A typed tag tidied to ABC-DEF, or '' if it can't be one. */
+export const isLegacyTag = (tag: string): boolean => tag.replace(/-/g, '').length === LEGACY_LEN;
+/** A typed tag tidied to ABCD-EFGH-JKMN (or an old ABC-DEF), or '' if it can't be one. */
 export const cleanTag = (raw: string): string => {
     const s = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    return s.length === 6 && [...s].every((ch) => TAG_ABC.includes(ch)) ? `${s.slice(0, 3)}-${s.slice(3)}` : '';
+    return (s.length === TAG_LEN || s.length === LEGACY_LEN) && [...s].every((ch) => TAG_ABC.includes(ch)) ? group(s) : '';
 };

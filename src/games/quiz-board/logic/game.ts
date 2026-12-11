@@ -1,9 +1,11 @@
 // src/games/quiz-board/logic/game.ts
-// Every write goes through a transaction that re-checks the phase first, so
-// a late tap or a second device acting at the same moment is a no-op.
+// Every write except an answer goes through a transaction that re-checks the
+// phase first, so a late tap or a second device acting at once is a no-op.
+// Answers are plain writes (see pickOption).
 import {
     doc,
     runTransaction,
+    updateDoc,
     serverTimestamp,
     increment,
     Timestamp,
@@ -26,6 +28,8 @@ import {
     appendSeen,
     buildBoard,
     clampWager,
+    currentPicks,
+    findQuestion,
     doubleMoneyActive,
     goldenMaxWager,
     instanceForTile,
@@ -33,6 +37,7 @@ import {
     DEFAULT_WINDOW_MS,
     LOCK_MS,
 } from './board';
+export { currentPicks } from './board';
 
 export const toMillis = (ts: Timestamp | number | null | undefined): number | null => {
     if (!ts) return null;
@@ -156,8 +161,18 @@ export const pickTile = async (
         const { gs, data, groupRef } = cur;
         if (gs.phase !== 'board') return;
         if (playerId !== gs.pickerId && playerId !== data.hostId) return;
-        const tile = gs.tiles[tileIndex];
-        if (!tile || tile.used) return;
+        const boardTile = gs.tiles[tileIndex];
+        if (!boardTile || boardTile.used) return;
+        // 🌐 The board was built on the host's phone, which may have a newer
+        // online pack than this one. If this phone doesn't have the tile's
+        // question, it plays an equivalent one it does have (same category
+        // and row) instead of getting stuck.
+        let tile = boardTile;
+        if (!findQuestion(tile.questionId)) {
+            const swap = replacementQuestionId(gs.tiles, tileIndex, data.quizSeenIds ?? [], gs.boardSize, gs.mode);
+            if (!swap) return;
+            tile = { ...tile, questionId: swap };
+        }
 
         // Double Money: the last few tiles are worth twice their value.
         const double = doubleMoneyActive(gs.tiles, gs.boardSize);
@@ -261,26 +276,29 @@ export const buzzIn = async (groupId: string, playerId: string): Promise<void> =
     });
 };
 
+// An answer is a plain write to this player's own slot, not a transaction.
+// When everyone taps at once, transactions on the one group document collide
+// and retry, and on a weak connection they fail outright, so a tap could be
+// lost. A plain write lands on this phone at once (the option lights up),
+// waits out a network blip, and never collides with other players' answers.
+// The checks below use the latest state this phone has; scoring (endRound)
+// re-checks the tile, the team rule and the golden picker.
 export const pickOption = async (
     groupId: string,
     playerId: string,
-    option: number
+    option: number,
+    gs: QuizBoardGameState
 ): Promise<void> => {
-    await runTransaction(db, async (tx) => {
-        const cur = await read(tx, groupId);
-        if (!cur) return;
-        const { gs, groupRef } = cur;
-        if (gs.phase !== 'question' || gs.isPaused || gs.mode !== 'options') return;
-        if (gs.current?.golden && gs.current.golden.playerId !== playerId) return;
-        if (gs.picks && playerId in gs.picks) return;
-        if (gs.teams?.length && !gs.current?.golden) {
-            // Team mode: the first teammate to tap answers for the team.
-            const team = teamOfPlayer(gs.teams, playerId);
-            if (!team || team.memberIds.some((id) => id in (gs.picks ?? {}))) return;
-        }
-        tx.update(groupRef, {
-            [`gameState.picks.${playerId}`]: { option, at: serverTimestamp() },
-        });
+    if (gs.phase !== 'question' || gs.isPaused || gs.mode !== 'options' || !gs.current) return;
+    if (gs.current.golden && gs.current.golden.playerId !== playerId) return;
+    const picks = currentPicks(gs);
+    if (playerId in picks) return;
+    if (gs.teams?.length && !gs.current.golden) {
+        const team = teamOfPlayer(gs.teams, playerId);
+        if (!team || team.memberIds.some((id) => id in picks)) return;
+    }
+    await updateDoc(doc(db, 'groups', groupId), {
+        [`gameState.picks.${playerId}`]: { option, at: serverTimestamp(), q: gs.current.tileIndex },
     });
 };
 
@@ -457,7 +475,7 @@ export const revealAnswer = async (
         // Golden tile, options mode: right wins the bet, wrong or no answer loses it.
         if (golden) {
             const correctIndex = gs.current.options.findIndex((o) => o.correct);
-            const pick = gs.picks?.[golden.playerId]?.option;
+            const pick = currentPicks(gs)[golden.playerId]?.option;
             const right = pick === correctIndex;
             finishRound(tx, cur, {
                 ...base,
@@ -482,11 +500,22 @@ export const revealAnswer = async (
         // Options: fastest correct wins the tile value, every wrong pick
         // loses it, slower correct picks and non-answers are 0.
         const correctIndex = gs.current.options.findIndex((o) => o.correct);
-        const entries = Object.entries(gs.picks ?? {}).map(([id, p]) => ({
-            id,
-            option: p.option,
-            ms: toMillis(p.at) ?? Infinity,
-        }));
+        let entries = Object.entries(currentPicks(gs))
+            .map(([id, p]) => ({
+                id,
+                option: p.option,
+                ms: toMillis(p.at) ?? Infinity,
+            }));
+        if (gs.teams?.length) {
+            // Team mode: only each team's first answer counts (two teammates
+            // can both get a tap in when they press at the same moment).
+            const firstOfTeam = new Map<string, (typeof entries)[number]>();
+            for (const e of [...entries].sort((a, b) => a.ms - b.ms)) {
+                const team = teamOfPlayer(gs.teams, e.id);
+                if (team && !firstOfTeam.has(team.id)) firstOfTeam.set(team.id, e);
+            }
+            entries = [...firstOfTeam.values()];
+        }
         const winner =
             entries
                 .filter((e) => e.option === correctIndex)

@@ -1,10 +1,11 @@
 // src/games/timer/logic/game.ts
 import { doc, updateDoc, runTransaction, increment, serverTimestamp, Timestamp, Transaction } from 'firebase/firestore';
 import { db } from '../../../shared/firebase/config';
-import { Group, TeamSide, TimerGameState } from '../../../shared/types';
+import { Group, TeamSide, TimerGameState, TimerTally } from '../../../shared/types';
 import { rankTeams, sessionTeamSides } from '../../../shared/utils/teams';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
 import { resultFields } from '../../../shared/records/store';
+import { addRoundToTally, tallyResultRows } from './records';
 import { generateQuestionForRound } from '../data/questions';
 
 export const COUNTDOWN_SECONDS = 10;
@@ -116,8 +117,8 @@ export const revealResults = async (groupId: string, playerIds: string[]): Promi
     });
 };
 
-// Points for the current round as scores.* increments, or null when the
-// round was already awarded.
+// Points for the current round as scores.* increments, plus the game's
+// running tally (for records), or null when the round was already awarded.
 const buildAwardUpdates = (data: Group, gameState: TimerGameState) => {
     if (gameState.pointsAwardedRound === gameState.roundNumber) return null;
     const updates: Record<string, unknown> = {
@@ -125,41 +126,34 @@ const buildAwardUpdates = (data: Group, gameState: TimerGameState) => {
     };
     const teams = teamsStillPlaying(gameState.teams, data.players);
     const stops = gameState.finalStops ?? {};
-    // 🏆 For records: how far off each stop was (closer is better)
     const gapOf = (id: string) => {
         const raw = stops[id];
         return typeof raw === 'number' && raw < MAX_TIMER_MS ? Math.abs(raw - gameState.answer * 1000) : null;
     };
+    const roundPoints: Record<string, number> = {};
+    let anyStopped = false;
     if (teams) {
         // Team mode: every member gets their team's points.
         const ranked = teamRanking(stops, gameState.answer, teams);
+        anyStopped = ranked.some((t) => t.anyStopped);
         for (const t of ranked) {
             if (t.points <= 0 || !t.anyStopped) continue;
-            for (const id of t.team.memberIds) Object.assign(updates, scoreFields('stop-the-timer', id, t.points));
+            for (const id of t.team.memberIds) {
+                Object.assign(updates, scoreFields('stop-the-timer', id, t.points));
+                roundPoints[id] = t.points;
+            }
         }
-        const inGame = new Set(data.players.map((p) => p.id));
-        const rows = ranked.flatMap((t) =>
-            t.team.memberIds.filter((id) => inGame.has(id)).map((id) => {
-                const gap = gapOf(id);
-                return { id, score: gap ?? 0, rank: t.place, ...(gap === null ? { noScore: true } : {}) };
-            }),
-        );
-        if (ranked.some((t) => t.anyStopped)) Object.assign(updates, resultFields('stop-the-timer', rows, data.players));
-        return updates;
+    } else {
+        const ranking = calculateRanking(stops, gameState.answer, data.players);
+        anyStopped = ranking.some((r) => !r.didNotStop);
+        for (const r of ranking) {
+            if (r.points > 0) {
+                Object.assign(updates, scoreFields('stop-the-timer', r.playerId, r.points));
+                roundPoints[r.playerId] = r.points;
+            }
+        }
     }
-    const ranking = calculateRanking(stops, gameState.answer, data.players);
-    for (const r of ranking) {
-        if (r.points > 0) Object.assign(updates, scoreFields('stop-the-timer', r.playerId, r.points));
-    }
-    if (ranking.some((r) => !r.didNotStop))
-        Object.assign(
-            updates,
-            resultFields(
-                'stop-the-timer',
-                ranking.map((r) => ({ id: r.playerId, score: r.didNotStop ? 0 : r.diff, rank: r.rank, ...(r.didNotStop ? { noScore: true } : {}) })),
-                data.players,
-            ),
-        );
+    if (anyStopped) updates['gameState.tally'] = addRoundToTally(gameState.tally, data.players.map((p) => p.id), roundPoints, gapOf);
     return updates;
 };
 
@@ -355,8 +349,14 @@ export const endTimerGame = async (group: Group): Promise<void> => {
     await runTransaction(db, async (tx) => {
         const cur = await readTimerState(tx, group.id);
         if (!cur || cur.gameState.phase !== 'result') return;
-        const updates = buildAwardUpdates(cur.data, cur.gameState);
-        if (updates) tx.update(cur.groupRef, updates);
+        const updates = buildAwardUpdates(cur.data, cur.gameState) ?? {};
+        // 🏆 The whole game, once, for records (plays, wins, bests, crews).
+        const tally = (updates['gameState.tally'] as TimerTally | undefined) ?? cur.gameState.tally;
+        if (!cur.gameState.resultWritten && tally && tally.rounds > 0) {
+            Object.assign(updates, resultFields('stop-the-timer', tallyResultRows(tally, cur.data.players.map((p) => p.id)), cur.data.players));
+            updates['gameState.resultWritten'] = true;
+        }
+        if (Object.keys(updates).length) tx.update(cur.groupRef, updates);
     });
     await returnToMenu(group.id, {
         currentPlayers: group.players,

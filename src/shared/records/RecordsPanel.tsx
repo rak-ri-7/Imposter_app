@@ -6,7 +6,8 @@ import { ActivityIndicator, Alert, Share, StyleSheet, Text, TouchableOpacity, Vi
 import { getProfile, type Profile } from '../firebase/profiles';
 import { games } from '../../games/registry';
 import { num, RECORDS, TALLIES, totalWins, trophiesOf } from './logic';
-import { myTag } from './store';
+import { myTag, TAG_CHANGED_KEY } from './store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import RestoreSheet from './RestoreSheet';
 import type { GameType } from '../types';
 
@@ -20,11 +21,18 @@ const short = (at: number) => {
 export default function RecordsPanel({ playerId, open }: { playerId: string; open: boolean }) {
     const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
     const [tag, setTag] = useState<string | null>(null);
+    // The tag was just replaced by a longer, safer one: the old one no longer works.
+    const [tagChanged, setTagChanged] = useState(false);
     const [restoring, setRestoring] = useState(false);
 
     const load = () => {
         getProfile(playerId).then(setProfile).catch(() => setProfile(null));
-        myTag(playerId).then(setTag).catch(() => setTag(null));
+        myTag(playerId)
+            .then(async (t) => {
+                setTag(t);
+                setTagChanged((await AsyncStorage.getItem(TAG_CHANGED_KEY)) === '1');
+            })
+            .catch(() => setTag(null));
     };
     useEffect(() => {
         if (open) load();
@@ -127,13 +135,23 @@ export default function RecordsPanel({ playerId, open }: { playerId: string; ope
             <Text style={styles.label}>🏷️ PLAYER TAG</Text>
             <View style={styles.tagCard}>
                 <View style={{ flex: 1 }}>
-                    <Text style={styles.tag}>{tag ?? '···-···'}</Text>
-                    <Text style={styles.tagSub}>Your key to these records on a new phone. Keep it somewhere safe.</Text>
+                    <Text style={styles.tag} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+                        {tag ?? '····-····-····'}
+                    </Text>
+                    <Text style={styles.tagSub}>
+                        {tagChanged
+                            ? 'Your tag got longer and safer. The old one no longer works, so save this one.'
+                            : 'Your key to these records on a new phone. Keep it somewhere safe.'}
+                    </Text>
                 </View>
                 {tag && (
                     <TouchableOpacity
                         style={styles.shareBtn}
-                        onPress={() => Share.share({ message: `My player tag for What Game Are We Playing Today?: ${tag}` })}
+                        onPress={async () => {
+                            await Share.share({ message: `My player tag for What Game Are We Playing Today?: ${tag}` });
+                            await AsyncStorage.removeItem(TAG_CHANGED_KEY);
+                            setTagChanged(false);
+                        }}
                     >
                         <Text style={styles.shareText}>Save</Text>
                     </TouchableOpacity>
@@ -187,7 +205,7 @@ const styles = StyleSheet.create({
     rowSub: { color: '#999', fontSize: 11, fontWeight: '600', marginTop: 1 },
     rowValue: { color: '#B8913F', fontSize: 15, fontWeight: '900' },
     tagCard: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF4D6', borderRadius: 16, borderWidth: 1, borderColor: '#F0DFAE', padding: 12 },
-    tag: { color: NAVY, fontSize: 24, fontWeight: '900', letterSpacing: 3, fontFamily: 'monospace' },
+    tag: { color: NAVY, fontSize: 20, fontWeight: '900', letterSpacing: 1.5, fontFamily: 'monospace' },
     tagSub: { color: '#8A7440', fontSize: 11.5, marginTop: 2, lineHeight: 15 },
     shareBtn: { backgroundColor: NAVY, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 9 },
     shareText: { color: '#fff', fontWeight: '800', fontSize: 13 },

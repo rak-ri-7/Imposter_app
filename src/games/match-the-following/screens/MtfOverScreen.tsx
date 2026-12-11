@@ -30,7 +30,9 @@ export default function MtfOverScreen({ group, gs, playerId }: Props) {
   const played = roundsPlayed(gs);
   const noPoints = played < (gs.endedEarly ? MIN_ROUNDS_FOR_POINTS : 1);
 
-  const podium = nobody ? [] : podiumEntries(rows.filter((r) => r.score > 0), group.players, (r) => `${r.score} pts`);
+  const podium = nobody ? [] : podiumEntries(rows.filter((r) => r.score > 0), group.players, (r) =>
+    // level on points: show the ⭐ that broke the tie
+    rows.some((x) => x !== r && x.score === r.score) ? `${r.score} pts · ⭐${r.stars}` : `${r.score} pts`);
   return (
     <Paper
       kicker="Results"

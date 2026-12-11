@@ -12,7 +12,14 @@
     "test:rrf": "npx tsx tests/roof-race.test.ts",
     "test:records": "npx tsx tests/records.test.ts",
     "backup": "node tools/firestore-backup.mjs",
-    "restore": "node tools/firestore-restore.mjs"
+    "restore": "node tools/firestore-restore.mjs",
+    "test:pause": "npx tsx tests/pause.test.ts",
+    "test:content": "npx tsx tests/content.test.ts",
+    "content:publish": "npx tsx tools/content-publish.ts",
+    "content:deploy": "npx tsx tools/content-publish.ts && cd hosting && firebase deploy --only hosting",
+    "test:late": "npx tsx tests/late-writes.test.ts",
+    "test:timer-records": "npx tsx tests/timer-records.test.ts",
+    "test:leaderboard": "npx tsx tests/leaderboard.test.ts"
   },
   "expo": {
     "name": "What Game Are We Playing Today?",
@@ -57,6 +64,7 @@
     "expo": "~58.1.2",
     "expo-asset": "~58.0.21",
     "expo-audio": "~58.0.12",
+    "expo-crypto": "~58.0.9",
     "expo-dev-client": "~58.0.22",
     "expo-font": "~58.0.12",
     "expo-haptics": "~58.0.8",

@@ -90,6 +90,7 @@ check(res.correct.a === 1, 'a: one right, two wrong');
 check(res.correct.b === 3, 'identical answers are interchangeable: b gets 3');
 check(res.correct.c === 0 && res.lines.c === 3, 'partial board: only drawn lines count, out of all 3');
 check(res.correct.d === 0, 'd drew nothing');
+check(Object.keys(gs.lines).length === Object.keys(res.boards ?? {}).length && Object.entries(gs.lines).every(([v, b]) => JSON.stringify(res.boards?.[v]) === JSON.stringify(b)), 'the reveal keeps the boards exactly as scored');
 check(res.fooled.c === 1 && res.fooled.d === 1, 'fooled counts wrong lines on you');
 check(res.readBy.b === 1 && res.fooled.b === 1, 'read right by one, fooled another');
 check((res.fooled.a ?? 0) + (res.readBy.a ?? 0) === 2, 'a was on 3 boards; the empty one neither fools nor reads');
@@ -228,6 +229,25 @@ section('🎨 draw mode');
     const t = E.newGame(P, 3, 'tricky', 0, rng, undefined, 'draw');
     check(!!DRAW_PROMPTS.find((q) => q.id === t.questionId)?.tricky, 'tricky deck: an abstract prompt');
     check(!ids.has(E.newGame(P, 3, 'cheeky', 0, rng, undefined, 'write').questionId), 'write mode still plays the situations');
+}
+
+// ── ⭐ tie-break and the group's memory ──
+{
+    const base = E.newGame(['a', 'b', 'c'], 3, 'wholesome', 0, () => 0.5);
+    const tied = { ...base, score: { a: 5, b: 5, c: 5 }, starTotal: { a: 1, b: 2, c: 1 }, rightTotal: { a: 4, b: 3, c: 4 } };
+    const r = E.rankRows(tied, ['a', 'b', 'c']);
+    check(r[0].playerId === 'b' && r[0].rank === 1, 'level on points: more stars goes first');
+    check(r[1].rank === 2 && r[2].rank === 2, 'level on points, stars and right lines: shared place');
+    const t2 = { ...tied, rightTotal: { a: 4, b: 3, c: 2 } };
+    const r2 = E.rankRows(t2, ['a', 'b', 'c']);
+    check(r2[1].playerId === 'a' && r2[2].playerId === 'c' && r2[2].rank === 3, 'then more right lines');
+    const bank = [{ id: 'x1', spice: 1, text: 'x1', presets: [] }, { id: 'x2', spice: 1, text: 'x2', presets: [] }, { id: 'x3', spice: 1, text: 'x3', presets: [] }] as any;
+    let picks = new Set<string>();
+    for (let i = 0; i < 30; i++) picks.add(E.pickQuestion(bank, 'wholesome', [], Math.random, ['x1', 'x2']).id);
+    check(picks.size === 1 && picks.has('x3'), 'unseen situations come first');
+    picks = new Set();
+    for (let i = 0; i < 30; i++) picks.add(E.pickQuestion(bank, 'wholesome', ['x3'], Math.random, ['x2', 'x1']).id);
+    check(picks.size <= 2 && !picks.has('x3'), 'all seen: never this game\'s, oldest first');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
