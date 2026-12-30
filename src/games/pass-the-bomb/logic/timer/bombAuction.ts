@@ -12,6 +12,7 @@ import { db } from '../../../../shared/firebase/config';
 import { Group, BombGameState, BombAuction, AuctionRecord } from '../../../../shared/types';
 import { applyFusePoints, auctionRefundUpdates } from './bombHelpers';
 import { applyPassSuccess, pauseFuseUntil } from './game';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 export const AUCTION_MS_FIRST = 12000;   // the game's first auction: time to read
 export const AUCTION_MS = 8000;          // every later auction
@@ -96,7 +97,7 @@ export const startAuction = async (
                 result = { success: false, reason: 'paused' }; // the 🎲 roll is still showing
                 return;
             }
-            const now = Date.now();
+            const now = getServerNow();
             const updates: Record<string, unknown> = {};
             const bids: Record<string, number> = {};
             const paid: Record<string, number> = {};
@@ -216,7 +217,7 @@ export const settleAuction = async (group: Group, auctionId: string): Promise<vo
             const pot = auctionPot(auction);
             if (pot > 0) applyFusePoints(updates, gs, auction.holderId, pot, `🔨 Auction pot`);
 
-            const now = Date.now();
+            const now = getServerNow();
             applyPassSuccess(updates, gs, { ...group, players: data.players }, auction.holderId, loserId, now, {
                 label: AUCTION_LABEL,
                 ...(auction.heldMs !== undefined ? { heldMs: auction.heldMs } : {}),

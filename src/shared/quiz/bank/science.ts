@@ -13,12 +13,7 @@ export const scienceQuestions: QuizQuestion[] = [
             'An avocado is botanically a berry',
             'A pumpkin is botanically a fruit',
         ],
-        wrongPool: [
-            'A strawberry is botanically a true berry',
-            'A peanut is a tree nut',
-            'A coconut is a true nut',
-            'A raspberry is botanically a true berry',
-        ],
+        wrongPool: ["A strawberry is botanically a true berry", "A peanut is a tree nut", "A coconut is a true nut", "A raspberry is botanically a true berry", "A potato is botanically a fruit"],
     },
     {
         id: 'q113',
@@ -42,7 +37,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: '[NOT_A] state of matter?',
         correctPool: ['Solid', 'Liquid', 'Gas', 'Plasma'],
-        wrongPool: ['Energy', 'Mass', 'Volume', 'Weight'],
+        wrongPool: ["Energy", "Mass", "Volume", "Weight", "Density"],
     },
     {
         id: 'q135',
@@ -50,7 +45,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who was the first man to walk on the moon?',
         correctPool: ['Neil Armstrong'],
-        wrongPool: ['Buzz Aldrin', 'Yuri Gagarin', 'Michael Collins', 'John Glenn'],
+        wrongPool: ["Buzz Aldrin", "Yuri Gagarin", "Michael Collins", "John Glenn", "Alan Shepard"],
     },
     {
         id: 'q149',
@@ -58,7 +53,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered penicillin?',
         correctPool: ['Alexander Fleming'],
-        wrongPool: ['Louis Pasteur', 'Joseph Lister', 'Edward Jenner', 'Robert Koch'],
+        wrongPool: ["Louis Pasteur", "Joseph Lister", "Edward Jenner", "Robert Koch", "Ernst Chain"],
     },
     {
         id: 'q150',
@@ -66,7 +61,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Edward Jenner is famous for developing which?',
         correctPool: ['Smallpox vaccine'],
-        wrongPool: ['Penicillin', 'Anaesthesia', 'X-ray imaging', 'Insulin'],
+        wrongPool: ["Penicillin", "Anaesthesia", "X-ray imaging", "Insulin", "Antibiotics"],
     },
     {
         id: 'q151',
@@ -75,7 +70,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which element has the chemical symbol 'W'?",
         correctPool: ['Tungsten'],
-        wrongPool: ['Tin', 'Titanium', 'Vanadium', 'Xenon'],
+        wrongPool: ["Tin", "Titanium", "Vanadium", "Xenon", "Rhenium"],
     },
     {
         id: 'q152',
@@ -84,7 +79,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which element has the chemical symbol 'Sb'?",
         correctPool: ['Antimony'],
-        wrongPool: ['Tin', 'Strontium', 'Selenium', 'Samarium'],
+        wrongPool: ["Tin", "Strontium", "Selenium", "Samarium", "Sulphur"],
     },
     {
         id: 'q153',
@@ -93,7 +88,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who formulated the three laws of planetary motion?',
         correctPool: ['Johannes Kepler'],
-        wrongPool: ['Galileo Galilei', 'Nicolaus Copernicus', 'Tycho Brahe', 'Isaac Newton'],
+        wrongPool: ["Galileo Galilei", "Nicolaus Copernicus", "Tycho Brahe", "Isaac Newton", "Christiaan Huygens"],
     },
     {
         id: 'q154',
@@ -102,7 +97,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who formulated the uncertainty principle?',
         correctPool: ['Werner Heisenberg'],
-        wrongPool: ['Niels Bohr', 'Erwin Schrödinger', 'Max Planck', 'Paul Dirac'],
+        wrongPool: ["Niels Bohr", "Erwin Schrödinger", "Max Planck", "Paul Dirac", "Max Born"],
     },
     {
         id: 'q155',
@@ -110,7 +105,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'In which year did humans first land on the Moon?',
         correctPool: ['1969'],
-        wrongPool: ['1965', '1967', '1971', '1973'],
+        wrongPool: ["1965", "1967", "1971", "1973", "1959"],
     },
     {
         id: 'q156',
@@ -118,7 +113,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who was the first human in space?',
         correctPool: ['Yuri Gagarin'],
-        wrongPool: ['Neil Armstrong', 'Alan Shepard', 'John Glenn', 'Valentina Tereshkova'],
+        wrongPool: ["Neil Armstrong", "Alan Shepard", "John Glenn", "Valentina Tereshkova", "Gherman Titov"],
     },
     {
         id: 'q168',
@@ -126,7 +121,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who independently proposed evolution by natural selection, presented together in 1858?',
         correctPool: ['Charles Darwin', 'Alfred Russel Wallace'],
-        wrongPool: ['Gregor Mendel', 'Jean-Baptiste Lamarck', 'Louis Pasteur', 'Carl Linnaeus'],
+        wrongPool: ["Gregor Mendel", "Jean-Baptiste Lamarck", "Louis Pasteur", "Carl Linnaeus", "Isaac Newton"],
     },
     {
         id: 'q169',
@@ -134,7 +129,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who is known as the father of genetics?',
         correctPool: ['Gregor Mendel'],
-        wrongPool: ['James Watson', 'Charles Darwin', 'Dmitri Mendeleev', 'Thomas Hunt Morgan'],
+        wrongPool: ["James Watson", "Charles Darwin", "Dmitri Mendeleev", "Thomas Hunt Morgan", "Louis Pasteur"],
     },
     {
         id: 'q170',
@@ -142,7 +137,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who published the periodic table of elements in 1869?',
         correctPool: ['Dmitri Mendeleev'],
-        wrongPool: ['John Dalton', 'Antoine Lavoisier', 'Robert Boyle', 'Amedeo Avogadro'],
+        wrongPool: ["John Dalton", "Antoine Lavoisier", "Robert Boyle", "Amedeo Avogadro", "Henry Moseley"],
     },
     {
         id: 'q171',
@@ -151,7 +146,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered the electron?',
         correctPool: ['J. J. Thomson'],
-        wrongPool: ['Ernest Rutherford', 'James Chadwick', 'Niels Bohr', 'Michael Faraday'],
+        wrongPool: ["Ernest Rutherford", "James Chadwick", "Niels Bohr", "Michael Faraday", "Robert Millikan"],
     },
     {
         id: 'q172',
@@ -160,7 +155,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered the neutron?',
         correctPool: ['James Chadwick'],
-        wrongPool: ['Ernest Rutherford', 'J. J. Thomson', 'Enrico Fermi', 'Niels Bohr'],
+        wrongPool: ["Ernest Rutherford", "J. J. Thomson", "Enrico Fermi", "Niels Bohr", "Marie Curie"],
     },
     {
         id: 'q194',
@@ -169,15 +164,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'On which ship did Charles Darwin make his famous voyage?',
         correctPool: ['HMS Beagle'],
-        wrongPool: ['HMS Endeavour', 'HMS Victory', 'Mayflower', 'Santa María'],
-    },
-    {
-        id: 'q197',
-        difficulty: 'medium',
-        category: 'science',
-        prompt: 'Who introduced movable-type printing to Europe?',
-        correctPool: ['Johannes Gutenberg'],
-        wrongPool: ['William Caxton', 'Martin Luther', 'Leonardo da Vinci', 'Aldus Manutius'],
+        wrongPool: ["HMS Endeavour", "HMS Victory", "Mayflower", "Santa María", "HMS Bounty"],
     },
     {
         id: 'q198',
@@ -185,7 +172,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who received the first patent for the telephone in 1876?',
         correctPool: ['Alexander Graham Bell'],
-        wrongPool: ['Thomas Edison', 'Nikola Tesla', 'Guglielmo Marconi', 'Samuel Morse'],
+        wrongPool: ["Thomas Edison", "Nikola Tesla", "Guglielmo Marconi", "Samuel Morse", "Elisha Gray"],
     },
     {
         id: 'q199',
@@ -193,7 +180,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who invented the AC induction motor?',
         correctPool: ['Nikola Tesla'],
-        wrongPool: ['Thomas Edison', 'George Westinghouse', 'Michael Faraday', 'André-Marie Ampère'],
+        wrongPool: ["Thomas Edison", "George Westinghouse", "Michael Faraday", "André-Marie Ampère", "James Watt"],
     },
     {
         id: 'q200',
@@ -202,7 +189,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who shared the 1909 Nobel Prize in Physics for wireless telegraphy?',
         correctPool: ['Guglielmo Marconi', 'Karl Ferdinand Braun'],
-        wrongPool: ['Nikola Tesla', 'Heinrich Hertz', 'Thomas Edison', 'Alexander Graham Bell'],
+        wrongPool: ["Nikola Tesla", "Heinrich Hertz", "Thomas Edison", "Alexander Graham Bell", "Alexander Popov"],
     },
     {
         id: 'q201',
@@ -210,7 +197,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who made the first powered, controlled aeroplane flight in 1903?',
         correctPool: ['The Wright brothers'],
-        wrongPool: ['Louis Blériot', 'Alberto Santos-Dumont', 'Charles Lindbergh', 'Otto Lilienthal'],
+        wrongPool: ["Louis Blériot", "Alberto Santos-Dumont", "Charles Lindbergh", "Otto Lilienthal", "Glenn Curtiss"],
     },
     {
         id: 'q202',
@@ -219,7 +206,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who made the first solo nonstop flight across the Atlantic?',
         correctPool: ['Charles Lindbergh'],
-        wrongPool: ['Amelia Earhart', 'Howard Hughes', 'Chuck Yeager', 'Louis Blériot'],
+        wrongPool: ["Amelia Earhart", "Howard Hughes", "Chuck Yeager", "Louis Blériot", "Wiley Post"],
     },
     {
         id: 'q203',
@@ -228,7 +215,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who first broke the sound barrier in level flight, in 1947?',
         correctPool: ['Chuck Yeager'],
-        wrongPool: ['Neil Armstrong', 'Charles Lindbergh', 'John Glenn', 'Yuri Gagarin'],
+        wrongPool: ["Neil Armstrong", "Charles Lindbergh", "John Glenn", "Yuri Gagarin", "Bob Hoover"],
     },
     {
         id: 'q204',
@@ -237,7 +224,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who improved the steam engine by adding a separate condenser?',
         correctPool: ['James Watt'],
-        wrongPool: ['Thomas Newcomen', 'George Stephenson', 'Richard Trevithick', 'Robert Fulton'],
+        wrongPool: ["Thomas Newcomen", "George Stephenson", "Richard Trevithick", "Robert Fulton", "Isambard Kingdom Brunel"],
     },
     {
         id: 'q205',
@@ -246,7 +233,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Who built the 'Rocket' locomotive of 1829?",
         correctPool: ['George Stephenson', 'Robert Stephenson'],
-        wrongPool: ['James Watt', 'Richard Trevithick', 'Isambard Kingdom Brunel', 'Robert Fulton'],
+        wrongPool: ["James Watt", "Richard Trevithick", "Isambard Kingdom Brunel", "Robert Fulton", "George Westinghouse"],
     },
     {
         id: 'q206',
@@ -254,7 +241,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who proposed the double-helix model of DNA in 1953?',
         correctPool: ['James Watson', 'Francis Crick'],
-        wrongPool: ['Linus Pauling', 'Gregor Mendel', 'Frederick Sanger', 'Oswald Avery'],
+        wrongPool: ["Linus Pauling", "Gregor Mendel", "Frederick Sanger", "Oswald Avery", "Erwin Chargaff"],
     },
     {
         id: 'q207',
@@ -263,7 +250,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who developed the first widely used injected (inactivated) polio vaccine?',
         correctPool: ['Jonas Salk'],
-        wrongPool: ['Edward Jenner', 'Louis Pasteur', 'Robert Koch', 'Alexander Fleming'],
+        wrongPool: ["Edward Jenner", "Louis Pasteur", "Robert Koch", "Alexander Fleming", "Ernst Chain"],
     },
     {
         id: 'q208',
@@ -272,7 +259,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered electromagnetic induction in 1831?',
         correctPool: ['Michael Faraday'],
-        wrongPool: ['James Clerk Maxwell', 'Georg Ohm', 'Alessandro Volta', 'André-Marie Ampère'],
+        wrongPool: ["James Clerk Maxwell", "Georg Ohm", "Alessandro Volta", "André-Marie Ampère", "Benjamin Franklin"],
     },
     {
         id: 'q209',
@@ -281,15 +268,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'The SI unit of electrical resistance is named after whom?',
         correctPool: ['Georg Ohm'],
-        wrongPool: ['Alessandro Volta', 'André-Marie Ampère', 'James Watt', 'Heinrich Hertz'],
-    },
-    {
-        id: 'q210',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Who invented dynamite?',
-        correctPool: ['Alfred Nobel'],
-        wrongPool: ['Ascanio Sobrero', 'J. Robert Oppenheimer', 'Fritz Haber', 'Antoine Lavoisier'],
+        wrongPool: ["Alessandro Volta", "André-Marie Ampère", "James Watt", "Heinrich Hertz", "Charles-Augustin de Coulomb"],
     },
     {
         id: 'q211',
@@ -298,7 +277,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What does the Haber process produce?',
         correctPool: ['Ammonia'],
-        wrongPool: ['Sulphuric acid', 'Nitric acid', 'Steel', 'Chlorine'],
+        wrongPool: ["Sulphuric acid", "Nitric acid", "Steel", "Chlorine", "Methane"],
     },
     {
         id: 'q212',
@@ -306,7 +285,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: '[NOT_A] noble gas?',
         correctPool: ['Argon', 'Neon', 'Krypton', 'Xenon', 'Radon'],
-        wrongPool: ['Nitrogen', 'Chlorine', 'Hydrogen', 'Fluorine'],
+        wrongPool: ["Nitrogen", "Chlorine", "Hydrogen", "Fluorine", "Oxygen"],
     },
     {
         id: 'q213',
@@ -314,7 +293,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the hardest naturally occurring mineral?',
         correctPool: ['Diamond'],
-        wrongPool: ['Corundum', 'Topaz', 'Quartz', 'Feldspar'],
+        wrongPool: ["Corundum", "Topaz", "Quartz", "Feldspar", "Granite"],
     },
     {
         id: 'q214',
@@ -323,7 +302,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the largest moon in the Solar System?',
         correctPool: ['Ganymede'],
-        wrongPool: ['Titan', 'Callisto', 'Io', "Earth's Moon"],
+        wrongPool: ["Titan", "Callisto", "Io", "Earth's Moon", "Europa"],
     },
     {
         id: 'q215',
@@ -332,7 +311,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Who set out the Sun-centred model in 'De revolutionibus' (1543)?",
         correctPool: ['Nicolaus Copernicus'],
-        wrongPool: ['Galileo Galilei', 'Johannes Kepler', 'Ptolemy', 'Tycho Brahe'],
+        wrongPool: ["Galileo Galilei", "Johannes Kepler", "Ptolemy", "Tycho Brahe", "Aristotle"],
     },
     {
         id: 'q216',
@@ -340,7 +319,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Who first observed Jupiter's four largest moons, in 1610?",
         correctPool: ['Galileo Galilei'],
-        wrongPool: ['Johannes Kepler', 'Christiaan Huygens', 'Giovanni Cassini', 'William Herschel'],
+        wrongPool: ["Johannes Kepler", "Christiaan Huygens", "Giovanni Cassini", "William Herschel", "Isaac Newton"],
     },
     {
         id: 'q217',
@@ -349,7 +328,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered the planet Uranus?',
         correctPool: ['William Herschel'],
-        wrongPool: ['Galileo Galilei', 'Urbain Le Verrier', 'Clyde Tombaugh', 'Edmond Halley'],
+        wrongPool: ["Galileo Galilei", "Urbain Le Verrier", "Clyde Tombaugh", "Edmond Halley", "Johannes Kepler"],
     },
     {
         id: 'q218',
@@ -358,7 +337,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered Pluto?',
         correctPool: ['Clyde Tombaugh'],
-        wrongPool: ['William Herschel', 'Johann Galle', 'Edwin Hubble', 'Edmond Halley'],
+        wrongPool: ["William Herschel", "Johann Galle", "Edwin Hubble", "Edmond Halley", "Percival Lowell"],
     },
     {
         id: 'q219',
@@ -367,7 +346,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'In which year was the Hubble Space Telescope launched?',
         correctPool: ['1990'],
-        wrongPool: ['1986', '1993', '1999', '2001'],
+        wrongPool: ["1986", "1993", "1999", "2001", "1995"],
     },
     {
         id: 'q220',
@@ -375,7 +354,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What was the first artificial satellite?',
         correctPool: ['Sputnik 1'],
-        wrongPool: ['Explorer 1', 'Vostok 1', 'Telstar', 'Vanguard 1'],
+        wrongPool: ["Explorer 1", "Vostok 1", "Telstar", "Vanguard 1", "Sputnik 2"],
     },
     {
         id: 'q238',
@@ -383,7 +362,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: '[NOT_A] fundamental force of nature?',
         correctPool: ['Gravity', 'Electromagnetism', 'Strong nuclear force', 'Weak nuclear force'],
-        wrongPool: ['Friction', 'Tension', 'Centrifugal force', 'Buoyancy'],
+        wrongPool: ["Friction", "Tension", "Centrifugal force", "Buoyancy", "Inertia"],
     },
     {
         id: 'q483',
@@ -424,7 +403,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for gold?',
         correctPool: ['Au'],
-        wrongPool: ['Ag', 'Gd', 'Go', 'Fe'],
+        wrongPool: ["Ag", "Gd", "Go", "Fe", "Gl"],
     },
     {
         id: 'q1557',
@@ -432,7 +411,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for sodium?',
         correctPool: ['Na'],
-        wrongPool: ['S', 'So', 'Sd', 'N'],
+        wrongPool: ["S", "So", "Sd", "N", "Sm"],
     },
     {
         id: 'q1558',
@@ -440,7 +419,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for potassium?',
         correctPool: ['K'],
-        wrongPool: ['P', 'Po', 'Pt', 'Pk'],
+        wrongPool: ["P", "Po", "Pt", "Pk", "Ka"],
     },
     {
         id: 'q1559',
@@ -448,7 +427,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of carbon?',
         correctPool: ['6'],
-        wrongPool: ['12', '8', '4', '14'],
+        wrongPool: ["12", "8", "4", "14", "16"],
     },
     {
         id: 'q1560',
@@ -456,7 +435,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of force?',
         correctPool: ['Newton'],
-        wrongPool: ['Joule', 'Pascal', 'Watt', 'Tesla'],
+        wrongPool: ["Joule", "Pascal", "Watt", "Tesla", "Ampere"],
     },
     {
         id: 'q1561',
@@ -464,7 +443,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of electrical resistance?',
         correctPool: ['Ohm'],
-        wrongPool: ['Ampere', 'Volt', 'Watt', 'Farad'],
+        wrongPool: ["Ampere", "Volt", "Watt", "Farad", "Coulomb"],
     },
     {
         id: 'q1562',
@@ -472,7 +451,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist formulated the three laws of motion?',
         correctPool: ['Isaac Newton'],
-        wrongPool: ['Albert Einstein', 'Galileo Galilei', 'Johannes Kepler', 'Niels Bohr'],
+        wrongPool: ["Albert Einstein", "Galileo Galilei", "Johannes Kepler", "Niels Bohr", "Robert Hooke"],
     },
     {
         id: 'q1563',
@@ -480,7 +459,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which subatomic particle carries a negative charge?',
         correctPool: ['Electron'],
-        wrongPool: ['Proton', 'Neutron', 'Positron', 'Photon'],
+        wrongPool: ["Proton", "Neutron", "Positron", "Photon", "Neutrino"],
     },
     {
         id: 'q1564',
@@ -488,7 +467,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organelle is known as the powerhouse of the cell?',
         correctPool: ['Mitochondria'],
-        wrongPool: ['Nucleus', 'Ribosome', 'Golgi apparatus', 'Lysosome'],
+        wrongPool: ["Nucleus", "Ribosome", "Golgi apparatus", "Lysosome", "Chloroplast"],
     },
     {
         id: 'q1565',
@@ -496,7 +475,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the most abundant element in the universe?',
         correctPool: ['Hydrogen'],
-        wrongPool: ['Helium', 'Oxygen', 'Carbon', 'Iron'],
+        wrongPool: ["Helium", "Oxygen", "Carbon", "Iron", "Nitrogen"],
     },
     {
         id: 'q1566',
@@ -504,7 +483,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the approximate speed of light in a vacuum?',
         correctPool: ['300,000 km/s'],
-        wrongPool: ['150,000 km/s', '3,000 km/s', '30,000 km/s', '3,000,000 km/s'],
+        wrongPool: ["150,000 km/s", "3,000 km/s", "30,000 km/s", "3,000,000 km/s", "300 km/s"],
     },
     {
         id: 'q1763',
@@ -512,7 +491,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is H2O commonly known as?',
         correctPool: ['Water'],
-        wrongPool: ['Salt', 'Oxygen', 'Hydrogen', 'Air'],
+        wrongPool: ["Salt", "Oxygen", "Hydrogen", "Air", "Steam only"],
     },
     {
         id: 'q1764',
@@ -520,7 +499,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which planet is known as the Red Planet?',
         correctPool: ['Mars'],
-        wrongPool: ['Venus', 'Jupiter', 'Mercury', 'Saturn'],
+        wrongPool: ["Venus", "Jupiter", "Mercury", "Saturn", "Neptune"],
     },
     {
         id: 'q1765',
@@ -528,15 +507,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'How many days are in a week?',
         correctPool: ['Seven'],
-        wrongPool: ['Five', 'Six', 'Eight', 'Ten'],
-    },
-    {
-        id: 'q1766',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which organ pumps blood around the body?',
-        correctPool: ['Heart'],
-        wrongPool: ['Lungs', 'Brain', 'Liver', 'Kidney'],
+        wrongPool: ["Five", "Six", "Eight", "Ten", "Nine"],
     },
     {
         id: 'q1767',
@@ -544,15 +515,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organ do we use to see?',
         correctPool: ['Eyes'],
-        wrongPool: ['Ears', 'Nose', 'Skin', 'Tongue'],
-    },
-    {
-        id: 'q1768',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which force pulls objects towards the Earth?',
-        correctPool: ['Gravity'],
-        wrongPool: ['Magnetism', 'Friction', 'Wind', 'Tension'],
+        wrongPool: ["Ears", "Nose", "Skin", "Tongue", "Hands"],
     },
     {
         id: 'q1769',
@@ -560,7 +523,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the boiling point of water at sea level?',
         correctPool: ['100 degrees Celsius'],
-        wrongPool: ['50 degrees Celsius', '0 degrees Celsius', '150 degrees Celsius', '212 degrees Celsius'],
+        wrongPool: ["50 degrees Celsius", "0 degrees Celsius", "150 degrees Celsius", "212 degrees Celsius", "90 degrees Celsius"],
     },
     {
         id: 'q1770',
@@ -568,15 +531,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist developed the theory of relativity?',
         correctPool: ['Albert Einstein'],
-        wrongPool: ['Isaac Newton', 'Galileo Galilei', 'Nikola Tesla', 'Stephen Hawking'],
-    },
-    {
-        id: 'q1771',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which gas do plants take in from the air?',
-        correctPool: ['Carbon dioxide'],
-        wrongPool: ['Oxygen', 'Nitrogen', 'Hydrogen', 'Helium'],
+        wrongPool: ["Isaac Newton", "Galileo Galilei", "Nikola Tesla", "Stephen Hawking", "Marie Curie"],
     },
     {
         id: 'q1772',
@@ -584,7 +539,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which metal is liquid at room temperature?',
         correctPool: ['Mercury'],
-        wrongPool: ['Iron', 'Gold', 'Copper', 'Aluminium'],
+        wrongPool: ["Iron", "Gold", "Copper", "Aluminium", "Lead"],
     },
     {
         id: 'q1773',
@@ -592,7 +547,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which bulb-like device did Thomas Edison famously develop for practical use?',
         correctPool: ['Electric light bulb'],
-        wrongPool: ['Telephone', 'Aeroplane', 'Radio', 'Television'],
+        wrongPool: ["Telephone", "Aeroplane", "Radio", "Television", "Gramophone"],
     },
     {
         id: 'q1929',
@@ -600,7 +555,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the centre of an atom called?',
         correctPool: ['Nucleus'],
-        wrongPool: ['Electron', 'Proton', 'Neutron', 'Shell'],
+        wrongPool: ["Electron", "Proton", "Neutron", "Shell", "Orbit"],
     },
     {
         id: 'q1930',
@@ -608,7 +563,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organs do we use to breathe?',
         correctPool: ['Lungs'],
-        wrongPool: ['Liver', 'Kidneys', 'Stomach', 'Heart'],
+        wrongPool: ["Liver", "Kidneys", "Stomach", "Heart", "Intestines"],
     },
     {
         id: 'q1931',
@@ -616,7 +571,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which planet is closest to the Sun?',
         correctPool: ['Mercury'],
-        wrongPool: ['Venus', 'Mars', 'Earth', 'Neptune'],
+        wrongPool: ["Venus", "Mars", "Earth", "Neptune", "Jupiter"],
     },
     {
         id: 'q1932',
@@ -624,7 +579,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist is said to have discovered gravity after seeing an apple fall?',
         correctPool: ['Isaac Newton', 'Newton'],
-        wrongPool: ['Galileo Galilei', 'Albert Einstein', 'Charles Darwin', 'Nikola Tesla'],
+        wrongPool: ["Galileo Galilei", "Albert Einstein", "Charles Darwin", "Nikola Tesla", "Aristotle"],
     },
     {
         id: 'q1933',
@@ -632,7 +587,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'At what temperature does water freeze, in Celsius?',
         correctPool: ['0 degrees Celsius', '0°C', 'Zero'],
-        wrongPool: ['100 degrees Celsius', '10 degrees Celsius', '-10 degrees Celsius', '32 degrees Celsius'],
+        wrongPool: ["100 degrees Celsius", "10 degrees Celsius", "-10 degrees Celsius", "32 degrees Celsius", "1 degree Celsius"],
     },
     {
         id: 'q1934',
@@ -640,7 +595,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'How many bones are in an adult human body?',
         correctPool: ['206'],
-        wrongPool: ['106', '306', '186', '226'],
+        wrongPool: ["106", "306", "186", "226", "300"],
     },
     {
         id: 'q1935',
@@ -648,7 +603,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organ controls thinking and memory?',
         correctPool: ['Brain'],
-        wrongPool: ['Heart', 'Liver', 'Spine', 'Lungs'],
+        wrongPool: ["Heart", "Liver", "Spine", "Lungs", "Kidneys"],
     },
     {
         id: 'q1936',
@@ -656,7 +611,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which instrument is used to measure temperature?',
         correctPool: ['Thermometer'],
-        wrongPool: ['Barometer', 'Speedometer', 'Ruler', 'Stethoscope'],
+        wrongPool: ["Barometer", "Speedometer", "Ruler", "Stethoscope", "Hygrometer"],
     },
     {
         id: 'q3610',
@@ -664,7 +619,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for silver?',
         correctPool: ['Ag'],
-        wrongPool: ['Au', 'Si', 'Sr'],
+        wrongPool: ["Au", "Si", "Sr", "Sv", "Sl"],
     },
     {
         id: 'q3611',
@@ -672,7 +627,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for oxygen?',
         correctPool: ['O'],
-        wrongPool: ['Ox', 'Og', 'On'],
+        wrongPool: ["Ox", "Og", "On", "Oy", "Om"],
     },
     {
         id: 'q3612',
@@ -680,7 +635,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical symbol for iron?',
         correctPool: ['Fe'],
-        wrongPool: ['Ir', 'In', 'I'],
+        wrongPool: ["Ir", "In", "I", "Fr", "F"],
     },
     {
         id: 'q3613',
@@ -688,15 +643,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the chemical formula of table salt?',
         correctPool: ['NaCl'],
-        wrongPool: ['KCl', 'NaOH', 'HCl'],
-    },
-    {
-        id: 'q3614',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'What is the hardest natural substance?',
-        correctPool: ['Diamond'],
-        wrongPool: ['Gold', 'Iron', 'Quartz'],
+        wrongPool: ["KCl", "NaOH", "HCl", "CaCl2", "NaCO3"],
     },
     {
         id: 'q3615',
@@ -704,7 +651,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the largest planet in our solar system?',
         correctPool: ['Jupiter'],
-        wrongPool: ['Saturn', 'Neptune', 'Earth'],
+        wrongPool: ["Saturn", "Neptune", "Earth", "Uranus", "Mars"],
     },
     {
         id: 'q3616',
@@ -712,7 +659,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which planet has prominent rings?',
         correctPool: ['Saturn'],
-        wrongPool: ['Mars', 'Mercury', 'Venus'],
+        wrongPool: ["Mars", "Mercury", "Venus", "Earth", "Pluto"],
     },
     {
         id: 'q3617',
@@ -720,7 +667,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'How many planets are in our solar system?',
         correctPool: ['Eight'],
-        wrongPool: ['Seven', 'Nine', 'Ten'],
+        wrongPool: ["Seven", "Nine", "Ten", "Six", "Twelve"],
     },
     {
         id: 'q3618',
@@ -728,7 +675,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the closest star to Earth?',
         correctPool: ['The Sun'],
-        wrongPool: ['Sirius', 'Proxima Centauri', 'Polaris'],
+        wrongPool: ["Sirius", "Proxima Centauri", "Polaris", "Alpha Centauri A", "Betelgeuse"],
     },
     {
         id: 'q3619',
@@ -736,23 +683,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the force that pulls objects towards the Earth?',
         correctPool: ['Gravity'],
-        wrongPool: ['Magnetism', 'Friction', 'Inertia'],
-    },
-    {
-        id: 'q3620',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Who discovered gravity after seeing an apple fall (legend)?',
-        correctPool: ['Isaac Newton'],
-        wrongPool: ['Albert Einstein', 'Galileo', 'Aristotle'],
-    },
-    {
-        id: 'q3621',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Who developed the theory of relativity?',
-        correctPool: ['Albert Einstein'],
-        wrongPool: ['Isaac Newton', 'Stephen Hawking', 'Niels Bohr'],
+        wrongPool: ["Magnetism", "Friction", "Inertia", "Electricity", "Pressure"],
     },
     {
         id: 'q3622',
@@ -760,7 +691,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who invented the telephone?',
         correctPool: ['Alexander Graham Bell'],
-        wrongPool: ['Thomas Edison', 'Nikola Tesla', 'Marconi'],
+        wrongPool: ["Thomas Edison", "Nikola Tesla", "Marconi", "Samuel Morse", "James Watt"],
     },
     {
         id: 'q3623',
@@ -768,7 +699,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who invented the electric light bulb?',
         correctPool: ['Thomas Edison'],
-        wrongPool: ['Nikola Tesla', 'Alexander Bell', 'Michael Faraday'],
+        wrongPool: ["Nikola Tesla", "Alexander Bell", "Michael Faraday", "Benjamin Franklin", "James Watt"],
     },
     {
         id: 'q3624',
@@ -776,7 +707,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered that the Earth revolves around the Sun in the 16th century?',
         correctPool: ['Nicolaus Copernicus'],
-        wrongPool: ['Galileo', 'Kepler', 'Newton'],
+        wrongPool: ["Galileo", "Kepler", "Newton", "Ptolemy", "Aristotle"],
     },
     {
         id: 'q3625',
@@ -784,7 +715,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which gas do humans need to breathe to survive?',
         correctPool: ['Oxygen'],
-        wrongPool: ['Nitrogen', 'Carbon dioxide', 'Hydrogen'],
+        wrongPool: ["Nitrogen", "Carbon dioxide", "Hydrogen", "Helium", "Methane"],
     },
     {
         id: 'q3626',
@@ -792,15 +723,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organ pumps blood in the human body?',
         correctPool: ['Heart'],
-        wrongPool: ['Lungs', 'Liver', 'Kidney'],
-    },
-    {
-        id: 'q3627',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which organ do we use to breathe?',
-        correctPool: ['Lungs'],
-        wrongPool: ['Heart', 'Stomach', 'Brain'],
+        wrongPool: ["Lungs", "Liver", "Kidney", "Brain", "Stomach"],
     },
     {
         id: 'q3628',
@@ -808,7 +731,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organ is the control centre of the body?',
         correctPool: ['Brain'],
-        wrongPool: ['Heart', 'Liver', 'Lungs'],
+        wrongPool: ["Heart", "Liver", "Lungs", "Stomach", "Kidneys"],
     },
     {
         id: 'q3629',
@@ -816,7 +739,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the largest organ of the human body?',
         correctPool: ['Skin'],
-        wrongPool: ['Liver', 'Lungs', 'Brain'],
+        wrongPool: ["Liver", "Lungs", "Brain", "Heart", "Intestine"],
     },
     {
         id: 'q3630',
@@ -824,7 +747,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which blood cells carry oxygen?',
         correctPool: ['Red blood cells'],
-        wrongPool: ['White blood cells', 'Platelets', 'Plasma'],
+        wrongPool: ["White blood cells", "Platelets", "Plasma", "Nerve cells", "Skin cells"],
     },
     {
         id: 'q3631',
@@ -832,7 +755,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which vitamin do we get from sunlight?',
         correctPool: ['Vitamin D'],
-        wrongPool: ['Vitamin A', 'Vitamin C', 'Vitamin B12'],
+        wrongPool: ["Vitamin A", "Vitamin C", "Vitamin B12", "Vitamin E", "Vitamin B1"],
     },
     {
         id: 'q3632',
@@ -840,7 +763,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which vitamin is found in oranges and lemons?',
         correctPool: ['Vitamin C'],
-        wrongPool: ['Vitamin A', 'Vitamin D', 'Vitamin K'],
+        wrongPool: ["Vitamin A", "Vitamin D", "Vitamin K", "Vitamin B12", "Vitamin E"],
     },
     {
         id: 'q3633',
@@ -848,7 +771,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the boiling point of water at sea level in Celsius?',
         correctPool: ['100 degrees'],
-        wrongPool: ['90 degrees', '110 degrees', '80 degrees'],
+        wrongPool: ["90 degrees", "110 degrees", "80 degrees", "120 degrees", "70 degrees"],
     },
     {
         id: 'q3634',
@@ -856,7 +779,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the freezing point of water in Celsius?',
         correctPool: ['0 degrees'],
-        wrongPool: ['10 degrees', '-10 degrees', '32 degrees'],
+        wrongPool: ["10 degrees", "-10 degrees", "32 degrees", "5 degrees", "-32 degrees"],
     },
     {
         id: 'q3635',
@@ -864,15 +787,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the unit of electric current?',
         correctPool: ['Ampere'],
-        wrongPool: ['Volt', 'Ohm', 'Watt'],
-    },
-    {
-        id: 'q3636',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'What is the unit of force?',
-        correctPool: ['Newton'],
-        wrongPool: ['Joule', 'Watt', 'Pascal'],
+        wrongPool: ["Volt", "Ohm", "Watt", "Joule", "Newton"],
     },
     {
         id: 'q3637',
@@ -880,15 +795,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which instrument is used to see very small things?',
         correctPool: ['Microscope'],
-        wrongPool: ['Telescope', 'Periscope', 'Stethoscope'],
-    },
-    {
-        id: 'q3638',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which scientist is known for the laws of motion?',
-        correctPool: ['Isaac Newton'],
-        wrongPool: ['Galileo', 'Albert Einstein', 'Faraday'],
+        wrongPool: ["Telescope", "Periscope", "Stethoscope", "Kaleidoscope", "Binoculars"],
     },
     {
         id: 'q3639',
@@ -896,7 +803,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist is known for the theory of evolution?',
         correctPool: ['Charles Darwin'],
-        wrongPool: ['Gregor Mendel', 'Louis Pasteur', 'Alfred Wallace'],
+        wrongPool: ["Gregor Mendel", "Louis Pasteur", "Alfred Wallace", "Isaac Newton", "Albert Einstein"],
     },
     {
         id: 'q3640',
@@ -904,15 +811,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian scientist won the Nobel Prize in Physics in 1930?',
         correctPool: ['C. V. Raman'],
-        wrongPool: ['Homi Bhabha', 'S. Chandrasekhar', 'Satyendra Nath Bose'],
-    },
-    {
-        id: 'q3641',
-        difficulty: 'easy',
-        category: 'science',
-        prompt: 'Which Indian scientist is called the Missile Man of India?',
-        correctPool: ['A. P. J. Abdul Kalam'],
-        wrongPool: ['Vikram Sarabhai', 'Homi Bhabha', 'Satish Dhawan'],
+        wrongPool: ["Homi Bhabha", "S. Chandrasekhar", "Satyendra Nath Bose", "Jagadish Chandra Bose", "Meghnad Saha"],
     },
     {
         id: 'q3642',
@@ -920,7 +819,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of hydrogen?',
         correctPool: ['1'],
-        wrongPool: ['2', '0', '8'],
+        wrongPool: ["2", "0", "8", "3", "16"],
     },
     {
         id: 'q3643',
@@ -928,7 +827,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of oxygen?',
         correctPool: ['8'],
-        wrongPool: ['6', '16', '10'],
+        wrongPool: ["6", "16", "10", "4", "12"],
     },
     {
         id: 'q3644',
@@ -936,7 +835,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the lightest element?',
         correctPool: ['Hydrogen'],
-        wrongPool: ['Helium', 'Lithium', 'Oxygen'],
+        wrongPool: ["Helium", "Lithium", "Oxygen", "Neon", "Carbon"],
     },
     {
         id: 'q3645',
@@ -944,7 +843,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the most abundant gas in the Earth\'s atmosphere?',
         correctPool: ['Nitrogen'],
-        wrongPool: ['Oxygen', 'Carbon dioxide', 'Argon'],
+        wrongPool: ["Oxygen", "Carbon dioxide", "Argon", "Hydrogen", "Helium"],
     },
     {
         id: 'q3646',
@@ -952,7 +851,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which noble gas is used in balloons because it is lighter than air and non-flammable?',
         correctPool: ['Helium'],
-        wrongPool: ['Hydrogen', 'Neon', 'Argon'],
+        wrongPool: ["Hydrogen", "Neon", "Argon", "Krypton", "Oxygen"],
     },
     {
         id: 'q3647',
@@ -960,7 +859,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which gas is used in fluorescent signs and glows red-orange?',
         correctPool: ['Neon'],
-        wrongPool: ['Argon', 'Xenon', 'Krypton'],
+        wrongPool: ["Argon", "Xenon", "Krypton", "Helium", "Radon"],
     },
     {
         id: 'q3648',
@@ -968,7 +867,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which non-metal is liquid at room temperature?',
         correctPool: ['Bromine'],
-        wrongPool: ['Iodine', 'Chlorine', 'Sulphur'],
+        wrongPool: ["Iodine", "Chlorine", "Sulphur", "Phosphorus", "Mercury"],
     },
     {
         id: 'q3649',
@@ -976,7 +875,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which metal is the best conductor of electricity?',
         correctPool: ['Silver'],
-        wrongPool: ['Copper', 'Gold', 'Aluminium'],
+        wrongPool: ["Copper", "Gold", "Aluminium", "Iron", "Lead"],
     },
     {
         id: 'q3650',
@@ -984,7 +883,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which is the most abundant metal in the Earth\'s crust?',
         correctPool: ['Aluminium'],
-        wrongPool: ['Iron', 'Copper', 'Calcium'],
+        wrongPool: ["Iron", "Copper", "Calcium", "Silicon", "Zinc"],
     },
     {
         id: 'q3651',
@@ -992,7 +891,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which alloy is made of copper and tin?',
         correctPool: ['Bronze'],
-        wrongPool: ['Brass', 'Steel', 'Solder'],
+        wrongPool: ["Brass", "Steel", "Solder", "Pewter", "Duralumin"],
     },
     {
         id: 'q3652',
@@ -1000,7 +899,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which alloy is made of copper and zinc?',
         correctPool: ['Brass'],
-        wrongPool: ['Bronze', 'Steel', 'Pewter'],
+        wrongPool: ["Bronze", "Steel", "Pewter", "Solder", "Nichrome"],
     },
     {
         id: 'q3653',
@@ -1008,7 +907,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which acid is found in lemon juice?',
         correctPool: ['Citric acid'],
-        wrongPool: ['Acetic acid', 'Lactic acid', 'Tartaric acid'],
+        wrongPool: ["Acetic acid", "Lactic acid", "Tartaric acid", "Hydrochloric acid", "Oxalic acid"],
     },
     {
         id: 'q3654',
@@ -1016,7 +915,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which acid is found in vinegar?',
         correctPool: ['Acetic acid'],
-        wrongPool: ['Citric acid', 'Lactic acid', 'Formic acid'],
+        wrongPool: ["Citric acid", "Lactic acid", "Formic acid", "Sulphuric acid", "Malic acid"],
     },
     {
         id: 'q3655',
@@ -1024,7 +923,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which acid is found in the stomach?',
         correctPool: ['Hydrochloric acid'],
-        wrongPool: ['Sulphuric acid', 'Nitric acid', 'Acetic acid'],
+        wrongPool: ["Sulphuric acid", "Nitric acid", "Acetic acid", "Citric acid", "Lactic acid"],
     },
     {
         id: 'q3656',
@@ -1032,7 +931,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the pH of pure water?',
         correctPool: ['7'],
-        wrongPool: ['0', '1', '14'],
+        wrongPool: ["0", "1", "14", "5", "10"],
     },
     {
         id: 'q3657',
@@ -1040,7 +939,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of energy?',
         correctPool: ['Joule'],
-        wrongPool: ['Watt', 'Newton', 'Pascal'],
+        wrongPool: ["Watt", "Newton", "Pascal", "Ampere", "Kelvin"],
     },
     {
         id: 'q3658',
@@ -1048,7 +947,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of power?',
         correctPool: ['Watt'],
-        wrongPool: ['Joule', 'Newton', 'Volt'],
+        wrongPool: ["Joule", "Newton", "Volt", "Ampere", "Pascal"],
     },
     {
         id: 'q3659',
@@ -1056,7 +955,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of pressure?',
         correctPool: ['Pascal'],
-        wrongPool: ['Newton', 'Joule', 'Watt'],
+        wrongPool: ["Newton", "Joule", "Watt", "Ampere", "Hertz"],
     },
     {
         id: 'q3660',
@@ -1064,7 +963,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of frequency?',
         correctPool: ['Hertz'],
-        wrongPool: ['Decibel', 'Watt', 'Pascal'],
+        wrongPool: ["Decibel", "Watt", "Pascal", "Joule", "Newton"],
     },
     {
         id: 'q3661',
@@ -1072,7 +971,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the speed of light approximately?',
         correctPool: ['300,000 km per second'],
-        wrongPool: ['150,000 km per second', '30,000 km per second', '3,000 km per second'],
+        wrongPool: ["150,000 km per second", "30,000 km per second", "3,000 km per second", "3 lakh km per hour", "1,000 km per second"],
     },
     {
         id: 'q3662',
@@ -1080,7 +979,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the speed of sound in air approximately?',
         correctPool: ['343 metres per second'],
-        wrongPool: ['34 metres per second', '3,430 metres per second', '3 metres per second'],
+        wrongPool: ["34 metres per second", "3,430 metres per second", "3 metres per second", "1,000 metres per second", "30 metres per second"],
     },
     {
         id: 'q3663',
@@ -1088,7 +987,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which colour of light has the longest wavelength?',
         correctPool: ['Red'],
-        wrongPool: ['Violet', 'Blue', 'Green'],
+        wrongPool: ["Violet", "Blue", "Green", "Indigo", "Yellow"],
     },
     {
         id: 'q3664',
@@ -1096,7 +995,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which colour of light has the shortest wavelength in the visible spectrum?',
         correctPool: ['Violet'],
-        wrongPool: ['Red', 'Orange', 'Yellow'],
+        wrongPool: ["Red", "Orange", "Yellow", "Green", "Infrared"],
     },
     {
         id: 'q3665',
@@ -1104,7 +1003,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which lens is used to correct short-sightedness?',
         correctPool: ['Concave'],
-        wrongPool: ['Convex', 'Plano', 'Cylindrical'],
+        wrongPool: ["Convex", "Plano", "Cylindrical", "Bifocal", "Prism"],
     },
     {
         id: 'q3666',
@@ -1112,7 +1011,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which lens is used to correct long-sightedness?',
         correctPool: ['Convex'],
-        wrongPool: ['Concave', 'Bifocal only', 'Cylindrical'],
+        wrongPool: ["Concave", "Bifocal only", "Cylindrical", "Prism", "Plane glass"],
     },
     {
         id: 'q3667',
@@ -1120,7 +1019,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What type of mirror is used as a car\'s rear-view mirror?',
         correctPool: ['Convex'],
-        wrongPool: ['Concave', 'Plane', 'Cylindrical'],
+        wrongPool: ["Concave", "Plane", "Cylindrical", "Prism", "Fresnel"],
     },
     {
         id: 'q3668',
@@ -1128,15 +1027,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which part of the cell contains genetic material?',
         correctPool: ['Nucleus'],
-        wrongPool: ['Mitochondria', 'Ribosome', 'Cytoplasm'],
-    },
-    {
-        id: 'q3669',
-        difficulty: 'medium',
-        category: 'science',
-        prompt: 'Which part of the cell is the powerhouse?',
-        correctPool: ['Mitochondria'],
-        wrongPool: ['Nucleus', 'Ribosome', 'Golgi body'],
+        wrongPool: ["Mitochondria", "Ribosome", "Cytoplasm", "Cell wall", "Vacuole"],
     },
     {
         id: 'q3670',
@@ -1144,7 +1035,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the basic unit of life?',
         correctPool: ['Cell'],
-        wrongPool: ['Atom', 'Tissue', 'Organ'],
+        wrongPool: ["Atom", "Tissue", "Organ", "Molecule", "Organism"],
     },
     {
         id: 'q3671',
@@ -1152,7 +1043,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the molecule that carries genetic information?',
         correctPool: ['DNA'],
-        wrongPool: ['RNA only', 'Protein', 'Lipid'],
+        wrongPool: ["RNA only", "Protein", "Lipid", "Glucose", "Starch"],
     },
     {
         id: 'q3672',
@@ -1160,7 +1051,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which vitamin deficiency causes scurvy?',
         correctPool: ['Vitamin C'],
-        wrongPool: ['Vitamin A', 'Vitamin D', 'Vitamin B12'],
+        wrongPool: ["Vitamin A", "Vitamin D", "Vitamin B12", "Vitamin K", "Vitamin E"],
     },
     {
         id: 'q3673',
@@ -1168,7 +1059,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which vitamin deficiency causes night blindness?',
         correctPool: ['Vitamin A'],
-        wrongPool: ['Vitamin C', 'Vitamin D', 'Vitamin K'],
+        wrongPool: ["Vitamin C", "Vitamin D", "Vitamin K", "Vitamin B1", "Vitamin E"],
     },
     {
         id: 'q3674',
@@ -1176,7 +1067,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which vitamin deficiency causes rickets?',
         correctPool: ['Vitamin D'],
-        wrongPool: ['Vitamin A', 'Vitamin C', 'Vitamin E'],
+        wrongPool: ["Vitamin A", "Vitamin C", "Vitamin E", "Vitamin K", "Vitamin B1"],
     },
     {
         id: 'q3675',
@@ -1184,7 +1075,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which mineral deficiency causes anaemia?',
         correctPool: ['Iron'],
-        wrongPool: ['Calcium', 'Iodine', 'Zinc'],
+        wrongPool: ["Calcium", "Iodine", "Zinc", "Sodium", "Potassium"],
     },
     {
         id: 'q3676',
@@ -1192,7 +1083,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which mineral deficiency causes goitre?',
         correctPool: ['Iodine'],
-        wrongPool: ['Iron', 'Calcium', 'Zinc'],
+        wrongPool: ["Iron", "Calcium", "Zinc", "Sodium", "Magnesium"],
     },
     {
         id: 'q3677',
@@ -1200,7 +1091,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which gland produces insulin?',
         correctPool: ['Pancreas'],
-        wrongPool: ['Liver', 'Thyroid', 'Pituitary'],
+        wrongPool: ["Liver", "Thyroid", "Pituitary", "Adrenal", "Kidney"],
     },
     {
         id: 'q3678',
@@ -1208,7 +1099,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which gland is called the master gland?',
         correctPool: ['Pituitary'],
-        wrongPool: ['Thyroid', 'Adrenal', 'Pancreas'],
+        wrongPool: ["Thyroid", "Adrenal", "Pancreas", "Pineal", "Thymus"],
     },
     {
         id: 'q3679',
@@ -1216,7 +1107,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who invented the printing press with movable type in Europe?',
         correctPool: ['Johannes Gutenberg'],
-        wrongPool: ['William Caxton', 'Leonardo da Vinci', 'Galileo'],
+        wrongPool: ["William Caxton", "Leonardo da Vinci", "Galileo", "Isaac Newton", "Johannes Kepler"],
     },
     {
         id: 'q3680',
@@ -1224,15 +1115,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who invented the dynamite?',
         correctPool: ['Alfred Nobel'],
-        wrongPool: ['Thomas Edison', 'Nikola Tesla', 'Marie Curie'],
-    },
-    {
-        id: 'q3681',
-        difficulty: 'medium',
-        category: 'science',
-        prompt: 'Who discovered radium and polonium?',
-        correctPool: ['Marie Curie'],
-        wrongPool: ['Albert Einstein', 'Niels Bohr', 'Ernest Rutherford'],
+        wrongPool: ["Thomas Edison", "Nikola Tesla", "Marie Curie", "Alexander Graham Bell", "James Watt"],
     },
     {
         id: 'q3682',
@@ -1240,15 +1123,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered the nucleus of the atom?',
         correctPool: ['Ernest Rutherford'],
-        wrongPool: ['J. J. Thomson', 'Niels Bohr', 'James Chadwick'],
-    },
-    {
-        id: 'q3683',
-        difficulty: 'medium',
-        category: 'science',
-        prompt: 'Who proposed the periodic table?',
-        correctPool: ['Dmitri Mendeleev'],
-        wrongPool: ['John Dalton', 'Antoine Lavoisier', 'Robert Boyle'],
+        wrongPool: ["J. J. Thomson", "Niels Bohr", "James Chadwick", "Max Planck", "Michael Faraday"],
     },
     {
         id: 'q3684',
@@ -1256,7 +1131,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who is the father of modern chemistry?',
         correctPool: ['Antoine Lavoisier'],
-        wrongPool: ['Robert Boyle', 'John Dalton', 'Dmitri Mendeleev'],
+        wrongPool: ["Robert Boyle", "John Dalton", "Dmitri Mendeleev", "Joseph Priestley", "Humphry Davy"],
     },
     {
         id: 'q3685',
@@ -1264,7 +1139,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who discovered the circulation of blood?',
         correctPool: ['William Harvey'],
-        wrongPool: ['Edward Jenner', 'Louis Pasteur', 'Galen'],
+        wrongPool: ["Edward Jenner", "Louis Pasteur", "Galen", "Robert Hooke", "Joseph Lister"],
     },
     {
         id: 'q3686',
@@ -1272,15 +1147,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Who developed the smallpox vaccine?',
         correctPool: ['Edward Jenner'],
-        wrongPool: ['Louis Pasteur', 'Alexander Fleming', 'Jonas Salk'],
-    },
-    {
-        id: 'q3687',
-        difficulty: 'medium',
-        category: 'science',
-        prompt: 'Who developed the polio vaccine?',
-        correctPool: ['Jonas Salk'],
-        wrongPool: ['Louis Pasteur', 'Edward Jenner', 'Albert Sabin only'],
+        wrongPool: ["Louis Pasteur", "Alexander Fleming", "Jonas Salk", "Robert Koch", "Joseph Lister"],
     },
     {
         id: 'q3688',
@@ -1288,7 +1155,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian scientist discovered that plants respond to stimuli and invented the crescograph?',
         correctPool: ['J. C. Bose'],
-        wrongPool: ['C. V. Raman', 'S. N. Bose', 'Homi Bhabha'],
+        wrongPool: ["C. V. Raman", "S. N. Bose", "Homi Bhabha", "Meghnad Saha", "Vikram Sarabhai"],
     },
     {
         id: 'q3689',
@@ -1296,7 +1163,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian scientist has a particle named after him, the boson?',
         correctPool: ['Satyendra Nath Bose'],
-        wrongPool: ['C. V. Raman', 'J. C. Bose', 'Meghnad Saha'],
+        wrongPool: ["C. V. Raman", "J. C. Bose", "Meghnad Saha", "Homi Bhabha", "Subrahmanyan Chandrasekhar"],
     },
     {
         id: 'q3690',
@@ -1304,7 +1171,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian-born scientist won the Nobel Prize for the Chandrasekhar limit?',
         correctPool: ['Subrahmanyan Chandrasekhar'],
-        wrongPool: ['C. V. Raman', 'Har Gobind Khorana', 'Venkatraman Ramakrishnan'],
+        wrongPool: ["C. V. Raman", "Har Gobind Khorana", "Venkatraman Ramakrishnan", "Homi Bhabha", "Satyendra Nath Bose"],
     },
     {
         id: 'q3691',
@@ -1312,7 +1179,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian scientist is known as the Father of the Indian Nuclear Programme?',
         correctPool: ['Homi Bhabha'],
-        wrongPool: ['Vikram Sarabhai', 'Raja Ramanna', 'Satish Dhawan'],
+        wrongPool: ["Vikram Sarabhai", "Raja Ramanna", "Satish Dhawan", "A. P. J. Abdul Kalam", "C. V. Raman"],
     },
     {
         id: 'q3692',
@@ -1320,7 +1187,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the charge of a neutron?',
         correctPool: ['Zero'],
-        wrongPool: ['Positive', 'Negative', 'Variable'],
+        wrongPool: ["Positive", "Negative", "Variable", "Half positive", "Double negative"],
     },
     {
         id: 'q3693',
@@ -1329,7 +1196,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of gold?',
         correctPool: ['79'],
-        wrongPool: ['47', '29', '82'],
+        wrongPool: ["47", "29", "82", "50", "100"],
     },
     {
         id: 'q3694',
@@ -1338,7 +1205,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of iron?',
         correctPool: ['26'],
-        wrongPool: ['29', '56', '12'],
+        wrongPool: ["29", "56", "12", "8", "20"],
     },
     {
         id: 'q3695',
@@ -1347,7 +1214,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of sodium?',
         correctPool: ['11'],
-        wrongPool: ['12', '1', '23'],
+        wrongPool: ["12", "1", "23", "10", "19"],
     },
     {
         id: 'q3696',
@@ -1356,7 +1223,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the atomic number of uranium?',
         correctPool: ['92'],
-        wrongPool: ['82', '94', '56'],
+        wrongPool: ["82", "94", "56", "100", "88"],
     },
     {
         id: 'q3697',
@@ -1365,7 +1232,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the most electronegative element?',
         correctPool: ['Fluorine'],
-        wrongPool: ['Oxygen', 'Chlorine', 'Nitrogen'],
+        wrongPool: ["Oxygen", "Chlorine", "Nitrogen", "Helium", "Iodine"],
     },
     {
         id: 'q3698',
@@ -1374,7 +1241,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the most abundant element in the human body by mass?',
         correctPool: ['Oxygen'],
-        wrongPool: ['Carbon', 'Hydrogen', 'Nitrogen'],
+        wrongPool: ["Carbon", "Hydrogen", "Nitrogen", "Calcium", "Iron"],
     },
     {
         id: 'q3700',
@@ -1382,7 +1249,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which element has the symbol Pb?',
         correctPool: ['Lead'],
-        wrongPool: ['Platinum', 'Palladium', 'Phosphorus'],
+        wrongPool: ["Platinum", "Palladium", "Phosphorus", "Polonium", "Potassium"],
     },
     {
         id: 'q3701',
@@ -1390,7 +1257,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which element has the symbol Hg?',
         correctPool: ['Mercury'],
-        wrongPool: ['Hafnium', 'Holmium', 'Helium'],
+        wrongPool: ["Hafnium", "Holmium", "Helium", "Hydrogen", "Silver"],
     },
     {
         id: 'q3702',
@@ -1399,7 +1266,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which element has the symbol Sn?',
         correctPool: ['Tin'],
-        wrongPool: ['Silicon', 'Sulphur', 'Strontium'],
+        wrongPool: ["Silicon", "Sulphur", "Strontium", "Sodium", "Antimony"],
     },
     {
         id: 'q3705',
@@ -1407,7 +1274,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist is known for the cat paradox thought experiment?',
         correctPool: ['Erwin Schrödinger'],
-        wrongPool: ['Werner Heisenberg', 'Niels Bohr', 'Max Planck'],
+        wrongPool: ["Werner Heisenberg", "Niels Bohr", "Max Planck", "Paul Dirac", "Albert Einstein"],
     },
     {
         id: 'q3706',
@@ -1416,7 +1283,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which scientist proposed the quantum theory with the constant h?',
         correctPool: ['Max Planck'],
-        wrongPool: ['Albert Einstein', 'Niels Bohr', 'Erwin Schrödinger'],
+        wrongPool: ["Albert Einstein", "Niels Bohr", "Erwin Schrödinger", "Werner Heisenberg", "Louis de Broglie"],
     },
     {
         id: 'q3707',
@@ -1425,7 +1292,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which law states that pressure and volume of a gas are inversely proportional at constant temperature?',
         correctPool: ['Boyle\'s law'],
-        wrongPool: ['Charles\'s law', 'Avogadro\'s law', 'Ohm\'s law'],
+        wrongPool: ["Charles's law", "Avogadro's law", "Ohm's law", "Hooke's law", "Newton's law"],
     },
     {
         id: 'q3708',
@@ -1434,7 +1301,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which law states that the volume of a gas is directly proportional to its temperature at constant pressure?',
         correctPool: ['Charles\'s law'],
-        wrongPool: ['Boyle\'s law', 'Gay-Lussac\'s law', 'Avogadro\'s law'],
+        wrongPool: ["Boyle's law", "Gay-Lussac's law", "Avogadro's law", "Dalton's law", "Pascal's law"],
     },
     {
         id: 'q3709',
@@ -1442,7 +1309,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which law relates voltage, current and resistance?',
         correctPool: ['Ohm\'s law'],
-        wrongPool: ['Faraday\'s law', 'Lenz\'s law', 'Coulomb\'s law'],
+        wrongPool: ["Faraday's law", "Lenz's law", "Coulomb's law", "Hooke's law", "Boyle's law"],
     },
     {
         id: 'q3710',
@@ -1451,7 +1318,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which law states that the induced EMF opposes the change in flux?',
         correctPool: ['Lenz\'s law'],
-        wrongPool: ['Ohm\'s law', 'Faraday\'s law', 'Ampere\'s law'],
+        wrongPool: ["Ohm's law", "Faraday's law", "Ampere's law", "Coulomb's law", "Hooke's law"],
     },
     {
         id: 'q3711',
@@ -1460,7 +1327,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which particle is the carrier of the electromagnetic force?',
         correctPool: ['Photon'],
-        wrongPool: ['Gluon', 'W boson', 'Graviton'],
+        wrongPool: ["Gluon", "W boson", "Graviton", "Electron", "Higgs boson"],
     },
     {
         id: 'q3712',
@@ -1468,7 +1335,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which particle gives other particles mass, discovered at CERN in 2012?',
         correctPool: ['Higgs boson'],
-        wrongPool: ['Top quark', 'Neutrino', 'Muon'],
+        wrongPool: ["Top quark", "Neutrino", "Muon", "Photon", "Positron"],
     },
     {
         id: 'q3713',
@@ -1477,7 +1344,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of magnetic flux density?',
         correctPool: ['Tesla'],
-        wrongPool: ['Weber', 'Gauss', 'Henry'],
+        wrongPool: ["Weber", "Gauss", "Henry", "Ampere", "Ohm"],
     },
     {
         id: 'q3714',
@@ -1486,7 +1353,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of capacitance?',
         correctPool: ['Farad'],
-        wrongPool: ['Henry', 'Ohm', 'Tesla'],
+        wrongPool: ["Henry", "Ohm", "Tesla", "Coulomb", "Weber"],
     },
     {
         id: 'q3715',
@@ -1495,7 +1362,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of inductance?',
         correctPool: ['Henry'],
-        wrongPool: ['Farad', 'Weber', 'Tesla'],
+        wrongPool: ["Farad", "Weber", "Tesla", "Coulomb", "Ohm"],
     },
     {
         id: 'q3716',
@@ -1504,7 +1371,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of radioactivity?',
         correctPool: ['Becquerel'],
-        wrongPool: ['Curie', 'Sievert', 'Gray'],
+        wrongPool: ["Curie", "Sievert", "Gray", "Rad", "Roentgen"],
     },
     {
         id: 'q3717',
@@ -1513,7 +1380,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of amount of substance?',
         correctPool: ['Mole'],
-        wrongPool: ['Gram', 'Kelvin', 'Candela'],
+        wrongPool: ["Gram", "Kelvin", "Candela", "Litre", "Newton"],
     },
     {
         id: 'q3718',
@@ -1522,7 +1389,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the SI unit of luminous intensity?',
         correctPool: ['Candela'],
-        wrongPool: ['Lumen', 'Lux', 'Watt'],
+        wrongPool: ["Lumen", "Lux", "Watt", "Kelvin", "Dioptre"],
     },
     {
         id: 'q3719',
@@ -1531,7 +1398,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which enzyme in saliva begins starch digestion?',
         correctPool: ['Amylase'],
-        wrongPool: ['Pepsin', 'Lipase', 'Trypsin'],
+        wrongPool: ["Pepsin", "Lipase", "Trypsin", "Insulin", "Bile"],
     },
     {
         id: 'q3720',
@@ -1540,7 +1407,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which enzyme in the stomach digests proteins?',
         correctPool: ['Pepsin'],
-        wrongPool: ['Amylase', 'Lipase', 'Trypsin'],
+        wrongPool: ["Amylase", "Lipase", "Trypsin", "Bile", "Insulin"],
     },
     {
         id: 'q3721',
@@ -1549,7 +1416,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which part of the brain controls balance and coordination?',
         correctPool: ['Cerebellum'],
-        wrongPool: ['Cerebrum', 'Medulla', 'Hypothalamus'],
+        wrongPool: ["Cerebrum", "Medulla", "Hypothalamus", "Thalamus", "Pituitary"],
     },
     {
         id: 'q3722',
@@ -1558,7 +1425,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which part of the brain controls breathing and heartbeat?',
         correctPool: ['Medulla oblongata'],
-        wrongPool: ['Cerebrum', 'Cerebellum', 'Thalamus'],
+        wrongPool: ["Cerebrum", "Cerebellum", "Thalamus", "Hypothalamus", "Pituitary"],
     },
     {
         id: 'q3723',
@@ -1567,7 +1434,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organelle is the site of protein synthesis?',
         correctPool: ['Ribosome'],
-        wrongPool: ['Mitochondria', 'Lysosome', 'Golgi apparatus'],
+        wrongPool: ["Mitochondria", "Lysosome", "Golgi apparatus", "Nucleus", "Vacuole"],
     },
     {
         id: 'q3724',
@@ -1576,7 +1443,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which organelle contains digestive enzymes?',
         correctPool: ['Lysosome'],
-        wrongPool: ['Ribosome', 'Nucleus', 'Vacuole'],
+        wrongPool: ["Ribosome", "Nucleus", "Vacuole", "Mitochondria", "Golgi apparatus"],
     },
     {
         id: 'q3725',
@@ -1584,7 +1451,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which blood vessel carries oxygenated blood from the heart to the body?',
         correctPool: ['Aorta'],
-        wrongPool: ['Pulmonary artery', 'Vena cava', 'Pulmonary vein'],
+        wrongPool: ["Pulmonary artery", "Vena cava", "Pulmonary vein", "Capillary", "Jugular vein"],
     },
     {
         id: 'q3726',
@@ -1592,7 +1459,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'How many chambers does the human heart have?',
         correctPool: ['Four'],
-        wrongPool: ['Two', 'Three', 'Five'],
+        wrongPool: ["Two", "Three", "Five", "Six", "One"],
     },
     {
         id: 'q3727',
@@ -1600,7 +1467,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian space mission launched in 2019 aimed to land on the Moon\'s south pole region but failed to soft-land?',
         correctPool: ['Chandrayaan-2'],
-        wrongPool: ['Chandrayaan-1', 'Chandrayaan-3', 'Mangalyaan'],
+        wrongPool: ["Chandrayaan-1", "Chandrayaan-3", "Mangalyaan", "Gaganyaan", "Aditya-L1"],
     },
     {
         id: 'q3728',
@@ -1608,7 +1475,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which Indian scientist is known as the Father of the Green Revolution?',
         correctPool: ['M. S. Swaminathan'],
-        wrongPool: ['Norman Borlaug', 'Verghese Kurien', 'Vikram Sarabhai'],
+        wrongPool: ["Norman Borlaug", "Verghese Kurien", "Vikram Sarabhai", "Homi Bhabha", "C. V. Raman"],
     },
     {
         id: 'q3729',
@@ -1616,7 +1483,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which part of the eye lets light in, appearing as a black circle?',
         correctPool: ['Pupil'],
-        wrongPool: ['Iris', 'Retina', 'Cornea'],
+        wrongPool: ["Iris", "Retina", "Cornea", "Lens", "Eyelid"],
     },
     {
         id: 'q3730',
@@ -1624,7 +1491,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which sense organ helps us smell?',
         correctPool: ['Nose'],
-        wrongPool: ['Ear', 'Tongue', 'Eye'],
+        wrongPool: ["Ear", "Tongue", "Eye", "Skin", "Lips"],
     },
     {
         id: 'q3731',
@@ -1632,7 +1499,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which sense organ helps us hear?',
         correctPool: ['Ear'],
-        wrongPool: ['Nose', 'Eye', 'Skin'],
+        wrongPool: ["Nose", "Eye", "Skin", "Tongue", "Lips"],
     },
     {
         id: 'q3732',
@@ -1640,7 +1507,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What do magnets attract?',
         correctPool: ['Iron'],
-        wrongPool: ['Wood', 'Plastic', 'Glass'],
+        wrongPool: ["Wood", "Plastic", "Glass", "Rubber", "Paper"],
     },
     {
         id: 'q3733',
@@ -1648,7 +1515,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What type of energy does a moving car have?',
         correctPool: ['Kinetic energy'],
-        wrongPool: ['Potential energy', 'Chemical energy only', 'Nuclear energy'],
+        wrongPool: ["Potential energy", "Chemical energy only", "Nuclear energy", "Sound energy only", "Elastic energy"],
     },
     {
         id: 'q3734',
@@ -1656,7 +1523,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the process by which water turns into ice called?',
         correctPool: ['Freezing'],
-        wrongPool: ['Melting', 'Boiling', 'Evaporation'],
+        wrongPool: ["Melting", "Boiling", "Evaporation", "Condensation", "Sublimation"],
     },
     {
         id: 'q3735',
@@ -1664,7 +1531,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'Which planet is known as the Blue Planet?',
         correctPool: ['Earth'],
-        wrongPool: ['Neptune', 'Uranus', 'Venus'],
+        wrongPool: ["Neptune", "Uranus", "Venus", "Mars", "Jupiter"],
     },
     {
         id: 'q3736',
@@ -1672,7 +1539,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: 'What is the name of our galaxy?',
         correctPool: ['Milky Way'],
-        wrongPool: ['Andromeda', 'Whirlpool', 'Sombrero'],
+        wrongPool: ["Andromeda", "Whirlpool", "Sombrero", "Triangulum", "Magellanic Cloud"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1682,7 +1549,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the hardest substance in the human body?",
         correctPool: ["Tooth enamel"],
-        wrongPool: ["Bone", "Fingernail", "Cartilage", "Skull"],
+        wrongPool: ["Bone", "Fingernail", "Cartilage", "Skull", "Hair"],
     },
     {
         id: 'q4439',
@@ -1691,7 +1558,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which is the smallest bone in the human body?",
         correctPool: ["Stapes"],
-        wrongPool: ["Femur", "Incus", "Patella", "Hyoid"],
+        wrongPool: ["Femur", "Incus", "Patella", "Hyoid", "Ulna"],
     },
     {
         id: 'q4440',
@@ -1700,7 +1567,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which blood group is the universal donor?",
         correctPool: ["O negative"],
-        wrongPool: ["AB positive", "A positive", "B negative", "O positive"],
+        wrongPool: ["AB positive", "A positive", "B negative", "O positive", "AB negative"],
     },
     {
         id: 'q4441',
@@ -1709,7 +1576,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which hormone controls blood sugar levels?",
         correctPool: ["Insulin"],
-        wrongPool: ["Adrenaline", "Thyroxine", "Oestrogen", "Melatonin"],
+        wrongPool: ["Adrenaline", "Thyroxine", "Oestrogen", "Melatonin", "Melanin"],
     },
     {
         id: 'q4442',
@@ -1718,7 +1585,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the chemical name of laughing gas?",
         correctPool: ["Nitrous oxide"],
-        wrongPool: ["Carbon monoxide", "Nitrogen dioxide", "Sulphur dioxide", "Methane"],
+        wrongPool: ["Carbon monoxide", "Nitrogen dioxide", "Sulphur dioxide", "Methane", "Ammonia"],
     },
     {
         id: 'q4443',
@@ -1727,7 +1594,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is dry ice?",
         correctPool: ["Solid carbon dioxide"],
-        wrongPool: ["Frozen nitrogen", "Frozen water in a vacuum", "Solid oxygen", "Frozen ammonia"],
+        wrongPool: ["Frozen nitrogen", "Frozen water in a vacuum", "Solid oxygen", "Frozen ammonia", "Solid helium"],
     },
     {
         id: 'q4444',
@@ -1736,7 +1603,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which planet has the most known moons?",
         correctPool: ["Saturn"],
-        wrongPool: ["Jupiter", "Uranus", "Neptune", "Mars"],
+        wrongPool: ["Jupiter", "Uranus", "Neptune", "Mars", "Earth"],
     },
     {
         id: 'q4445',
@@ -1745,7 +1612,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which planet spins on its side?",
         correctPool: ["Uranus"],
-        wrongPool: ["Neptune", "Saturn", "Venus", "Mercury"],
+        wrongPool: ["Neptune", "Saturn", "Venus", "Mercury", "Jupiter"],
     },
     {
         id: 'q4446',
@@ -1754,7 +1621,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which planet takes longer to spin once than to orbit the Sun?",
         correctPool: ["Venus"],
-        wrongPool: ["Mercury", "Mars", "Jupiter", "Neptune"],
+        wrongPool: ["Mercury", "Mars", "Jupiter", "Neptune", "Earth"],
     },
     {
         id: 'q4447',
@@ -1763,7 +1630,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which is the nearest large galaxy to the Milky Way?",
         correctPool: ["Andromeda"],
-        wrongPool: ["Triangulum", "Sombrero", "Whirlpool", "Large Magellanic Cloud"],
+        wrongPool: ["Triangulum", "Sombrero", "Whirlpool", "Large Magellanic Cloud", "Pinwheel Galaxy"],
     },
     {
         id: 'q4448',
@@ -1772,7 +1639,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which is the closest star to Earth after the Sun?",
         correctPool: ["Proxima Centauri"],
-        wrongPool: ["Sirius", "Betelgeuse", "Polaris", "Vega"],
+        wrongPool: ["Sirius", "Betelgeuse", "Polaris", "Vega", "Rigel"],
     },
     {
         id: 'q4449',
@@ -1781,7 +1648,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "About how long does sunlight take to reach Earth?",
         correctPool: ["8 minutes"],
-        wrongPool: ["8 seconds", "1 hour", "1 day", "30 seconds"],
+        wrongPool: ["8 seconds", "1 hour", "1 day", "30 seconds", "8 hours"],
     },
     {
         id: 'q4450',
@@ -1790,7 +1657,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What does a light-year measure?",
         correctPool: ["Distance"],
-        wrongPool: ["Time", "Brightness", "Speed", "Mass"],
+        wrongPool: ["Time", "Brightness", "Speed", "Mass", "Weight"],
     },
     {
         id: 'q4451',
@@ -1799,7 +1666,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the boiling point of water in Fahrenheit?",
         correctPool: ["212°F"],
-        wrongPool: ["100°F", "180°F", "200°F", "320°F"],
+        wrongPool: ["100°F", "180°F", "200°F", "320°F", "98°F"],
     },
     {
         id: 'q4452',
@@ -1808,7 +1675,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "At what temperature do the Celsius and Fahrenheit scales read the same?",
         correctPool: ["-40"],
-        wrongPool: ["0", "-32", "100", "-273"],
+        wrongPool: ["0", "-32", "100", "-273", "40"],
     },
     {
         id: 'q4453',
@@ -1817,7 +1684,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is absolute zero in degrees Celsius?",
         correctPool: ["-273.15"],
-        wrongPool: ["-100", "-459.67", "0", "-373.15"],
+        wrongPool: ["-100", "-459.67", "0", "-373.15", "-180"],
     },
     {
         id: 'q4454',
@@ -1826,7 +1693,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Who discovered radioactivity in 1896?",
         correctPool: ["Henri Becquerel"],
-        wrongPool: ["Marie Curie", "Ernest Rutherford", "Wilhelm Röntgen", "Niels Bohr"],
+        wrongPool: ["Marie Curie", "Ernest Rutherford", "Wilhelm Röntgen", "Niels Bohr", "J. J. Thomson"],
     },
     {
         id: 'q4455',
@@ -1835,7 +1702,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Who discovered X-rays in 1895?",
         correctPool: ["Wilhelm Röntgen"],
-        wrongPool: ["Thomas Edison", "Marie Curie", "Nikola Tesla", "J. J. Thomson"],
+        wrongPool: ["Thomas Edison", "Marie Curie", "Nikola Tesla", "J. J. Thomson", "Henri Becquerel"],
     },
     {
         id: 'q4456',
@@ -1844,7 +1711,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which of Newton's laws says every action has an equal and opposite reaction?",
         correctPool: ["Third law"],
-        wrongPool: ["First law", "Second law", "Law of gravitation", "Zeroth law"],
+        wrongPool: ["First law", "Second law", "Law of gravitation", "Zeroth law", "Law of conservation of mass"],
     },
     {
         id: 'q4457',
@@ -1853,7 +1720,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the SI unit of electric charge?",
         correctPool: ["Coulomb"],
-        wrongPool: ["Ampere", "Volt", "Ohm", "Farad"],
+        wrongPool: ["Ampere", "Volt", "Ohm", "Farad", "Watt"],
     },
     {
         id: 'q4458',
@@ -1862,7 +1729,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Roughly how fast does sound travel in air at room temperature?",
         correctPool: ["About 343 m/s"],
-        wrongPool: ["About 3,000 m/s", "About 30 m/s", "About 1,500 m/s", "About 300,000 km/s"],
+        wrongPool: ["About 3,000 m/s", "About 30 m/s", "About 1,500 m/s", "About 300,000 km/s", "About 3 m/s"],
     },
     {
         id: 'q4459',
@@ -1871,7 +1738,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which part of the eye controls how much light gets in?",
         correctPool: ["Iris"],
-        wrongPool: ["Retina", "Cornea", "Lens", "Optic nerve"],
+        wrongPool: ["Retina", "Cornea", "Lens", "Optic nerve", "Eyelash"],
     },
     {
         id: 'q4460',
@@ -1880,7 +1747,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which light-sensitive layer lines the back of the eye?",
         correctPool: ["Retina"],
-        wrongPool: ["Iris", "Cornea", "Pupil", "Sclera"],
+        wrongPool: ["Iris", "Cornea", "Pupil", "Sclera", "Lens"],
     },
     {
         id: 'q4461',
@@ -1889,7 +1756,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What carries oxygen inside red blood cells?",
         correctPool: ["Haemoglobin"],
-        wrongPool: ["Plasma", "Platelets", "Insulin", "Collagen"],
+        wrongPool: ["Plasma", "Platelets", "Insulin", "Collagen", "Melanin"],
     },
     {
         id: 'q4462',
@@ -1898,7 +1765,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "How many pairs of chromosomes do humans normally have?",
         correctPool: ["23"],
-        wrongPool: ["22", "24", "46", "21"],
+        wrongPool: ["22", "24", "46", "21", "32"],
     },
     {
         id: 'q4463',
@@ -1907,7 +1774,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which organ makes bile?",
         correctPool: ["Liver"],
-        wrongPool: ["Gall bladder", "Pancreas", "Stomach", "Kidney"],
+        wrongPool: ["Gall bladder", "Pancreas", "Stomach", "Kidney", "Spleen"],
     },
     {
         id: 'q4464',
@@ -1916,7 +1783,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the study of fungi called?",
         correctPool: ["Mycology"],
-        wrongPool: ["Phycology", "Virology", "Entomology", "Bryology"],
+        wrongPool: ["Phycology", "Virology", "Entomology", "Bryology", "Ornithology"],
     },
     {
         id: 'q4465',
@@ -1925,7 +1792,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the study of birds called?",
         correctPool: ["Ornithology"],
-        wrongPool: ["Entomology", "Herpetology", "Ichthyology", "Oology"],
+        wrongPool: ["Entomology", "Herpetology", "Ichthyology", "Oology", "Mycology"],
     },
     {
         id: 'q4466',
@@ -1934,7 +1801,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the study of earthquakes called?",
         correctPool: ["Seismology"],
-        wrongPool: ["Volcanology", "Meteorology", "Geology", "Oceanography"],
+        wrongPool: ["Volcanology", "Meteorology", "Geology", "Oceanography", "Hydrology"],
     },
     {
         id: 'q4467',
@@ -1943,7 +1810,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which element has atomic number 6?",
         correctPool: ["Carbon"],
-        wrongPool: ["Oxygen", "Nitrogen", "Boron", "Neon"],
+        wrongPool: ["Oxygen", "Nitrogen", "Boron", "Neon", "Lithium"],
     },
     {
         id: 'q4468',
@@ -1952,7 +1819,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which Indian scientist invented the crescograph to study plant growth?",
         correctPool: ["Jagadish Chandra Bose"],
-        wrongPool: ["C. V. Raman", "Satyendra Nath Bose", "Meghnad Saha", "Prafulla Chandra Ray"],
+        wrongPool: ["C. V. Raman", "Satyendra Nath Bose", "Meghnad Saha", "Prafulla Chandra Ray", "Homi Bhabha"],
     },
     {
         id: 'q4469',
@@ -1961,7 +1828,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which Indian physicist worked with Einstein on Bose–Einstein statistics?",
         correctPool: ["Satyendra Nath Bose"],
-        wrongPool: ["Jagadish Chandra Bose", "Meghnad Saha", "C. V. Raman", "Homi Bhabha"],
+        wrongPool: ["Jagadish Chandra Bose", "Meghnad Saha", "C. V. Raman", "Homi Bhabha", "Vikram Sarabhai"],
     },
     {
         id: 'q4470',
@@ -1970,7 +1837,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which Indian scientist's ionisation equation explains the spectra of stars?",
         correctPool: ["Meghnad Saha"],
-        wrongPool: ["S. N. Bose", "C. V. Raman", "Homi Bhabha", "Vikram Sarabhai"],
+        wrongPool: ["S. N. Bose", "C. V. Raman", "Homi Bhabha", "Vikram Sarabhai", "Jagadish Chandra Bose"],
     },
     {
         id: 'q4471',
@@ -1979,7 +1846,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which element is named after the creator of the periodic table?",
         correctPool: ["Mendelevium"],
-        wrongPool: ["Einsteinium", "Curium", "Nobelium", "Bohrium"],
+        wrongPool: ["Einsteinium", "Curium", "Nobelium", "Bohrium", "Rutherfordium"],
     },
     {
         id: 'q4472',
@@ -1988,7 +1855,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What was the name of the first dog to orbit the Earth, in 1957?",
         correctPool: ["Laika"],
-        wrongPool: ["Belka", "Strelka", "Sputnik", "Ham"],
+        wrongPool: ["Belka", "Strelka", "Sputnik", "Ham", "Zvezdochka"],
     },
     {
         id: 'q4473',
@@ -1997,7 +1864,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which spacecraft is the farthest human-made object from Earth?",
         correctPool: ["Voyager 1"],
-        wrongPool: ["Voyager 2", "Pioneer 10", "New Horizons", "Hubble"],
+        wrongPool: ["Voyager 2", "Pioneer 10", "New Horizons", "Hubble", "Juno"],
     },
     {
         id: 'q4474',
@@ -2006,7 +1873,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which NASA rover landed on Mars in 2021?",
         correctPool: ["Perseverance"],
-        wrongPool: ["Curiosity", "Opportunity", "Spirit", "Sojourner"],
+        wrongPool: ["Curiosity", "Opportunity", "Spirit", "Sojourner", "Rosalind Franklin"],
     },
     {
         id: 'q4475',
@@ -2015,7 +1882,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which is the largest part of the human brain?",
         correctPool: ["Cerebrum"],
-        wrongPool: ["Cerebellum", "Brainstem", "Thalamus", "Hypothalamus"],
+        wrongPool: ["Cerebellum", "Brainstem", "Thalamus", "Hypothalamus", "Pons"],
     },
     {
         id: 'q4476',
@@ -2024,7 +1891,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the medical name for the collarbone?",
         correctPool: ["Clavicle"],
-        wrongPool: ["Scapula", "Sternum", "Patella", "Humerus"],
+        wrongPool: ["Scapula", "Sternum", "Patella", "Humerus", "Femur"],
     },
     {
         id: 'q4477',
@@ -2033,7 +1900,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "What is the medical name for the kneecap?",
         correctPool: ["Patella"],
-        wrongPool: ["Tibia", "Fibula", "Femur", "Clavicle"],
+        wrongPool: ["Tibia", "Fibula", "Femur", "Clavicle", "Radius"],
     },
     {
         id: 'q4478',
@@ -2042,7 +1909,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which metal has the highest melting point?",
         correctPool: ["Tungsten"],
-        wrongPool: ["Iron", "Titanium", "Platinum", "Gold"],
+        wrongPool: ["Iron", "Titanium", "Platinum", "Gold", "Mercury"],
     },
     {
         id: 'q4479',
@@ -2051,7 +1918,7 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which vitamin helps blood to clot?",
         correctPool: ["Vitamin K"],
-        wrongPool: ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin B12"],
+        wrongPool: ["Vitamin C", "Vitamin D", "Vitamin A", "Vitamin B12", "Vitamin E"],
     },
     {
         id: 'q4480',
@@ -2060,6 +1927,6 @@ export const scienceQuestions: QuizQuestion[] = [
         category: 'science',
         prompt: "Which scientist proposed the theory of continental drift in 1912?",
         correctPool: ["Alfred Wegener"],
-        wrongPool: ["Charles Lyell", "James Hutton", "Arthur Holmes", "Harry Hess"],
+        wrongPool: ["Charles Lyell", "James Hutton", "Arthur Holmes", "Harry Hess", "Charles Darwin"],
     },
 ];

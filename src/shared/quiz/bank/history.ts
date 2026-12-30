@@ -22,7 +22,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: '[NOT_AN] ancient civilization?',
         correctPool: ['Egyptian', 'Roman', 'Mayan', 'Mesopotamian', 'Indus Valley'],
-        wrongPool: ['Wakanda', 'Atlantis', 'Narnia', 'El Dorado'],
+        wrongPool: ["Wakanda", "Atlantis", "Narnia", "El Dorado", "Lemuria"],
     },
     {
         id: 'q137',
@@ -30,7 +30,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'World War 2 ended in which decade?',
         correctPool: ['The 1940s'],
-        wrongPool: ['The 1930s', 'The 1950s', 'The 1960s', 'The 1920s'],
+        wrongPool: ["The 1930s", "The 1950s", "The 1960s", "The 1920s", "The 1910s"],
     },
     {
         id: 'q138',
@@ -55,7 +55,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did the Berlin Wall fall?',
         correctPool: ['1989'],
-        wrongPool: ['1987', '1991', '1985', '1990'],
+        wrongPool: ["1987", "1991", "1985", "1990", "1979"],
     },
     {
         id: 'q142',
@@ -63,7 +63,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which treaty formally ended World War I between Germany and the Allies?',
         correctPool: ['Treaty of Versailles'],
-        wrongPool: ['Treaty of Utrecht', 'Treaty of Westphalia', 'Treaty of Tordesillas', 'Treaty of Ghent'],
+        wrongPool: ["Treaty of Utrecht", "Treaty of Westphalia", "Treaty of Tordesillas", "Treaty of Ghent", "Treaty of Brest-Litovsk"],
     },
     {
         id: 'q144',
@@ -71,7 +71,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: '[NOT_A] major Allied power in World War II?',
         correctPool: ['United Kingdom', 'Soviet Union', 'United States', 'China'],
-        wrongPool: ['Germany', 'Japan', 'Hungary'],
+        wrongPool: ["Germany", "Japan", "Hungary", "Italy", "Romania"],
     },
     {
         id: 'q146',
@@ -80,7 +80,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year was the Magna Carta sealed?',
         correctPool: ['1215'],
-        wrongPool: ['1066', '1314', '1295', '1415'],
+        wrongPool: ["1066", "1314", "1295", "1415", "1189"],
     },
     {
         id: 'q147',
@@ -88,7 +88,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which civilization built Machu Picchu?',
         correctPool: ['Inca'],
-        wrongPool: ['Aztec', 'Maya', 'Olmec', 'Toltec'],
+        wrongPool: ["Aztec", "Maya", "Olmec", "Toltec", "Mapuche"],
     },
     {
         id: 'q187',
@@ -96,7 +96,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which country gifted the Statue of Liberty to the United States?',
         correctPool: ['France'],
-        wrongPool: ['United Kingdom', 'Spain', 'Netherlands', 'Italy'],
+        wrongPool: ["United Kingdom", "Spain", "Netherlands", "Italy", "Germany"],
     },
     {
         id: 'q188',
@@ -105,7 +105,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Mansa Musa, famed for his wealth, ruled which empire?',
         correctPool: ['Mali Empire'],
-        wrongPool: ['Songhai Empire', 'Ghana Empire', 'Ethiopian Empire', 'Ottoman Empire'],
+        wrongPool: ["Songhai Empire", "Ghana Empire", "Ethiopian Empire", "Ottoman Empire", "Kanem Empire"],
     },
     {
         id: 'q190',
@@ -113,7 +113,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did the Titanic sink?',
         correctPool: ['1912'],
-        wrongPool: ['1905', '1915', '1921', '1910'],
+        wrongPool: ["1905", "1915", "1921", "1910", "1898"],
     },
     {
         id: 'q191',
@@ -121,7 +121,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Whose assassination in 1914 triggered World War I?',
         correctPool: ['Archduke Franz Ferdinand'],
-        wrongPool: ['Tsar Nicholas II', 'Kaiser Wilhelm II', 'Emperor Franz Joseph', 'Otto von Bismarck'],
+        wrongPool: ["Tsar Nicholas II", "Kaiser Wilhelm II", "Emperor Franz Joseph", "Otto von Bismarck", "King Umberto I"],
     },
     {
         id: 'q192',
@@ -129,7 +129,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who led the Bolsheviks to power in the October Revolution of 1917?',
         correctPool: ['Vladimir Lenin'],
-        wrongPool: ['Joseph Stalin', 'Nikita Khrushchev', 'Alexander Kerensky', 'Tsar Nicholas II'],
+        wrongPool: ["Joseph Stalin", "Nikita Khrushchev", "Alexander Kerensky", "Tsar Nicholas II", "Leon Trotsky"],
     },
     {
         id: 'q193',
@@ -138,7 +138,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did the Cuban Missile Crisis take place?',
         correctPool: ['1962'],
-        wrongPool: ['1959', '1961', '1965', '1968'],
+        wrongPool: ["1959", "1961", "1965", "1968", "1956"],
     },
     {
         id: 'q195',
@@ -146,7 +146,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Whose expedition completed the first circumnavigation of the Earth (1519–1522)?',
         correctPool: ['Ferdinand Magellan'],
-        wrongPool: ['Christopher Columbus', 'Vasco da Gama', 'Francis Drake', 'James Cook'],
+        wrongPool: ["Christopher Columbus", "Vasco da Gama", "Francis Drake", "James Cook", "Marco Polo"],
     },
     {
         id: 'q196',
@@ -154,7 +154,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first European to reach India by sea?',
         correctPool: ['Vasco da Gama'],
-        wrongPool: ['Christopher Columbus', 'Ferdinand Magellan', 'Bartolomeu Dias', 'Amerigo Vespucci'],
+        wrongPool: ["Christopher Columbus", "Ferdinand Magellan", "Bartolomeu Dias", "Amerigo Vespucci", "Marco Polo"],
     },
     {
         id: 'q479',
@@ -195,7 +195,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did World War II end?',
         correctPool: ['1945'],
-        wrongPool: ['1944', '1946', '1939', '1950'],
+        wrongPool: ["1944", "1946", "1939", "1950", "1942"],
     },
     {
         id: 'q1268',
@@ -203,7 +203,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did World War I begin?',
         correctPool: ['1914'],
-        wrongPool: ['1912', '1916', '1918', '1905'],
+        wrongPool: ["1912", "1916", "1918", "1905", "1919"],
     },
     {
         id: 'q1269',
@@ -211,7 +211,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first President of the United States?',
         correctPool: ['George Washington'],
-        wrongPool: ['Thomas Jefferson', 'John Adams', 'Abraham Lincoln', 'Benjamin Franklin'],
+        wrongPool: ["Thomas Jefferson", "John Adams", "Abraham Lincoln", "Benjamin Franklin", "James Madison"],
     },
     {
         id: 'q1270',
@@ -219,31 +219,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which empire built the Colosseum in Rome?',
         correctPool: ['Roman Empire'],
-        wrongPool: ['Ottoman Empire', 'Persian Empire', 'Mongol Empire', 'Mughal Empire'],
-    },
-    {
-        id: 'q1271',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Who was the first Emperor of unified China?',
-        correctPool: ['Qin Shi Huang'],
-        wrongPool: ['Kublai Khan', 'Sun Yat-sen', 'Liu Bang', 'Genghis Khan'],
-    },
-    {
-        id: 'q1272',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which ship sank on its maiden voyage in 1912?',
-        correctPool: ['Titanic'],
-        wrongPool: ['Lusitania', 'Britannic', 'Queen Mary', 'Mary Rose'],
-    },
-    {
-        id: 'q1273',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which civilisation built Machu Picchu?',
-        correctPool: ['Inca'],
-        wrongPool: ['Aztec', 'Maya', 'Olmec', 'Toltec'],
+        wrongPool: ["Ottoman Empire", "Persian Empire", "Mongol Empire", "Mughal Empire", "Byzantine Empire"],
     },
     {
         id: 'q1274',
@@ -251,7 +227,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which civilisation built the city of Chichen Itza?',
         correctPool: ['Maya'],
-        wrongPool: ['Inca', 'Aztec', 'Olmec', 'Zapotec'],
+        wrongPool: ["Inca", "Aztec", "Olmec", "Zapotec", "Toltec"],
     },
     {
         id: 'q1276',
@@ -260,7 +236,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which treaty ended the Thirty Years\' War in 1648?',
         correctPool: ['Peace of Westphalia'],
-        wrongPool: ['Treaty of Versailles', 'Treaty of Utrecht', 'Congress of Vienna', 'Treaty of Paris'],
+        wrongPool: ["Treaty of Versailles", "Treaty of Utrecht", "Congress of Vienna", "Treaty of Paris", "Treaty of Tordesillas"],
     },
     {
         id: 'q1277',
@@ -268,7 +244,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1815 ended Napoleon\'s rule for good?',
         correctPool: ['Battle of Waterloo'],
-        wrongPool: ['Battle of Trafalgar', 'Battle of Austerlitz', 'Battle of Borodino', 'Battle of Leipzig'],
+        wrongPool: ["Battle of Trafalgar", "Battle of Austerlitz", "Battle of Borodino", "Battle of Leipzig", "Battle of Jena"],
     },
     {
         id: 'q1278',
@@ -277,7 +253,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which 1805 naval battle saw Nelson defeat the French and Spanish fleets?',
         correctPool: ['Battle of Trafalgar'],
-        wrongPool: ['Battle of Waterloo', 'Battle of Jutland', 'Battle of Midway', 'Battle of Lepanto'],
+        wrongPool: ["Battle of Waterloo", "Battle of Jutland", "Battle of Midway", "Battle of Lepanto", "Battle of the Nile"],
     },
     {
         id: 'q1279',
@@ -286,7 +262,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which 1066 battle led to the Norman conquest of England?',
         correctPool: ['Battle of Hastings'],
-        wrongPool: ['Battle of Agincourt', 'Battle of Bosworth', 'Battle of Crecy', 'Battle of Naseby'],
+        wrongPool: ["Battle of Agincourt", "Battle of Bosworth", "Battle of Crecy", "Battle of Naseby", "Battle of Stamford Bridge"],
     },
     {
         id: 'q1280',
@@ -295,7 +271,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which English king sealed the Magna Carta in 1215?',
         correctPool: ['King John'],
-        wrongPool: ['Henry VIII', 'Richard I', 'Edward I', 'Henry V'],
+        wrongPool: ["Henry VIII", "Richard I", "Edward I", "Henry V", "William the Conqueror"],
     },
     {
         id: 'q1281',
@@ -304,7 +280,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Roman emperor ordered a wall built across northern Britain in the 120s AD?',
         correctPool: ['Hadrian'],
-        wrongPool: ['Trajan', 'Augustus', 'Nero', 'Constantine'],
+        wrongPool: ["Trajan", "Augustus", "Nero", "Constantine", "Caligula"],
     },
     {
         id: 'q1282',
@@ -313,7 +289,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the last Tsar of Russia?',
         correctPool: ['Nicholas II'],
-        wrongPool: ['Alexander III', 'Peter the Great', 'Ivan the Terrible', 'Alexander II'],
+        wrongPool: ["Alexander III", "Peter the Great", "Ivan the Terrible", "Alexander II", "Catherine the Great"],
     },
     {
         id: 'q1284',
@@ -321,7 +297,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which US President issued the Emancipation Proclamation?',
         correctPool: ['Abraham Lincoln'],
-        wrongPool: ['Ulysses S. Grant', 'Andrew Johnson', 'Thomas Jefferson', 'Theodore Roosevelt'],
+        wrongPool: ["Ulysses S. Grant", "Andrew Johnson", "Thomas Jefferson", "Theodore Roosevelt", "Franklin Pierce"],
     },
     {
         id: 'q1285',
@@ -329,7 +305,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which event began in 1789 with the storming of the Bastille?',
         correctPool: ['French Revolution'],
-        wrongPool: ['Russian Revolution', 'American Revolution', 'Industrial Revolution', 'Glorious Revolution'],
+        wrongPool: ["Russian Revolution", "American Revolution", "Industrial Revolution", "Glorious Revolution", "Revolution of 1848"],
     },
     {
         id: 'q1288',
@@ -338,7 +314,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who led the first expedition to reach the South Pole in 1911?',
         correctPool: ['Roald Amundsen'],
-        wrongPool: ['Robert Falcon Scott', 'Ernest Shackleton', 'Edmund Hillary', 'Fridtjof Nansen'],
+        wrongPool: ["Robert Falcon Scott", "Ernest Shackleton", "Edmund Hillary", "Fridtjof Nansen", "Robert Peary"],
     },
     {
         id: 'q1289',
@@ -347,7 +323,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Mongol ruler founded the Yuan dynasty in China?',
         correctPool: ['Kublai Khan'],
-        wrongPool: ['Genghis Khan', 'Ogedei Khan', 'Timur', 'Hulagu Khan'],
+        wrongPool: ["Genghis Khan", "Ogedei Khan", "Timur", "Hulagu Khan", "Batu Khan"],
     },
     {
         id: 'q1290',
@@ -355,7 +331,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient wonder stood in Alexandria in Egypt?',
         correctPool: ['Lighthouse of Alexandria'],
-        wrongPool: ['Colossus of Rhodes', 'Hanging Gardens of Babylon', 'Temple of Artemis', 'Mausoleum at Halicarnassus'],
+        wrongPool: ["Colossus of Rhodes", "Hanging Gardens of Babylon", "Temple of Artemis", "Mausoleum at Halicarnassus", "Statue of Zeus at Olympia"],
     },
     {
         id: 'q1291',
@@ -363,7 +339,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which of the Seven Wonders of the Ancient World is the only one still largely standing?',
         correctPool: ['Great Pyramid of Giza'],
-        wrongPool: ['Colossus of Rhodes', 'Hanging Gardens of Babylon', 'Lighthouse of Alexandria', 'Statue of Zeus'],
+        wrongPool: ["Colossus of Rhodes", "Hanging Gardens of Babylon", "Lighthouse of Alexandria", "Statue of Zeus", "Statue of Zeus at Olympia"],
     },
     {
         id: 'q1292',
@@ -371,7 +347,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Greek city-state was known for its warrior culture?',
         correctPool: ['Sparta'],
-        wrongPool: ['Athens', 'Corinth', 'Thebes', 'Delphi'],
+        wrongPool: ["Athens", "Corinth", "Thebes", "Delphi", "Argos"],
     },
     {
         id: 'q1293',
@@ -379,7 +355,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Greek city-state is considered the birthplace of democracy?',
         correctPool: ['Athens'],
-        wrongPool: ['Sparta', 'Corinth', 'Thebes', 'Argos'],
+        wrongPool: ["Sparta", "Corinth", "Thebes", "Argos", "Delphi"],
     },
     {
         id: 'q1294',
@@ -388,7 +364,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Carthaginian general crossed the Alps with elephants to attack Rome?',
         correctPool: ['Hannibal'],
-        wrongPool: ['Scipio Africanus', 'Hamilcar Barca', 'Pyrrhus', 'Spartacus'],
+        wrongPool: ["Scipio Africanus", "Hamilcar Barca", "Pyrrhus", "Spartacus", "Hasdrubal"],
     },
     {
         id: 'q1295',
@@ -396,7 +372,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Roman leader was assassinated on the Ides of March in 44 BC?',
         correctPool: ['Julius Caesar'],
-        wrongPool: ['Augustus', 'Mark Antony', 'Pompey', 'Nero'],
+        wrongPool: ["Augustus", "Mark Antony", "Pompey", "Nero", "Caligula"],
     },
     {
         id: 'q1296',
@@ -405,7 +381,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Roman Emperor?',
         correctPool: ['Augustus'],
-        wrongPool: ['Julius Caesar', 'Nero', 'Constantine', 'Trajan'],
+        wrongPool: ["Julius Caesar", "Nero", "Constantine", "Trajan", "Romulus"],
     },
     {
         id: 'q1297',
@@ -414,7 +390,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which city fell to the Ottoman Turks in 1453, ending the Byzantine Empire?',
         correctPool: ['Constantinople'],
-        wrongPool: ['Athens', 'Rome', 'Antioch', 'Alexandria'],
+        wrongPool: ["Athens", "Rome", "Antioch", "Alexandria", "Jerusalem"],
     },
     {
         id: 'q1298',
@@ -423,7 +399,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did the Soviet Union dissolve?',
         correctPool: ['1991'],
-        wrongPool: ['1989', '1985', '1993', '1979'],
+        wrongPool: ["1989", "1985", "1993", "1979", "1995"],
     },
     {
         id: 'q1299',
@@ -431,7 +407,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'What was the US programme that landed humans on the Moon in 1969?',
         correctPool: ['Apollo'],
-        wrongPool: ['Gemini', 'Mercury', 'Artemis', 'Skylab'],
+        wrongPool: ["Gemini", "Mercury", "Artemis", "Skylab", "Vostok"],
     },
     {
         id: 'q1300',
@@ -439,7 +415,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which attack on 7 December 1941 brought the United States into World War II?',
         correctPool: ['Attack on Pearl Harbor'],
-        wrongPool: ['Battle of Midway', 'D-Day', 'Battle of the Bulge', 'Bombing of Dresden'],
+        wrongPool: ["Battle of Midway", "D-Day", "Battle of the Bulge", "Bombing of Dresden", "Sinking of the Lusitania"],
     },
     {
         id: 'q1301',
@@ -447,7 +423,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'What was the name given to the Allied landings in Normandy on 6 June 1944?',
         correctPool: ['D-Day'],
-        wrongPool: ['VE Day', 'Operation Barbarossa', 'Dunkirk evacuation', 'The Blitz'],
+        wrongPool: ["VE Day", "Operation Barbarossa", "Dunkirk evacuation", "The Blitz", "Operation Market Garden"],
     },
     {
         id: 'q1302',
@@ -455,15 +431,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which two Japanese cities were hit by atomic bombs in 1945?',
         correctPool: ['Hiroshima and Nagasaki'],
-        wrongPool: ['Tokyo and Osaka', 'Kyoto and Nara', 'Nagoya and Kobe', 'Yokohama and Sapporo'],
-    },
-    {
-        id: 'q1409',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Who was the first Mughal emperor of India?',
-        correctPool: ['Babur'],
-        wrongPool: ['Humayun', 'Akbar', 'Shah Jahan', 'Aurangzeb'],
+        wrongPool: ["Tokyo and Osaka", "Kyoto and Nara", "Nagoya and Kobe", "Yokohama and Sapporo", "Sapporo and Sendai"],
     },
     {
         id: 'q1410',
@@ -472,7 +440,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient civilisation developed cuneiform writing?',
         correctPool: ['Sumerians'],
-        wrongPool: ['Egyptians', 'Phoenicians', 'Minoans', 'Hittites'],
+        wrongPool: ["Egyptians", "Phoenicians", "Minoans", "Hittites", "Chinese"],
     },
     {
         id: 'q1411',
@@ -480,7 +448,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which empire was founded by Genghis Khan?',
         correctPool: ['Mongol Empire'],
-        wrongPool: ['Ottoman Empire', 'Persian Empire', 'Mughal Empire', 'Byzantine Empire'],
+        wrongPool: ["Ottoman Empire", "Persian Empire", "Mughal Empire", "Byzantine Empire", "Safavid Empire"],
     },
     {
         id: 'q1412',
@@ -488,7 +456,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which civilisation developed hieroglyphic writing along the Nile?',
         correctPool: ['Ancient Egyptians'],
-        wrongPool: ['Sumerians', 'Mayans', 'Phoenicians', 'Minoans'],
+        wrongPool: ["Sumerians", "Mayans", "Phoenicians", "Minoans", "Greeks"],
     },
     {
         id: 'q1706',
@@ -496,7 +464,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient civilisation built the pyramids of Giza?',
         correctPool: ['Ancient Egyptians'],
-        wrongPool: ['Romans', 'Greeks', 'Aztecs', 'Chinese'],
+        wrongPool: ["Romans", "Greeks", "Aztecs", "Chinese", "Persians"],
     },
     {
         id: 'q1707',
@@ -504,7 +472,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ship famously sank in 1912 after hitting an iceberg?',
         correctPool: ['Titanic'],
-        wrongPool: ['Lusitania', 'Bismarck', 'Mayflower', 'Santa Maria'],
+        wrongPool: ["Lusitania", "Bismarck", "Mayflower", "Santa Maria", "Olympic"],
     },
     {
         id: 'q1708',
@@ -512,7 +480,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who discovered America in 1492, according to the traditional story?',
         correctPool: ['Christopher Columbus'],
-        wrongPool: ['Vasco da Gama', 'Marco Polo', 'Ferdinand Magellan', 'James Cook'],
+        wrongPool: ["Vasco da Gama", "Marco Polo", "Ferdinand Magellan", "James Cook", "Leif Erikson"],
     },
     {
         id: 'q1709',
@@ -520,7 +488,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which country did the Second World War begin with an invasion in 1939?',
         correctPool: ['Poland'],
-        wrongPool: ['France', 'Russia', 'Italy', 'Spain'],
+        wrongPool: ["France", "Russia", "Italy", "Spain", "Belgium"],
     },
     {
         id: 'q1710',
@@ -528,7 +496,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which wall in China is visible as a long ancient barrier?',
         correctPool: ['Great Wall of China'],
-        wrongPool: ['Berlin Wall', 'Hadrian\'s Wall', 'Western Wall', 'Wall of Troy'],
+        wrongPool: ["Berlin Wall", "Hadrian's Wall", "Western Wall", "Wall of Troy", "Walls of Babylon"],
     },
     {
         id: 'q1711',
@@ -536,7 +504,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the leader of India\'s non-violent freedom movement?',
         correctPool: ['Mahatma Gandhi'],
-        wrongPool: ['Subhas Chandra Bose', 'Bhagat Singh', 'Jawaharlal Nehru', 'Sardar Patel'],
+        wrongPool: ["Subhas Chandra Bose", "Bhagat Singh", "Jawaharlal Nehru", "Sardar Patel", "Bal Gangadhar Tilak"],
     },
     {
         id: 'q1712',
@@ -544,7 +512,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Roman city was buried by the eruption of Mount Vesuvius?',
         correctPool: ['Pompeii'],
-        wrongPool: ['Rome', 'Athens', 'Carthage', 'Alexandria'],
+        wrongPool: ["Rome", "Athens", "Carthage", "Alexandria", "Naples"],
     },
     {
         id: 'q1713',
@@ -552,7 +520,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Egyptian queen is famous for her beauty and ties to Julius Caesar and Mark Antony?',
         correctPool: ['Cleopatra'],
-        wrongPool: ['Nefertiti', 'Hatshepsut', 'Boudicca', 'Marie Antoinette'],
+        wrongPool: ["Nefertiti", "Hatshepsut", "Boudicca", "Marie Antoinette", "Queen of Sheba"],
     },
     {
         id: 'q1714',
@@ -560,7 +528,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Indian monument was built by Shah Jahan in memory of his wife Mumtaz Mahal?',
         correctPool: ['Taj Mahal'],
-        wrongPool: ['Red Fort', 'Qutub Minar', 'Charminar', 'Gateway of India'],
+        wrongPool: ["Red Fort", "Qutub Minar", "Charminar", "Gateway of India", "Humayun's Tomb"],
     },
     {
         id: 'q1715',
@@ -568,7 +536,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which year did India gain independence?',
         correctPool: ['1947'],
-        wrongPool: ['1857', '1930', '1950', '1962'],
+        wrongPool: ["1857", "1930", "1950", "1962", "1942"],
     },
     {
         id: 'q1808',
@@ -576,7 +544,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient empire was ruled by Julius Caesar and Augustus?',
         correctPool: ['Roman Empire'],
-        wrongPool: ['Persian Empire', 'Ottoman Empire', 'Mongol Empire', 'Mughal Empire'],
+        wrongPool: ["Persian Empire", "Ottoman Empire", "Mongol Empire", "Mughal Empire", "Greek Empire"],
     },
     {
         id: 'q1809',
@@ -584,7 +552,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient people built the Parthenon in Athens?',
         correctPool: ['Ancient Greeks'],
-        wrongPool: ['Romans', 'Egyptians', 'Persians', 'Mayans'],
+        wrongPool: ["Romans", "Egyptians", "Persians", "Mayans", "Phoenicians"],
     },
     {
         id: 'q1866',
@@ -592,7 +560,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which country ruled India before independence in 1947?',
         correctPool: ['United Kingdom', 'Britain', 'Great Britain'],
-        wrongPool: ['France', 'Portugal', 'Netherlands', 'Spain'],
+        wrongPool: ["France", "Portugal", "Netherlands", "Spain", "Germany"],
     },
     {
         id: 'q1867',
@@ -600,7 +568,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the dictator of Germany during World War II?',
         correctPool: ['Adolf Hitler', 'Hitler'],
-        wrongPool: ['Benito Mussolini', 'Joseph Stalin', 'Otto von Bismarck', 'Kaiser Wilhelm II'],
+        wrongPool: ["Benito Mussolini", "Joseph Stalin", "Otto von Bismarck", "Kaiser Wilhelm II", "Hermann Göring"],
     },
     {
         id: 'q1868',
@@ -608,7 +576,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which French emperor was defeated at the Battle of Waterloo?',
         correctPool: ['Napoleon Bonaparte', 'Napoleon'],
-        wrongPool: ['Louis XIV', 'Charles de Gaulle', 'Louis XVI', 'Charlemagne'],
+        wrongPool: ["Louis XIV", "Charles de Gaulle", "Louis XVI", "Charlemagne", "Napoleon III"],
     },
     {
         id: 'q1869',
@@ -616,7 +584,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Egyptian boy-king\'s treasure-filled tomb was found in 1922?',
         correctPool: ['Tutankhamun', 'King Tut'],
-        wrongPool: ['Ramses II', 'Khufu', 'Akhenaten', 'Seti I'],
+        wrongPool: ["Ramses II", "Khufu", "Akhenaten", "Seti I", "Cleopatra"],
     },
     {
         id: 'q1870',
@@ -624,15 +592,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which wall dividing a German city fell in 1989?',
         correctPool: ['Berlin Wall'],
-        wrongPool: ['Hadrian\'s Wall', 'Great Wall', 'Western Wall', 'Antonine Wall'],
-    },
-    {
-        id: 'q1871',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Who was the first Prime Minister of India?',
-        correctPool: ['Jawaharlal Nehru'],
-        wrongPool: ['Sardar Vallabhbhai Patel', 'Indira Gandhi', 'Rajendra Prasad', 'Lal Bahadur Shastri'],
+        wrongPool: ["Hadrian's Wall", "Great Wall", "Western Wall", "Antonine Wall", "Wall of Jericho"],
     },
     {
         id: 'q1872',
@@ -640,7 +600,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which warrior king founded the Maratha Empire?',
         correctPool: ['Chhatrapati Shivaji Maharaj', 'Shivaji', 'Shivaji Maharaj'],
-        wrongPool: ['Sambhaji', 'Baji Rao I', 'Tipu Sultan', 'Prithviraj Chauhan'],
+        wrongPool: ["Sambhaji", "Baji Rao I", "Tipu Sultan", "Prithviraj Chauhan", "Rana Pratap"],
     },
     {
         id: 'q1873',
@@ -648,7 +608,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which ancient Greek place were the original Olympic Games held?',
         correctPool: ['Olympia'],
-        wrongPool: ['Athens', 'Sparta', 'Corinth', 'Delphi'],
+        wrongPool: ["Athens", "Sparta", "Corinth", "Delphi", "Rome"],
     },
     {
         id: 'q1874',
@@ -656,7 +616,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ship carried the Pilgrims to America in 1620?',
         correctPool: ['Mayflower', 'The Mayflower'],
-        wrongPool: ['Santa Maria', 'Endeavour', 'Victory', 'Beagle'],
+        wrongPool: ["Santa Maria", "Endeavour", "Victory", "Beagle", "Titanic"],
     },
     {
         id: 'q2669',
@@ -664,7 +624,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who is known as the Father of the Nation in India?',
         correctPool: ['Mahatma Gandhi'],
-        wrongPool: ['Jawaharlal Nehru', 'Subhas Chandra Bose', 'Sardar Patel'],
+        wrongPool: ["Jawaharlal Nehru", "Subhas Chandra Bose", "Sardar Patel", "Bal Gangadhar Tilak", "B. R. Ambedkar"],
     },
     {
         id: 'q2670',
@@ -672,15 +632,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'On which date does India celebrate its Independence Day?',
         correctPool: ['15 August'],
-        wrongPool: ['26 January', '2 October', '14 November'],
-    },
-    {
-        id: 'q2671',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'On which date does India celebrate Republic Day?',
-        correctPool: ['26 January'],
-        wrongPool: ['15 August', '2 October', '1 May'],
+        wrongPool: ["26 January", "2 October", "14 November", "5 September", "30 January"],
     },
     {
         id: 'q2672',
@@ -688,7 +640,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who gave the slogan "Jai Jawan Jai Kisan"?',
         correctPool: ['Lal Bahadur Shastri'],
-        wrongPool: ['Jawaharlal Nehru', 'Indira Gandhi', 'Rajendra Prasad'],
+        wrongPool: ["Jawaharlal Nehru", "Indira Gandhi", "Rajendra Prasad", "Atal Bihari Vajpayee", "Mahatma Gandhi"],
     },
     {
         id: 'q2673',
@@ -696,7 +648,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who gave the slogan "Give me blood and I will give you freedom"?',
         correctPool: ['Subhas Chandra Bose'],
-        wrongPool: ['Bhagat Singh', 'Bal Gangadhar Tilak', 'Lala Lajpat Rai'],
+        wrongPool: ["Bhagat Singh", "Bal Gangadhar Tilak", "Lala Lajpat Rai", "Chandrashekhar Azad", "Mahatma Gandhi"],
     },
     {
         id: 'q2674',
@@ -704,7 +656,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who gave the slogan "Inquilab Zindabad"?',
         correctPool: ['Bhagat Singh'],
-        wrongPool: ['Subhas Chandra Bose', 'Chandrashekhar Azad', 'Bal Gangadhar Tilak'],
+        wrongPool: ["Subhas Chandra Bose", "Chandrashekhar Azad", "Bal Gangadhar Tilak", "Mahatma Gandhi", "Sardar Patel"],
     },
     {
         id: 'q2675',
@@ -712,7 +664,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who built the Taj Mahal?',
         correctPool: ['Shah Jahan'],
-        wrongPool: ['Akbar', 'Humayun', 'Aurangzeb'],
+        wrongPool: ["Akbar", "Humayun", "Aurangzeb", "Jahangir", "Babur"],
     },
     {
         id: 'q2676',
@@ -720,7 +672,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'For whom was the Taj Mahal built?',
         correctPool: ['Mumtaz Mahal'],
-        wrongPool: ['Nur Jahan', 'Jodha Bai', 'Razia Sultan'],
+        wrongPool: ["Nur Jahan", "Jodha Bai", "Razia Sultan", "Anarkali", "Roshanara"],
     },
     {
         id: 'q2677',
@@ -728,7 +680,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the founder of the Mughal Empire in India?',
         correctPool: ['Babur'],
-        wrongPool: ['Akbar', 'Humayun', 'Shah Jahan'],
+        wrongPool: ["Akbar", "Humayun", "Shah Jahan", "Aurangzeb", "Jahangir"],
     },
     {
         id: 'q2678',
@@ -736,7 +688,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the greatest Mauryan emperor who adopted Buddhism after the Kalinga war?',
         correctPool: ['Ashoka'],
-        wrongPool: ['Chandragupta', 'Bindusara', 'Harsha'],
+        wrongPool: ["Chandragupta", "Bindusara", "Harsha", "Samudragupta", "Kanishka"],
     },
     {
         id: 'q2679',
@@ -744,7 +696,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Mauryan emperor?',
         correctPool: ['Chandragupta Maurya'],
-        wrongPool: ['Ashoka', 'Bindusara', 'Samudragupta'],
+        wrongPool: ["Ashoka", "Bindusara", "Samudragupta", "Chandragupta II", "Harsha"],
     },
     {
         id: 'q2680',
@@ -752,7 +704,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1757 laid the foundation of British rule in India?',
         correctPool: ['Battle of Plassey'],
-        wrongPool: ['Battle of Buxar', 'Battle of Panipat', 'Battle of Haldighati'],
+        wrongPool: ["Battle of Buxar", "Battle of Panipat", "Battle of Haldighati", "Battle of Talikota", "Battle of Wandiwash"],
     },
     {
         id: 'q2681',
@@ -760,7 +712,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which movement was launched by Gandhi in 1942?',
         correctPool: ['Quit India Movement'],
-        wrongPool: ['Non-Cooperation Movement', 'Civil Disobedience Movement', 'Swadeshi Movement'],
+        wrongPool: ["Non-Cooperation Movement", "Civil Disobedience Movement", "Swadeshi Movement", "Khilafat Movement", "Champaran Satyagraha"],
     },
     {
         id: 'q2682',
@@ -768,7 +720,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which march did Gandhi lead in 1930 to protest the salt tax?',
         correctPool: ['Dandi March'],
-        wrongPool: ['Champaran March', 'Kheda March', 'Quit India March'],
+        wrongPool: ["Champaran March", "Kheda March", "Quit India March", "Long March", "Kheda Satyagraha"],
     },
     {
         id: 'q2683',
@@ -776,7 +728,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the leader of the Indian National Army (Azad Hind Fauj)?',
         correctPool: ['Subhas Chandra Bose'],
-        wrongPool: ['Mohan Singh', 'Bhagat Singh', 'Rash Behari Bose'],
+        wrongPool: ["Mohan Singh", "Bhagat Singh", "Rash Behari Bose", "Jawaharlal Nehru", "Sardar Patel"],
     },
     {
         id: 'q2684',
@@ -784,7 +736,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which city was the capital of British India until 1911?',
         correctPool: ['Calcutta'],
-        wrongPool: ['Delhi', 'Bombay', 'Madras'],
+        wrongPool: ["Delhi", "Bombay", "Madras", "Lahore", "Shimla"],
     },
     {
         id: 'q2685',
@@ -792,7 +744,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Governor-General of independent India?',
         correctPool: ['Lord Mountbatten'],
-        wrongPool: ['C. Rajagopalachari', 'Lord Wavell', 'Lord Irwin'],
+        wrongPool: ["C. Rajagopalachari", "Lord Wavell", "Lord Irwin", "Lord Curzon", "Rajendra Prasad"],
     },
     {
         id: 'q2686',
@@ -800,7 +752,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the chairman of the Drafting Committee of the Indian Constitution?',
         correctPool: ['Dr. B. R. Ambedkar'],
-        wrongPool: ['Jawaharlal Nehru', 'Rajendra Prasad', 'Sardar Patel'],
+        wrongPool: ["Jawaharlal Nehru", "Rajendra Prasad", "Sardar Patel", "Maulana Azad", "K. M. Munshi"],
     },
     {
         id: 'q2687',
@@ -808,7 +760,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'On which date did India adopt its Constitution?',
         correctPool: ['26 November 1949'],
-        wrongPool: ['26 January 1950', '15 August 1947', '2 October 1948'],
+        wrongPool: ["26 January 1950", "15 August 1947", "2 October 1948", "15 August 1950", "26 January 1949"],
     },
     {
         id: 'q2688',
@@ -816,7 +768,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient civilisation is Mohenjo-daro a part of?',
         correctPool: ['Indus Valley Civilisation'],
-        wrongPool: ['Mesopotamian', 'Egyptian', 'Chinese'],
+        wrongPool: ["Mesopotamian", "Egyptian", "Chinese", "Persian", "Greek"],
     },
     {
         id: 'q2689',
@@ -824,7 +776,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ancient civilisation built the pyramids?',
         correctPool: ['Egyptians'],
-        wrongPool: ['Romans', 'Greeks', 'Mayans'],
+        wrongPool: ["Romans", "Greeks", "Mayans", "Aztecs", "Chinese"],
     },
     {
         id: 'q2690',
@@ -832,15 +784,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first person in space?',
         correctPool: ['Yuri Gagarin'],
-        wrongPool: ['Neil Armstrong', 'Alan Shepard', 'John Glenn'],
-    },
-    {
-        id: 'q2691',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Who discovered America in 1492?',
-        correctPool: ['Christopher Columbus'],
-        wrongPool: ['Vasco da Gama', 'Ferdinand Magellan', 'Amerigo Vespucci'],
+        wrongPool: ["Neil Armstrong", "Alan Shepard", "John Glenn", "Valentina Tereshkova", "Buzz Aldrin"],
     },
     {
         id: 'q2692',
@@ -848,7 +792,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who discovered the sea route to India in 1498?',
         correctPool: ['Vasco da Gama'],
-        wrongPool: ['Christopher Columbus', 'Ferdinand Magellan', 'James Cook'],
+        wrongPool: ["Christopher Columbus", "Ferdinand Magellan", "James Cook", "Bartolomeu Dias", "Marco Polo"],
     },
     {
         id: 'q2693',
@@ -856,7 +800,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the leader of Nazi Germany?',
         correctPool: ['Adolf Hitler'],
-        wrongPool: ['Benito Mussolini', 'Joseph Stalin', 'Winston Churchill'],
+        wrongPool: ["Benito Mussolini", "Joseph Stalin", "Winston Churchill", "Erich Honecker", "Otto von Bismarck"],
     },
     {
         id: 'q2694',
@@ -864,7 +808,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the British Prime Minister during most of World War II?',
         correctPool: ['Winston Churchill'],
-        wrongPool: ['Neville Chamberlain', 'Clement Attlee', 'Margaret Thatcher'],
+        wrongPool: ["Neville Chamberlain", "Clement Attlee", "Margaret Thatcher", "Stanley Baldwin", "Anthony Eden"],
     },
     {
         id: 'q2695',
@@ -872,15 +816,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the US President during the American Civil War?',
         correctPool: ['Abraham Lincoln'],
-        wrongPool: ['George Washington', 'Ulysses Grant', 'Andrew Jackson'],
-    },
-    {
-        id: 'q2696',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Which wall fell in 1989, reuniting Germany?',
-        correctPool: ['Berlin Wall'],
-        wrongPool: ['Great Wall', 'Hadrian\'s Wall', 'Wailing Wall'],
+        wrongPool: ["George Washington", "Ulysses Grant", "Andrew Jackson", "Theodore Roosevelt", "Thomas Jefferson"],
     },
     {
         id: 'q2697',
@@ -888,7 +824,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who painted the ceiling of the Sistine Chapel and also sculpted David?',
         correctPool: ['Michelangelo'],
-        wrongPool: ['Raphael', 'Leonardo da Vinci', 'Donatello'],
+        wrongPool: ["Raphael", "Leonardo da Vinci", "Donatello", "Botticelli", "Titian"],
     },
     {
         id: 'q2698',
@@ -896,7 +832,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the founder of the Sikh Empire?',
         correctPool: ['Maharaja Ranjit Singh'],
-        wrongPool: ['Guru Gobind Singh', 'Banda Singh Bahadur', 'Guru Nanak'],
+        wrongPool: ["Guru Gobind Singh", "Banda Singh Bahadur", "Guru Nanak", "Guru Tegh Bahadur", "Hari Singh Nalwa"],
     },
     {
         id: 'q2699',
@@ -904,7 +840,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Sikh Guru?',
         correctPool: ['Guru Nanak'],
-        wrongPool: ['Guru Angad', 'Guru Arjan', 'Guru Gobind Singh'],
+        wrongPool: ["Guru Angad", "Guru Arjan", "Guru Gobind Singh", "Guru Har Rai", "Guru Tegh Bahadur"],
     },
     {
         id: 'q2700',
@@ -912,7 +848,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Mughal emperor built the Red Fort in Delhi?',
         correctPool: ['Shah Jahan'],
-        wrongPool: ['Akbar', 'Humayun', 'Aurangzeb'],
+        wrongPool: ["Akbar", "Humayun", "Aurangzeb", "Babur", "Jahangir"],
     },
     {
         id: 'q2701',
@@ -920,7 +856,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Mughal emperor built Fatehpur Sikri?',
         correctPool: ['Akbar'],
-        wrongPool: ['Jahangir', 'Shah Jahan', 'Babur'],
+        wrongPool: ["Jahangir", "Shah Jahan", "Babur", "Aurangzeb", "Humayun"],
     },
     {
         id: 'q2702',
@@ -928,7 +864,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Mughal emperor was known as the Alamgir?',
         correctPool: ['Aurangzeb'],
-        wrongPool: ['Akbar', 'Jahangir', 'Shah Jahan'],
+        wrongPool: ["Akbar", "Jahangir", "Shah Jahan", "Babur", "Bahadur Shah Zafar"],
     },
     {
         id: 'q2703',
@@ -936,7 +872,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1526 established the Mughal rule in India?',
         correctPool: ['First Battle of Panipat'],
-        wrongPool: ['Battle of Khanwa', 'Battle of Chausa', 'Battle of Buxar'],
+        wrongPool: ["Battle of Khanwa", "Battle of Chausa", "Battle of Buxar", "Battle of Haldighati", "Second Battle of Panipat"],
     },
     {
         id: 'q2704',
@@ -944,7 +880,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Maratha ruler was crowned Chhatrapati in 1674?',
         correctPool: ['Shivaji'],
-        wrongPool: ['Sambhaji', 'Shahu', 'Baji Rao'],
+        wrongPool: ["Sambhaji", "Shahu", "Baji Rao", "Shahaji", "Peshwa Balaji"],
     },
     {
         id: 'q2705',
@@ -952,15 +888,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which fort is considered the capital of Shivaji\'s kingdom?',
         correctPool: ['Raigad'],
-        wrongPool: ['Sinhagad', 'Pratapgad', 'Torna'],
-    },
-    {
-        id: 'q2706',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which empire had Hampi as its capital?',
-        correctPool: ['Vijayanagara Empire'],
-        wrongPool: ['Chola Empire', 'Maurya Empire', 'Gupta Empire'],
+        wrongPool: ["Sinhagad", "Pratapgad", "Torna", "Shivneri", "Rajgad"],
     },
     {
         id: 'q2707',
@@ -968,7 +896,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the greatest ruler of the Vijayanagara Empire?',
         correctPool: ['Krishnadevaraya'],
-        wrongPool: ['Harihara I', 'Bukka Raya', 'Deva Raya'],
+        wrongPool: ["Harihara I", "Bukka Raya", "Deva Raya", "Rama Raya", "Achyuta Deva Raya"],
     },
     {
         id: 'q2708',
@@ -976,7 +904,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which dynasty built the Brihadeeswarar Temple at Thanjavur?',
         correctPool: ['Chola'],
-        wrongPool: ['Pallava', 'Chalukya', 'Pandya'],
+        wrongPool: ["Pallava", "Chalukya", "Pandya", "Rashtrakuta", "Hoysala"],
     },
     {
         id: 'q2709',
@@ -984,7 +912,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which dynasty built the Konark Sun Temple?',
         correctPool: ['Eastern Ganga'],
-        wrongPool: ['Chola', 'Gupta', 'Pallava'],
+        wrongPool: ["Chola", "Gupta", "Pallava", "Hoysala", "Rashtrakuta"],
     },
     {
         id: 'q2710',
@@ -992,7 +920,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which period is called the Golden Age of India?',
         correctPool: ['Gupta Period'],
-        wrongPool: ['Mauryan Period', 'Mughal Period', 'Chola Period'],
+        wrongPool: ["Mauryan Period", "Mughal Period", "Chola Period", "Vedic Period", "Delhi Sultanate Period"],
     },
     {
         id: 'q2711',
@@ -1000,7 +928,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the Gupta emperor known as the Napoleon of India?',
         correctPool: ['Samudragupta'],
-        wrongPool: ['Chandragupta II', 'Skandagupta', 'Kumaragupta'],
+        wrongPool: ["Chandragupta II", "Skandagupta", "Kumaragupta", "Chandragupta I", "Ashoka"],
     },
     {
         id: 'q2712',
@@ -1008,7 +936,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Chinese traveller visited India during Harsha\'s reign?',
         correctPool: ['Hiuen Tsang'],
-        wrongPool: ['Fa-Hien', 'I-Tsing', 'Marco Polo'],
+        wrongPool: ["Fa-Hien", "I-Tsing", "Marco Polo", "Ibn Battuta", "Al-Biruni"],
     },
     {
         id: 'q2713',
@@ -1016,7 +944,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Chinese traveller visited India during Chandragupta II\'s reign?',
         correctPool: ['Fa-Hien'],
-        wrongPool: ['Hiuen Tsang', 'I-Tsing', 'Zhang Qian'],
+        wrongPool: ["Hiuen Tsang", "I-Tsing", "Zhang Qian", "Marco Polo", "Ibn Battuta"],
     },
     {
         id: 'q2714',
@@ -1024,7 +952,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Italian traveller visited South India in the 13th century?',
         correctPool: ['Marco Polo'],
-        wrongPool: ['Ibn Battuta', 'Vasco da Gama', 'Columbus'],
+        wrongPool: ["Ibn Battuta", "Vasco da Gama", "Columbus", "Niccolò de' Conti", "Al-Biruni"],
     },
     {
         id: 'q2715',
@@ -1032,7 +960,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Moroccan traveller visited India during the Tughlaq period?',
         correctPool: ['Ibn Battuta'],
-        wrongPool: ['Marco Polo', 'Al-Biruni', 'Hiuen Tsang'],
+        wrongPool: ["Marco Polo", "Al-Biruni", "Hiuen Tsang", "Abdur Razzaq", "Ludovico di Varthema"],
     },
     {
         id: 'q2716',
@@ -1040,15 +968,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who founded the Delhi Sultanate\'s Slave dynasty?',
         correctPool: ['Qutb ud-Din Aibak'],
-        wrongPool: ['Iltutmish', 'Balban', 'Razia Sultan'],
-    },
-    {
-        id: 'q2717',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Who was the first woman ruler of the Delhi Sultanate?',
-        correctPool: ['Razia Sultan'],
-        wrongPool: ['Nur Jahan', 'Rani Durgavati', 'Chand Bibi'],
+        wrongPool: ["Iltutmish", "Balban", "Razia Sultan", "Muhammad of Ghor", "Alauddin Khalji"],
     },
     {
         id: 'q2718',
@@ -1056,7 +976,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who started the Bhakti movement\'s Kabir tradition and wrote dohas?',
         correctPool: ['Kabir'],
-        wrongPool: ['Tulsidas', 'Surdas', 'Mirabai'],
+        wrongPool: ["Tulsidas", "Surdas", "Mirabai", "Guru Nanak", "Chaitanya"],
     },
     {
         id: 'q2719',
@@ -1064,7 +984,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the last Mughal emperor?',
         correctPool: ['Bahadur Shah Zafar'],
-        wrongPool: ['Aurangzeb', 'Shah Alam II', 'Muhammad Shah'],
+        wrongPool: ["Aurangzeb", "Shah Alam II", "Muhammad Shah", "Akbar II", "Farrukhsiyar"],
     },
     {
         id: 'q2720',
@@ -1072,7 +992,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year did the Revolt of 1857 break out?',
         correctPool: ['1857'],
-        wrongPool: ['1757', '1887', '1905'],
+        wrongPool: ["1757", "1887", "1905", "1947", "1919"],
     },
     {
         id: 'q2721',
@@ -1080,15 +1000,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the Governor-General of India during the 1857 revolt?',
         correctPool: ['Lord Canning'],
-        wrongPool: ['Lord Dalhousie', 'Lord Curzon', 'Lord Cornwallis'],
-    },
-    {
-        id: 'q2722',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Who partitioned Bengal in 1905?',
-        correctPool: ['Lord Curzon'],
-        wrongPool: ['Lord Canning', 'Lord Dalhousie', 'Lord Ripon'],
+        wrongPool: ["Lord Dalhousie", "Lord Curzon", "Lord Cornwallis", "Lord Ripon", "Lord Mayo"],
     },
     {
         id: 'q2723',
@@ -1096,7 +1008,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which incident in 1919 killed hundreds in Amritsar?',
         correctPool: ['Jallianwala Bagh massacre'],
-        wrongPool: ['Chauri Chaura', 'Kakori Conspiracy', 'Komagata Maru'],
+        wrongPool: ["Chauri Chaura", "Kakori Conspiracy", "Komagata Maru", "Moplah rebellion", "Champaran Satyagraha"],
     },
     {
         id: 'q2724',
@@ -1104,7 +1016,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who ordered the firing at Jallianwala Bagh?',
         correctPool: ['General Dyer'],
-        wrongPool: ['Lord Chelmsford', 'Lord Curzon', 'General Wavell'],
+        wrongPool: ["Lord Chelmsford", "Lord Curzon", "General Wavell", "Lord Irwin", "General Neill"],
     },
     {
         id: 'q2725',
@@ -1112,7 +1024,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Indian leader was nicknamed Lokmanya?',
         correctPool: ['Bal Gangadhar Tilak'],
-        wrongPool: ['Lala Lajpat Rai', 'Gopal Krishna Gokhale', 'Bipin Chandra Pal'],
+        wrongPool: ["Lala Lajpat Rai", "Gopal Krishna Gokhale", "Bipin Chandra Pal", "Mahatma Gandhi", "Aurobindo Ghosh"],
     },
     {
         id: 'q2726',
@@ -1120,7 +1032,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which trio is known as Lal Bal Pal?',
         correctPool: ['Lala Lajpat Rai, Bal Gangadhar Tilak and Bipin Chandra Pal'],
-        wrongPool: ['Lala Lajpat Rai, Bhagat Singh and Bose', 'Gokhale, Tilak and Naoroji', 'Patel, Nehru and Gandhi'],
+        wrongPool: ["Lala Lajpat Rai, Bhagat Singh and Bose", "Gokhale, Tilak and Naoroji", "Patel, Nehru and Gandhi", "Lal Bahadur Shastri, Bal Thackeray and Bipin Pal", "Lala Har Dayal, Balwant Rai and Pal"],
     },
     {
         id: 'q2729',
@@ -1128,7 +1040,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'In which year was the Indian National Congress founded?',
         correctPool: ['1885'],
-        wrongPool: ['1857', '1905', '1920'],
+        wrongPool: ["1857", "1905", "1920", "1915", "1947"],
     },
     {
         id: 'q2730',
@@ -1136,7 +1048,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the Viceroy at the time of Indian Independence?',
         correctPool: ['Lord Mountbatten'],
-        wrongPool: ['Lord Wavell', 'Lord Linlithgow', 'Lord Irwin'],
+        wrongPool: ["Lord Wavell", "Lord Linlithgow", "Lord Irwin", "Lord Chelmsford", "Lord Ripon"],
     },
     {
         id: 'q2731',
@@ -1144,7 +1056,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which revolutionary threw a bomb in the Central Legislative Assembly in 1929?',
         correctPool: ['Bhagat Singh and Batukeshwar Dutt'],
-        wrongPool: ['Chandrashekhar Azad and Ram Prasad Bismil', 'Subhas Bose and Nehru', 'Sukhdev and Rajguru'],
+        wrongPool: ["Chandrashekhar Azad and Ram Prasad Bismil", "Subhas Bose and Nehru", "Sukhdev and Rajguru", "Udham Singh and Madan Lal Dhingra", "Rajguru and Udham Singh"],
     },
     {
         id: 'q2732',
@@ -1152,7 +1064,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who led the Kakori train robbery?',
         correctPool: ['Ram Prasad Bismil'],
-        wrongPool: ['Bhagat Singh', 'Chandrashekhar Azad', 'Sukhdev'],
+        wrongPool: ["Bhagat Singh", "Chandrashekhar Azad", "Sukhdev", "Udham Singh", "Madan Lal Dhingra"],
     },
     {
         id: 'q2733',
@@ -1160,7 +1072,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who is known as the Grand Old Man of India?',
         correctPool: ['Dadabhai Naoroji'],
-        wrongPool: ['Gopal Krishna Gokhale', 'Feroz Shah Mehta', 'Surendranath Banerjee'],
+        wrongPool: ["Gopal Krishna Gokhale", "Feroz Shah Mehta", "Surendranath Banerjee", "Bal Gangadhar Tilak", "Sardar Patel"],
     },
     {
         id: 'q2734',
@@ -1168,7 +1080,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the political guru of Mahatma Gandhi?',
         correctPool: ['Gopal Krishna Gokhale'],
-        wrongPool: ['Bal Gangadhar Tilak', 'Dadabhai Naoroji', 'Lala Lajpat Rai'],
+        wrongPool: ["Bal Gangadhar Tilak", "Dadabhai Naoroji", "Lala Lajpat Rai", "Leo Tolstoy", "Rabindranath Tagore"],
     },
     {
         id: 'q2735',
@@ -1176,7 +1088,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Greek king invaded India in 326 BCE?',
         correctPool: ['Alexander the Great'],
-        wrongPool: ['Darius III', 'Xerxes', 'Seleucus'],
+        wrongPool: ["Darius III", "Xerxes", "Seleucus", "Cyrus the Great", "Darius I"],
     },
     {
         id: 'q2736',
@@ -1184,23 +1096,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Roman general defeated Hannibal at Zama?',
         correctPool: ['Scipio Africanus'],
-        wrongPool: ['Julius Caesar', 'Pompey', 'Mark Antony'],
-    },
-    {
-        id: 'q2737',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which Carthaginian general crossed the Alps with elephants?',
-        correctPool: ['Hannibal'],
-        wrongPool: ['Hamilcar', 'Scipio', 'Caesar'],
-    },
-    {
-        id: 'q2738',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which French emperor was defeated at Waterloo?',
-        correctPool: ['Napoleon Bonaparte'],
-        wrongPool: ['Louis XIV', 'Louis XVI', 'Charlemagne'],
+        wrongPool: ["Julius Caesar", "Pompey", "Mark Antony", "Marcus Aurelius", "Quintus Fabius Maximus"],
     },
     {
         id: 'q2739',
@@ -1208,15 +1104,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the English queen during the Spanish Armada in 1588?',
         correctPool: ['Elizabeth I'],
-        wrongPool: ['Victoria', 'Mary I', 'Anne'],
-    },
-    {
-        id: 'q2740',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which treaty ended World War I with Germany?',
-        correctPool: ['Treaty of Versailles'],
-        wrongPool: ['Treaty of Paris', 'Treaty of Tordesillas', 'Treaty of Vienna'],
+        wrongPool: ["Victoria", "Mary I", "Anne", "Mary, Queen of Scots", "Elizabeth II"],
     },
     {
         id: 'q2741',
@@ -1224,7 +1112,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which event started World War II in 1939?',
         correctPool: ['German invasion of Poland'],
-        wrongPool: ['Attack on Pearl Harbor', 'Fall of France', 'Battle of Britain'],
+        wrongPool: ["Attack on Pearl Harbor", "Fall of France", "Battle of Britain", "Invasion of Czechoslovakia", "Battle of the Somme"],
     },
     {
         id: 'q2742',
@@ -1232,15 +1120,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which US city was attacked in December 1941?',
         correctPool: ['Pearl Harbor'],
-        wrongPool: ['San Francisco', 'Los Angeles', 'New York'],
-    },
-    {
-        id: 'q2743',
-        difficulty: 'medium',
-        category: 'history',
-        prompt: 'Which cities were hit by atomic bombs in 1945?',
-        correctPool: ['Hiroshima and Nagasaki'],
-        wrongPool: ['Tokyo and Osaka', 'Kyoto and Nagoya', 'Kobe and Yokohama'],
+        wrongPool: ["San Francisco", "Los Angeles", "New York", "Seattle", "Chicago"],
     },
     {
         id: 'q2744',
@@ -1248,7 +1128,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which US President gave the Gettysburg Address?',
         correctPool: ['Abraham Lincoln'],
-        wrongPool: ['George Washington', 'Theodore Roosevelt', 'Thomas Jefferson'],
+        wrongPool: ["George Washington", "Theodore Roosevelt", "Thomas Jefferson", "John F. Kennedy", "Franklin D. Roosevelt"],
     },
     {
         id: 'q2745',
@@ -1256,7 +1136,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which US President abolished slavery through the 13th Amendment era?',
         correctPool: ['Abraham Lincoln'],
-        wrongPool: ['Andrew Johnson', 'Ulysses Grant', 'James Buchanan'],
+        wrongPool: ["Andrew Johnson", "Ulysses Grant", "James Buchanan", "Woodrow Wilson", "Andrew Jackson"],
     },
     {
         id: 'q2746',
@@ -1264,7 +1144,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the leader of the Russian Revolution of 1917?',
         correctPool: ['Vladimir Lenin'],
-        wrongPool: ['Joseph Stalin', 'Leon Trotsky', 'Nicholas II'],
+        wrongPool: ["Joseph Stalin", "Leon Trotsky", "Nicholas II", "Alexander Kerensky", "Mikhail Gorbachev"],
     },
     {
         id: 'q2747',
@@ -1272,7 +1152,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Chancellor of unified Germany in 1871?',
         correctPool: ['Otto von Bismarck'],
-        wrongPool: ['Kaiser Wilhelm II', 'Adolf Hitler', 'Konrad Adenauer'],
+        wrongPool: ["Kaiser Wilhelm II", "Adolf Hitler", "Konrad Adenauer", "Frederick the Great", "Helmut Kohl"],
     },
     {
         id: 'q2748',
@@ -1280,7 +1160,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who led the Chinese Communist Revolution and founded the People\'s Republic of China?',
         correctPool: ['Mao Zedong'],
-        wrongPool: ['Sun Yat-sen', 'Chiang Kai-shek', 'Deng Xiaoping'],
+        wrongPool: ["Sun Yat-sen", "Chiang Kai-shek", "Deng Xiaoping", "Zhou Enlai", "Puyi"],
     },
     {
         id: 'q2749',
@@ -1289,7 +1169,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1761 saw the Marathas defeated by Ahmad Shah Abdali?',
         correctPool: ['Third Battle of Panipat'],
-        wrongPool: ['First Battle of Panipat', 'Battle of Plassey', 'Battle of Buxar'],
+        wrongPool: ["First Battle of Panipat", "Battle of Plassey", "Battle of Buxar", "Second Battle of Panipat", "Battle of Haldighati"],
     },
     {
         id: 'q2750',
@@ -1298,7 +1178,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1764 gave the British the Diwani of Bengal?',
         correctPool: ['Battle of Buxar'],
-        wrongPool: ['Battle of Plassey', 'Battle of Wandiwash', 'Battle of Panipat'],
+        wrongPool: ["Battle of Plassey", "Battle of Wandiwash", "Battle of Panipat", "Battle of Haldighati", "Battle of Assaye"],
     },
     {
         id: 'q2751',
@@ -1307,7 +1187,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Mughal emperor was defeated by Sher Shah Suri at Chausa and Kannauj?',
         correctPool: ['Humayun'],
-        wrongPool: ['Akbar', 'Babur', 'Jahangir'],
+        wrongPool: ["Akbar", "Babur", "Jahangir", "Shah Jahan", "Aurangzeb"],
     },
     {
         id: 'q2752',
@@ -1315,7 +1195,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who fought Akbar at the Battle of Haldighati in 1576?',
         correctPool: ['Maharana Pratap'],
-        wrongPool: ['Rana Sanga', 'Prithviraj Chauhan', 'Hemu'],
+        wrongPool: ["Rana Sanga", "Prithviraj Chauhan", "Hemu", "Shivaji", "Rana Kumbha"],
     },
     {
         id: 'q2753',
@@ -1324,7 +1204,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the Hindu king who briefly captured Delhi in 1556 before Panipat?',
         correctPool: ['Hemu'],
-        wrongPool: ['Maharana Pratap', 'Shivaji', 'Rana Sanga'],
+        wrongPool: ["Maharana Pratap", "Shivaji", "Rana Sanga", "Raja Todar Mal", "Raja Man Singh"],
     },
     {
         id: 'q2754',
@@ -1333,7 +1213,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was defeated at the Battle of Khanwa in 1527?',
         correctPool: ['Rana Sanga'],
-        wrongPool: ['Prithviraj Chauhan', 'Ibrahim Lodi', 'Hemu'],
+        wrongPool: ["Prithviraj Chauhan", "Ibrahim Lodi", "Hemu", "Maharana Pratap", "Sher Shah Suri"],
     },
     {
         id: 'q2755',
@@ -1342,7 +1222,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who defeated Prithviraj Chauhan in the Second Battle of Tarain in 1192?',
         correctPool: ['Muhammad of Ghor'],
-        wrongPool: ['Mahmud of Ghazni', 'Alauddin Khalji', 'Timur'],
+        wrongPool: ["Mahmud of Ghazni", "Alauddin Khalji", "Timur", "Qutb ud-Din Aibak", "Babur"],
     },
     {
         id: 'q2756',
@@ -1350,7 +1230,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who raided Somnath temple in 1025?',
         correctPool: ['Mahmud of Ghazni'],
-        wrongPool: ['Muhammad of Ghor', 'Timur', 'Nadir Shah'],
+        wrongPool: ["Muhammad of Ghor", "Timur", "Nadir Shah", "Alauddin Khalji", "Babur"],
     },
     {
         id: 'q2757',
@@ -1359,7 +1239,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who invaded Delhi in 1398 under the Tughlaq dynasty?',
         correctPool: ['Timur'],
-        wrongPool: ['Nadir Shah', 'Babur', 'Genghis Khan'],
+        wrongPool: ["Nadir Shah", "Babur", "Genghis Khan", "Ahmad Shah Abdali", "Mahmud of Ghazni"],
     },
     {
         id: 'q2758',
@@ -1368,7 +1248,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who invaded India and took away the Peacock Throne in 1739?',
         correctPool: ['Nadir Shah'],
-        wrongPool: ['Ahmad Shah Abdali', 'Timur', 'Babur'],
+        wrongPool: ["Ahmad Shah Abdali", "Timur", "Babur", "Mahmud of Ghazni", "Muhammad of Ghor"],
     },
     {
         id: 'q2759',
@@ -1377,7 +1257,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Delhi Sultan shifted the capital from Delhi to Daulatabad?',
         correctPool: ['Muhammad bin Tughluq'],
-        wrongPool: ['Alauddin Khalji', 'Firoz Shah Tughlaq', 'Balban'],
+        wrongPool: ["Alauddin Khalji", "Firoz Shah Tughlaq", "Balban", "Iltutmish", "Sikandar Lodi"],
     },
     {
         id: 'q2760',
@@ -1386,7 +1266,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Delhi Sultan introduced market reforms and price control?',
         correctPool: ['Alauddin Khalji'],
-        wrongPool: ['Balban', 'Iltutmish', 'Firoz Shah Tughlaq'],
+        wrongPool: ["Balban", "Iltutmish", "Firoz Shah Tughlaq", "Muhammad bin Tughluq", "Sikandar Lodi"],
     },
     {
         id: 'q2761',
@@ -1395,7 +1275,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Sher Shah Suri road, now called the Grand Trunk Road, links which two cities?',
         correctPool: ['Sonargaon and Peshawar'],
-        wrongPool: ['Delhi and Mumbai', 'Kolkata and Chennai', 'Agra and Lahore'],
+        wrongPool: ["Delhi and Mumbai", "Kolkata and Chennai", "Agra and Lahore", "Agra and Surat", "Lahore and Multan"],
     },
     {
         id: 'q2762',
@@ -1403,7 +1283,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who is known as the Father of Indian Renaissance?',
         correctPool: ['Raja Ram Mohan Roy'],
-        wrongPool: ['Dayananda Saraswati', 'Swami Vivekananda', 'Ishwar Chandra Vidyasagar'],
+        wrongPool: ["Dayananda Saraswati", "Swami Vivekananda", "Ishwar Chandra Vidyasagar", "Jyotirao Phule", "Rabindranath Tagore"],
     },
     {
         id: 'q2763',
@@ -1412,7 +1292,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who founded the Arya Samaj in 1875?',
         correctPool: ['Dayananda Saraswati'],
-        wrongPool: ['Raja Ram Mohan Roy', 'Swami Vivekananda', 'Keshub Chandra Sen'],
+        wrongPool: ["Raja Ram Mohan Roy", "Swami Vivekananda", "Keshub Chandra Sen", "Jyotirao Phule", "Sri Aurobindo"],
     },
     {
         id: 'q2764',
@@ -1421,7 +1301,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who founded the Brahmo Samaj in 1828?',
         correctPool: ['Raja Ram Mohan Roy'],
-        wrongPool: ['Debendranath Tagore', 'Dayananda Saraswati', 'Keshub Chandra Sen'],
+        wrongPool: ["Debendranath Tagore", "Dayananda Saraswati", "Keshub Chandra Sen", "Swami Vivekananda", "Ishwar Chandra Vidyasagar"],
     },
     {
         id: 'q2765',
@@ -1429,7 +1309,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who founded the Ramakrishna Mission?',
         correctPool: ['Swami Vivekananda'],
-        wrongPool: ['Ramakrishna Paramahamsa', 'Dayananda Saraswati', 'Sri Aurobindo'],
+        wrongPool: ["Ramakrishna Paramahamsa", "Dayananda Saraswati", "Sri Aurobindo", "Raja Ram Mohan Roy", "Keshub Chandra Sen"],
     },
     {
         id: 'q2766',
@@ -1438,7 +1318,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who founded the Satyashodhak Samaj in 1873?',
         correctPool: ['Jyotirao Phule'],
-        wrongPool: ['B. R. Ambedkar', 'Periyar', 'Narayana Guru'],
+        wrongPool: ["B. R. Ambedkar", "Periyar", "Narayana Guru", "Raja Ram Mohan Roy", "Gopal Hari Deshmukh"],
     },
     {
         id: 'q2767',
@@ -1447,7 +1327,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Act of 1858 transferred power from the East India Company to the Crown?',
         correctPool: ['Government of India Act 1858'],
-        wrongPool: ['Charter Act 1833', 'Pitt\'s India Act', 'Regulating Act 1773'],
+        wrongPool: ["Charter Act 1833", "Pitt's India Act", "Regulating Act 1773", "Indian Councils Act 1909", "Rowlatt Act 1919"],
     },
     {
         id: 'q2768',
@@ -1456,7 +1336,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which pact in 1916 united Congress and the Muslim League?',
         correctPool: ['Lucknow Pact'],
-        wrongPool: ['Poona Pact', 'Gandhi–Irwin Pact', 'Nehru Report'],
+        wrongPool: ["Poona Pact", "Gandhi–Irwin Pact", "Nehru Report", "Delhi Pact", "Karachi Resolution"],
     },
     {
         id: 'q2769',
@@ -1465,7 +1345,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which pact in 1932 was between Gandhi and Ambedkar about separate electorates?',
         correctPool: ['Poona Pact'],
-        wrongPool: ['Lucknow Pact', 'Gandhi–Irwin Pact', 'Cripps Mission'],
+        wrongPool: ["Lucknow Pact", "Gandhi–Irwin Pact", "Cripps Mission", "Lahore Resolution", "Nehru Report"],
     },
     {
         id: 'q2770',
@@ -1474,7 +1354,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which mission came to India in 1946 with a proposal for a Union?',
         correctPool: ['Cabinet Mission'],
-        wrongPool: ['Cripps Mission', 'Simon Commission', 'Wavell Plan'],
+        wrongPool: ["Cripps Mission", "Simon Commission", "Wavell Plan", "Mountbatten Plan", "August Offer"],
     },
     {
         id: 'q2771',
@@ -1482,7 +1362,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which commission with no Indian members was boycotted in 1928?',
         correctPool: ['Simon Commission'],
-        wrongPool: ['Cabinet Mission', 'Hunter Commission', 'Lytton Commission'],
+        wrongPool: ["Cabinet Mission", "Hunter Commission", "Lytton Commission", "Butler Commission", "Sargent Commission"],
     },
     {
         id: 'q2772',
@@ -1491,7 +1371,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Indian to be a member of the British House of Commons?',
         correctPool: ['Dadabhai Naoroji'],
-        wrongPool: ['Lord Sinha', 'W. C. Bonnerjee', 'Mahatma Gandhi'],
+        wrongPool: ["Lord Sinha", "W. C. Bonnerjee", "Mahatma Gandhi", "Gopal Krishna Gokhale", "Pherozeshah Mehta"],
     },
     {
         id: 'q2773',
@@ -1500,7 +1380,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Indian to be a Governor of a province in British India?',
         correctPool: ['Satyendra Prasanno Sinha'],
-        wrongPool: ['Dadabhai Naoroji', 'W. C. Bonnerjee', 'Surendranath Banerjee'],
+        wrongPool: ["Dadabhai Naoroji", "W. C. Bonnerjee", "Surendranath Banerjee", "Gopal Krishna Gokhale", "Pherozeshah Mehta"],
     },
     {
         id: 'q2776',
@@ -1508,7 +1388,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which ruler of Mysore died fighting the British in 1799?',
         correctPool: ['Tipu Sultan'],
-        wrongPool: ['Hyder Ali', 'Haider Ali\'s son Karim', 'Krishnaraja Wodeyar'],
+        wrongPool: ["Hyder Ali", "Haider Ali's son Karim", "Krishnaraja Wodeyar", "Chikka Devaraja", "Purnaiah"],
     },
     {
         id: 'q2777',
@@ -1517,7 +1397,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which battle in 1799 ended the Fourth Anglo-Mysore War?',
         correctPool: ['Siege of Seringapatam'],
-        wrongPool: ['Battle of Plassey', 'Battle of Buxar', 'Battle of Wandiwash'],
+        wrongPool: ["Battle of Plassey", "Battle of Buxar", "Battle of Wandiwash", "Battle of Assaye", "Battle of Pollilur"],
     },
     {
         id: 'q2778',
@@ -1526,7 +1406,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which French East India Company commander fought the British at Wandiwash?',
         correctPool: ['Comte de Lally'],
-        wrongPool: ['Dupleix', 'Bussy', 'Clive'],
+        wrongPool: ["Dupleix", "Bussy", "Clive", "Labourdonnais", "Count de Boigne"],
     },
     {
         id: 'q2779',
@@ -1535,7 +1415,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Governor-General introduced the Doctrine of Lapse?',
         correctPool: ['Lord Dalhousie'],
-        wrongPool: ['Lord Wellesley', 'Lord Canning', 'Lord Hastings'],
+        wrongPool: ["Lord Wellesley", "Lord Canning", "Lord Hastings", "Lord Ripon", "Lord Curzon"],
     },
     {
         id: 'q2780',
@@ -1544,7 +1424,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Governor-General introduced the Subsidiary Alliance?',
         correctPool: ['Lord Wellesley'],
-        wrongPool: ['Lord Dalhousie', 'Lord Cornwallis', 'Lord Bentinck'],
+        wrongPool: ["Lord Dalhousie", "Lord Cornwallis", "Lord Bentinck", "Lord Ripon", "Lord Minto"],
     },
     {
         id: 'q2781',
@@ -1553,7 +1433,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Governor-General abolished sati in 1829?',
         correctPool: ['Lord William Bentinck'],
-        wrongPool: ['Lord Cornwallis', 'Lord Wellesley', 'Lord Canning'],
+        wrongPool: ["Lord Cornwallis", "Lord Wellesley", "Lord Canning", "Lord Dalhousie", "Lord Ripon"],
     },
     {
         id: 'q2784',
@@ -1562,7 +1442,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who wrote the Harshacharita?',
         correctPool: ['Banabhatta'],
-        wrongPool: ['Kalidasa', 'Kautilya', 'Vishakhadatta'],
+        wrongPool: ["Kalidasa", "Kautilya", "Vishakhadatta", "Bilhana", "Harsha"],
     },
     {
         id: 'q2785',
@@ -1571,7 +1451,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who wrote the Rajatarangini, a history of Kashmir?',
         correctPool: ['Kalhana'],
-        wrongPool: ['Banabhatta', 'Kalidasa', 'Bilhana'],
+        wrongPool: ["Banabhatta", "Kalidasa", "Bilhana", "Al-Biruni", "Abul Fazl"],
     },
     {
         id: 'q2786',
@@ -1580,7 +1460,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Greek ambassador wrote Indica about Mauryan India?',
         correctPool: ['Megasthenes'],
-        wrongPool: ['Seleucus', 'Ptolemy', 'Strabo'],
+        wrongPool: ["Seleucus", "Ptolemy", "Strabo", "Herodotus", "Plutarch"],
     },
     {
         id: 'q2787',
@@ -1589,7 +1469,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Persian emperor\'s army was defeated by Alexander at Gaugamela?',
         correctPool: ['Darius III'],
-        wrongPool: ['Xerxes', 'Cyrus', 'Artaxerxes'],
+        wrongPool: ["Xerxes", "Cyrus", "Artaxerxes", "Darius I", "Cambyses II"],
     },
     {
         id: 'q2789',
@@ -1597,7 +1477,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which document was sealed in 1215 limiting the English king\'s powers?',
         correctPool: ['Magna Carta'],
-        wrongPool: ['Domesday Book', 'Bill of Rights', 'Petition of Right'],
+        wrongPool: ["Domesday Book", "Bill of Rights", "Petition of Right", "Act of Union", "Treaty of Westminster"],
     },
     {
         id: 'q2790',
@@ -1605,7 +1485,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which empire\'s capital was Constantinople?',
         correctPool: ['Byzantine Empire'],
-        wrongPool: ['Roman Empire', 'Ottoman Empire', 'Persian Empire'],
+        wrongPool: ["Roman Empire", "Ottoman Empire", "Persian Empire", "Holy Roman Empire", "Mongol Empire"],
     },
     {
         id: 'q2791',
@@ -1614,7 +1494,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Ottoman sultan conquered Constantinople in 1453?',
         correctPool: ['Mehmed II'],
-        wrongPool: ['Suleiman the Magnificent', 'Selim I', 'Murad II'],
+        wrongPool: ["Suleiman the Magnificent", "Selim I", "Murad II", "Osman I", "Bayezid I"],
     },
     {
         id: 'q2792',
@@ -1622,7 +1502,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who was the first Mongol Great Khan who united the Mongol tribes?',
         correctPool: ['Genghis Khan'],
-        wrongPool: ['Kublai Khan', 'Ogedei Khan', 'Timur'],
+        wrongPool: ["Kublai Khan", "Ogedei Khan", "Timur", "Batu Khan", "Möngke Khan"],
     },
     {
         id: 'q2794',
@@ -1631,7 +1511,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Chinese emperor unified China and began building the Great Wall?',
         correctPool: ['Qin Shi Huang'],
-        wrongPool: ['Han Wudi', 'Kublai Khan', 'Tang Taizong'],
+        wrongPool: ["Han Wudi", "Kublai Khan", "Tang Taizong", "Emperor Wu of Han", "Yongle Emperor"],
     },
     {
         id: 'q2796',
@@ -1639,7 +1519,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which war was fought between the Union and the Confederacy?',
         correctPool: ['American Civil War'],
-        wrongPool: ['War of 1812', 'Revolutionary War', 'Mexican-American War'],
+        wrongPool: ["War of 1812", "Revolutionary War", "Mexican-American War", "Spanish-American War", "Seven Years' War"],
     },
     {
         id: 'q2797',
@@ -1647,15 +1527,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Indian leader is known as the Mahatma?',
         correctPool: ['Mohandas Karamchand Gandhi'],
-        wrongPool: ['Jawaharlal Nehru', 'Subhas Bose', 'B. R. Ambedkar'],
-    },
-    {
-        id: 'q2798',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Which monument in Delhi was built by Shah Jahan with red sandstone?',
-        correctPool: ['Red Fort'],
-        wrongPool: ['Qutub Minar', 'India Gate', 'Humayun\'s Tomb'],
+        wrongPool: ["Jawaharlal Nehru", "Subhas Bose", "B. R. Ambedkar", "Sardar Vallabhbhai Patel", "Bal Gangadhar Tilak"],
     },
     {
         id: 'q2799',
@@ -1663,7 +1535,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which monument in Delhi is the tallest brick minaret in the world?',
         correctPool: ['Qutub Minar'],
-        wrongPool: ['Red Fort', 'India Gate', 'Jama Masjid'],
+        wrongPool: ["Red Fort", "India Gate", "Jama Masjid", "Purana Qila", "Alai Minar"],
     },
     {
         id: 'q2800',
@@ -1671,7 +1543,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which Indian leader wrote the book The Discovery of India?',
         correctPool: ['Jawaharlal Nehru'],
-        wrongPool: ['Mahatma Gandhi', 'Subhas Bose', 'Sardar Patel'],
+        wrongPool: ["Mahatma Gandhi", "Subhas Bose", "Sardar Patel", "Rajendra Prasad", "Maulana Azad"],
     },
     {
         id: 'q2801',
@@ -1679,7 +1551,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Who is known as the Missile Man of India and became President?',
         correctPool: ['A. P. J. Abdul Kalam'],
-        wrongPool: ['Vikram Sarabhai', 'Homi Bhabha', 'Satish Dhawan'],
+        wrongPool: ["Vikram Sarabhai", "Homi Bhabha", "Satish Dhawan", "Raja Ramanna", "C. V. Raman"],
     },
     {
         id: 'q2802',
@@ -1687,23 +1559,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: 'Which war was fought between India and Pakistan in 1971 resulting in the creation of Bangladesh?',
         correctPool: ['Indo-Pakistani War of 1971'],
-        wrongPool: ['Kargil War', 'Indo-Pakistani War of 1965', 'Sino-Indian War'],
-    },
-    {
-        id: 'q2803',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Which famous ship sank in 1912 after hitting an iceberg?',
-        correctPool: ['Titanic'],
-        wrongPool: ['Lusitania', 'Bismarck', 'Mayflower'],
-    },
-    {
-        id: 'q2804',
-        difficulty: 'easy',
-        category: 'history',
-        prompt: 'Which ancient wonder was in Alexandria?',
-        correctPool: ['Lighthouse of Alexandria'],
-        wrongPool: ['Colossus', 'Hanging Gardens', 'Temple of Artemis'],
+        wrongPool: ["Kargil War", "Indo-Pakistani War of 1965", "Sino-Indian War", "Indo-Pakistani War of 1947", "Indo-China War of 1962"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1713,7 +1569,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which empire was founded by Cyrus the Great?",
         correctPool: ["Achaemenid Persian Empire"],
-        wrongPool: ["Ottoman Empire", "Byzantine Empire", "Mughal Empire", "Seleucid Empire"],
+        wrongPool: ["Ottoman Empire", "Byzantine Empire", "Mughal Empire", "Seleucid Empire", "Sassanid Empire"],
     },
     {
         id: 'q4403',
@@ -1722,7 +1578,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Whose nearly intact tomb did Howard Carter find in 1922?",
         correctPool: ["Tutankhamun"],
-        wrongPool: ["Ramesses II", "Khufu", "Akhenaten", "Seti I"],
+        wrongPool: ["Ramesses II", "Khufu", "Akhenaten", "Seti I", "Thutmose III"],
     },
     {
         id: 'q4404',
@@ -1731,7 +1587,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "At which river did Alexander the Great fight King Porus in 326 BC?",
         correctPool: ["Hydaspes (Jhelum)"],
-        wrongPool: ["Ganges", "Indus", "Beas", "Sutlej"],
+        wrongPool: ["Ganges", "Indus", "Beas", "Sutlej", "Chenab"],
     },
     {
         id: 'q4405',
@@ -1740,7 +1596,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Chinese dynasty built most of the Great Wall that stands today?",
         correctPool: ["Ming"],
-        wrongPool: ["Qin", "Han", "Tang", "Song"],
+        wrongPool: ["Qin", "Han", "Tang", "Song", "Yuan"],
     },
     {
         id: 'q4406',
@@ -1749,7 +1605,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which empire did Suleiman the Magnificent rule?",
         correctPool: ["Ottoman Empire"],
-        wrongPool: ["Mughal Empire", "Safavid Empire", "Byzantine Empire", "Persian Empire"],
+        wrongPool: ["Mughal Empire", "Safavid Empire", "Byzantine Empire", "Persian Empire", "Mamluk Sultanate"],
     },
     {
         id: 'q4407',
@@ -1758,7 +1614,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which empire did Hernán Cortés conquer?",
         correctPool: ["The Aztec Empire"],
-        wrongPool: ["The Inca Empire", "The Maya", "The Olmecs", "The Mughal Empire"],
+        wrongPool: ["The Inca Empire", "The Maya", "The Olmecs", "The Mughal Empire", "The Toltec Empire"],
     },
     {
         id: 'q4408',
@@ -1767,7 +1623,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which empire did Francisco Pizarro conquer?",
         correctPool: ["The Inca Empire"],
-        wrongPool: ["The Aztec Empire", "The Maya", "The Toltecs", "The Mali Empire"],
+        wrongPool: ["The Aztec Empire", "The Maya", "The Toltecs", "The Mali Empire", "The Olmec"],
     },
     {
         id: 'q4409',
@@ -1776,7 +1632,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which long war (1337–1453) was fought between England and France?",
         correctPool: ["The Hundred Years' War"],
-        wrongPool: ["The Thirty Years' War", "The Seven Years' War", "The Wars of the Roses", "The Crusades"],
+        wrongPool: ["The Thirty Years' War", "The Seven Years' War", "The Wars of the Roses", "The Crusades", "The Napoleonic Wars"],
     },
     {
         id: 'q4410',
@@ -1785,7 +1641,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which plague killed about a third of Europe's people in the 1340s?",
         correctPool: ["The Black Death"],
-        wrongPool: ["Spanish flu", "Smallpox", "Cholera", "Typhus"],
+        wrongPool: ["Spanish flu", "Smallpox", "Cholera", "Typhus", "Leprosy"],
     },
     {
         id: 'q4411',
@@ -1794,7 +1650,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who posted the 95 Theses in 1517, starting the Reformation?",
         correctPool: ["Martin Luther"],
-        wrongPool: ["John Calvin", "Henry VIII", "Erasmus", "Thomas More"],
+        wrongPool: ["John Calvin", "Henry VIII", "Erasmus", "Thomas More", "Ulrich Zwingli"],
     },
     {
         id: 'q4412',
@@ -1803,7 +1659,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "In which year was the US Declaration of Independence adopted?",
         correctPool: ["1776"],
-        wrongPool: ["1789", "1765", "1783", "1812"],
+        wrongPool: ["1789", "1765", "1783", "1812", "1801"],
     },
     {
         id: 'q4413',
@@ -1812,7 +1668,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "To which island was Napoleon first exiled, in 1814?",
         correctPool: ["Elba"],
-        wrongPool: ["Saint Helena", "Corsica", "Sardinia", "Malta"],
+        wrongPool: ["Saint Helena", "Corsica", "Sardinia", "Malta", "Capri"],
     },
     {
         id: 'q4414',
@@ -1821,7 +1677,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "On which island did Napoleon die?",
         correctPool: ["Saint Helena"],
-        wrongPool: ["Elba", "Corsica", "Mauritius", "Sicily"],
+        wrongPool: ["Elba", "Corsica", "Mauritius", "Sicily", "Sardinia"],
     },
     {
         id: 'q4415',
@@ -1830,7 +1686,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which general led the 'Redshirts' in the unification of Italy?",
         correctPool: ["Giuseppe Garibaldi"],
-        wrongPool: ["Camillo Cavour", "Giuseppe Mazzini", "Victor Emmanuel II", "Benito Mussolini"],
+        wrongPool: ["Camillo Cavour", "Giuseppe Mazzini", "Victor Emmanuel II", "Benito Mussolini", "Count Radetzky"],
     },
     {
         id: 'q4416',
@@ -1839,7 +1695,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which 1992 treaty created the European Union?",
         correctPool: ["Maastricht Treaty"],
-        wrongPool: ["Treaty of Rome", "Treaty of Lisbon", "Treaty of Paris", "Schengen Agreement"],
+        wrongPool: ["Treaty of Rome", "Treaty of Lisbon", "Treaty of Paris", "Schengen Agreement", "Treaty of Nice"],
     },
     {
         id: 'q4417',
@@ -1848,7 +1704,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who led the Soviet Union during World War II?",
         correctPool: ["Joseph Stalin"],
-        wrongPool: ["Vladimir Lenin", "Nikita Khrushchev", "Leon Trotsky", "Leonid Brezhnev"],
+        wrongPool: ["Vladimir Lenin", "Nikita Khrushchev", "Leon Trotsky", "Leonid Brezhnev", "Vyacheslav Molotov"],
     },
     {
         id: 'q4418',
@@ -1857,7 +1713,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which US President ordered the atomic bombings of Japan?",
         correctPool: ["Harry S. Truman"],
-        wrongPool: ["Franklin D. Roosevelt", "Dwight D. Eisenhower", "John F. Kennedy", "Herbert Hoover"],
+        wrongPool: ["Franklin D. Roosevelt", "Dwight D. Eisenhower", "John F. Kennedy", "Herbert Hoover", "Richard Nixon"],
     },
     {
         id: 'q4419',
@@ -1866,7 +1722,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "In which year was the People's Republic of China founded?",
         correctPool: ["1949"],
-        wrongPool: ["1911", "1945", "1937", "1966"],
+        wrongPool: ["1911", "1945", "1937", "1966", "1955"],
     },
     {
         id: 'q4420',
@@ -1875,7 +1731,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Chinese pilgrim visited India during Harsha's reign?",
         correctPool: ["Xuanzang"],
-        wrongPool: ["Faxian", "Yijing", "Marco Polo", "Ibn Battuta"],
+        wrongPool: ["Faxian", "Yijing", "Marco Polo", "Ibn Battuta", "Song Yun"],
     },
     {
         id: 'q4421',
@@ -1884,7 +1740,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Chinese pilgrim visited India during Chandragupta II's reign?",
         correctPool: ["Faxian"],
-        wrongPool: ["Xuanzang", "Yijing", "Al-Biruni", "Megasthenes"],
+        wrongPool: ["Xuanzang", "Yijing", "Al-Biruni", "Megasthenes", "Hiuen Tsang"],
     },
     {
         id: 'q4422',
@@ -1893,7 +1749,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Moroccan traveller served at Muhammad bin Tughluq's court?",
         correctPool: ["Ibn Battuta"],
-        wrongPool: ["Al-Biruni", "Marco Polo", "Abdur Razzaq", "Niccolò de' Conti"],
+        wrongPool: ["Al-Biruni", "Marco Polo", "Abdur Razzaq", "Niccolò de' Conti", "Afanasy Nikitin"],
     },
     {
         id: 'q4423',
@@ -1902,7 +1758,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Chola king sent a naval expedition to Southeast Asia?",
         correctPool: ["Rajendra Chola I"],
-        wrongPool: ["Raja Raja Chola I", "Karikala Chola", "Kulothunga Chola I", "Vijayalaya Chola"],
+        wrongPool: ["Raja Raja Chola I", "Karikala Chola", "Kulothunga Chola I", "Vijayalaya Chola", "Rajadhiraja Chola"],
     },
     {
         id: 'q4424',
@@ -1911,7 +1767,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which brothers founded the Vijayanagara Empire in 1336?",
         correctPool: ["Harihara and Bukka"],
-        wrongPool: ["Krishnadevaraya and Achyuta", "Deva Raya I and II", "Sangama and Saluva", "Malik Kafur and Khizr Khan"],
+        wrongPool: ["Krishnadevaraya and Achyuta", "Deva Raya I and II", "Sangama and Saluva", "Malik Kafur and Khizr Khan", "Ganga and Yamuna Raya"],
     },
     {
         id: 'q4425',
@@ -1920,7 +1776,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Vijayanagara king was a great patron of Telugu poetry?",
         correctPool: ["Krishnadevaraya"],
-        wrongPool: ["Harihara I", "Deva Raya II", "Achyuta Deva Raya", "Rama Raya"],
+        wrongPool: ["Harihara I", "Deva Raya II", "Achyuta Deva Raya", "Rama Raya", "Bukka Raya I"],
     },
     {
         id: 'q4426',
@@ -1929,7 +1785,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who founded the Khalsa in 1699?",
         correctPool: ["Guru Gobind Singh"],
-        wrongPool: ["Guru Nanak", "Guru Arjan Dev", "Guru Tegh Bahadur", "Banda Singh Bahadur"],
+        wrongPool: ["Guru Nanak", "Guru Arjan Dev", "Guru Tegh Bahadur", "Banda Singh Bahadur", "Guru Har Gobind"],
     },
     {
         id: 'q4427',
@@ -1938,7 +1794,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "In which year was Shivaji crowned at Raigad?",
         correctPool: ["1674"],
-        wrongPool: ["1659", "1680", "1646", "1707"],
+        wrongPool: ["1659", "1680", "1646", "1707", "1689"],
     },
     {
         id: 'q4428',
@@ -1947,7 +1803,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which massacre took place in Amritsar on 13 April 1919?",
         correctPool: ["Jallianwala Bagh"],
-        wrongPool: ["Chauri Chaura", "Moplah", "Kakori", "Sharpeville"],
+        wrongPool: ["Chauri Chaura", "Moplah", "Kakori", "Sharpeville", "Kalapani"],
     },
     {
         id: 'q4429',
@@ -1956,7 +1812,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which British officer ordered the shooting at Jallianwala Bagh?",
         correctPool: ["Reginald Dyer"],
-        wrongPool: ["Michael O'Dwyer", "Lord Chelmsford", "Lord Irwin", "John Simon"],
+        wrongPool: ["Michael O'Dwyer", "Lord Chelmsford", "Lord Irwin", "John Simon", "Winston Churchill"],
     },
     {
         id: 'q4430',
@@ -1965,7 +1821,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which 1922 incident made Gandhi call off the Non-Cooperation Movement?",
         correctPool: ["Chauri Chaura"],
-        wrongPool: ["Jallianwala Bagh", "Kakori conspiracy", "Moplah rebellion", "Dandi March"],
+        wrongPool: ["Jallianwala Bagh", "Kakori conspiracy", "Moplah rebellion", "Dandi March", "Rowlatt Act"],
     },
     {
         id: 'q4431',
@@ -1974,7 +1830,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who threw bombs in the Central Legislative Assembly in 1929 with Batukeshwar Dutt?",
         correctPool: ["Bhagat Singh"],
-        wrongPool: ["Chandrashekhar Azad", "Sukhdev", "Rajguru", "Ram Prasad Bismil"],
+        wrongPool: ["Chandrashekhar Azad", "Sukhdev", "Rajguru", "Ram Prasad Bismil", "Udham Singh"],
     },
     {
         id: 'q4432',
@@ -1983,7 +1839,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who was the first Governor-General of Bengal?",
         correctPool: ["Warren Hastings"],
-        wrongPool: ["Robert Clive", "Lord Cornwallis", "Lord Wellesley", "Lord Dalhousie"],
+        wrongPool: ["Robert Clive", "Lord Cornwallis", "Lord Wellesley", "Lord Dalhousie", "Lord Minto"],
     },
     {
         id: 'q4433',
@@ -1992,7 +1848,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who founded the Indian National Congress in 1885?",
         correctPool: ["A. O. Hume"],
-        wrongPool: ["Dadabhai Naoroji", "W. C. Bonnerjee", "Surendranath Banerjee", "Gopal Krishna Gokhale"],
+        wrongPool: ["Dadabhai Naoroji", "W. C. Bonnerjee", "Surendranath Banerjee", "Gopal Krishna Gokhale", "Lala Lajpat Rai"],
     },
     {
         id: 'q4434',
@@ -2001,7 +1857,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who presided over the first session of the Indian National Congress?",
         correctPool: ["W. C. Bonnerjee"],
-        wrongPool: ["A. O. Hume", "Dadabhai Naoroji", "Badruddin Tyabji", "Pherozeshah Mehta"],
+        wrongPool: ["A. O. Hume", "Dadabhai Naoroji", "Badruddin Tyabji", "Pherozeshah Mehta", "Surendranath Banerjee"],
     },
     {
         id: 'q4435',
@@ -2010,7 +1866,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who said 'Swaraj is my birthright, and I shall have it'?",
         correctPool: ["Bal Gangadhar Tilak"],
-        wrongPool: ["Lala Lajpat Rai", "Bipin Chandra Pal", "Gopal Krishna Gokhale", "Subhas Chandra Bose"],
+        wrongPool: ["Lala Lajpat Rai", "Bipin Chandra Pal", "Gopal Krishna Gokhale", "Subhas Chandra Bose", "Mahatma Gandhi"],
     },
     {
         id: 'q4436',
@@ -2019,7 +1875,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who led the 1857 revolt at Lucknow, ruling for her young son?",
         correctPool: ["Begum Hazrat Mahal"],
-        wrongPool: ["Rani Lakshmibai", "Rani Avantibai", "Razia Sultan", "Begum Samru"],
+        wrongPool: ["Rani Lakshmibai", "Rani Avantibai", "Razia Sultan", "Begum Samru", "Rani Durgavati"],
     },
     {
         id: 'q4437',
@@ -2028,7 +1884,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Maurya-era rock edicts were deciphered by James Prinsep in 1837?",
         correctPool: ["Ashoka's edicts"],
-        wrongPool: ["Chandragupta's edicts", "Kanishka's edicts", "Harsha's edicts", "Samudragupta's edicts"],
+        wrongPool: ["Chandragupta's edicts", "Kanishka's edicts", "Harsha's edicts", "Samudragupta's edicts", "Bindusara's edicts"],
     },
     {
         id: 'q4487',
@@ -2037,7 +1893,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who wrote the Akbarnama?",
         correctPool: ["Abul Fazl"],
-        wrongPool: ["Faizi", "Badauni", "Birbal", "Abdul Rahim Khan-i-Khanan"],
+        wrongPool: ["Faizi", "Badauni", "Birbal", "Abdul Rahim Khan-i-Khanan", "Ibn Battuta"],
     },
     {
         id: 'q4488',
@@ -2046,7 +1902,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Whose memoir is the Baburnama?",
         correctPool: ["Babur"],
-        wrongPool: ["Humayun", "Akbar", "Jahangir", "Gulbadan Begum"],
+        wrongPool: ["Humayun", "Akbar", "Jahangir", "Gulbadan Begum", "Timur"],
     },
     {
         id: 'q4489',
@@ -2055,7 +1911,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Mughal emperor wrote the memoir Tuzuk-i-Jahangiri?",
         correctPool: ["Jahangir"],
-        wrongPool: ["Akbar", "Shah Jahan", "Humayun", "Aurangzeb"],
+        wrongPool: ["Akbar", "Shah Jahan", "Humayun", "Aurangzeb", "Babur"],
     },
     {
         id: 'q4490',
@@ -2064,7 +1920,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which Mughal emperor had the Peacock Throne made?",
         correctPool: ["Shah Jahan"],
-        wrongPool: ["Akbar", "Jahangir", "Aurangzeb", "Babur"],
+        wrongPool: ["Akbar", "Jahangir", "Aurangzeb", "Babur", "Muhammad Shah"],
     },
     {
         id: 'q4491',
@@ -2073,7 +1929,7 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Which ancient university in Bihar was destroyed by Bakhtiyar Khalji?",
         correctPool: ["Nalanda"],
-        wrongPool: ["Takshashila", "Vikramashila", "Odantapuri", "Vallabhi"],
+        wrongPool: ["Takshashila", "Vikramashila", "Odantapuri", "Vallabhi", "Somapura"],
     },
     {
         id: 'q4492',
@@ -2082,6 +1938,6 @@ export const historyQuestions: QuizQuestion[] = [
         category: 'history',
         prompt: "Who was crowned Emperor of the Romans on Christmas Day, 800 AD?",
         correctPool: ["Charlemagne"],
-        wrongPool: ["Otto the Great", "Constantine", "Clovis", "Justinian"],
+        wrongPool: ["Otto the Great", "Constantine", "Clovis", "Justinian", "Pepin the Short"],
     },
 ];

@@ -17,29 +17,35 @@ const showdownOf = (gs: BombGameState): Showdown | undefined => gs.showdown as S
 const nameIn = (players: { id: string; name: string }[]) => (id: string) =>
     players.find((p) => p.id === id)?.name ?? 'Someone';
 
-// Everyone not in the showdown judges Name 3 (ghosts included).
-const judgesFor = (players: { id: string }[], a: string, b: string): string[] =>
-    players.map((p) => p.id).filter((id) => id !== a && id !== b);
+// Everyone not in the showdown judges Name 3 (ghosts included), except
+// phones the starting phone sees as away.
+const judgesFor = (players: { id: string }[], a: string, b: string, away: string[] = []): string[] =>
+    players.map((p) => p.id).filter((id) => id !== a && id !== b && !away.includes(id));
+
+// Judges who've left the group since the showdown started.
+const leftGroup = (s: Showdown, players: { id: string }[]): string[] =>
+    (s.judges ?? []).filter((j) => !players.some((p) => p.id === j));
 
 // Fields to start a final-duel showdown (used inside startDuel's transaction).
 export const duelShowdownFields = (
     gs: BombGameState,
     players: { id: string }[],
-    duellists: string[]
+    duellists: string[],
+    away: string[] = []
 ): Record<string, unknown> => ({
     'gameState.phase': 'duel',
     'gameState.showdown': newShowdown({
         context: 'duel',
         a: duellists[0],
         b: duellists[1],
-        judges: judgesFor(players, duellists[0], duellists[1]),
+        judges: judgesFor(players, duellists[0], duellists[1], away),
         now: getServerNow(),
         profile: gs.profile,
     }),
 });
 
 // Trial by combat: the host starts it once the accused picks an accuser.
-export const startTbcShowdown = async (groupId: string): Promise<void> => {
+export const startTbcShowdown = async (groupId: string, away: string[] = []): Promise<void> => {
     const groupRef = doc(db, 'groups', groupId);
     await runTransaction(db, async (tx) => {
         const snap = await tx.get(groupRef);
@@ -53,7 +59,7 @@ export const startTbcShowdown = async (groupId: string): Promise<void> => {
                 context: 'tbc',
                 a: c.accusedId,
                 b: c.opponentId,
-                judges: judgesFor(data.players, c.accusedId, c.opponentId),
+                judges: judgesFor(data.players, c.accusedId, c.opponentId, away),
                 now: getServerNow(),
                 profile: gs.profile,
             }),
@@ -74,7 +80,7 @@ const move = async (groupId: string, apply: (s: Showdown) => Showdown | null): P
             if (!s) return;
             const next = apply(s);
             if (!next) return;
-            const settled = settle(next, getServerNow(), nameIn(data.players)) ?? next;
+            const settled = settle(next, getServerNow(), nameIn(data.players), Math.random, leftGroup(next, data.players)) ?? next;
             tx.update(groupRef, { 'gameState.showdown': settled });
         });
     } catch (e) {
@@ -90,8 +96,9 @@ export const showdownPick = (groupId: string, playerId: string, wire: Wire) =>
 export const showdownVote = (groupId: string, judgeId: string, pickId: string) =>
     move(groupId, (s) => withVote(s, judgeId, pickId));
 
-// Time's up (any phone may call: guarded).
-export const settleShowdown = async (groupId: string): Promise<void> => {
+// Time's up, or every judge still around has voted (any phone may call:
+// guarded). `away`: judges this phone sees as away, not to wait for.
+export const settleShowdown = async (groupId: string, away: string[] = []): Promise<void> => {
     const groupRef = doc(db, 'groups', groupId);
     try {
         await runTransaction(db, async (tx) => {
@@ -100,7 +107,8 @@ export const settleShowdown = async (groupId: string): Promise<void> => {
             const data = snap.data() as Group;
             const s = showdownOf(data.gameState as BombGameState);
             if (!s || s.resolvedAt) return;
-            const settled = settle(s, getServerNow(), nameIn(data.players));
+            const gone = Array.from(new Set([...leftGroup(s, data.players), ...away]));
+            const settled = settle(s, getServerNow(), nameIn(data.players), Math.random, gone);
             if (settled) tx.update(groupRef, { 'gameState.showdown': settled });
         });
     } catch (e) {

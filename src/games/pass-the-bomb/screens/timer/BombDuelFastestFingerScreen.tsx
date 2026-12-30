@@ -21,6 +21,7 @@ import {
 import { FAILSAFE_GRACE_MS, FAILSAFE_RETRY_MS } from "../../logic/timer/game";
 import DuelSpectatorQuiz from "./DuelSpectatorQuiz";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 type Props = { group: Group; playerId: string };
 
 export default function BombDuelFastestFingerScreen({
@@ -62,7 +63,7 @@ export default function BombDuelFastestFingerScreen({
     let lastAttempt = 0;
 
     const tick = () => {
-      const now = Date.now();
+      const now = getServerNow();
       const remaining = Math.max(0, duration - (now - startedAt) / 1000);
       setHint(getDuelFffHint(remaining / duration));
       if (now >= fireAt && now - lastAttempt >= FAILSAFE_RETRY_MS) {
@@ -98,7 +99,7 @@ export default function BombDuelFastestFingerScreen({
 
     const msLeft = Math.max(
       0,
-      Math.min(...stamps) + activeQuiz.durationMs - Date.now(),
+      Math.min(...stamps) + activeQuiz.durationMs - getServerNow(),
     );
     let retry: ReturnType<typeof setInterval> | undefined;
     const timeout = setTimeout(() => {
@@ -119,7 +120,7 @@ export default function BombDuelFastestFingerScreen({
         continueDuelFastestFinger(group);
         retry = setInterval(() => continueDuelFastestFinger(group), 1000);
       },
-      Math.max(0, lockedUntil - Date.now()),
+      Math.max(0, lockedUntil - getServerNow()),
     );
     return () => {
       clearTimeout(timeout);
@@ -135,7 +136,7 @@ export default function BombDuelFastestFingerScreen({
       return;
     }
     const tick = () =>
-      setLockRemaining(Math.max(0, (lockedUntil - Date.now()) / 1000));
+      setLockRemaining(Math.max(0, (lockedUntil - getServerNow()) / 1000));
     tick();
     const interval = setInterval(tick, 100);
     return () => clearInterval(interval);

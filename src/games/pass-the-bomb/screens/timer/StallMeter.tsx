@@ -7,6 +7,7 @@ import { View, Text, StyleSheet } from "react-native";
 import type { BombGameState } from "../../../../shared/types";
 import { HEAT_MAX_MS, heatPct, speedPreview } from "../../logic/timer/stallRules";
 import { allowanceFor } from "../../data/prompts";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   gameState: BombGameState;
@@ -59,7 +60,7 @@ export default function StallMeter({ gameState, playerId, isHolder, fuseRunning,
   // 🔥 Heat
   const h = gameState.heat;
   if (!h || h.holderId !== gameState.currentHolderId) return null;
-  const now = gameState.isPaused && gameState.pausedAt ? gameState.pausedAt : Date.now();
+  const now = gameState.isPaused && gameState.pausedAt ? gameState.pausedAt : getServerNow();
   const grace = h.graceMs ?? 0;
   const held = isHolder ? readHoldMs() : Math.max(0, now - h.since);
   const graceLeft = Math.max(0, grace - held);

@@ -24,7 +24,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: '[NOT_A] South Indian language?',
         correctPool: ['Tamil', 'Telugu', 'Kannada', 'Malayalam'],
-        wrongPool: ['Punjabi', 'Bengali', 'Marathi', 'Gujarati'],
+        wrongPool: ["Punjabi", "Bengali", "Marathi", "Gujarati", "Odia"],
     },
     {
         id: 'q93',
@@ -32,7 +32,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: '[NOT_AN] Indian festival?',
         correctPool: ['Diwali', 'Holi', 'Onam', 'Pongal', 'Navratri'],
-        wrongPool: ['Easter', 'Thanksgiving', "St Patrick's Day", 'Halloween'],
+        wrongPool: ["Easter", "Thanksgiving", "St Patrick's Day", "Halloween", "Hanukkah"],
     },
     {
         id: 'q94',
@@ -40,7 +40,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: '[NOT_A] classical Indian dance form?',
         correctPool: ['Bharatanatyam', 'Kathak', 'Odissi', 'Kuchipudi', 'Kathakali', 'Mohiniyattam'],
-        wrongPool: ['Ballet', 'Salsa', 'Tango', 'Flamenco'],
+        wrongPool: ["Ballet", "Salsa", "Tango", "Flamenco", "Waltz"],
     },
     {
         id: 'q95',
@@ -48,7 +48,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: '[NOT_A] river in India?',
         correctPool: ['Ganga', 'Yamuna', 'Godavari', 'Brahmaputra', 'Narmada', 'Periyar'],
-        wrongPool: ['Nile', 'Amazon', 'Thames', 'Danube'],
+        wrongPool: ["Nile", "Amazon", "Thames", "Danube", "Mekong"],
     },
     {
         id: 'q106',
@@ -56,7 +56,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: '[NOT_A] street food in India?',
         correctPool: ['Pani Puri', 'Vada Pav', 'Samosa', 'Chaat', 'Pav Bhaji', 'Bhel Puri'],
-        wrongPool: ['Burrito', 'Hot dog', 'Croissant', 'Pretzel'],
+        wrongPool: ["Burrito", "Hot dog", "Croissant", "Pretzel", "Taco"],
     },
     {
         id: 'q136',
@@ -64,7 +64,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which empire built the Taj Mahal?',
         correctPool: ['The Mughal Empire'],
-        wrongPool: ['The British Empire', 'The Roman Empire', 'The Ottoman Empire', 'The Maurya Empire'],
+        wrongPool: ["The British Empire", "The Roman Empire", "The Ottoman Empire", "The Maurya Empire", "The Gupta Empire"],
     },
     {
         id: 'q139',
@@ -72,7 +72,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who founded the Maurya Empire?',
         correctPool: ['Chandragupta Maurya'],
-        wrongPool: ['Ashoka', 'Bindusara', 'Samudragupta', 'Harshavardhana'],
+        wrongPool: ["Ashoka", "Bindusara", "Samudragupta", "Harshavardhana", "Bimbisara"],
     },
     {
         id: 'q141',
@@ -81,23 +81,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who led the East India Company to victory at the Battle of Plassey (1757)?',
         correctPool: ['Robert Clive'],
-        wrongPool: ['Siraj ud-Daulah', 'Tipu Sultan', 'Warren Hastings', 'Lord Cornwallis'],
-    },
-    {
-        id: 'q173',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which Indian scientist won the 1930 Nobel Prize in Physics?',
-        correctPool: ['C. V. Raman'],
-        wrongPool: ['Homi J. Bhabha', 'Satyendra Nath Bose', 'Jagadish Chandra Bose', 'Meghnad Saha'],
-    },
-    {
-        id: 'q174',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: "Who is called the father of India's nuclear programme?",
-        correctPool: ['Homi J. Bhabha'],
-        wrongPool: ['Vikram Sarabhai', 'A. P. J. Abdul Kalam', 'C. V. Raman', 'Satish Dhawan'],
+        wrongPool: ["Siraj ud-Daulah", "Tipu Sultan", "Warren Hastings", "Lord Cornwallis", "Joseph François Dupleix"],
     },
     {
         id: 'q175',
@@ -105,7 +89,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What was India's first satellite?",
         correctPool: ['Aryabhata'],
-        wrongPool: ['Bhaskara', 'Rohini', 'INSAT-1A', 'Chandrayaan-1'],
+        wrongPool: ["Bhaskara", "Rohini", "INSAT-1A", "Chandrayaan-1", "GSAT-1"],
     },
     {
         id: 'q176',
@@ -113,15 +97,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which ancient treatise on statecraft is attributed to Kautilya?',
         correctPool: ['Arthashastra'],
-        wrongPool: ['Manusmriti', 'Kamasutra', 'Natyashastra', 'Panchatantra'],
-    },
-    {
-        id: 'q177',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who founded the Mughal Empire in India?',
-        correctPool: ['Babur'],
-        wrongPool: ['Akbar', 'Humayun', 'Sher Shah Suri', 'Timur'],
+        wrongPool: ["Manusmriti", "Kamasutra", "Natyashastra", "Panchatantra", "Rajatarangini"],
     },
     {
         id: 'q178',
@@ -130,7 +106,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'In which year was the First Battle of Panipat fought?',
         correctPool: ['1526'],
-        wrongPool: ['1556', '1761', '1192', '1857'],
+        wrongPool: ["1556", "1761", "1192", "1857", "1757"],
     },
     {
         id: 'q179',
@@ -139,7 +115,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who was Viceroy of India during the Partition of Bengal in 1905?',
         correctPool: ['Lord Curzon'],
-        wrongPool: ['Lord Mountbatten', 'Lord Dalhousie', 'Lord Ripon', 'Lord Irwin'],
+        wrongPool: ["Lord Mountbatten", "Lord Dalhousie", "Lord Ripon", "Lord Irwin", "Lord Minto"],
     },
     {
         id: 'q180',
@@ -148,7 +124,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'In which year did Gandhi begin the Dandi Salt March?',
         correctPool: ['1930'],
-        wrongPool: ['1919', '1922', '1942', '1928'],
+        wrongPool: ["1919", "1922", "1942", "1928", "1935"],
     },
     {
         id: 'q181',
@@ -157,7 +133,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who designed the original version of India's national flag?",
         correctPool: ['Pingali Venkayya'],
-        wrongPool: ['Rabindranath Tagore', 'Subhas Chandra Bose', 'Sarojini Naidu', 'B. R. Ambedkar'],
+        wrongPool: ["Rabindranath Tagore", "Subhas Chandra Bose", "Sarojini Naidu", "B. R. Ambedkar", "Jawaharlal Nehru"],
     },
     {
         id: 'q182',
@@ -165,7 +141,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who chaired the Drafting Committee of the Indian Constitution?',
         correctPool: ['B. R. Ambedkar'],
-        wrongPool: ['Rajendra Prasad', 'Jawaharlal Nehru', 'Vallabhbhai Patel', 'Maulana Abul Kalam Azad'],
+        wrongPool: ["Rajendra Prasad", "Jawaharlal Nehru", "Vallabhbhai Patel", "Maulana Abul Kalam Azad", "K. M. Munshi"],
     },
     {
         id: 'q183',
@@ -173,7 +149,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Hampi was the capital of which empire?',
         correctPool: ['Vijayanagara Empire'],
-        wrongPool: ['Chola Empire', 'Maratha Empire', 'Bahmani Sultanate', 'Chalukya dynasty'],
+        wrongPool: ["Chola Empire", "Maratha Empire", "Bahmani Sultanate", "Chalukya dynasty", "Kakatiya dynasty"],
     },
     {
         id: 'q184',
@@ -182,7 +158,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who built the Brihadeeswarar Temple at Thanjavur?',
         correctPool: ['Raja Raja Chola I'],
-        wrongPool: ['Rajendra Chola I', 'Krishnadevaraya', 'Narasimhavarman I', 'Pulakeshin II'],
+        wrongPool: ["Rajendra Chola I", "Krishnadevaraya", "Narasimhavarman I", "Pulakeshin II", "Sundara Chola"],
     },
     {
         id: 'q185',
@@ -191,7 +167,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Harappan site in Gujarat is famous for its ancient dockyard?',
         correctPool: ['Lothal'],
-        wrongPool: ['Kalibangan', 'Mohenjo-daro', 'Rakhigarhi', 'Harappa'],
+        wrongPool: ["Kalibangan", "Mohenjo-daro", "Rakhigarhi", "Harappa", "Dholavira"],
     },
     {
         id: 'q476',
@@ -224,7 +200,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who was the first Prime Minister of independent India?',
         correctPool: ['Jawaharlal Nehru'],
-        wrongPool: ['Sardar Patel', 'Mahatma Gandhi', 'Rajendra Prasad', 'Lal Bahadur Shastri'],
+        wrongPool: ["Sardar Patel", "Mahatma Gandhi", "Rajendra Prasad", "Lal Bahadur Shastri", "C. Rajagopalachari"],
     },
     {
         id: 'q1304',
@@ -232,7 +208,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who was the first President of India?',
         correctPool: ['Rajendra Prasad'],
-        wrongPool: ['S. Radhakrishnan', 'Zakir Husain', 'V. V. Giri', 'Jawaharlal Nehru'],
+        wrongPool: ["S. Radhakrishnan", "Zakir Husain", "V. V. Giri", "Jawaharlal Nehru", "C. Rajagopalachari"],
     },
     {
         id: 'q1305',
@@ -240,15 +216,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is known as the Iron Man of India?',
         correctPool: ['Sardar Vallabhbhai Patel'],
-        wrongPool: ['Subhas Chandra Bose', 'Bhagat Singh', 'Lala Lajpat Rai', 'Jawaharlal Nehru'],
-    },
-    {
-        id: 'q1306',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who wrote the Indian national anthem Jana Gana Mana?',
-        correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Bankim Chandra Chattopadhyay', 'Sarojini Naidu', 'Muhammad Iqbal', 'Subramania Bharati'],
+        wrongPool: ["Subhas Chandra Bose", "Bhagat Singh", "Lala Lajpat Rai", "Jawaharlal Nehru", "Bal Gangadhar Tilak"],
     },
     {
         id: 'q1307',
@@ -256,39 +224,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who wrote Vande Mataram?',
         correctPool: ['Bankim Chandra Chattopadhyay'],
-        wrongPool: ['Rabindranath Tagore', 'Sarojini Naidu', 'Subramania Bharati', 'Muhammad Iqbal'],
-    },
-    {
-        id: 'q1308',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the national animal of India?',
-        correctPool: ['Bengal tiger'],
-        wrongPool: ['Lion', 'Elephant', 'Leopard', 'Rhinoceros'],
-    },
-    {
-        id: 'q1309',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the national bird of India?',
-        correctPool: ['Indian peafowl'],
-        wrongPool: ['Sarus crane', 'Great Indian bustard', 'Parrot', 'Eagle'],
-    },
-    {
-        id: 'q1310',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the national flower of India?',
-        correctPool: ['Lotus'],
-        wrongPool: ['Rose', 'Marigold', 'Jasmine', 'Hibiscus'],
-    },
-    {
-        id: 'q1311',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the national tree of India?',
-        correctPool: ['Banyan'],
-        wrongPool: ['Peepal', 'Neem', 'Mango', 'Teak'],
+        wrongPool: ["Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati", "Muhammad Iqbal", "Kazi Nazrul Islam"],
     },
     {
         id: 'q1312',
@@ -296,7 +232,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the national river of India?',
         correctPool: ['Ganga'],
-        wrongPool: ['Yamuna', 'Godavari', 'Brahmaputra', 'Narmada'],
+        wrongPool: ["Yamuna", "Godavari", "Brahmaputra", "Narmada", "Kaveri"],
     },
     {
         id: 'q1313',
@@ -304,7 +240,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Pink City?',
         correctPool: ['Jaipur'],
-        wrongPool: ['Jodhpur', 'Udaipur', 'Jaisalmer', 'Bikaner'],
+        wrongPool: ["Jodhpur", "Udaipur", "Jaisalmer", "Bikaner", "Ajmer"],
     },
     {
         id: 'q1314',
@@ -312,7 +248,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the City of Joy?',
         correctPool: ['Kolkata'],
-        wrongPool: ['Mumbai', 'Chennai', 'Hyderabad', 'Lucknow'],
+        wrongPool: ["Mumbai", "Chennai", "Hyderabad", "Lucknow", "Pune"],
     },
     {
         id: 'q1315',
@@ -320,55 +256,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state has the longest coastline?',
         correctPool: ['Gujarat'],
-        wrongPool: ['Maharashtra', 'Tamil Nadu', 'Andhra Pradesh', 'Kerala'],
-    },
-    {
-        id: 'q1316',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the largest Indian state by area?',
-        correctPool: ['Rajasthan'],
-        wrongPool: ['Madhya Pradesh', 'Maharashtra', 'Uttar Pradesh', 'Gujarat'],
-    },
-    {
-        id: 'q1317',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the most populous Indian state?',
-        correctPool: ['Uttar Pradesh'],
-        wrongPool: ['Maharashtra', 'Bihar', 'West Bengal', 'Madhya Pradesh'],
-    },
-    {
-        id: 'q1318',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which is the smallest Indian state by area?',
-        correctPool: ['Goa'],
-        wrongPool: ['Sikkim', 'Tripura', 'Nagaland', 'Manipur'],
-    },
-    {
-        id: 'q1319',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which 1757 battle laid the foundation of British rule in Bengal?',
-        correctPool: ['Battle of Plassey'],
-        wrongPool: ['Battle of Buxar', 'Battle of Panipat', 'Battle of Wandiwash', 'Battle of Haldighati'],
-    },
-    {
-        id: 'q1320',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which 1526 battle established Mughal rule in India?',
-        correctPool: ['First Battle of Panipat'],
-        wrongPool: ['Battle of Khanwa', 'Battle of Chausa', 'Battle of Haldighati', 'Battle of Talikota'],
-    },
-    {
-        id: 'q1321',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which Mauryan emperor embraced Buddhism after the Kalinga War?',
-        correctPool: ['Ashoka'],
-        wrongPool: ['Chandragupta Maurya', 'Bindusara', 'Samudragupta', 'Harsha'],
+        wrongPool: ["Maharashtra", "Tamil Nadu", "Andhra Pradesh", "Kerala", "Odisha"],
     },
     {
         id: 'q1324',
@@ -376,7 +264,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who authored the astronomical text Aryabhatiya?',
         correctPool: ['Aryabhata'],
-        wrongPool: ['Brahmagupta', 'Bhaskara II', 'Varahamihira', 'Srinivasa Ramanujan'],
+        wrongPool: ["Brahmagupta", "Bhaskara II", "Varahamihira", "Srinivasa Ramanujan", "Lalla"],
     },
     {
         id: 'q1325',
@@ -384,15 +272,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian mathematician is associated with the story of the "taxi number" 1729?',
         correctPool: ['Srinivasa Ramanujan'],
-        wrongPool: ['Aryabhata', 'Brahmagupta', 'Harish-Chandra', 'C. R. Rao'],
-    },
-    {
-        id: 'q1326',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Who was the first Indian to win a Nobel Prize?',
-        correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['C. V. Raman', 'Mother Teresa', 'Amartya Sen', 'Har Gobind Khorana'],
+        wrongPool: ["Aryabhata", "Brahmagupta", "Harish-Chandra", "C. R. Rao", "P. C. Mahalanobis"],
     },
     {
         id: 'q1328',
@@ -400,7 +280,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian mission reached Mars orbit on its first attempt in 2014?',
         correctPool: ['Mangalyaan (Mars Orbiter Mission)'],
-        wrongPool: ['Chandrayaan-1', 'Aryabhata', 'Chandrayaan-2', 'Aditya-L1'],
+        wrongPool: ["Chandrayaan-1", "Aryabhata", "Chandrayaan-2", "Aditya-L1", "Gaganyaan"],
     },
     {
         id: 'q1329',
@@ -408,7 +288,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian mission made a soft landing near the Moon\'s south pole region in August 2023?',
         correctPool: ['Chandrayaan-3'],
-        wrongPool: ['Chandrayaan-2', 'Chandrayaan-1', 'Mangalyaan', 'Aditya-L1'],
+        wrongPool: ["Chandrayaan-2", "Chandrayaan-1", "Mangalyaan", "Aditya-L1", "Gaganyaan"],
     },
     {
         id: 'q1330',
@@ -416,7 +296,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'On which date did the Indian Constitution come into effect?',
         correctPool: ['26 January 1950'],
-        wrongPool: ['15 August 1947', '26 November 1949', '2 October 1950', '30 January 1948'],
+        wrongPool: ["15 August 1947", "26 November 1949", "2 October 1950", "30 January 1948", "26 January 1947"],
     },
     {
         id: 'q1331',
@@ -424,15 +304,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which movement did Gandhi begin in 1930 with the march to Dandi?',
         correctPool: ['Salt Satyagraha'],
-        wrongPool: ['Quit India Movement', 'Non-Cooperation Movement', 'Swadeshi Movement', 'Champaran Satyagraha'],
-    },
-    {
-        id: 'q1332',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which movement did Gandhi launch in 1942?',
-        correctPool: ['Quit India Movement'],
-        wrongPool: ['Non-Cooperation Movement', 'Civil Disobedience Movement', 'Khilafat Movement', 'Swadeshi Movement'],
+        wrongPool: ["Quit India Movement", "Non-Cooperation Movement", "Swadeshi Movement", "Champaran Satyagraha", "Khilafat Movement"],
     },
     {
         id: 'q1333',
@@ -440,7 +312,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state is Kaziranga National Park in?',
         correctPool: ['Assam'],
-        wrongPool: ['Meghalaya', 'Arunachal Pradesh', 'West Bengal', 'Nagaland'],
+        wrongPool: ["Meghalaya", "Arunachal Pradesh", "West Bengal", "Nagaland", "Tripura"],
     },
     {
         id: 'q1334',
@@ -448,7 +320,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state is Jim Corbett National Park in?',
         correctPool: ['Uttarakhand'],
-        wrongPool: ['Himachal Pradesh', 'Uttar Pradesh', 'Rajasthan', 'Madhya Pradesh'],
+        wrongPool: ["Himachal Pradesh", "Uttar Pradesh", "Rajasthan", "Madhya Pradesh", "Haryana"],
     },
     {
         id: 'q1335',
@@ -457,7 +329,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the largest river of peninsular India?',
         correctPool: ['Godavari'],
-        wrongPool: ['Krishna', 'Kaveri', 'Narmada', 'Mahanadi'],
+        wrongPool: ["Krishna", "Kaveri", "Narmada", "Mahanadi", "Tapi"],
     },
     {
         id: 'q1336',
@@ -465,7 +337,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Delhi monument was built by Shah Jahan as the seat of Mughal power in red sandstone?',
         correctPool: ['Red Fort'],
-        wrongPool: ['Qutub Minar', 'India Gate', 'Humayun\'s Tomb', 'Lotus Temple'],
+        wrongPool: ["Qutub Minar", "India Gate", "Humayun's Tomb", "Lotus Temple", "Jama Masjid"],
     },
     {
         id: 'q1337',
@@ -473,23 +345,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian classical dance form originated in Tamil Nadu?',
         correctPool: ['Bharatanatyam'],
-        wrongPool: ['Kathak', 'Odissi', 'Kuchipudi', 'Manipuri'],
-    },
-    {
-        id: 'q1338',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which Indian classical dance form originated in Kerala?',
-        correctPool: ['Kathakali', 'Mohiniyattam'],
-        wrongPool: ['Bharatanatyam', 'Kathak', 'Odissi', 'Kuchipudi'],
-    },
-    {
-        id: 'q1716',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the capital of India?',
-        correctPool: ['New Delhi'],
-        wrongPool: ['Mumbai', 'Kolkata', 'Chennai', 'Bengaluru'],
+        wrongPool: ["Kathak", "Odissi", "Kuchipudi", "Manipuri", "Sattriya"],
     },
     {
         id: 'q1717',
@@ -497,15 +353,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the national currency of India?',
         correctPool: ['Indian rupee'],
-        wrongPool: ['Dollar', 'Yen', 'Pound', 'Taka'],
-    },
-    {
-        id: 'q1718',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'On which date is India\'s Independence Day celebrated?',
-        correctPool: ['15 August'],
-        wrongPool: ['26 January', '2 October', '14 November', '1 May'],
+        wrongPool: ["Dollar", "Yen", "Pound", "Taka", "Rupiah"],
     },
     {
         id: 'q1719',
@@ -513,7 +361,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'On which date is India\'s Republic Day celebrated?',
         correctPool: ['26 January'],
-        wrongPool: ['15 August', '2 October', '14 November', '1 May'],
+        wrongPool: ["15 August", "2 October", "14 November", "1 May", "30 January"],
     },
     {
         id: 'q1720',
@@ -521,7 +369,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which colour is at the top of the Indian flag?',
         correctPool: ['Saffron'],
-        wrongPool: ['White', 'Green', 'Blue', 'Red'],
+        wrongPool: ["White", "Green", "Blue", "Red", "Yellow"],
     },
     {
         id: 'q1721',
@@ -529,7 +377,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the symbol at the centre of the Indian flag?',
         correctPool: ['Ashoka Chakra'],
-        wrongPool: ['Lotus', 'Sun', 'Star', 'Tiger'],
+        wrongPool: ["Lotus", "Sun", "Star", "Tiger", "Peacock"],
     },
     {
         id: 'q1722',
@@ -537,7 +385,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which river is considered most sacred in India?',
         correctPool: ['Ganga'],
-        wrongPool: ['Yamuna', 'Godavari', 'Krishna', 'Narmada'],
+        wrongPool: ["Yamuna", "Godavari", "Krishna", "Narmada", "Kaveri"],
     },
     {
         id: 'q1723',
@@ -545,7 +393,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian festival is called the festival of lights?',
         correctPool: ['Diwali'],
-        wrongPool: ['Holi', 'Eid', 'Pongal', 'Onam'],
+        wrongPool: ["Holi", "Eid", "Pongal", "Onam", "Lohri"],
     },
     {
         id: 'q1724',
@@ -553,7 +401,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian festival is called the festival of colours?',
         correctPool: ['Holi'],
-        wrongPool: ['Diwali', 'Navratri', 'Baisakhi', 'Lohri'],
+        wrongPool: ["Diwali", "Navratri", "Baisakhi", "Lohri", "Onam"],
     },
     {
         id: 'q1725',
@@ -561,7 +409,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is home to the Gateway of India?',
         correctPool: ['Mumbai'],
-        wrongPool: ['Delhi', 'Kolkata', 'Jaipur', 'Chennai'],
+        wrongPool: ["Delhi", "Kolkata", "Jaipur", "Chennai", "Hyderabad"],
     },
     {
         id: 'q1726',
@@ -569,23 +417,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian monument in Agra is a white marble mausoleum?',
         correctPool: ['Taj Mahal'],
-        wrongPool: ['Red Fort', 'India Gate', 'Hawa Mahal', 'Gol Gumbaz'],
-    },
-    {
-        id: 'q1875',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the national bird of India?',
-        correctPool: ['Peacock', 'Indian peafowl'],
-        wrongPool: ['Parrot', 'Eagle', 'Sparrow', 'Kingfisher'],
-    },
-    {
-        id: 'q1876',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the national fruit of India?',
-        correctPool: ['Mango'],
-        wrongPool: ['Banana', 'Jackfruit', 'Apple', 'Guava'],
+        wrongPool: ["Red Fort", "India Gate", "Hawa Mahal", "Gol Gumbaz", "Bibi Ka Maqbara"],
     },
     {
         id: 'q1877',
@@ -593,15 +425,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'In which Indian city is the Golden Temple?',
         correctPool: ['Amritsar'],
-        wrongPool: ['Ludhiana', 'Chandigarh', 'Jalandhar', 'Patiala'],
-    },
-    {
-        id: 'q1878',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'In which Indian city is the Charminar?',
-        correctPool: ['Hyderabad'],
-        wrongPool: ['Lucknow', 'Delhi', 'Agra', 'Bhopal'],
+        wrongPool: ["Ludhiana", "Chandigarh", "Jalandhar", "Patiala", "Bathinda"],
     },
     {
         id: 'q1879',
@@ -609,7 +433,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state is called God\'s Own Country?',
         correctPool: ['Kerala'],
-        wrongPool: ['Goa', 'Tamil Nadu', 'Karnataka', 'Assam'],
+        wrongPool: ["Goa", "Tamil Nadu", "Karnataka", "Assam", "Himachal Pradesh"],
     },
     {
         id: 'q1880',
@@ -617,23 +441,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Silicon Valley of India?',
         correctPool: ['Bengaluru', 'Bangalore'],
-        wrongPool: ['Hyderabad', 'Pune', 'Chennai', 'Mumbai'],
-    },
-    {
-        id: 'q2805',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the national flower of India?',
-        correctPool: ['Lotus'],
-        wrongPool: ['Rose', 'Marigold', 'Jasmine', 'Sunflower'],
-    },
-    {
-        id: 'q2806',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the national tree of India?',
-        correctPool: ['Banyan'],
-        wrongPool: ['Peepal', 'Neem', 'Mango', 'Teak'],
+        wrongPool: ["Hyderabad", "Pune", "Chennai", "Mumbai", "Kolkata"],
     },
     {
         id: 'q2807',
@@ -641,7 +449,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the national sport of India (traditionally considered)?',
         correctPool: ['Hockey'],
-        wrongPool: ['Cricket', 'Kabaddi', 'Football', 'Kho-kho'],
+        wrongPool: ["Cricket", "Kabaddi", "Football", "Kho-kho", "Chess"],
     },
     {
         id: 'q2808',
@@ -649,7 +457,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the national song of India?',
         correctPool: ['Vande Mataram'],
-        wrongPool: ['Jana Gana Mana', 'Saare Jahan Se Accha', 'Ae Mere Watan Ke Logon'],
+        wrongPool: ["Jana Gana Mana", "Saare Jahan Se Accha", "Ae Mere Watan Ke Logon", "Raghupati Raghav Raja Ram", "Hum Honge Kamyab"],
     },
     {
         id: 'q2809',
@@ -657,7 +465,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the national anthem of India?',
         correctPool: ['Jana Gana Mana'],
-        wrongPool: ['Vande Mataram', 'Saare Jahan Se Accha', 'Sare Jahan'],
+        wrongPool: ["Vande Mataram", "Saare Jahan Se Accha", "Sare Jahan", "Raghupati Raghav Raja Ram", "Hum Honge Kamyab"],
     },
     {
         id: 'q2810',
@@ -665,39 +473,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What are the colours of the Indian national flag from top to bottom?',
         correctPool: ['Saffron, white, green'],
-        wrongPool: ['Green, white, saffron', 'White, saffron, green', 'Saffron, green, white'],
-    },
-    {
-        id: 'q2811',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is in the centre of the Indian flag?',
-        correctPool: ['Ashoka Chakra'],
-        wrongPool: ['Lotus', 'Sun', 'Star'],
-    },
-    {
-        id: 'q2812',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'How many spokes does the Ashoka Chakra have?',
-        correctPool: ['24'],
-        wrongPool: ['12', '16', '32'],
-    },
-    {
-        id: 'q2813',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'What is the currency of India?',
-        correctPool: ['Indian Rupee'],
-        wrongPool: ['Dollar', 'Rupiah', 'Taka'],
-    },
-    {
-        id: 'q2815',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which river is considered the holiest in India?',
-        correctPool: ['Ganga'],
-        wrongPool: ['Yamuna', 'Narmada', 'Godavari'],
+        wrongPool: ["Green, white, saffron", "White, saffron, green", "Saffron, green, white", "Green, saffron, white", "White, green, saffron"],
     },
     {
         id: 'q2816',
@@ -705,23 +481,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which monument is known as a symbol of love?',
         correctPool: ['Taj Mahal'],
-        wrongPool: ['Red Fort', 'Qutub Minar', 'Hawa Mahal'],
-    },
-    {
-        id: 'q2817',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which festival is called the Festival of Lights?',
-        correctPool: ['Diwali'],
-        wrongPool: ['Holi', 'Navratri', 'Dussehra'],
-    },
-    {
-        id: 'q2818',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which festival is called the Festival of Colours?',
-        correctPool: ['Holi'],
-        wrongPool: ['Diwali', 'Eid', 'Onam'],
+        wrongPool: ["Red Fort", "Qutub Minar", "Hawa Mahal", "Charminar", "India Gate"],
     },
     {
         id: 'q2819',
@@ -729,7 +489,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which festival marks the end of Ramadan?',
         correctPool: ['Eid ul-Fitr'],
-        wrongPool: ['Eid al-Adha', 'Muharram', 'Milad'],
+        wrongPool: ["Eid al-Adha", "Muharram", "Milad", "Bakrid", "Shab-e-Barat"],
     },
     {
         id: 'q2820',
@@ -737,7 +497,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which festival is the harvest festival of Kerala?',
         correctPool: ['Onam'],
-        wrongPool: ['Pongal', 'Baisakhi', 'Bihu'],
+        wrongPool: ["Pongal", "Baisakhi", "Bihu", "Lohri", "Makar Sankranti"],
     },
     {
         id: 'q2821',
@@ -745,7 +505,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which festival is the harvest festival of Tamil Nadu?',
         correctPool: ['Pongal'],
-        wrongPool: ['Onam', 'Bihu', 'Baisakhi'],
+        wrongPool: ["Onam", "Bihu", "Baisakhi", "Ugadi", "Lohri"],
     },
     {
         id: 'q2822',
@@ -753,7 +513,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which festival is the harvest festival of Punjab?',
         correctPool: ['Baisakhi'],
-        wrongPool: ['Pongal', 'Onam', 'Lohri'],
+        wrongPool: ["Pongal", "Onam", "Lohri", "Bihu", "Ugadi"],
     },
     {
         id: 'q2823',
@@ -761,7 +521,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which festival is celebrated with kite flying in Gujarat?',
         correctPool: ['Uttarayan'],
-        wrongPool: ['Navratri', 'Diwali', 'Holi'],
+        wrongPool: ["Navratri", "Diwali", "Holi", "Pongal", "Onam"],
     },
     {
         id: 'q2825',
@@ -769,7 +529,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which language is spoken by the most people in India?',
         correctPool: ['Hindi'],
-        wrongPool: ['Bengali', 'Tamil', 'Telugu'],
+        wrongPool: ["Bengali", "Tamil", "Telugu", "Marathi", "Urdu"],
     },
     {
         id: 'q2826',
@@ -777,15 +537,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'How many states are there in India?',
         correctPool: ['28'],
-        wrongPool: ['27', '29', '30'],
-    },
-    {
-        id: 'q2827',
-        difficulty: 'easy',
-        category: 'india',
-        prompt: 'Which city is the capital of Maharashtra?',
-        correctPool: ['Mumbai'],
-        wrongPool: ['Pune', 'Nagpur', 'Nashik'],
+        wrongPool: ["27", "29", "30", "25", "31"],
     },
     {
         id: 'q2828',
@@ -793,7 +545,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Tamil Nadu?',
         correctPool: ['Chennai'],
-        wrongPool: ['Madurai', 'Coimbatore', 'Tiruchirappalli'],
+        wrongPool: ["Madurai", "Coimbatore", "Tiruchirappalli", "Salem", "Vellore"],
     },
     {
         id: 'q2829',
@@ -801,7 +553,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Karnataka?',
         correctPool: ['Bengaluru'],
-        wrongPool: ['Mysuru', 'Hubli', 'Mangaluru'],
+        wrongPool: ["Mysuru", "Hubli", "Mangaluru", "Belagavi", "Dharwad"],
     },
     {
         id: 'q2830',
@@ -809,7 +561,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Kerala?',
         correctPool: ['Thiruvananthapuram'],
-        wrongPool: ['Kochi', 'Kozhikode', 'Thrissur'],
+        wrongPool: ["Kochi", "Kozhikode", "Thrissur", "Kollam", "Alappuzha"],
     },
     {
         id: 'q2831',
@@ -817,7 +569,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of West Bengal?',
         correctPool: ['Kolkata'],
-        wrongPool: ['Siliguri', 'Howrah', 'Darjeeling'],
+        wrongPool: ["Siliguri", "Howrah", "Darjeeling", "Durgapur", "Asansol"],
     },
     {
         id: 'q2832',
@@ -825,7 +577,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Rajasthan?',
         correctPool: ['Jaipur'],
-        wrongPool: ['Jodhpur', 'Udaipur', 'Jaisalmer'],
+        wrongPool: ["Jodhpur", "Udaipur", "Jaisalmer", "Ajmer", "Kota"],
     },
     {
         id: 'q2833',
@@ -833,7 +585,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Gujarat?',
         correctPool: ['Gandhinagar'],
-        wrongPool: ['Ahmedabad', 'Surat', 'Vadodara'],
+        wrongPool: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar"],
     },
     {
         id: 'q2834',
@@ -841,7 +593,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Telangana?',
         correctPool: ['Hyderabad'],
-        wrongPool: ['Warangal', 'Secunderabad', 'Karimnagar'],
+        wrongPool: ["Warangal", "Secunderabad", "Karimnagar", "Nizamabad", "Vijayawada"],
     },
     {
         id: 'q2835',
@@ -849,7 +601,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the capital of Punjab?',
         correctPool: ['Chandigarh'],
-        wrongPool: ['Amritsar', 'Ludhiana', 'Jalandhar'],
+        wrongPool: ["Amritsar", "Ludhiana", "Jalandhar", "Patiala", "Mohali"],
     },
     {
         id: 'q2836',
@@ -857,7 +609,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the City of Nawabs?',
         correctPool: ['Lucknow'],
-        wrongPool: ['Hyderabad', 'Bhopal', 'Delhi'],
+        wrongPool: ["Hyderabad", "Bhopal", "Delhi", "Rampur", "Agra"],
     },
     {
         id: 'q2837',
@@ -865,7 +617,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Blue City?',
         correctPool: ['Jodhpur'],
-        wrongPool: ['Jaipur', 'Udaipur', 'Jaisalmer'],
+        wrongPool: ["Jaipur", "Udaipur", "Jaisalmer", "Bikaner", "Ajmer"],
     },
     {
         id: 'q2838',
@@ -873,7 +625,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Golden City?',
         correctPool: ['Jaisalmer'],
-        wrongPool: ['Jodhpur', 'Jaipur', 'Bikaner'],
+        wrongPool: ["Jodhpur", "Jaipur", "Bikaner", "Udaipur", "Ajmer"],
     },
     {
         id: 'q2839',
@@ -881,7 +633,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the City of Palaces?',
         correctPool: ['Kolkata'],
-        wrongPool: ['Mysuru', 'Jaipur', 'Udaipur'],
+        wrongPool: ["Mysuru", "Jaipur", "Udaipur", "Gwalior", "Hyderabad"],
     },
     {
         id: 'q2840',
@@ -889,15 +641,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Garden City?',
         correctPool: ['Bengaluru'],
-        wrongPool: ['Chandigarh', 'Mysuru', 'Pune'],
-    },
-    {
-        id: 'q2841',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who wrote the Indian national anthem?',
-        correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Bankim Chandra Chatterjee', 'Sarojini Naidu', 'Muhammad Iqbal'],
+        wrongPool: ["Chandigarh", "Mysuru", "Pune", "Coimbatore", "Hyderabad"],
     },
     {
         id: 'q2842',
@@ -905,15 +649,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who wrote the national song Vande Mataram?',
         correctPool: ['Bankim Chandra Chatterjee'],
-        wrongPool: ['Rabindranath Tagore', 'Sarojini Naidu', 'Subramania Bharati'],
-    },
-    {
-        id: 'q2843',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who designed the Indian national flag?',
-        correctPool: ['Pingali Venkayya'],
-        wrongPool: ['Jawaharlal Nehru', 'Mahatma Gandhi', 'Ambedkar'],
+        wrongPool: ["Rabindranath Tagore", "Sarojini Naidu", "Subramania Bharati", "Muhammad Iqbal", "Kazi Nazrul Islam"],
     },
     {
         id: 'q2844',
@@ -921,7 +657,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which was the first state formed on linguistic basis in India?',
         correctPool: ['Andhra Pradesh'],
-        wrongPool: ['Karnataka', 'Kerala', 'Maharashtra'],
+        wrongPool: ["Karnataka", "Kerala", "Maharashtra", "Gujarat", "Tamil Nadu"],
     },
     {
         id: 'q2845',
@@ -929,7 +665,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the youngest state of India?',
         correctPool: ['Telangana'],
-        wrongPool: ['Chhattisgarh', 'Jharkhand', 'Uttarakhand'],
+        wrongPool: ["Chhattisgarh", "Jharkhand", "Uttarakhand", "Goa", "Mizoram"],
     },
     {
         id: 'q2846',
@@ -937,7 +673,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state was formed in 2000 from Madhya Pradesh?',
         correctPool: ['Chhattisgarh'],
-        wrongPool: ['Jharkhand', 'Uttarakhand', 'Telangana'],
+        wrongPool: ["Jharkhand", "Uttarakhand", "Telangana", "Haryana", "Goa"],
     },
     {
         id: 'q2847',
@@ -945,7 +681,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state was formed in 2000 from Bihar?',
         correctPool: ['Jharkhand'],
-        wrongPool: ['Chhattisgarh', 'Uttarakhand', 'Telangana'],
+        wrongPool: ["Chhattisgarh", "Uttarakhand", "Telangana", "Haryana", "Goa"],
     },
     {
         id: 'q2848',
@@ -953,7 +689,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state was formed in 2000 from Uttar Pradesh?',
         correctPool: ['Uttarakhand'],
-        wrongPool: ['Jharkhand', 'Chhattisgarh', 'Haryana'],
+        wrongPool: ["Jharkhand", "Chhattisgarh", "Haryana", "Himachal Pradesh", "Goa"],
     },
     {
         id: 'q2849',
@@ -961,7 +697,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the smallest Union Territory of India by area?',
         correctPool: ['Lakshadweep'],
-        wrongPool: ['Puducherry', 'Chandigarh', 'Daman and Diu'],
+        wrongPool: ["Puducherry", "Chandigarh", "Daman and Diu", "Ladakh", "Andaman and Nicobar Islands"],
     },
     {
         id: 'q2850',
@@ -969,7 +705,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which state is called the Land of Five Rivers?',
         correctPool: ['Punjab'],
-        wrongPool: ['Haryana', 'Himachal Pradesh', 'Rajasthan'],
+        wrongPool: ["Haryana", "Himachal Pradesh", "Rajasthan", "Uttar Pradesh", "Jammu and Kashmir"],
     },
     {
         id: 'q2851',
@@ -977,7 +713,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which state is known as the Land of Rising Sun in India?',
         correctPool: ['Arunachal Pradesh'],
-        wrongPool: ['Assam', 'Sikkim', 'Nagaland'],
+        wrongPool: ["Assam", "Sikkim", "Nagaland", "Manipur", "Tripura"],
     },
     {
         id: 'q2852',
@@ -985,7 +721,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which state is known as the Spice Garden of India?',
         correctPool: ['Kerala'],
-        wrongPool: ['Karnataka', 'Tamil Nadu', 'Goa'],
+        wrongPool: ["Karnataka", "Tamil Nadu", "Goa", "Andhra Pradesh", "Odisha"],
     },
     {
         id: 'q2853',
@@ -993,7 +729,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which state is the largest producer of tea in India?',
         correctPool: ['Assam'],
-        wrongPool: ['West Bengal', 'Kerala', 'Tamil Nadu'],
+        wrongPool: ["West Bengal", "Kerala", "Tamil Nadu", "Himachal Pradesh", "Karnataka"],
     },
     {
         id: 'q2854',
@@ -1001,7 +737,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state is the largest producer of wheat?',
         correctPool: ['Uttar Pradesh'],
-        wrongPool: ['Punjab', 'Haryana', 'Madhya Pradesh'],
+        wrongPool: ["Punjab", "Haryana", "Madhya Pradesh", "Rajasthan", "Bihar"],
     },
     {
         id: 'q2855',
@@ -1009,15 +745,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian space agency launched Chandrayaan?',
         correctPool: ['ISRO'],
-        wrongPool: ['DRDO', 'NASA', 'HAL'],
-    },
-    {
-        id: 'q2856',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Which Indian mission landed near the Moon\'s south pole in 2023?',
-        correctPool: ['Chandrayaan-3'],
-        wrongPool: ['Chandrayaan-2', 'Mangalyaan', 'Aditya-L1'],
+        wrongPool: ["DRDO", "NASA", "HAL", "BARC", "CSIR"],
     },
     {
         id: 'q2857',
@@ -1025,7 +753,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which was India\'s first mission to Mars called?',
         correctPool: ['Mangalyaan'],
-        wrongPool: ['Chandrayaan', 'Aditya', 'Gaganyaan'],
+        wrongPool: ["Chandrayaan", "Aditya", "Gaganyaan", "Mangalyaan-2", "AstroSat"],
     },
     {
         id: 'q2858',
@@ -1033,15 +761,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who was the first Indian astronaut in space?',
         correctPool: ['Rakesh Sharma'],
-        wrongPool: ['Kalpana Chawla', 'Sunita Williams', 'Ravish Malhotra'],
-    },
-    {
-        id: 'q2859',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who was the first Indian woman in space?',
-        correctPool: ['Kalpana Chawla'],
-        wrongPool: ['Sunita Williams', 'Rakesh Sharma', 'Tessy Thomas'],
+        wrongPool: ["Kalpana Chawla", "Sunita Williams", "Ravish Malhotra", "Rakesh Roshan", "Shubhanshu Shukla"],
     },
     {
         id: 'q2860',
@@ -1049,7 +769,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian satellite was the first launched in 1975?',
         correctPool: ['Aryabhata'],
-        wrongPool: ['Bhaskara', 'INSAT-1A', 'Rohini'],
+        wrongPool: ["Bhaskara", "INSAT-1A", "Rohini", "Rohini RS-1", "Apple"],
     },
     {
         id: 'q2861',
@@ -1057,7 +777,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is called the Father of the Indian Space Programme?',
         correctPool: ['Vikram Sarabhai'],
-        wrongPool: ['Homi Bhabha', 'A. P. J. Abdul Kalam', 'Satish Dhawan'],
+        wrongPool: ["Homi Bhabha", "A. P. J. Abdul Kalam", "Satish Dhawan", "C. V. Raman", "Raja Ramanna"],
     },
     {
         id: 'q2862',
@@ -1065,15 +785,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is called the Father of the Indian Nuclear Programme?',
         correctPool: ['Homi J. Bhabha'],
-        wrongPool: ['Vikram Sarabhai', 'Raja Ramanna', 'A. P. J. Abdul Kalam'],
-    },
-    {
-        id: 'q2863',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who is called the Father of the Green Revolution in India?',
-        correctPool: ['M. S. Swaminathan'],
-        wrongPool: ['Verghese Kurien', 'Norman Borlaug', 'Vikram Sarabhai'],
+        wrongPool: ["Vikram Sarabhai", "Raja Ramanna", "A. P. J. Abdul Kalam", "Satish Dhawan", "C. V. Raman"],
     },
     {
         id: 'q2864',
@@ -1081,7 +793,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is called the Father of the White Revolution in India?',
         correctPool: ['Verghese Kurien'],
-        wrongPool: ['M. S. Swaminathan', 'Norman Borlaug', 'Amul Patel'],
+        wrongPool: ["M. S. Swaminathan", "Norman Borlaug", "Amul Patel", "Tribhuvandas Patel", "Sam Pitroda"],
     },
     {
         id: 'q2865',
@@ -1089,7 +801,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is the author of the book Wings of Fire?',
         correctPool: ['A. P. J. Abdul Kalam'],
-        wrongPool: ['Ratan Tata', 'Narayana Murthy', 'Chetan Bhagat'],
+        wrongPool: ["Ratan Tata", "Narayana Murthy", "Chetan Bhagat", "Shashi Tharoor", "Sudha Murty"],
     },
     {
         id: 'q2866',
@@ -1097,7 +809,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is the author of Malgudi Days?',
         correctPool: ['R. K. Narayan'],
-        wrongPool: ['Ruskin Bond', 'Mulk Raj Anand', 'Khushwant Singh'],
+        wrongPool: ["Ruskin Bond", "Mulk Raj Anand", "Khushwant Singh", "R. K. Laxman", "Raja Rao"],
     },
     {
         id: 'q2867',
@@ -1105,31 +817,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is the author of Gitanjali?',
         correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Sarojini Naidu', 'Bankim Chandra', 'Premchand'],
-    },
-    {
-        id: 'q2868',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who was the first Indian to win the Nobel Prize?',
-        correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['C. V. Raman', 'Mother Teresa', 'Amartya Sen'],
-    },
-    {
-        id: 'q2869',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who won the Nobel Prize in Physics in 1930?',
-        correctPool: ['C. V. Raman'],
-        wrongPool: ['Homi Bhabha', 'S. Chandrasekhar', 'Satyendra Nath Bose'],
-    },
-    {
-        id: 'q2870',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who won the Nobel Peace Prize in 1979?',
-        correctPool: ['Mother Teresa'],
-        wrongPool: ['Kailash Satyarthi', 'Amartya Sen', 'Dalai Lama'],
+        wrongPool: ["Sarojini Naidu", "Bankim Chandra", "Premchand", "Subramania Bharati", "Kazi Nazrul Islam"],
     },
     {
         id: 'q2871',
@@ -1137,7 +825,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who won the Nobel Peace Prize in 2014 with Malala?',
         correctPool: ['Kailash Satyarthi'],
-        wrongPool: ['Amartya Sen', 'Venkatraman Ramakrishnan', 'Abhijit Banerjee'],
+        wrongPool: ["Amartya Sen", "Venkatraman Ramakrishnan", "Abhijit Banerjee", "Kailash Kher", "Medha Patkar"],
     },
     {
         id: 'q2872',
@@ -1145,7 +833,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian-born scientist won the Nobel Prize in Chemistry in 2009?',
         correctPool: ['Venkatraman Ramakrishnan'],
-        wrongPool: ['Har Gobind Khorana', 'Subrahmanyan Chandrasekhar', 'Amartya Sen'],
+        wrongPool: ["Har Gobind Khorana", "Subrahmanyan Chandrasekhar", "Amartya Sen", "C. N. R. Rao", "Homi Bhabha"],
     },
     {
         id: 'q2873',
@@ -1153,7 +841,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian economist won the Nobel Prize in 1998?',
         correctPool: ['Amartya Sen'],
-        wrongPool: ['Abhijit Banerjee', 'Raghuram Rajan', 'Manmohan Singh'],
+        wrongPool: ["Abhijit Banerjee", "Raghuram Rajan", "Manmohan Singh", "Jagdish Bhagwati", "Kaushik Basu"],
     },
     {
         id: 'q2874',
@@ -1161,7 +849,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the highest civilian award in India?',
         correctPool: ['Bharat Ratna'],
-        wrongPool: ['Padma Vibhushan', 'Padma Bhushan', 'Padma Shri'],
+        wrongPool: ["Padma Vibhushan", "Padma Bhushan", "Padma Shri", "Param Vir Chakra", "Kirti Chakra"],
     },
     {
         id: 'q2875',
@@ -1169,7 +857,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the highest gallantry award in India?',
         correctPool: ['Param Vir Chakra'],
-        wrongPool: ['Ashoka Chakra', 'Vir Chakra', 'Maha Vir Chakra'],
+        wrongPool: ["Ashoka Chakra", "Vir Chakra", "Maha Vir Chakra", "Kirti Chakra", "Shaurya Chakra"],
     },
     {
         id: 'q2876',
@@ -1177,7 +865,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the highest sporting honour in India?',
         correctPool: ['Major Dhyan Chand Khel Ratna'],
-        wrongPool: ['Arjuna Award', 'Dronacharya Award', 'Padma Shri'],
+        wrongPool: ["Arjuna Award", "Dronacharya Award", "Padma Shri", "Bharat Ratna", "Rajiv Gandhi Award"],
     },
     {
         id: 'q2877',
@@ -1185,7 +873,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which award is given for outstanding contribution to cinema in India?',
         correctPool: ['Dadasaheb Phalke Award'],
-        wrongPool: ['Padma Shri', 'Filmfare Award', 'National Film Award'],
+        wrongPool: ["Padma Shri", "Filmfare Award", "National Film Award", "Sangeet Natak Award", "Jnanpith Award"],
     },
     {
         id: 'q2878',
@@ -1193,15 +881,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian film won the Oscar for Best Original Song in 2023?',
         correctPool: ['RRR (Naatu Naatu)'],
-        wrongPool: ['Jai Ho', 'Slumdog Millionaire', 'Lagaan'],
-    },
-    {
-        id: 'q2879',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who is called the Missile Man of India?',
-        correctPool: ['A. P. J. Abdul Kalam'],
-        wrongPool: ['Vikram Sarabhai', 'Satish Dhawan', 'Homi Bhabha'],
+        wrongPool: ["Jai Ho", "Slumdog Millionaire", "Lagaan", "Pushpa", "Kantara"],
     },
     {
         id: 'q2880',
@@ -1209,15 +889,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is called the Milkman of India?',
         correctPool: ['Verghese Kurien'],
-        wrongPool: ['M. S. Swaminathan', 'Amul Patel', 'Ratan Tata'],
-    },
-    {
-        id: 'q2881',
-        difficulty: 'medium',
-        category: 'india',
-        prompt: 'Who is the first Indian woman IPS officer?',
-        correctPool: ['Kiran Bedi'],
-        wrongPool: ['Sushma Swaraj', 'Kalpana Chawla', 'Arundhati Roy'],
+        wrongPool: ["M. S. Swaminathan", "Amul Patel", "Ratan Tata", "Vikram Sarabhai", "Sam Pitroda"],
     },
     {
         id: 'q2882',
@@ -1226,7 +898,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Article of the Indian Constitution abolishes untouchability?',
         correctPool: ['Article 17'],
-        wrongPool: ['Article 14', 'Article 15', 'Article 21'],
+        wrongPool: ["Article 14", "Article 15", "Article 21", "Article 19", "Article 32"],
     },
     {
         id: 'q2883',
@@ -1235,7 +907,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Article of the Indian Constitution guarantees the right to life and personal liberty?',
         correctPool: ['Article 21'],
-        wrongPool: ['Article 14', 'Article 19', 'Article 32'],
+        wrongPool: ["Article 14", "Article 19", "Article 32", "Article 17", "Article 25"],
     },
     {
         id: 'q2884',
@@ -1244,7 +916,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Article is known as the heart and soul of the Constitution, according to Ambedkar?',
         correctPool: ['Article 32'],
-        wrongPool: ['Article 14', 'Article 21', 'Article 19'],
+        wrongPool: ["Article 14", "Article 21", "Article 19", "Article 17", "Article 370"],
     },
     {
         id: 'q2885',
@@ -1253,7 +925,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Article of the Constitution deals with the right to equality before the law?',
         correctPool: ['Article 14'],
-        wrongPool: ['Article 19', 'Article 21', 'Article 25'],
+        wrongPool: ["Article 19", "Article 21", "Article 25", "Article 17", "Article 32"],
     },
     {
         id: 'q2886',
@@ -1262,7 +934,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'How many fundamental rights are there in the Indian Constitution?',
         correctPool: ['Six'],
-        wrongPool: ['Five', 'Seven', 'Eight'],
+        wrongPool: ["Five", "Seven", "Eight", "Four", "Ten"],
     },
     {
         id: 'q2887',
@@ -1271,7 +943,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Amendment added the word \'Socialist\' to the Preamble?',
         correctPool: ['42nd Amendment'],
-        wrongPool: ['44th Amendment', '1st Amendment', '73rd Amendment'],
+        wrongPool: ["44th Amendment", "1st Amendment", "73rd Amendment", "24th Amendment", "61st Amendment"],
     },
     {
         id: 'q2888',
@@ -1280,7 +952,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Amendment lowered the voting age from 21 to 18?',
         correctPool: ['61st Amendment'],
-        wrongPool: ['42nd Amendment', '44th Amendment', '73rd Amendment'],
+        wrongPool: ["42nd Amendment", "44th Amendment", "73rd Amendment", "86th Amendment", "101st Amendment"],
     },
     {
         id: 'q2889',
@@ -1289,7 +961,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Amendment is related to the Goods and Services Tax?',
         correctPool: ['101st Amendment'],
-        wrongPool: ['42nd Amendment', '73rd Amendment', '86th Amendment'],
+        wrongPool: ["42nd Amendment", "73rd Amendment", "86th Amendment", "52nd Amendment", "61st Amendment"],
     },
     {
         id: 'q2890',
@@ -1297,7 +969,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is the Chief of the Indian Armed Forces constitutionally?',
         correctPool: ['President of India'],
-        wrongPool: ['Prime Minister', 'Defence Minister', 'Chief of Defence Staff'],
+        wrongPool: ["Prime Minister", "Defence Minister", "Chief of Defence Staff", "Chief Justice of India", "Chief of Army Staff"],
     },
     {
         id: 'q2891',
@@ -1305,7 +977,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian body is responsible for conducting elections?',
         correctPool: ['Election Commission of India'],
-        wrongPool: ['Parliament', 'Supreme Court', 'NITI Aayog'],
+        wrongPool: ["Parliament", "Supreme Court", "NITI Aayog", "Union Public Service Commission", "Comptroller and Auditor General"],
     },
     {
         id: 'q2892',
@@ -1313,7 +985,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which body replaced the Planning Commission in 2015?',
         correctPool: ['NITI Aayog'],
-        wrongPool: ['Finance Commission', 'Reserve Bank of India', 'Election Commission'],
+        wrongPool: ["Finance Commission", "Reserve Bank of India", "Election Commission", "SEBI", "Lok Sabha Secretariat"],
     },
     {
         id: 'q2893',
@@ -1321,7 +993,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which body regulates banking and issues currency in India?',
         correctPool: ['Reserve Bank of India'],
-        wrongPool: ['SEBI', 'NITI Aayog', 'NABARD'],
+        wrongPool: ["SEBI", "NITI Aayog", "NABARD", "IRDAI", "State Bank of India"],
     },
     {
         id: 'q2894',
@@ -1329,7 +1001,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Who is the head of the Reserve Bank of India called?',
         correctPool: ['Governor'],
-        wrongPool: ['Chairman', 'President', 'Director'],
+        wrongPool: ["Chairman", "President", "Director", "Speaker", "Chief Executive"],
     },
     {
         id: 'q2895',
@@ -1337,7 +1009,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which body regulates securities markets in India?',
         correctPool: ['SEBI'],
-        wrongPool: ['RBI', 'NABARD', 'IRDAI'],
+        wrongPool: ["RBI", "NABARD", "IRDAI", "TRAI", "SBI"],
     },
     {
         id: 'q2896',
@@ -1345,7 +1017,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the highest court in India?',
         correctPool: ['Supreme Court of India'],
-        wrongPool: ['High Court', 'District Court', 'Lok Adalat'],
+        wrongPool: ["High Court", "District Court", "Lok Adalat", "Lok Sabha", "National Green Tribunal"],
     },
     {
         id: 'q2897',
@@ -1353,7 +1025,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which state has the maximum Lok Sabha seats?',
         correctPool: ['Uttar Pradesh'],
-        wrongPool: ['Maharashtra', 'Bihar', 'West Bengal'],
+        wrongPool: ["Maharashtra", "Bihar", "West Bengal", "Tamil Nadu", "Madhya Pradesh"],
     },
     {
         id: 'q2899',
@@ -1362,7 +1034,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'How many members can be nominated to the Rajya Sabha by the President?',
         correctPool: ['12'],
-        wrongPool: ['10', '15', '20'],
+        wrongPool: ["10", "15", "20", "2", "25"],
     },
     {
         id: 'q2900',
@@ -1371,7 +1043,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the minimum age to contest Lok Sabha elections?',
         correctPool: ['25 years'],
-        wrongPool: ['21 years', '30 years', '35 years'],
+        wrongPool: ["21 years", "30 years", "35 years", "18 years", "40 years"],
     },
     {
         id: 'q2901',
@@ -1380,7 +1052,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'What is the minimum age to become the President of India?',
         correctPool: ['35 years'],
-        wrongPool: ['25 years', '30 years', '40 years'],
+        wrongPool: ["25 years", "30 years", "40 years", "21 years", "45 years"],
     },
     {
         id: 'q2902',
@@ -1389,7 +1061,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the longest river bridge in India, over the Brahmaputra, connecting Assam and Arunachal Pradesh?',
         correctPool: ['Dhola–Sadiya Bridge'],
-        wrongPool: ['Bogibeel Bridge', 'Howrah Bridge', 'Pamban Bridge'],
+        wrongPool: ["Bogibeel Bridge", "Howrah Bridge", "Pamban Bridge", "Mahatma Gandhi Setu", "Atal Setu"],
     },
     {
         id: 'q2903',
@@ -1398,7 +1070,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is India\'s longest sea bridge, in Mumbai?',
         correctPool: ['Atal Setu'],
-        wrongPool: ['Pamban Bridge', 'Bandra–Worli Sea Link', 'Vidyasagar Setu'],
+        wrongPool: ["Pamban Bridge", "Bandra–Worli Sea Link", "Vidyasagar Setu", "Howrah Bridge", "Dhola–Sadiya Bridge"],
     },
     {
         id: 'q2904',
@@ -1406,7 +1078,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the oldest railway line in India that began in 1853?',
         correctPool: ['Bombay to Thane'],
-        wrongPool: ['Calcutta to Hooghly', 'Madras to Arakkonam', 'Delhi to Agra'],
+        wrongPool: ["Calcutta to Hooghly", "Madras to Arakkonam", "Delhi to Agra", "Madras to Bangalore", "Delhi to Kalka"],
     },
     {
         id: 'q2905',
@@ -1414,7 +1086,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is India\'s first bullet train corridor project?',
         correctPool: ['Mumbai–Ahmedabad'],
-        wrongPool: ['Delhi–Varanasi', 'Chennai–Bengaluru', 'Delhi–Mumbai'],
+        wrongPool: ["Delhi–Varanasi", "Chennai–Bengaluru", "Delhi–Mumbai", "Kolkata–Patna", "Mumbai–Pune"],
     },
     {
         id: 'q2906',
@@ -1423,7 +1095,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city hosted the first Asian Games in 1951?',
         correctPool: ['New Delhi'],
-        wrongPool: ['Mumbai', 'Kolkata', 'Chennai'],
+        wrongPool: ["Mumbai", "Kolkata", "Chennai", "Hyderabad", "Bengaluru"],
     },
     {
         id: 'q2907',
@@ -1431,7 +1103,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city hosted the 2010 Commonwealth Games?',
         correctPool: ['New Delhi'],
-        wrongPool: ['Mumbai', 'Kolkata', 'Bengaluru'],
+        wrongPool: ["Mumbai", "Kolkata", "Bengaluru", "Hyderabad", "Chennai"],
     },
     {
         id: 'q2908',
@@ -1439,7 +1111,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which city is the headquarters of ISRO?',
         correctPool: ['Bengaluru'],
-        wrongPool: ['Thiruvananthapuram', 'Sriharikota', 'Hyderabad'],
+        wrongPool: ["Thiruvananthapuram", "Sriharikota", "Hyderabad", "New Delhi", "Chennai"],
     },
     {
         id: 'q2909',
@@ -1447,7 +1119,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Where is India\'s spaceport located?',
         correctPool: ['Sriharikota'],
-        wrongPool: ['Thumba', 'Kolkata', 'Ahmedabad'],
+        wrongPool: ["Thumba", "Kolkata", "Ahmedabad", "Wheeler Island", "Pokhran"],
     },
     {
         id: 'q2910',
@@ -1455,7 +1127,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which institution is India\'s premier institute for management education starting with A, in Gujarat?',
         correctPool: ['IIM Ahmedabad'],
-        wrongPool: ['IIM Bangalore', 'IIM Calcutta', 'IIM Lucknow'],
+        wrongPool: ["IIM Bangalore", "IIM Calcutta", "IIM Lucknow", "IIM Kozhikode", "IIM Indore"],
     },
     {
         id: 'q2911',
@@ -1464,7 +1136,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is the oldest IIT in India, established in 1951?',
         correctPool: ['IIT Kharagpur'],
-        wrongPool: ['IIT Bombay', 'IIT Madras', 'IIT Delhi'],
+        wrongPool: ["IIT Bombay", "IIT Madras", "IIT Delhi", "IIT Kanpur", "IIT Roorkee"],
     },
     {
         id: 'q2912',
@@ -1473,7 +1145,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is home to the Indian Statistical Institute?',
         correctPool: ['Kolkata'],
-        wrongPool: ['Delhi', 'Bengaluru', 'Mumbai'],
+        wrongPool: ["Delhi", "Bengaluru", "Mumbai", "Hyderabad", "Pune"],
     },
     {
         id: 'q2913',
@@ -1481,7 +1153,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which sculpture is the National Emblem of India taken from?',
         correctPool: ['Lion Capital of Ashoka at Sarnath'],
-        wrongPool: ['Great Stupa at Sanchi', 'Ajanta Caves', 'Qutub Minar'],
+        wrongPool: ["Great Stupa at Sanchi", "Ajanta Caves", "Qutub Minar", "Konark Sun Temple", "Iron Pillar of Delhi"],
     },
     {
         id: 'q2914',
@@ -1489,7 +1161,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which phrase is inscribed under the national emblem?',
         correctPool: ['Satyameva Jayate'],
-        wrongPool: ['Vasudhaiva Kutumbakam', 'Ahimsa Paramo Dharma', 'Jai Hind'],
+        wrongPool: ["Vasudhaiva Kutumbakam", "Ahimsa Paramo Dharma", "Jai Hind", "Shramev Jayate", "Yogah Karmasu Kaushalam"],
     },
     {
         id: 'q2915',
@@ -1498,7 +1170,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'From which scripture is Satyameva Jayate taken?',
         correctPool: ['Mundaka Upanishad'],
-        wrongPool: ['Rigveda', 'Bhagavad Gita', 'Manusmriti'],
+        wrongPool: ["Rigveda", "Bhagavad Gita", "Manusmriti", "Yajurveda", "Ramayana"],
     },
     {
         id: 'q2916',
@@ -1507,7 +1179,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which port is the busiest container port in India?',
         correctPool: ['Jawaharlal Nehru Port'],
-        wrongPool: ['Mundra Port', 'Chennai Port', 'Kolkata Port'],
+        wrongPool: ["Mundra Port", "Chennai Port", "Kolkata Port", "Visakhapatnam Port", "Kochi Port"],
     },
     {
         id: 'q2917',
@@ -1516,7 +1188,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which is India\'s largest private port?',
         correctPool: ['Mundra Port'],
-        wrongPool: ['Kandla', 'Paradip', 'JNPT'],
+        wrongPool: ["Kandla", "Paradip", "JNPT", "Cochin Port", "Haldia Port"],
     },
     {
         id: 'q2918',
@@ -1524,7 +1196,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian festival celebrates the victory of Lord Rama over Ravana?',
         correctPool: ['Dussehra'],
-        wrongPool: ['Holi', 'Onam', 'Pongal'],
+        wrongPool: ["Holi", "Onam", "Pongal", "Diwali", "Baisakhi"],
     },
     {
         id: 'q2919',
@@ -1532,7 +1204,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Pearl City?',
         correctPool: ['Hyderabad'],
-        wrongPool: ['Chennai', 'Pune', 'Nagpur'],
+        wrongPool: ["Chennai", "Pune", "Nagpur", "Kochi", "Visakhapatnam"],
     },
     {
         id: 'q2920',
@@ -1540,7 +1212,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian state is famous for backwaters and houseboats?',
         correctPool: ['Kerala'],
-        wrongPool: ['Goa', 'Odisha', 'Assam'],
+        wrongPool: ["Goa", "Odisha", "Assam", "Punjab", "Karnataka"],
     },
     {
         id: 'q2921',
@@ -1548,7 +1220,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: 'Which Indian city is known as the Manchester of India?',
         correctPool: ['Ahmedabad'],
-        wrongPool: ['Surat', 'Kanpur', 'Mumbai'],
+        wrongPool: ["Surat", "Kanpur", "Mumbai", "Coimbatore", "Ludhiana"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1558,7 +1230,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was India's first Vice President?",
         correctPool: ["S. Radhakrishnan"],
-        wrongPool: ["Zakir Husain", "V. V. Giri", "Rajendra Prasad", "C. Rajagopalachari"],
+        wrongPool: ["Zakir Husain", "V. V. Giri", "Rajendra Prasad", "C. Rajagopalachari", "Jawaharlal Nehru"],
     },
     {
         id: 'q4368',
@@ -1567,7 +1239,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was the first Chief Justice of India?",
         correctPool: ["H. J. Kania"],
-        wrongPool: ["M. Patanjali Sastri", "Mehr Chand Mahajan", "B. K. Mukherjea", "S. R. Das"],
+        wrongPool: ["M. Patanjali Sastri", "Mehr Chand Mahajan", "B. K. Mukherjea", "S. R. Das", "Y. V. Chandrachud"],
     },
     {
         id: 'q4369',
@@ -1576,7 +1248,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was the first and only Indian Governor-General of India?",
         correctPool: ["C. Rajagopalachari"],
-        wrongPool: ["Rajendra Prasad", "Sardar Patel", "Jawaharlal Nehru", "S. Radhakrishnan"],
+        wrongPool: ["Rajendra Prasad", "Sardar Patel", "Jawaharlal Nehru", "S. Radhakrishnan", "V. P. Menon"],
     },
     {
         id: 'q4370',
@@ -1585,7 +1257,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was the first Speaker of the Lok Sabha?",
         correctPool: ["G. V. Mavalankar"],
-        wrongPool: ["M. A. Ayyangar", "Sardar Hukam Singh", "N. Sanjiva Reddy", "Meira Kumar"],
+        wrongPool: ["M. A. Ayyangar", "Sardar Hukam Singh", "N. Sanjiva Reddy", "Meira Kumar", "Rabi Ray"],
     },
     {
         id: 'q4371',
@@ -1594,7 +1266,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was India's first Chief Election Commissioner?",
         correctPool: ["Sukumar Sen"],
-        wrongPool: ["T. N. Seshan", "K. V. K. Sundaram", "S. P. Sen Verma", "V. S. Ramadevi"],
+        wrongPool: ["T. N. Seshan", "K. V. K. Sundaram", "S. P. Sen Verma", "V. S. Ramadevi", "Nagendra Singh"],
     },
     {
         id: 'q4372',
@@ -1603,7 +1275,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was President of the Constituent Assembly?",
         correctPool: ["Rajendra Prasad"],
-        wrongPool: ["B. R. Ambedkar", "Jawaharlal Nehru", "Sachchidananda Sinha", "Maulana Azad"],
+        wrongPool: ["B. R. Ambedkar", "Jawaharlal Nehru", "Sachchidananda Sinha", "Maulana Azad", "Motilal Nehru"],
     },
     {
         id: 'q4373',
@@ -1612,7 +1284,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "On which date is National Science Day celebrated in India?",
         correctPool: ["28 February"],
-        wrongPool: ["5 September", "14 November", "11 May", "1 July"],
+        wrongPool: ["5 September", "14 November", "11 May", "1 July", "10 December"],
     },
     {
         id: 'q4374',
@@ -1621,7 +1293,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "On which date is National Sports Day celebrated in India?",
         correctPool: ["29 August"],
-        wrongPool: ["15 August", "26 January", "2 October", "14 November"],
+        wrongPool: ["15 August", "26 January", "2 October", "14 November", "5 September"],
     },
     {
         id: 'q4375',
@@ -1630,7 +1302,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "On which date is Teachers' Day celebrated in India?",
         correctPool: ["5 September"],
-        wrongPool: ["14 November", "2 October", "15 August", "30 January"],
+        wrongPool: ["14 November", "2 October", "15 August", "30 January", "28 February"],
     },
     {
         id: 'q4376',
@@ -1639,7 +1311,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "National Youth Day, 12 January, marks whose birthday?",
         correctPool: ["Swami Vivekananda"],
-        wrongPool: ["Subhas Chandra Bose", "Bhagat Singh", "Jawaharlal Nehru", "Rabindranath Tagore"],
+        wrongPool: ["Subhas Chandra Bose", "Bhagat Singh", "Jawaharlal Nehru", "Rabindranath Tagore", "Swami Dayananda Saraswati"],
     },
     {
         id: 'q4377',
@@ -1648,7 +1320,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What is India's national aquatic animal?",
         correctPool: ["Ganges river dolphin"],
-        wrongPool: ["Olive ridley turtle", "Mahseer", "Gharial", "Dugong"],
+        wrongPool: ["Olive ridley turtle", "Mahseer", "Gharial", "Dugong", "Saltwater crocodile"],
     },
     {
         id: 'q4378',
@@ -1657,7 +1329,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What is India's national heritage animal?",
         correctPool: ["Indian elephant"],
-        wrongPool: ["Bengal tiger", "Asiatic lion", "One-horned rhinoceros", "Snow leopard"],
+        wrongPool: ["Bengal tiger", "Asiatic lion", "One-horned rhinoceros", "Snow leopard", "Indian bison"],
     },
     {
         id: 'q4379',
@@ -1666,7 +1338,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What is India's official national calendar?",
         correctPool: ["Saka calendar"],
-        wrongPool: ["Vikram Samvat", "Gregorian calendar", "Hijri calendar", "Bengali calendar"],
+        wrongPool: ["Vikram Samvat", "Gregorian calendar", "Hijri calendar", "Bengali calendar", "Tamil calendar"],
     },
     {
         id: 'q4380',
@@ -1675,7 +1347,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "How many spokes does the Ashoka Chakra on India's flag have?",
         correctPool: ["24"],
-        wrongPool: ["12", "16", "32", "18"],
+        wrongPool: ["12", "16", "32", "18", "30"],
     },
     {
         id: 'q4381',
@@ -1684,7 +1356,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "At which city's Congress session was 'Jana Gana Mana' first sung, in 1911?",
         correctPool: ["Calcutta"],
-        wrongPool: ["Bombay", "Madras", "Lucknow", "Allahabad"],
+        wrongPool: ["Bombay", "Madras", "Lucknow", "Allahabad", "Benares"],
     },
     {
         id: 'q4382',
@@ -1693,7 +1365,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "How long does the full Indian national anthem take to sing?",
         correctPool: ["About 52 seconds"],
-        wrongPool: ["About 20 seconds", "About 90 seconds", "About 2 minutes", "About 30 seconds"],
+        wrongPool: ["About 20 seconds", "About 90 seconds", "About 2 minutes", "About 30 seconds", "About 5 minutes"],
     },
     {
         id: 'q4383',
@@ -1702,7 +1374,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which was the first Indian state formed on the basis of language, in 1953?",
         correctPool: ["Andhra State"],
-        wrongPool: ["Kerala", "Gujarat", "Maharashtra", "Karnataka"],
+        wrongPool: ["Kerala", "Gujarat", "Maharashtra", "Karnataka", "Punjab"],
     },
     {
         id: 'q4384',
@@ -1711,7 +1383,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "How many Union Territories does India have?",
         correctPool: ["8"],
-        wrongPool: ["7", "9", "6", "10"],
+        wrongPool: ["7", "9", "6", "10", "5"],
     },
     {
         id: 'q4385',
@@ -1720,7 +1392,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "In which year did Goa become part of India?",
         correctPool: ["1961"],
-        wrongPool: ["1947", "1954", "1956", "1975"],
+        wrongPool: ["1947", "1954", "1956", "1975", "1965"],
     },
     {
         id: 'q4386',
@@ -1729,7 +1401,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "In which year did Sikkim become an Indian state?",
         correctPool: ["1975"],
-        wrongPool: ["1962", "1947", "1971", "1986"],
+        wrongPool: ["1962", "1947", "1971", "1986", "1950"],
     },
     {
         id: 'q4387',
@@ -1738,7 +1410,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which Rajasthan fair is famous for its camel trading?",
         correctPool: ["Pushkar Fair"],
-        wrongPool: ["Nagaur Fair", "Teej", "Gangaur", "Desert Festival"],
+        wrongPool: ["Nagaur Fair", "Teej", "Gangaur", "Desert Festival", "Hornbill Festival"],
     },
     {
         id: 'q4388',
@@ -1747,7 +1419,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which Indian city is known as the 'Diamond City'?",
         correctPool: ["Surat"],
-        wrongPool: ["Hyderabad", "Jaipur", "Mumbai", "Kolkata"],
+        wrongPool: ["Hyderabad", "Jaipur", "Mumbai", "Kolkata", "Bhubaneswar"],
     },
     {
         id: 'q4389',
@@ -1756,7 +1428,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which city is called the 'Manchester of South India'?",
         correctPool: ["Coimbatore"],
-        wrongPool: ["Madurai", "Salem", "Tiruppur", "Mysuru"],
+        wrongPool: ["Madurai", "Salem", "Tiruppur", "Mysuru", "Erode"],
     },
     {
         id: 'q4390',
@@ -1765,7 +1437,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which city was nicknamed the 'Scotland of the East'?",
         correctPool: ["Shillong"],
-        wrongPool: ["Darjeeling", "Ooty", "Munnar", "Gangtok"],
+        wrongPool: ["Darjeeling", "Ooty", "Munnar", "Gangtok", "Shimla"],
     },
     {
         id: 'q4391',
@@ -1774,7 +1446,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "In which state is the Konark Sun Temple?",
         correctPool: ["Odisha"],
-        wrongPool: ["West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Tamil Nadu"],
+        wrongPool: ["West Bengal", "Andhra Pradesh", "Madhya Pradesh", "Tamil Nadu", "Karnataka"],
     },
     {
         id: 'q4392',
@@ -1783,7 +1455,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "In which state are the Ajanta and Ellora caves?",
         correctPool: ["Maharashtra"],
-        wrongPool: ["Madhya Pradesh", "Karnataka", "Gujarat", "Andhra Pradesh"],
+        wrongPool: ["Madhya Pradesh", "Karnataka", "Gujarat", "Andhra Pradesh", "Rajasthan"],
     },
     {
         id: 'q4393',
@@ -1792,7 +1464,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "In which state are the Khajuraho temples?",
         correctPool: ["Madhya Pradesh"],
-        wrongPool: ["Uttar Pradesh", "Rajasthan", "Odisha", "Chhattisgarh"],
+        wrongPool: ["Uttar Pradesh", "Rajasthan", "Odisha", "Chhattisgarh", "Bihar"],
     },
     {
         id: 'q4394',
@@ -1801,7 +1473,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who began building the Qutub Minar?",
         correctPool: ["Qutb-ud-din Aibak"],
-        wrongPool: ["Iltutmish", "Alauddin Khalji", "Firoz Shah Tughlaq", "Babur"],
+        wrongPool: ["Iltutmish", "Alauddin Khalji", "Firoz Shah Tughlaq", "Babur", "Shah Jahan"],
     },
     {
         id: 'q4395',
@@ -1810,7 +1482,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who designed Rashtrapati Bhavan?",
         correctPool: ["Edwin Lutyens"],
-        wrongPool: ["Herbert Baker", "Le Corbusier", "Robert Tor Russell", "Charles Correa"],
+        wrongPool: ["Herbert Baker", "Le Corbusier", "Robert Tor Russell", "Charles Correa", "Laurie Baker"],
     },
     {
         id: 'q4396',
@@ -1819,7 +1491,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which Indian astronaut flew to the International Space Station in 2025?",
         correctPool: ["Shubhanshu Shukla"],
-        wrongPool: ["Rakesh Sharma", "Prasanth Nair", "Angad Pratap", "Sunita Williams"],
+        wrongPool: ["Rakesh Sharma", "Prasanth Nair", "Angad Pratap", "Sunita Williams", "Kalpana Chawla"],
     },
     {
         id: 'q4397',
@@ -1828,7 +1500,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What is the name of India's human spaceflight programme?",
         correctPool: ["Gaganyaan"],
-        wrongPool: ["Chandrayaan", "Mangalyaan", "Aditya", "Shukrayaan"],
+        wrongPool: ["Chandrayaan", "Mangalyaan", "Aditya", "Shukrayaan", "Mission Shakti"],
     },
     {
         id: 'q4398',
@@ -1837,7 +1509,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which ISRO mission studies the Sun from the L1 point?",
         correctPool: ["Aditya-L1"],
-        wrongPool: ["Chandrayaan-3", "AstroSat", "Mangalyaan", "NISAR"],
+        wrongPool: ["Chandrayaan-3", "AstroSat", "Mangalyaan", "NISAR", "Aryabhata"],
     },
     {
         id: 'q4399',
@@ -1846,7 +1518,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who is known as India's 'Metro Man'?",
         correctPool: ["E. Sreedharan"],
-        wrongPool: ["Verghese Kurien", "Sam Pitroda", "Nandan Nilekani", "M. Visvesvaraya"],
+        wrongPool: ["Verghese Kurien", "Sam Pitroda", "Nandan Nilekani", "M. Visvesvaraya", "Sundar Pichai"],
     },
     {
         id: 'q4400',
@@ -1855,7 +1527,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Engineers' Day in India, 15 September, marks whose birthday?",
         correctPool: ["M. Visvesvaraya"],
-        wrongPool: ["A. P. J. Abdul Kalam", "Homi Bhabha", "Vikram Sarabhai", "C. V. Raman"],
+        wrongPool: ["A. P. J. Abdul Kalam", "Homi Bhabha", "Vikram Sarabhai", "C. V. Raman", "Jagadish Chandra Bose"],
     },
     {
         id: 'q4401',
@@ -1864,7 +1536,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Which Indian state was the first to have a woman Chief Minister?",
         correctPool: ["Uttar Pradesh"],
-        wrongPool: ["Tamil Nadu", "West Bengal", "Delhi", "Rajasthan"],
+        wrongPool: ["Tamil Nadu", "West Bengal", "Delhi", "Rajasthan", "Kerala"],
     },
     {
         id: 'q4481',
@@ -1873,7 +1545,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was independent India's first Defence Minister?",
         correctPool: ["Baldev Singh"],
-        wrongPool: ["Sardar Patel", "V. K. Krishna Menon", "Y. B. Chavan", "Jagjivan Ram"],
+        wrongPool: ["Sardar Patel", "V. K. Krishna Menon", "Y. B. Chavan", "Jagjivan Ram", "Govind Ballabh Pant"],
     },
     {
         id: 'q4482',
@@ -1882,7 +1554,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "National Education Day marks the birthday of India's first Education Minister. Who was he?",
         correctPool: ["Maulana Abul Kalam Azad"],
-        wrongPool: ["Zakir Husain", "S. Radhakrishnan", "Rajendra Prasad", "C. Rajagopalachari"],
+        wrongPool: ["Zakir Husain", "S. Radhakrishnan", "Rajendra Prasad", "C. Rajagopalachari", "C. V. Raman"],
     },
     {
         id: 'q4483',
@@ -1891,7 +1563,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was independent India's first Home Minister?",
         correctPool: ["Sardar Vallabhbhai Patel"],
-        wrongPool: ["Jawaharlal Nehru", "Lal Bahadur Shastri", "Govind Ballabh Pant", "C. Rajagopalachari"],
+        wrongPool: ["Jawaharlal Nehru", "Lal Bahadur Shastri", "Govind Ballabh Pant", "C. Rajagopalachari", "Rajendra Prasad"],
     },
     {
         id: 'q4484',
@@ -1900,7 +1572,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was independent India's first Finance Minister?",
         correctPool: ["R. K. Shanmukham Chetty"],
-        wrongPool: ["John Mathai", "C. D. Deshmukh", "T. T. Krishnamachari", "Morarji Desai"],
+        wrongPool: ["John Mathai", "C. D. Deshmukh", "T. T. Krishnamachari", "Morarji Desai", "Manmohan Singh"],
     },
     {
         id: 'q4485',
@@ -1909,7 +1581,7 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "Who was independent India's first Law Minister?",
         correctPool: ["B. R. Ambedkar"],
-        wrongPool: ["Rajendra Prasad", "K. M. Munshi", "Alladi Krishnaswami Iyer", "Shyama Prasad Mukherjee"],
+        wrongPool: ["Rajendra Prasad", "K. M. Munshi", "Alladi Krishnaswami Iyer", "Shyama Prasad Mukherjee", "Jawaharlal Nehru"],
     },
     {
         id: 'q4486',
@@ -1918,6 +1590,6 @@ export const indiaQuestions: QuizQuestion[] = [
         category: 'india',
         prompt: "What is India's highest peacetime gallantry award?",
         correctPool: ["Ashoka Chakra"],
-        wrongPool: ["Kirti Chakra", "Param Vir Chakra", "Shaurya Chakra", "Vir Chakra"],
+        wrongPool: ["Kirti Chakra", "Param Vir Chakra", "Shaurya Chakra", "Vir Chakra", "Arjuna Award"],
     },
 ];

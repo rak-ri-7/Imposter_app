@@ -15,6 +15,7 @@ import {
   BidKind,
   AUCTION_ROLL_MS,
 } from "../../logic/timer/bombAuction";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   group: Group;
@@ -46,7 +47,7 @@ export default function BombAuctionPanel({ group, playerId, readHoldMs }: Props)
   // disagree). Bidders feel a buzz when it opens.
   const seenAt = useRef<{ id: string; at: number } | null>(null);
   if (auction && seenAt.current?.id !== auction.id) {
-    seenAt.current = { id: auction.id, at: Date.now() };
+    seenAt.current = { id: auction.id, at: getServerNow() };
   }
   useEffect(() => {
     if (auction && auction.bids[playerId] !== undefined && !isGhost) {
@@ -61,7 +62,7 @@ export default function BombAuctionPanel({ group, playerId, readHoldMs }: Props)
   }, [auction?.id]);
   const msLeft =
     auction && seenAt.current
-      ? Math.max(0, seenAt.current.at + auction.durationMs - Date.now())
+      ? Math.max(0, seenAt.current.at + auction.durationMs - getServerNow())
       : 0;
 
   // After each sale: the 🎲 roll (a tie) or a "SOLD!" banner.
@@ -71,7 +72,7 @@ export default function BombAuctionPanel({ group, playerId, readHoldMs }: Props)
   const logLen = useRef(log.length);
   useEffect(() => {
     if (log.length > logLen.current && last) {
-      setShown({ rec: last, at: Date.now() });
+      setShown({ rec: last, at: getServerNow() });
       const total = (last.tied ? AUCTION_ROLL_MS : 0) + SOLD_SHOW_MS;
       const t = setTimeout(() => setShown(null), total);
       logLen.current = log.length;
@@ -82,8 +83,8 @@ export default function BombAuctionPanel({ group, playerId, readHoldMs }: Props)
 
   // The flickering name while the bomb "chooses".
   const [spinIdx, setSpinIdx] = useState(0);
-  const rolling = !!shown?.rec.tied && Date.now() - shown.at < AUCTION_ROLL_MS;
-  const spinning = rolling && Date.now() - shown!.at < ROLL_SPIN_MS;
+  const rolling = !!shown?.rec.tied && getServerNow() - shown.at < AUCTION_ROLL_MS;
+  const spinning = rolling && getServerNow() - shown!.at < ROLL_SPIN_MS;
   useEffect(() => {
     if (!shown?.rec.tied) return;
     const t = setInterval(() => setSpinIdx((n) => n + 1), 110);

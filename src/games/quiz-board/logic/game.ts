@@ -25,6 +25,7 @@ import type {
 import { rankTeams, sessionTeamSides, teamOfPlayer } from '../../../shared/utils/teams';
 import { placePoints } from '../../../shared/utils/leaderboard';
 import type { QuizCategory } from '../../../shared/quiz';
+import { bumpQuizTurns, quizTurnOf } from '../../../shared/quiz';
 import {
     appendSeen,
     buildBoard,
@@ -179,7 +180,7 @@ export const pickTile = async (
         // Double Money: the last few tiles are worth twice their value.
         const double = doubleMoneyActive(gs.tiles, gs.boardSize);
         const current = {
-            ...instanceForTile(tile, tileIndex),
+            ...instanceForTile(tile, tileIndex, quizTurnOf(data.quizTurns, tile.questionId)),
             value: tile.value * (double ? 2 : 1),
             ...(double ? { double: true } : {}),
             // Golden tile: the picker bets first, then only they answer.
@@ -198,6 +199,7 @@ export const pickTile = async (
             'gameState.buzzes': {},
             'gameState.picks': {},
             quizSeenIds: appendSeen(data.quizSeenIds, [tile.questionId]),
+            quizTurns: bumpQuizTurns(data.quizTurns, [tile.questionId], appendSeen(data.quizSeenIds, [tile.questionId])),
         });
     });
 };

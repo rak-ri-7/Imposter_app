@@ -7,6 +7,7 @@ import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../../../shared/firebase/config";
 import { Group, BombGameState, AchievementUnlock } from "../../../../shared/types";
 import { ACHIEVEMENTS, AchievementId, rewardText } from "../../data/achievements";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = { group: Group; playerId: string };
 const SHOW_MS = 3200;
@@ -40,7 +41,7 @@ export default function AchievementToast({ group, playerId }: Props) {
     for (const f of feed) {
       if (!group.achievementCollection?.[f.achievement]) {
         updates[`achievementCollection.${f.achievement}`] = {
-          foundAt: Date.now(),
+          foundAt: getServerNow(),
           foundBy: f.playerId,
         };
       }

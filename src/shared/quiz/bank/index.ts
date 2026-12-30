@@ -17,6 +17,7 @@ import { footballQuestions } from './football';
 import { moviesQuestions } from './movies';
 import { technologyQuestions } from './technology';
 import { womenQuestions } from './women';
+import { everydayQuestions } from './everyday';
 
 // One bank for every game. Add questions to the category file they belong in.
 export const quizQuestions: QuizQuestion[] = [
@@ -38,4 +39,5 @@ export const quizQuestions: QuizQuestion[] = [
     ...moviesQuestions,
     ...technologyQuestions,
     ...womenQuestions,
+    ...everydayQuestions,
 ];

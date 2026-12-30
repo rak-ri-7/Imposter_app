@@ -12,6 +12,7 @@ import {
   STRANGER_BITE_S,
   quirkStoryLine,
 } from "../../logic/timer/bombQuirks";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = { group: Group };
 
@@ -34,7 +35,7 @@ export default function QuirkRevealCard({ group }: Props) {
     }
     // Phones' clocks differ a little: a fresh reveal always gets a decent
     // showing, but never longer than the real pause.
-    const left = reveal.endsAt - Date.now();
+    const left = reveal.endsAt - getServerNow();
     if (left < -5000) return; // an old one (e.g. rejoining mid-round)
     const showFor = Math.min(QUIRK_REVEAL_MS, Math.max(1500, left));
     setShownId(reveal.id);

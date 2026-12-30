@@ -11,6 +11,7 @@ import {
 } from "react-native";
 import { Group, BombGameState } from "../../../../shared/types";
 import { markDuelReady, setDuelMode, startDuel } from "../../logic/timer/game";
+import { awayAmong } from "../../logic/timer/showdownPresence";
 import DuelBetCard from "./DuelBetCard";
 import { DuelAnnounceToast, HotPotatoMoodsToast } from "./DuelToasts";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
@@ -131,7 +132,7 @@ export default function BombDuelIntroScreen({ group, playerId }: Props) {
     if (!allReady || starting) return;
     setStarting(true);
     try {
-      await startDuel(group);
+      await startDuel(group, await awayAmong(group.id, group.players.map((p) => p.id), playerId));
     } catch (e) {
       console.error(e);
       Alert.alert("Couldn't start the duel", "Tap Start Duel again to retry.");

@@ -32,7 +32,9 @@ export default function CotRoundEndScreen({ group, gs, playerId }: Props) {
   const lootLine = loot > 0 ? `${rupees(loot)} stolen in the blackout` : "Nothing stolen this time";
   const dealLine = deals > 0 ? ` · ${deals} deal${deals === 1 ? "" : "s"} struck` : "";
   const accused = last?.accused ?? null;
-  const headline: { emoji: string; title: string; body: string } = !accused
+  const headline: { emoji: string; title: string; body: string } = accused && last?.notes?.includes("no-trial")
+    ? { emoji: "🕊️", title: "No trial", body: `${name(accused)} ${accused === playerId ? "were" : "was"} arrested, but with the Judge in the dock there was nobody fair to rule, so ${accused === playerId ? "you walk" : "they walk"} free. The Thief was ${thiefName}. ${lootLine}${dealLine}.` }
+    : !accused
     ? { emoji: "🧤", title: "No arrest", body: `${thiefName} ${was} the Thief and walk${thief === playerId ? "" : "s"} free. ${lootLine}${dealLine}.` }
     : accused === thief && last?.guilty
       ? { emoji: "🔨", title: "Guilty!", body: `${thiefName} ${was} the Thief. The stash is seized. ${lootLine}${dealLine}.` }

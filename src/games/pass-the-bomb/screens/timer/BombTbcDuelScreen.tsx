@@ -6,6 +6,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Group, BombGameState } from "../../../../shared/types";
 import { closeTrialByCombat } from "../../logic/timer/duelFastestFinger";
 import { startTbcShowdown } from "../../logic/timer/showdown";
+import { awayAmong } from "../../logic/timer/showdownPresence";
 import ShowdownPanel from "./ShowdownPanel";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
 
@@ -27,9 +28,11 @@ export default function BombTbcDuelScreen({ group, playerId }: Props) {
   useEffect(() => {
     if (!isHost || !challenge || showdown || tbcLoserId || startedRef.current) return;
     startedRef.current = true;
-    startTbcShowdown(group.id).finally(() => {
-      startedRef.current = false;
-    });
+    awayAmong(group.id, group.players.map((p) => p.id), playerId)
+      .then((away) => startTbcShowdown(group.id, away))
+      .finally(() => {
+        startedRef.current = false;
+      });
   }, [isHost, !!challenge, !!showdown, tbcLoserId]);
 
   // ── Decided: the penalty has landed ──

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Vibration } from "react-native";
 import type { Group } from "../../../../shared/types";
 import { getServerNow } from "../../../../shared/firebase/time";
+import { listenToPresence, PresenceEntry } from "../../../../shared/firebase/presence";
+import { computeAway } from "../../../../shared/hooks/usePresence";
 import { haptics } from "../../../../shared/haptics";
 import {
   INTRO_MS,
@@ -60,6 +62,29 @@ export default function ShowdownPanel({ group, playerId, showdown: s, loserLine 
     }, 200);
     return () => clearInterval(id);
   }, [dueAt, isHost, s.finished, !!s.resolvedAt, group.id]);
+
+  // 🗣️ Name 3: if a judge goes away mid-vote, don't wait out the clock
+  // for them. Once every judge still here has voted, close the vote.
+  const presenceRef = useRef<Record<string, PresenceEntry>>({});
+  const voting = s.kind === "name3" && !s.resolvedAt;
+  useEffect(() => {
+    if (!voting) return;
+    return listenToPresence(group.id, (e) => { presenceRef.current = e; });
+  }, [voting, group.id]);
+  const earlyRef = useRef({ since: 0, last: 0 });
+  useEffect(() => {
+    if (!voting || now < s.startedAt + INTRO_MS) return;
+    const judges = s.judges ?? [];
+    const away = computeAway(judges, playerId, presenceRef.current, now);
+    const votes = s.votes ?? {};
+    const ready = away.length > 0 && judges.every((j) => away.includes(j) || !!votes[j]);
+    if (!ready) { earlyRef.current.since = 0; return; }
+    if (!earlyRef.current.since) earlyRef.current.since = now;
+    if (!isHost && now - earlyRef.current.since < GRACE_MS) return;
+    if (now - earlyRef.current.last < 1000) return;
+    earlyRef.current.last = now;
+    settleShowdown(group.id, away);
+  }, [now, voting]);
 
   const intro = now < s.startedAt + INTRO_MS;
 

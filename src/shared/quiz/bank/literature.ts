@@ -9,7 +9,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'One Hundred Years of Solitude'?",
         correctPool: ['Gabriel García Márquez'],
-        wrongPool: ['Jorge Luis Borges', 'Mario Vargas Llosa', 'Pablo Neruda', 'Isabel Allende'],
+        wrongPool: ["Jorge Luis Borges", "Mario Vargas Llosa", "Pablo Neruda", "Isabel Allende", "Carlos Fuentes"],
     },
     {
         id: 'q157',
@@ -17,7 +17,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Prince'?",
         correctPool: ['Niccolò Machiavelli'],
-        wrongPool: ['Dante Alighieri', 'Thomas More', 'Erasmus', 'Giovanni Boccaccio'],
+        wrongPool: ["Dante Alighieri", "Thomas More", "Erasmus", "Giovanni Boccaccio", "Baldassare Castiglione"],
     },
     {
         id: 'q158',
@@ -26,7 +26,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Utopia' (1516)?",
         correctPool: ['Thomas More'],
-        wrongPool: ['Francis Bacon', 'Thomas Hobbes', 'John Locke', 'Erasmus'],
+        wrongPool: ["Francis Bacon", "Thomas Hobbes", "John Locke", "Erasmus", "Thomas Aquinas"],
     },
     {
         id: 'q159',
@@ -35,7 +35,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Name of the Rose'?",
         correctPool: ['Umberto Eco'],
-        wrongPool: ['Italo Calvino', 'Primo Levi', 'Alberto Moravia', 'Elena Ferrante'],
+        wrongPool: ["Italo Calvino", "Primo Levi", "Alberto Moravia", "Elena Ferrante", "Luigi Pirandello"],
     },
     {
         id: 'q160',
@@ -44,7 +44,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Crime and Punishment'?",
         correctPool: ['Fyodor Dostoevsky'],
-        wrongPool: ['Leo Tolstoy', 'Anton Chekhov', 'Nikolai Gogol', 'Ivan Turgenev'],
+        wrongPool: ["Leo Tolstoy", "Anton Chekhov", "Nikolai Gogol", "Ivan Turgenev", "Mikhail Lermontov"],
     },
     {
         id: 'q161',
@@ -52,7 +52,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: '[NOT_A] play by William Shakespeare?',
         correctPool: ['Macbeth', 'Othello', 'The Tempest', 'Coriolanus', 'Twelfth Night'],
-        wrongPool: ['Doctor Faustus', 'The Duchess of Malfi', 'Volpone', 'The Spanish Tragedy'],
+        wrongPool: ["Doctor Faustus", "The Duchess of Malfi", "Volpone", "The Spanish Tragedy", "Tamburlaine"],
     },
     {
         id: 'q162',
@@ -60,7 +60,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Gitanjali'?",
         correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Sarojini Naidu', 'Bankim Chandra Chattopadhyay', 'Munshi Premchand', 'Sri Aurobindo'],
+        wrongPool: ["Sarojini Naidu", "Bankim Chandra Chattopadhyay", "Munshi Premchand", "Sri Aurobindo", "Swami Vivekananda"],
     },
     {
         id: 'q163',
@@ -69,24 +69,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Hindi novel 'Godan'?",
         correctPool: ['Munshi Premchand'],
-        wrongPool: ['Rabindranath Tagore', 'R. K. Narayan', 'Harivansh Rai Bachchan', 'Mulk Raj Anand'],
-    },
-    {
-        id: 'q164',
-        difficulty: 'hard',
-        level: 5,
-        category: 'literature',
-        prompt: "Which novel opens with the line 'Call me Ishmael'?",
-        correctPool: ['Moby-Dick'],
-        wrongPool: ['Treasure Island', 'The Old Man and the Sea', 'Robinson Crusoe', 'Twenty Thousand Leagues Under the Seas'],
-    },
-    {
-        id: 'q186',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: "Who wrote 'The Discovery of India'?",
-        correctPool: ['Jawaharlal Nehru'],
-        wrongPool: ['Mahatma Gandhi', 'Rabindranath Tagore', 'B. R. Ambedkar', 'S. Radhakrishnan'],
+        wrongPool: ["Rabindranath Tagore", "R. K. Narayan", "Harivansh Rai Bachchan", "Mulk Raj Anand", "Jaishankar Prasad"],
     },
     {
         id: 'q221',
@@ -94,7 +77,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'A Brief History of Time'?",
         correctPool: ['Stephen Hawking'],
-        wrongPool: ['Carl Sagan', 'Richard Feynman', 'Brian Greene', 'Neil deGrasse Tyson'],
+        wrongPool: ["Carl Sagan", "Richard Feynman", "Brian Greene", "Neil deGrasse Tyson", "Stephen Jay Gould"],
     },
     {
         id: 'q222',
@@ -103,7 +86,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Silent Spring' (1962), which sparked the environmental movement?",
         correctPool: ['Rachel Carson'],
-        wrongPool: ['Jane Goodall', 'Dian Fossey', 'Barbara McClintock', 'Margaret Mead'],
+        wrongPool: ["Jane Goodall", "Dian Fossey", "Barbara McClintock", "Margaret Mead", "Rachel Whiteread"],
     },
     {
         id: 'q223',
@@ -112,7 +95,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Brave New World'?",
         correctPool: ['Aldous Huxley'],
-        wrongPool: ['George Orwell', 'H. G. Wells', 'Ray Bradbury', 'Kurt Vonnegut'],
+        wrongPool: ["George Orwell", "H. G. Wells", "Ray Bradbury", "Kurt Vonnegut", "Anthony Burgess"],
     },
     {
         id: 'q224',
@@ -121,7 +104,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Fahrenheit 451'?",
         correctPool: ['Ray Bradbury'],
-        wrongPool: ['Isaac Asimov', 'Philip K. Dick', 'Arthur C. Clarke', 'Aldous Huxley'],
+        wrongPool: ["Isaac Asimov", "Philip K. Dick", "Arthur C. Clarke", "Aldous Huxley", "Robert Heinlein"],
     },
     {
         id: 'q225',
@@ -130,7 +113,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the poem 'The Waste Land'?",
         correctPool: ['T. S. Eliot'],
-        wrongPool: ['W. B. Yeats', 'Ezra Pound', 'W. H. Auden', 'Robert Frost'],
+        wrongPool: ["W. B. Yeats", "Ezra Pound", "W. H. Auden", "Robert Frost", "Dylan Thomas"],
     },
     {
         id: 'q226',
@@ -139,7 +122,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Paradise Lost'?",
         correctPool: ['John Milton'],
-        wrongPool: ['Geoffrey Chaucer', 'Edmund Spenser', 'John Donne', 'Alexander Pope'],
+        wrongPool: ["Geoffrey Chaucer", "Edmund Spenser", "John Donne", "Alexander Pope", "Andrew Marvell"],
     },
     {
         id: 'q227',
@@ -148,7 +131,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Canterbury Tales'?",
         correctPool: ['Geoffrey Chaucer'],
-        wrongPool: ['John Milton', 'Edmund Spenser', 'Thomas Malory', 'William Langland'],
+        wrongPool: ["John Milton", "Edmund Spenser", "Thomas Malory", "William Langland", "John Gower"],
     },
     {
         id: 'q228',
@@ -156,7 +139,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Don Quixote'?",
         correctPool: ['Miguel de Cervantes'],
-        wrongPool: ['Lope de Vega', 'Federico García Lorca', 'Dante Alighieri', 'Pedro Calderón de la Barca'],
+        wrongPool: ["Lope de Vega", "Federico García Lorca", "Dante Alighieri", "Pedro Calderón de la Barca", "Jorge Luis Borges"],
     },
     {
         id: 'q229',
@@ -164,7 +147,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Divine Comedy'?",
         correctPool: ['Dante Alighieri'],
-        wrongPool: ['Petrarch', 'Giovanni Boccaccio', 'Virgil', 'Ludovico Ariosto'],
+        wrongPool: ["Petrarch", "Giovanni Boccaccio", "Virgil", "Ludovico Ariosto", "Torquato Tasso"],
     },
     {
         id: 'q230',
@@ -173,7 +156,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Persian epic 'Shahnameh'?",
         correctPool: ['Ferdowsi'],
-        wrongPool: ['Rumi', 'Hafez', 'Omar Khayyam', 'Saadi'],
+        wrongPool: ["Rumi", "Hafez", "Omar Khayyam", "Saadi", "Nizami"],
     },
     {
         id: 'q231',
@@ -181,7 +164,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Anna Karenina'?",
         correctPool: ['Leo Tolstoy'],
-        wrongPool: ['Fyodor Dostoevsky', 'Anton Chekhov', 'Alexander Pushkin', 'Ivan Turgenev'],
+        wrongPool: ["Fyodor Dostoevsky", "Anton Chekhov", "Alexander Pushkin", "Ivan Turgenev", "Mikhail Bulgakov"],
     },
     {
         id: 'q232',
@@ -189,7 +172,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: '[NOT_A] novel by Charles Dickens?',
         correctPool: ['Bleak House', 'Great Expectations', 'Little Dorrit', 'Hard Times', 'Our Mutual Friend'],
-        wrongPool: ['Middlemarch', 'Vanity Fair', 'Wuthering Heights', "Tess of the d'Urbervilles"],
+        wrongPool: ["Middlemarch", "Vanity Fair", "Wuthering Heights", "Tess of the d'Urbervilles", "Jane Eyre"],
     },
     {
         id: 'q233',
@@ -197,7 +180,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: '[NOT_A] novel by Jane Austen?',
         correctPool: ['Emma', 'Persuasion', 'Mansfield Park', 'Northanger Abbey', 'Sense and Sensibility'],
-        wrongPool: ['Jane Eyre', 'Middlemarch', 'North and South', 'Cranford'],
+        wrongPool: ["Jane Eyre", "Middlemarch", "North and South", "Cranford", "Wuthering Heights"],
     },
     {
         id: 'q234',
@@ -206,15 +189,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Things Fall Apart'?",
         correctPool: ['Chinua Achebe'],
-        wrongPool: ['Wole Soyinka', "Ngũgĩ wa Thiong'o", 'Ben Okri', 'Chimamanda Ngozi Adichie'],
-    },
-    {
-        id: 'q235',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: "Who wrote 'The God of Small Things'?",
-        correctPool: ['Arundhati Roy'],
-        wrongPool: ['Kiran Desai', 'Anita Desai', 'Jhumpa Lahiri', 'Salman Rushdie'],
+        wrongPool: ["Wole Soyinka", "Ngũgĩ wa Thiong'o", "Ben Okri", "Chimamanda Ngozi Adichie", "Nadine Gordimer"],
     },
     {
         id: 'q236',
@@ -222,7 +197,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Midnight's Children'?",
         correctPool: ['Salman Rushdie'],
-        wrongPool: ['Vikram Seth', 'Amitav Ghosh', 'V. S. Naipaul', 'Rohinton Mistry'],
+        wrongPool: ["Vikram Seth", "Amitav Ghosh", "V. S. Naipaul", "Rohinton Mistry", "Aravind Adiga"],
     },
     {
         id: 'q237',
@@ -230,7 +205,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who was the first Indian to win the Nobel Prize in Literature?',
         correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Sarojini Naidu', 'R. K. Narayan', 'Mulk Raj Anand', 'Sri Aurobindo'],
+        wrongPool: ["Sarojini Naidu", "R. K. Narayan", "Mulk Raj Anand", "Sri Aurobindo", "Amartya Sen"],
     },
     {
         id: 'q468',
@@ -270,7 +245,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Romeo and Juliet?',
         correctPool: ['William Shakespeare'],
-        wrongPool: ['Christopher Marlowe', 'Charles Dickens', 'Jane Austen', 'John Milton'],
+        wrongPool: ["Christopher Marlowe", "Charles Dickens", "Jane Austen", "John Milton", "Ben Jonson"],
     },
     {
         id: 'q1414',
@@ -278,15 +253,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Pride and Prejudice?',
         correctPool: ['Jane Austen'],
-        wrongPool: ['Charlotte Bronte', 'Emily Bronte', 'George Eliot', 'Mary Shelley'],
-    },
-    {
-        id: 'q1415',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote the Harry Potter series?',
-        correctPool: ['J. K. Rowling'],
-        wrongPool: ['Suzanne Collins', 'Roald Dahl', 'C. S. Lewis', 'J. R. R. Tolkien'],
+        wrongPool: ["Charlotte Bronte", "Emily Bronte", "George Eliot", "Mary Shelley", "Fanny Burney"],
     },
     {
         id: 'q1416',
@@ -294,7 +261,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Lord of the Rings?',
         correctPool: ['J. R. R. Tolkien'],
-        wrongPool: ['C. S. Lewis', 'George R. R. Martin', 'Philip Pullman', 'Roald Dahl'],
+        wrongPool: ["C. S. Lewis", "George R. R. Martin", "Philip Pullman", "Roald Dahl", "Terry Pratchett"],
     },
     {
         id: 'q1417',
@@ -302,7 +269,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the novel 1984?',
         correctPool: ['George Orwell'],
-        wrongPool: ['Aldous Huxley', 'Ray Bradbury', 'H. G. Wells', 'Arthur C. Clarke'],
+        wrongPool: ["Aldous Huxley", "Ray Bradbury", "H. G. Wells", "Arthur C. Clarke", "Anthony Burgess"],
     },
     {
         id: 'q1418',
@@ -310,7 +277,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Animal Farm?',
         correctPool: ['George Orwell'],
-        wrongPool: ['Aldous Huxley', 'William Golding', 'Evelyn Waugh', 'John Steinbeck'],
+        wrongPool: ["Aldous Huxley", "William Golding", "Evelyn Waugh", "John Steinbeck", "Arthur Koestler"],
     },
     {
         id: 'q1419',
@@ -318,7 +285,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote To Kill a Mockingbird?',
         correctPool: ['Harper Lee'],
-        wrongPool: ['Truman Capote', 'John Steinbeck', 'F. Scott Fitzgerald', 'Ernest Hemingway'],
+        wrongPool: ["Truman Capote", "John Steinbeck", "F. Scott Fitzgerald", "Ernest Hemingway", "Flannery O'Connor"],
     },
     {
         id: 'q1420',
@@ -326,7 +293,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Great Gatsby?',
         correctPool: ['F. Scott Fitzgerald'],
-        wrongPool: ['Ernest Hemingway', 'John Steinbeck', 'William Faulkner', 'J. D. Salinger'],
+        wrongPool: ["Ernest Hemingway", "John Steinbeck", "William Faulkner", "J. D. Salinger", "Sinclair Lewis"],
     },
     {
         id: 'q1421',
@@ -334,7 +301,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Moby-Dick?',
         correctPool: ['Herman Melville'],
-        wrongPool: ['Mark Twain', 'Nathaniel Hawthorne', 'Edgar Allan Poe', 'Jack London'],
+        wrongPool: ["Mark Twain", "Nathaniel Hawthorne", "Edgar Allan Poe", "Jack London", "Washington Irving"],
     },
     {
         id: 'q1422',
@@ -342,7 +309,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Great Expectations?',
         correctPool: ['Charles Dickens'],
-        wrongPool: ['Thomas Hardy', 'William Thackeray', 'George Eliot', 'Anthony Trollope'],
+        wrongPool: ["Thomas Hardy", "William Thackeray", "George Eliot", "Anthony Trollope", "Wilkie Collins"],
     },
     {
         id: 'q1423',
@@ -350,7 +317,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Jane Eyre?',
         correctPool: ['Charlotte Bronte'],
-        wrongPool: ['Emily Bronte', 'Anne Bronte', 'Jane Austen', 'George Eliot'],
+        wrongPool: ["Emily Bronte", "Anne Bronte", "Jane Austen", "George Eliot", "Elizabeth Gaskell"],
     },
     {
         id: 'q1424',
@@ -358,7 +325,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Wuthering Heights?',
         correctPool: ['Emily Bronte'],
-        wrongPool: ['Charlotte Bronte', 'Anne Bronte', 'Jane Austen', 'Mary Shelley'],
+        wrongPool: ["Charlotte Bronte", "Anne Bronte", "Jane Austen", "Mary Shelley", "Elizabeth Gaskell"],
     },
     {
         id: 'q1425',
@@ -366,7 +333,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Frankenstein?',
         correctPool: ['Mary Shelley'],
-        wrongPool: ['Jane Austen', 'Bram Stoker', 'Charlotte Bronte', 'Virginia Woolf'],
+        wrongPool: ["Jane Austen", "Bram Stoker", "Charlotte Bronte", "Virginia Woolf", "Percy Bysshe Shelley"],
     },
     {
         id: 'q1426',
@@ -374,7 +341,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Dracula?',
         correctPool: ['Bram Stoker'],
-        wrongPool: ['Mary Shelley', 'Robert Louis Stevenson', 'Oscar Wilde', 'Arthur Conan Doyle'],
+        wrongPool: ["Mary Shelley", "Robert Louis Stevenson", "Oscar Wilde", "Arthur Conan Doyle", "Sheridan Le Fanu"],
     },
     {
         id: 'q1427',
@@ -382,7 +349,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who created the detective Sherlock Holmes?',
         correctPool: ['Arthur Conan Doyle'],
-        wrongPool: ['Agatha Christie', 'Edgar Allan Poe', 'Wilkie Collins', 'G. K. Chesterton'],
+        wrongPool: ["Agatha Christie", "Edgar Allan Poe", "Wilkie Collins", "G. K. Chesterton", "Raymond Chandler"],
     },
     {
         id: 'q1428',
@@ -390,7 +357,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Murder on the Orient Express?',
         correctPool: ['Agatha Christie'],
-        wrongPool: ['Dorothy L. Sayers', 'Arthur Conan Doyle', 'Ruth Rendell', 'P. D. James'],
+        wrongPool: ["Dorothy L. Sayers", "Arthur Conan Doyle", "Ruth Rendell", "P. D. James", "Ngaio Marsh"],
     },
     {
         id: 'q1429',
@@ -398,15 +365,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Alchemist?',
         correctPool: ['Paulo Coelho'],
-        wrongPool: ['Gabriel Garcia Marquez', 'Isabel Allende', 'Mario Vargas Llosa', 'Jorge Luis Borges'],
-    },
-    {
-        id: 'q1431',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote The Diary of a Young Girl?',
-        correctPool: ['Anne Frank'],
-        wrongPool: ['Helen Keller', 'Malala Yousafzai', 'Harper Lee', 'Marjane Satrapi'],
+        wrongPool: ["Gabriel Garcia Marquez", "Isabel Allende", "Mario Vargas Llosa", "Jorge Luis Borges", "Carlos Ruiz Zafón"],
     },
     {
         id: 'q1435',
@@ -414,23 +373,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the novels Godaan and Gaban?',
         correctPool: ['Premchand'],
-        wrongPool: ['Rabindranath Tagore', 'Harivansh Rai Bachchan', 'Mahadevi Varma', 'Ramdhari Singh Dinkar'],
-    },
-    {
-        id: 'q1436',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote The Jungle Book?',
-        correctPool: ['Rudyard Kipling'],
-        wrongPool: ['Roald Dahl', 'R. K. Narayan', 'Mark Twain', 'Lewis Carroll'],
-    },
-    {
-        id: 'q1437',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote Malgudi Days?',
-        correctPool: ['R. K. Narayan'],
-        wrongPool: ['Ruskin Bond', 'Mulk Raj Anand', 'Khushwant Singh', 'Raja Rao'],
+        wrongPool: ["Rabindranath Tagore", "Harivansh Rai Bachchan", "Mahadevi Varma", "Ramdhari Singh Dinkar", "Bhisham Sahni"],
     },
     {
         id: 'q1438',
@@ -438,7 +381,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Train to Pakistan?',
         correctPool: ['Khushwant Singh'],
-        wrongPool: ['Salman Rushdie', 'R. K. Narayan', 'Amitav Ghosh', 'Chetan Bhagat'],
+        wrongPool: ["Salman Rushdie", "R. K. Narayan", "Amitav Ghosh", "Chetan Bhagat", "Amrita Pritam"],
     },
     {
         id: 'q1439',
@@ -446,7 +389,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is traditionally credited with composing the Mahabharata?',
         correctPool: ['Vyasa'],
-        wrongPool: ['Valmiki', 'Kalidasa', 'Tulsidas', 'Kamban'],
+        wrongPool: ["Valmiki", "Kalidasa", "Tulsidas", "Kamban", "Bhasa"],
     },
     {
         id: 'q1440',
@@ -454,7 +397,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who composed the Sanskrit Ramayana?',
         correctPool: ['Valmiki'],
-        wrongPool: ['Vyasa', 'Tulsidas', 'Kalidasa', 'Kamban'],
+        wrongPool: ["Vyasa", "Tulsidas", "Kalidasa", "Kamban", "Bhavabhuti"],
     },
     {
         id: 'q1441',
@@ -462,7 +405,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Ramcharitmanas?',
         correctPool: ['Tulsidas'],
-        wrongPool: ['Valmiki', 'Kabir', 'Surdas', 'Mirabai'],
+        wrongPool: ["Valmiki", "Kabir", "Surdas", "Mirabai", "Tukaram"],
     },
     {
         id: 'q1442',
@@ -470,7 +413,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the play Abhijnanashakuntalam?',
         correctPool: ['Kalidasa'],
-        wrongPool: ['Bhasa', 'Banabhatta', 'Bharavi', 'Magha'],
+        wrongPool: ["Bhasa", "Banabhatta", "Bharavi", "Magha", "Bhavabhuti"],
     },
     {
         id: 'q1445',
@@ -478,7 +421,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote War and Peace?',
         correctPool: ['Leo Tolstoy'],
-        wrongPool: ['Fyodor Dostoevsky', 'Anton Chekhov', 'Ivan Turgenev', 'Nikolai Gogol'],
+        wrongPool: ["Fyodor Dostoevsky", "Anton Chekhov", "Ivan Turgenev", "Nikolai Gogol", "Alexander Pushkin"],
     },
     {
         id: 'q1447',
@@ -486,7 +429,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Les Miserables?',
         correctPool: ['Victor Hugo'],
-        wrongPool: ['Alexandre Dumas', 'Gustave Flaubert', 'Emile Zola', 'Honore de Balzac'],
+        wrongPool: ["Alexandre Dumas", "Gustave Flaubert", "Emile Zola", "Honore de Balzac", "Stendhal"],
     },
     {
         id: 'q1448',
@@ -494,7 +437,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Count of Monte Cristo?',
         correctPool: ['Alexandre Dumas'],
-        wrongPool: ['Victor Hugo', 'Gustave Flaubert', 'Jules Verne', 'Emile Zola'],
+        wrongPool: ["Victor Hugo", "Gustave Flaubert", "Jules Verne", "Emile Zola", "Guy de Maupassant"],
     },
     {
         id: 'q1449',
@@ -503,7 +446,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Madame Bovary?',
         correctPool: ['Gustave Flaubert'],
-        wrongPool: ['Victor Hugo', 'Emile Zola', 'Honore de Balzac', 'Stendhal'],
+        wrongPool: ["Victor Hugo", "Emile Zola", "Honore de Balzac", "Stendhal", "Guy de Maupassant"],
     },
     {
         id: 'q1450',
@@ -512,7 +455,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Ulysses (1922)?',
         correctPool: ['James Joyce'],
-        wrongPool: ['Samuel Beckett', 'Virginia Woolf', 'W. B. Yeats', 'Oscar Wilde'],
+        wrongPool: ["Samuel Beckett", "Virginia Woolf", "W. B. Yeats", "Oscar Wilde", "D. H. Lawrence"],
     },
     {
         id: 'q1451',
@@ -521,7 +464,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Mrs Dalloway?',
         correctPool: ['Virginia Woolf'],
-        wrongPool: ['Jane Austen', 'Katherine Mansfield', 'George Eliot', 'Daphne du Maurier'],
+        wrongPool: ["Jane Austen", "Katherine Mansfield", "George Eliot", "Daphne du Maurier", "Elizabeth Bowen"],
     },
     {
         id: 'q1452',
@@ -530,7 +473,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Trial and The Metamorphosis?',
         correctPool: ['Franz Kafka'],
-        wrongPool: ['Thomas Mann', 'Hermann Hesse', 'Rainer Maria Rilke', 'Bertolt Brecht'],
+        wrongPool: ["Thomas Mann", "Hermann Hesse", "Rainer Maria Rilke", "Bertolt Brecht", "Robert Musil"],
     },
     {
         id: 'q1453',
@@ -539,15 +482,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Catcher in the Rye?',
         correctPool: ['J. D. Salinger'],
-        wrongPool: ['Jack Kerouac', 'John Steinbeck', 'Kurt Vonnegut', 'Ernest Hemingway'],
-    },
-    {
-        id: 'q1457',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Which Shakespeare play features the villain Iago?',
-        correctPool: ['Othello'],
-        wrongPool: ['Hamlet', 'Macbeth', 'King Lear', 'The Tempest'],
+        wrongPool: ["Jack Kerouac", "John Steinbeck", "Kurt Vonnegut", "Ernest Hemingway", "Saul Bellow"],
     },
     {
         id: 'q1458',
@@ -555,15 +490,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Shakespeare play contains the line "To be, or not to be"?',
         correctPool: ['Hamlet'],
-        wrongPool: ['Macbeth', 'Othello', 'King Lear', 'Julius Caesar'],
-    },
-    {
-        id: 'q1459',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Which Shakespeare play features three witches?',
-        correctPool: ['Macbeth'],
-        wrongPool: ['Hamlet', 'The Tempest', 'A Midsummer Night\'s Dream', 'Othello'],
+        wrongPool: ["Macbeth", "Othello", "King Lear", "Julius Caesar", "Richard III"],
     },
     {
         id: 'q1460',
@@ -571,15 +498,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Shakespeare play is set on an island ruled by Prospero?',
         correctPool: ['The Tempest'],
-        wrongPool: ['Twelfth Night', 'Hamlet', 'As You Like It', 'Macbeth'],
-    },
-    {
-        id: 'q1727',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Who wrote the Harry Potter books?',
-        correctPool: ['J. K. Rowling'],
-        wrongPool: ['Roald Dahl', 'Enid Blyton', 'C. S. Lewis', 'Suzanne Collins'],
+        wrongPool: ["Twelfth Night", "Hamlet", "As You Like It", "Macbeth", "The Winter's Tale"],
     },
     {
         id: 'q1728',
@@ -587,7 +506,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In which story does a girl named Alice fall down a rabbit hole?',
         correctPool: ['Alice\'s Adventures in Wonderland'],
-        wrongPool: ['Peter Pan', 'Cinderella', 'Matilda', 'Heidi'],
+        wrongPool: ["Peter Pan", "Cinderella", "Matilda", "Heidi", "The Wizard of Oz"],
     },
     {
         id: 'q1729',
@@ -595,7 +514,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which character is a boy who never grows up and lives in Neverland?',
         correctPool: ['Peter Pan'],
-        wrongPool: ['Pinocchio', 'Tom Sawyer', 'Oliver Twist', 'Mowgli'],
+        wrongPool: ["Pinocchio", "Tom Sawyer", "Oliver Twist", "Mowgli", "Huckleberry Finn"],
     },
     {
         id: 'q1730',
@@ -603,7 +522,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which story features a wooden puppet whose nose grows when he lies?',
         correctPool: ['Pinocchio'],
-        wrongPool: ['Peter Pan', 'Aladdin', 'Pooh', 'Cinderella'],
+        wrongPool: ["Peter Pan", "Aladdin", "Pooh", "Cinderella", "Gulliver"],
     },
     {
         id: 'q1731',
@@ -611,7 +530,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the author of the Chronicles of Narnia?',
         correctPool: ['C. S. Lewis'],
-        wrongPool: ['J. R. R. Tolkien', 'Roald Dahl', 'J. K. Rowling', 'Enid Blyton'],
+        wrongPool: ["J. R. R. Tolkien", "Roald Dahl", "J. K. Rowling", "Enid Blyton", "Philip Pullman"],
     },
     {
         id: 'q1732',
@@ -619,7 +538,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which bear loves honey in the Hundred Acre Wood?',
         correctPool: ['Winnie the Pooh'],
-        wrongPool: ['Paddington', 'Baloo', 'Yogi', 'Teddy'],
+        wrongPool: ["Paddington", "Baloo", "Yogi", "Teddy", "Fozzie"],
     },
     {
         id: 'q1733',
@@ -627,7 +546,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Charlie and the Chocolate Factory?',
         correctPool: ['Roald Dahl'],
-        wrongPool: ['Enid Blyton', 'Dr. Seuss', 'Eric Carle', 'Beatrix Potter'],
+        wrongPool: ["Enid Blyton", "Dr. Seuss", "Eric Carle", "Beatrix Potter", "Michael Bond"],
     },
     {
         id: 'q1734',
@@ -635,7 +554,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Jungle Book, featuring Mowgli?',
         correctPool: ['Rudyard Kipling'],
-        wrongPool: ['Roald Dahl', 'Mark Twain', 'R. K. Narayan', 'Lewis Carroll'],
+        wrongPool: ["Roald Dahl", "Mark Twain", "R. K. Narayan", "Lewis Carroll", "Ruskin Bond"],
     },
     {
         id: 'q1735',
@@ -643,7 +562,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian epic tells the story of Rama and Sita?',
         correctPool: ['Ramayana'],
-        wrongPool: ['Mahabharata', 'Bhagavad Gita', 'Panchatantra', 'Upanishads'],
+        wrongPool: ["Mahabharata", "Bhagavad Gita", "Panchatantra", "Upanishads", "Meghaduta"],
     },
     {
         id: 'q1736',
@@ -651,7 +570,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian epic includes the battle of Kurukshetra?',
         correctPool: ['Mahabharata'],
-        wrongPool: ['Ramayana', 'Panchatantra', 'Jataka Tales', 'Gita Govinda'],
+        wrongPool: ["Ramayana", "Panchatantra", "Jataka Tales", "Gita Govinda", "Shakuntala"],
     },
     {
         id: 'q1737',
@@ -659,7 +578,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which collection of Indian animal fables is famous for teaching morals?',
         correctPool: ['Panchatantra'],
-        wrongPool: ['Ramayana', 'Arthashastra', 'Rigveda', 'Natya Shastra'],
+        wrongPool: ["Ramayana", "Arthashastra", "Rigveda", "Natya Shastra", "Kamasutra"],
     },
     {
         id: 'q1738',
@@ -667,7 +586,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which detective lives at 221B Baker Street?',
         correctPool: ['Sherlock Holmes'],
-        wrongPool: ['Hercule Poirot', 'Miss Marple', 'Sam Spade', 'Nancy Drew'],
+        wrongPool: ["Hercule Poirot", "Miss Marple", "Sam Spade", "Nancy Drew", "Father Brown"],
     },
     {
         id: 'q1739',
@@ -675,7 +594,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Hobbit?',
         correctPool: ['J. R. R. Tolkien'],
-        wrongPool: ['C. S. Lewis', 'J. K. Rowling', 'Roald Dahl', 'George R. R. Martin'],
+        wrongPool: ["C. S. Lewis", "J. K. Rowling", "Roald Dahl", "George R. R. Martin", "Terry Pratchett"],
     },
     {
         id: 'q1810',
@@ -683,7 +602,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Oliver Twist?',
         correctPool: ['Charles Dickens'],
-        wrongPool: ['Mark Twain', 'Jane Austen', 'Thomas Hardy', 'Leo Tolstoy'],
+        wrongPool: ["Mark Twain", "Jane Austen", "Thomas Hardy", "Leo Tolstoy", "Wilkie Collins"],
     },
     {
         id: 'q1811',
@@ -691,15 +610,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which fairy tale features a girl who loses a glass slipper at a ball?',
         correctPool: ['Cinderella'],
-        wrongPool: ['Snow White', 'Rapunzel', 'Sleeping Beauty', 'Little Red Riding Hood'],
-    },
-    {
-        id: 'q1812',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Who wrote the Famous Five and Secret Seven books?',
-        correctPool: ['Enid Blyton'],
-        wrongPool: ['Roald Dahl', 'J. K. Rowling', 'Beatrix Potter', 'Ruskin Bond'],
+        wrongPool: ["Snow White", "Rapunzel", "Sleeping Beauty", "Little Red Riding Hood", "Thumbelina"],
     },
     {
         id: 'q1890',
@@ -707,7 +618,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Cat in the Hat?',
         correctPool: ['Dr. Seuss', 'Dr Seuss'],
-        wrongPool: ['Roald Dahl', 'Eric Carle', 'Beatrix Potter', 'Julia Donaldson'],
+        wrongPool: ["Roald Dahl", "Eric Carle", "Beatrix Potter", "Julia Donaldson", "Shel Silverstein"],
     },
     {
         id: 'q1891',
@@ -715,7 +626,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which fairy-tale girl with very long hair is locked in a tower?',
         correctPool: ['Rapunzel'],
-        wrongPool: ['Snow White', 'Sleeping Beauty', 'Cinderella', 'Little Red Riding Hood'],
+        wrongPool: ["Snow White", "Sleeping Beauty", "Cinderella", "Little Red Riding Hood", "Thumbelina"],
     },
     {
         id: 'q1892',
@@ -723,7 +634,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In the fairy tale, which animal tricks Little Red Riding Hood?',
         correctPool: ['Wolf', 'The wolf', 'The Big Bad Wolf'],
-        wrongPool: ['Fox', 'Bear', 'Lion', 'Tiger'],
+        wrongPool: ["Fox", "Bear", "Lion", "Tiger", "Crocodile"],
     },
     {
         id: 'q1893',
@@ -731,7 +642,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which naughty rabbit in a blue jacket was created by Beatrix Potter?',
         correctPool: ['Peter Rabbit'],
-        wrongPool: ['Bugs Bunny', 'Roger Rabbit', 'Thumper', 'Br\'er Rabbit'],
+        wrongPool: ["Bugs Bunny", "Roger Rabbit", "Thumper", "Br'er Rabbit", "Rabbit from Winnie-the-Pooh"],
     },
     {
         id: 'q1894',
@@ -739,7 +650,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'What is the name of the wizarding school in Harry Potter?',
         correctPool: ['Hogwarts'],
-        wrongPool: ['Durmstrang', 'Beauxbatons', 'Ilvermorny', 'Brakebills'],
+        wrongPool: ["Durmstrang", "Beauxbatons", "Ilvermorny", "Brakebills", "Camp Half-Blood"],
     },
     {
         id: 'q1895',
@@ -747,7 +658,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Adventures of Tom Sawyer?',
         correctPool: ['Mark Twain'],
-        wrongPool: ['Charles Dickens', 'Jack London', 'Herman Melville', 'Ernest Hemingway'],
+        wrongPool: ["Charles Dickens", "Jack London", "Herman Melville", "Ernest Hemingway", "Bret Harte"],
     },
     {
         id: 'q1896',
@@ -755,7 +666,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which fairy-tale princess falls asleep after eating a poisoned apple?',
         correctPool: ['Snow White'],
-        wrongPool: ['Cinderella', 'Rapunzel', 'Belle', 'Goldilocks'],
+        wrongPool: ["Cinderella", "Rapunzel", "Belle", "Goldilocks", "Thumbelina"],
     },
     {
         id: 'q1897',
@@ -763,7 +674,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In The Jungle Book, what kind of animal is Baloo?',
         correctPool: ['Bear', 'A bear'],
-        wrongPool: ['Panther', 'Tiger', 'Wolf', 'Python'],
+        wrongPool: ["Panther", "Tiger", "Wolf", "Python", "Elephant"],
     },
     {
         id: 'q3047',
@@ -771,15 +682,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the boy wizard in Harry Potter?',
         correctPool: ['Harry Potter'],
-        wrongPool: ['Ron Weasley', 'Draco Malfoy', 'Neville Longbottom'],
-    },
-    {
-        id: 'q3048',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Which school does Harry Potter attend?',
-        correctPool: ['Hogwarts'],
-        wrongPool: ['Beauxbatons', 'Durmstrang', 'Ilvermorny'],
+        wrongPool: ["Ron Weasley", "Draco Malfoy", "Neville Longbottom", "Cedric Diggory", "Albus Dumbledore"],
     },
     {
         id: 'q3049',
@@ -787,7 +690,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Alice\'s Adventures in Wonderland?',
         correctPool: ['Lewis Carroll'],
-        wrongPool: ['Roald Dahl', 'J. M. Barrie', 'A. A. Milne'],
+        wrongPool: ["Roald Dahl", "J. M. Barrie", "A. A. Milne", "Edward Lear", "Beatrix Potter"],
     },
     {
         id: 'q3050',
@@ -795,7 +698,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the main boy character in The Jungle Book?',
         correctPool: ['Mowgli'],
-        wrongPool: ['Tarzan', 'Peter Pan', 'Oliver'],
+        wrongPool: ["Tarzan", "Peter Pan", "Oliver", "Bagheera", "Huckleberry"],
     },
     {
         id: 'q3051',
@@ -803,7 +706,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the bear in The Jungle Book who sings The Bare Necessities?',
         correctPool: ['Baloo'],
-        wrongPool: ['Shere Khan', 'Bagheera', 'Kaa'],
+        wrongPool: ["Shere Khan", "Bagheera", "Kaa", "Akela", "Hathi"],
     },
     {
         id: 'q3052',
@@ -811,7 +714,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the villain tiger in The Jungle Book?',
         correctPool: ['Shere Khan'],
-        wrongPool: ['Baloo', 'Kaa', 'Bagheera'],
+        wrongPool: ["Baloo", "Kaa", "Bagheera", "Hathi", "Akela"],
     },
     {
         id: 'q3053',
@@ -819,7 +722,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who owns the chocolate factory in Charlie and the Chocolate Factory?',
         correctPool: ['Willy Wonka'],
-        wrongPool: ['Charlie Bucket', 'Oompa Loompa', 'Grandpa Joe'],
+        wrongPool: ["Charlie Bucket", "Oompa Loompa", "Grandpa Joe", "Veruca Salt", "Augustus Gloop"],
     },
     {
         id: 'q3054',
@@ -827,7 +730,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Winnie-the-Pooh?',
         correctPool: ['A. A. Milne'],
-        wrongPool: ['Roald Dahl', 'Enid Blyton', 'Lewis Carroll'],
+        wrongPool: ["Roald Dahl", "Enid Blyton", "Lewis Carroll", "Beatrix Potter", "Kenneth Grahame"],
     },
     {
         id: 'q3055',
@@ -835,7 +738,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is Winnie-the-Pooh\'s best friend, a small piglet?',
         correctPool: ['Piglet'],
-        wrongPool: ['Tigger', 'Eeyore', 'Rabbit'],
+        wrongPool: ["Tigger", "Eeyore", "Rabbit", "Roo", "Owl"],
     },
     {
         id: 'q3056',
@@ -843,7 +746,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which donkey in Winnie-the-Pooh is always gloomy?',
         correctPool: ['Eeyore'],
-        wrongPool: ['Tigger', 'Piglet', 'Kanga'],
+        wrongPool: ["Tigger", "Piglet", "Kanga", "Owl", "Roo"],
     },
     {
         id: 'q3057',
@@ -851,7 +754,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Peter Pan?',
         correctPool: ['J. M. Barrie'],
-        wrongPool: ['Lewis Carroll', 'Roald Dahl', 'Kenneth Grahame'],
+        wrongPool: ["Lewis Carroll", "Roald Dahl", "Kenneth Grahame", "A. A. Milne", "Robert Louis Stevenson"],
     },
     {
         id: 'q3058',
@@ -859,7 +762,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the pirate captain in Peter Pan?',
         correctPool: ['Captain Hook'],
-        wrongPool: ['Long John Silver', 'Blackbeard', 'Captain Flint'],
+        wrongPool: ["Long John Silver", "Blackbeard", "Captain Flint", "Captain Nemo", "Captain Ahab"],
     },
     {
         id: 'q3059',
@@ -867,7 +770,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Treasure Island?',
         correctPool: ['Robert Louis Stevenson'],
-        wrongPool: ['Mark Twain', 'Charles Dickens', 'Daniel Defoe'],
+        wrongPool: ["Mark Twain", "Charles Dickens", "Daniel Defoe", "Jules Verne", "Walter Scott"],
     },
     {
         id: 'q3060',
@@ -875,7 +778,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote A Christmas Carol?',
         correctPool: ['Charles Dickens'],
-        wrongPool: ['Mark Twain', 'Oscar Wilde', 'Louisa May Alcott'],
+        wrongPool: ["Mark Twain", "Oscar Wilde", "Louisa May Alcott", "Thomas Hardy", "Charlotte Brontë"],
     },
     {
         id: 'q3061',
@@ -883,7 +786,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the miser in A Christmas Carol?',
         correctPool: ['Ebenezer Scrooge'],
-        wrongPool: ['Bob Cratchit', 'Jacob Marley', 'Tiny Tim'],
+        wrongPool: ["Bob Cratchit", "Jacob Marley", "Tiny Tim", "Fred", "Mr Fezziwig"],
     },
     {
         id: 'q3062',
@@ -891,7 +794,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Little Women?',
         correctPool: ['Louisa May Alcott'],
-        wrongPool: ['Jane Austen', 'Emily Brontë', 'Charlotte Brontë'],
+        wrongPool: ["Jane Austen", "Emily Brontë", "Charlotte Brontë", "Harriet Beecher Stowe", "Edith Wharton"],
     },
     {
         id: 'q3063',
@@ -899,7 +802,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Panchatantra stories?',
         correctPool: ['Vishnu Sharma'],
-        wrongPool: ['Kalidasa', 'Valmiki', 'Vyasa'],
+        wrongPool: ["Kalidasa", "Valmiki", "Vyasa", "Bhavabhuti", "Tulsidas"],
     },
     {
         id: 'q3064',
@@ -907,23 +810,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the epic Ramayana?',
         correctPool: ['Valmiki'],
-        wrongPool: ['Vyasa', 'Tulsidas', 'Kalidasa'],
-    },
-    {
-        id: 'q3065',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Who is traditionally credited with writing the Mahabharata?',
-        correctPool: ['Vyasa'],
-        wrongPool: ['Valmiki', 'Kalidasa', 'Tulsidas'],
-    },
-    {
-        id: 'q3066',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Who wrote Abhijnanashakuntalam?',
-        correctPool: ['Kalidasa'],
-        wrongPool: ['Banabhatta', 'Bhasa', 'Bhavabhuti'],
+        wrongPool: ["Vyasa", "Tulsidas", "Kalidasa", "Kamban", "Bhavabhuti"],
     },
     {
         id: 'q3067',
@@ -931,7 +818,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the author of Godan and Gaban?',
         correctPool: ['Munshi Premchand'],
-        wrongPool: ['Rabindranath Tagore', 'Harivansh Rai Bachchan', 'Mahadevi Verma'],
+        wrongPool: ["Rabindranath Tagore", "Harivansh Rai Bachchan", "Mahadevi Verma", "Bhisham Sahni", "Jaishankar Prasad"],
     },
     {
         id: 'q3068',
@@ -939,7 +826,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Hindi poem Madhushala?',
         correctPool: ['Harivansh Rai Bachchan'],
-        wrongPool: ['Dinkar', 'Premchand', 'Jaishankar Prasad'],
+        wrongPool: ["Dinkar", "Premchand", "Jaishankar Prasad", "Sumitranandan Pant", "Kabir"],
     },
     {
         id: 'q3069',
@@ -947,7 +834,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is famous for writing The Adventures of Sherlock Holmes?',
         correctPool: ['Arthur Conan Doyle'],
-        wrongPool: ['Agatha Christie', 'Edgar Allan Poe', 'Enid Blyton'],
+        wrongPool: ["Agatha Christie", "Edgar Allan Poe", "Enid Blyton", "Wilkie Collins", "G. K. Chesterton"],
     },
     {
         id: 'q3070',
@@ -955,7 +842,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the famous detective created by Arthur Conan Doyle?',
         correctPool: ['Sherlock Holmes'],
-        wrongPool: ['Hercule Poirot', 'Miss Marple', 'Feluda'],
+        wrongPool: ["Hercule Poirot", "Miss Marple", "Feluda", "Father Brown", "Byomkesh Bakshi"],
     },
     {
         id: 'q3071',
@@ -963,7 +850,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is Sherlock Holmes\'s loyal friend?',
         correctPool: ['Dr. Watson'],
-        wrongPool: ['Inspector Lestrade', 'Moriarty', 'Mycroft'],
+        wrongPool: ["Inspector Lestrade", "Moriarty", "Mycroft", "Mrs Hudson", "Irene Adler"],
     },
     {
         id: 'q3072',
@@ -971,7 +858,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who is the famous Bengali detective created by Satyajit Ray?',
         correctPool: ['Feluda'],
-        wrongPool: ['Byomkesh Bakshi', 'Sherlock Holmes', 'Kakababu'],
+        wrongPool: ["Byomkesh Bakshi", "Sherlock Holmes", "Kakababu", "Professor Shonku", "Kiriti Roy"],
     },
     {
         id: 'q3073',
@@ -979,7 +866,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Famous Five and Secret Seven series?',
         correctPool: ['Enid Blyton'],
-        wrongPool: ['Roald Dahl', 'J. K. Rowling', 'Agatha Christie'],
+        wrongPool: ["Roald Dahl", "J. K. Rowling", "Agatha Christie", "Ruskin Bond", "Anne Fine"],
     },
     {
         id: 'q3074',
@@ -987,7 +874,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Lion, the Witch and the Wardrobe?',
         correctPool: ['C. S. Lewis'],
-        wrongPool: ['J. R. R. Tolkien', 'Roald Dahl', 'Philip Pullman'],
+        wrongPool: ["J. R. R. Tolkien", "Roald Dahl", "Philip Pullman", "Lewis Carroll", "Kenneth Grahame"],
     },
     {
         id: 'q3075',
@@ -995,15 +882,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Hunger Games?',
         correctPool: ['Suzanne Collins'],
-        wrongPool: ['Veronica Roth', 'Stephenie Meyer', 'J. K. Rowling'],
-    },
-    {
-        id: 'q3076',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote 1984?',
-        correctPool: ['George Orwell'],
-        wrongPool: ['Aldous Huxley', 'Ray Bradbury', 'H. G. Wells'],
+        wrongPool: ["Veronica Roth", "Stephenie Meyer", "J. K. Rowling", "Cassandra Clare", "Lois Lowry"],
     },
     {
         id: 'q3078',
@@ -1011,7 +890,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Old Man and the Sea?',
         correctPool: ['Ernest Hemingway'],
-        wrongPool: ['F. Scott Fitzgerald', 'John Steinbeck', 'Mark Twain'],
+        wrongPool: ["F. Scott Fitzgerald", "John Steinbeck", "Mark Twain", "William Faulkner", "Herman Melville"],
     },
     {
         id: 'q3079',
@@ -1019,7 +898,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Picture of Dorian Gray?',
         correctPool: ['Oscar Wilde'],
-        wrongPool: ['Thomas Hardy', 'Bram Stoker', 'Charles Dickens'],
+        wrongPool: ["Thomas Hardy", "Bram Stoker", "Charles Dickens", "Robert Louis Stevenson", "Henry James"],
     },
     {
         id: 'q3080',
@@ -1027,15 +906,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Little Prince?',
         correctPool: ['Antoine de Saint-Exupéry'],
-        wrongPool: ['Victor Hugo', 'Jules Verne', 'Albert Camus'],
-    },
-    {
-        id: 'q3081',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote Les Misérables?',
-        correctPool: ['Victor Hugo'],
-        wrongPool: ['Alexandre Dumas', 'Jules Verne', 'Honoré de Balzac'],
+        wrongPool: ["Victor Hugo", "Jules Verne", "Albert Camus", "Jean-Paul Sartre", "Marcel Proust"],
     },
     {
         id: 'q3082',
@@ -1043,7 +914,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Three Musketeers?',
         correctPool: ['Alexandre Dumas'],
-        wrongPool: ['Victor Hugo', 'Jules Verne', 'Gustave Flaubert'],
+        wrongPool: ["Victor Hugo", "Jules Verne", "Gustave Flaubert", "Émile Zola", "Guy de Maupassant"],
     },
     {
         id: 'q3083',
@@ -1051,7 +922,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Around the World in Eighty Days?',
         correctPool: ['Jules Verne'],
-        wrongPool: ['H. G. Wells', 'Isaac Asimov', 'Arthur C. Clarke'],
+        wrongPool: ["H. G. Wells", "Isaac Asimov", "Arthur C. Clarke", "Mark Twain", "Daniel Defoe"],
     },
     {
         id: 'q3084',
@@ -1059,7 +930,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Time Machine?',
         correctPool: ['H. G. Wells'],
-        wrongPool: ['Jules Verne', 'Isaac Asimov', 'Arthur C. Clarke'],
+        wrongPool: ["Jules Verne", "Isaac Asimov", "Arthur C. Clarke", "Ray Bradbury", "Aldous Huxley"],
     },
     {
         id: 'q3085',
@@ -1067,7 +938,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Doctor Zhivago?',
         correctPool: ['Boris Pasternak'],
-        wrongPool: ['Leo Tolstoy', 'Mikhail Bulgakov', 'Maxim Gorky'],
+        wrongPool: ["Leo Tolstoy", "Mikhail Bulgakov", "Maxim Gorky", "Alexander Solzhenitsyn", "Ivan Bunin"],
     },
     {
         id: 'q3086',
@@ -1075,15 +946,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote A Suitable Boy?',
         correctPool: ['Vikram Seth'],
-        wrongPool: ['Salman Rushdie', 'Amitav Ghosh', 'Rohinton Mistry'],
-    },
-    {
-        id: 'q3087',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who wrote The White Tiger?',
-        correctPool: ['Aravind Adiga'],
-        wrongPool: ['Salman Rushdie', 'Vikram Seth', 'Chetan Bhagat'],
+        wrongPool: ["Salman Rushdie", "Amitav Ghosh", "Rohinton Mistry", "Kiran Desai", "Anita Desai"],
     },
     {
         id: 'q3088',
@@ -1091,7 +954,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Namesake?',
         correctPool: ['Jhumpa Lahiri'],
-        wrongPool: ['Arundhati Roy', 'Kiran Desai', 'Anita Desai'],
+        wrongPool: ["Arundhati Roy", "Kiran Desai", "Anita Desai", "Bharati Mukherjee", "Chitra Banerjee Divakaruni"],
     },
     {
         id: 'q3089',
@@ -1099,7 +962,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Five Point Someone?',
         correctPool: ['Chetan Bhagat'],
-        wrongPool: ['Amish Tripathi', 'Ravinder Singh', 'Durjoy Datta'],
+        wrongPool: ["Amish Tripathi", "Ravinder Singh", "Durjoy Datta", "Anuja Chauhan", "Preeti Shenoy"],
     },
     {
         id: 'q3090',
@@ -1107,7 +970,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Immortals of Meluha?',
         correctPool: ['Amish Tripathi'],
-        wrongPool: ['Chetan Bhagat', 'Ashwin Sanghi', 'Devdutt Pattanaik'],
+        wrongPool: ["Chetan Bhagat", "Ashwin Sanghi", "Devdutt Pattanaik", "Anand Neelakantan", "Amitav Ghosh"],
     },
     {
         id: 'q3091',
@@ -1115,7 +978,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Room on the Roof?',
         correctPool: ['Ruskin Bond'],
-        wrongPool: ['R. K. Narayan', 'Khushwant Singh', 'Mulk Raj Anand'],
+        wrongPool: ["R. K. Narayan", "Khushwant Singh", "Mulk Raj Anand", "Anita Desai", "Raja Rao"],
     },
     {
         id: 'q3092',
@@ -1123,7 +986,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Devdas?',
         correctPool: ['Sarat Chandra Chattopadhyay'],
-        wrongPool: ['Bankim Chandra', 'Rabindranath Tagore', 'Premchand'],
+        wrongPool: ["Bankim Chandra", "Rabindranath Tagore", "Premchand", "Bibhutibhushan Bandyopadhyay", "Kazi Nazrul Islam"],
     },
     {
         id: 'q3093',
@@ -1131,7 +994,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Anandamath?',
         correctPool: ['Bankim Chandra Chatterjee'],
-        wrongPool: ['Rabindranath Tagore', 'Sarat Chandra', 'Premchand'],
+        wrongPool: ["Rabindranath Tagore", "Sarat Chandra", "Premchand", "Michael Madhusudan Dutt", "Bibhutibhushan Bandyopadhyay"],
     },
     {
         id: 'q3094',
@@ -1139,7 +1002,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Meghaduta?',
         correctPool: ['Kalidasa'],
-        wrongPool: ['Bhasa', 'Banabhatta', 'Bharavi'],
+        wrongPool: ["Bhasa", "Banabhatta", "Bharavi", "Bhavabhuti", "Kalhana"],
     },
     {
         id: 'q3095',
@@ -1147,7 +1010,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Odyssey and the Iliad?',
         correctPool: ['Homer'],
-        wrongPool: ['Virgil', 'Sophocles', 'Hesiod'],
+        wrongPool: ["Virgil", "Sophocles", "Hesiod", "Aesop", "Plato"],
     },
     {
         id: 'q3096',
@@ -1156,7 +1019,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Aeneid?',
         correctPool: ['Virgil'],
-        wrongPool: ['Ovid', 'Horace', 'Homer'],
+        wrongPool: ["Ovid", "Horace", "Homer", "Cicero", "Seneca"],
     },
     {
         id: 'q3097',
@@ -1165,7 +1028,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Beowulf?',
         correctPool: ['Unknown (anonymous)'],
-        wrongPool: ['Geoffrey Chaucer', 'J. R. R. Tolkien', 'John Milton'],
+        wrongPool: ["Geoffrey Chaucer", "J. R. R. Tolkien", "John Milton", "William Shakespeare", "Bede"],
     },
     {
         id: 'q3099',
@@ -1174,7 +1037,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Lolita?',
         correctPool: ['Vladimir Nabokov'],
-        wrongPool: ['Henry Miller', 'J. D. Salinger', 'William Faulkner'],
+        wrongPool: ["Henry Miller", "J. D. Salinger", "William Faulkner", "Philip Roth", "Vladimir Mayakovsky"],
     },
     {
         id: 'q3100',
@@ -1183,7 +1046,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote On the Road?',
         correctPool: ['Jack Kerouac'],
-        wrongPool: ['Allen Ginsberg', 'William Burroughs', 'Ken Kesey'],
+        wrongPool: ["Allen Ginsberg", "William Burroughs", "Ken Kesey", "Hunter S. Thompson", "J. D. Salinger"],
     },
     {
         id: 'q3101',
@@ -1192,7 +1055,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Catch-22?',
         correctPool: ['Joseph Heller'],
-        wrongPool: ['Kurt Vonnegut', 'Thomas Pynchon', 'Norman Mailer'],
+        wrongPool: ["Kurt Vonnegut", "Thomas Pynchon", "Norman Mailer", "John Updike", "Philip Roth"],
     },
     {
         id: 'q3102',
@@ -1201,7 +1064,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Slaughterhouse-Five?',
         correctPool: ['Kurt Vonnegut'],
-        wrongPool: ['Joseph Heller', 'Thomas Pynchon', 'Philip K. Dick'],
+        wrongPool: ["Joseph Heller", "Thomas Pynchon", "Philip K. Dick", "Ray Bradbury", "Norman Mailer"],
     },
     {
         id: 'q3104',
@@ -1210,7 +1073,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Lord of the Flies?',
         correctPool: ['William Golding'],
-        wrongPool: ['George Orwell', 'Aldous Huxley', 'Graham Greene'],
+        wrongPool: ["George Orwell", "Aldous Huxley", "Graham Greene", "J. M. Barrie", "Evelyn Waugh"],
     },
     {
         id: 'q3106',
@@ -1219,7 +1082,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Stranger (L\'Étranger)?',
         correctPool: ['Albert Camus'],
-        wrongPool: ['Jean-Paul Sartre', 'Victor Hugo', 'Marcel Proust'],
+        wrongPool: ["Jean-Paul Sartre", "Victor Hugo", "Marcel Proust", "Simone de Beauvoir", "André Gide"],
     },
     {
         id: 'q3107',
@@ -1228,7 +1091,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote In Search of Lost Time?',
         correctPool: ['Marcel Proust'],
-        wrongPool: ['Gustave Flaubert', 'Émile Zola', 'Victor Hugo'],
+        wrongPool: ["Gustave Flaubert", "Émile Zola", "Victor Hugo", "Albert Camus", "Stendhal"],
     },
     {
         id: 'q3109',
@@ -1237,7 +1100,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Brothers Karamazov?',
         correctPool: ['Fyodor Dostoevsky'],
-        wrongPool: ['Leo Tolstoy', 'Nikolai Gogol', 'Ivan Turgenev'],
+        wrongPool: ["Leo Tolstoy", "Nikolai Gogol", "Ivan Turgenev", "Anton Chekhov", "Alexander Pushkin"],
     },
     {
         id: 'q3110',
@@ -1246,7 +1109,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Master and Margarita?',
         correctPool: ['Mikhail Bulgakov'],
-        wrongPool: ['Boris Pasternak', 'Nikolai Gogol', 'Maxim Gorky'],
+        wrongPool: ["Boris Pasternak", "Nikolai Gogol", "Maxim Gorky", "Ivan Turgenev", "Vladimir Nabokov"],
     },
     {
         id: 'q3112',
@@ -1255,7 +1118,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who was the first African to win the Nobel Prize in Literature, in 1986?',
         correctPool: ['Wole Soyinka'],
-        wrongPool: ['Chinua Achebe', 'Nelson Mandela', 'Nadine Gordimer'],
+        wrongPool: ["Chinua Achebe", "Nelson Mandela", "Nadine Gordimer", "Ngũgĩ wa Thiong'o", "Naguib Mahfouz"],
     },
     {
         id: 'q3113',
@@ -1264,7 +1127,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote Beloved?',
         correctPool: ['Toni Morrison'],
-        wrongPool: ['Alice Walker', 'Maya Angelou', 'Zora Neale Hurston'],
+        wrongPool: ["Alice Walker", "Maya Angelou", "Zora Neale Hurston", "Gwendolyn Brooks", "Harper Lee"],
     },
     {
         id: 'q3114',
@@ -1273,7 +1136,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote I Know Why the Caged Bird Sings?',
         correctPool: ['Maya Angelou'],
-        wrongPool: ['Toni Morrison', 'Alice Walker', 'Zadie Smith'],
+        wrongPool: ["Toni Morrison", "Alice Walker", "Zadie Smith", "Gwendolyn Brooks", "Langston Hughes"],
     },
     {
         id: 'q3115',
@@ -1282,15 +1145,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote The Color Purple?',
         correctPool: ['Alice Walker'],
-        wrongPool: ['Toni Morrison', 'Maya Angelou', 'Zora Neale Hurston'],
-    },
-    {
-        id: 'q3117',
-        difficulty: 'medium',
-        category: 'literature',
-        prompt: 'Who was the first Asian to win the Nobel Prize in Literature?',
-        correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Yasunari Kawabata', 'Kenzaburō Ōe', 'Mo Yan'],
+        wrongPool: ["Toni Morrison", "Maya Angelou", "Zora Neale Hurston", "Gwendolyn Brooks", "Harper Lee"],
     },
     {
         id: 'q3118',
@@ -1299,7 +1154,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who was the youngest winner of the Nobel Prize in Literature, at age 41, in 1907?',
         correctPool: ['Rudyard Kipling'],
-        wrongPool: ['Albert Camus', 'Rabindranath Tagore', 'Ernest Hemingway'],
+        wrongPool: ["Albert Camus", "Rabindranath Tagore", "Ernest Hemingway", "Thomas Mann", "Salman Rushdie"],
     },
     {
         id: 'q3119',
@@ -1307,7 +1162,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian writer won the Booker Prize in 1997 for The God of Small Things?',
         correctPool: ['Arundhati Roy'],
-        wrongPool: ['Kiran Desai', 'Anita Desai', 'Jhumpa Lahiri'],
+        wrongPool: ["Kiran Desai", "Anita Desai", "Jhumpa Lahiri", "Shashi Tharoor", "Amitav Ghosh"],
     },
     {
         id: 'q3120',
@@ -1316,7 +1171,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian writer won the 2006 Booker Prize for The Inheritance of Loss?',
         correctPool: ['Kiran Desai'],
-        wrongPool: ['Arundhati Roy', 'Jhumpa Lahiri', 'Anita Desai'],
+        wrongPool: ["Arundhati Roy", "Jhumpa Lahiri", "Anita Desai", "Anuradha Roy", "Kamila Shamsie"],
     },
     {
         id: 'q3121',
@@ -1325,7 +1180,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian writer won the 2008 Booker Prize for The White Tiger?',
         correctPool: ['Aravind Adiga'],
-        wrongPool: ['Salman Rushdie', 'Vikram Seth', 'Amitav Ghosh'],
+        wrongPool: ["Salman Rushdie", "Vikram Seth", "Amitav Ghosh", "Rohinton Mistry", "Kiran Desai"],
     },
     {
         id: 'q3122',
@@ -1334,7 +1189,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian writer won the 2022 International Booker for Tomb of Sand?',
         correctPool: ['Geetanjali Shree'],
-        wrongPool: ['Arundhati Roy', 'Perumal Murugan', 'Banu Mushtaq'],
+        wrongPool: ["Arundhati Roy", "Perumal Murugan", "Banu Mushtaq", "Krishna Sobti", "Mahasweta Devi"],
     },
     {
         id: 'q3123',
@@ -1343,7 +1198,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Indian writer won the 2025 International Booker Prize for Heart Lamp?',
         correctPool: ['Banu Mushtaq'],
-        wrongPool: ['Geetanjali Shree', 'Perumal Murugan', 'Deepa Bhasthi'],
+        wrongPool: ["Geetanjali Shree", "Perumal Murugan", "Deepa Bhasthi", "Vivek Shanbhag", "Kamala Das"],
     },
     {
         id: 'q3125',
@@ -1351,7 +1206,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which poet wrote \'Where the mind is without fear\'?',
         correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Sarojini Naidu', 'Subramania Bharati', 'Mirza Ghalib'],
+        wrongPool: ["Sarojini Naidu", "Subramania Bharati", "Mirza Ghalib", "Muhammad Iqbal", "Sri Aurobindo"],
     },
     {
         id: 'q3126',
@@ -1360,7 +1215,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which poet wrote \'The Golden Threshold\'?',
         correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Toru Dutt', 'Rabindranath Tagore', 'Harindranath Chattopadhyay'],
+        wrongPool: ["Toru Dutt", "Rabindranath Tagore", "Harindranath Chattopadhyay", "Kamala Das", "Mahadevi Verma"],
     },
     {
         id: 'q3127',
@@ -1368,7 +1223,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Urdu poet wrote the Diwan-e-Ghalib?',
         correctPool: ['Mirza Ghalib'],
-        wrongPool: ['Mir Taqi Mir', 'Allama Iqbal', 'Faiz Ahmed Faiz'],
+        wrongPool: ["Mir Taqi Mir", "Allama Iqbal", "Faiz Ahmed Faiz", "Mirza Daagh", "Momin Khan Momin"],
     },
     {
         id: 'q3128',
@@ -1376,7 +1231,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which poet wrote Saare Jahan Se Accha?',
         correctPool: ['Muhammad Iqbal'],
-        wrongPool: ['Mirza Ghalib', 'Faiz Ahmed Faiz', 'Rabindranath Tagore'],
+        wrongPool: ["Mirza Ghalib", "Faiz Ahmed Faiz", "Rabindranath Tagore", "Sahir Ludhianvi", "Majrooh Sultanpuri"],
     },
     {
         id: 'q3129',
@@ -1384,7 +1239,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Tamil poet wrote the Thirukkural?',
         correctPool: ['Thiruvalluvar'],
-        wrongPool: ['Kambar', 'Ilango Adigal', 'Avvaiyar'],
+        wrongPool: ["Kambar", "Ilango Adigal", "Avvaiyar", "Bharathiyar", "Kalki"],
     },
     {
         id: 'q3130',
@@ -1393,7 +1248,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Tamil epic Silappatikaram?',
         correctPool: ['Ilango Adigal'],
-        wrongPool: ['Thiruvalluvar', 'Kambar', 'Sekkizhar'],
+        wrongPool: ["Thiruvalluvar", "Kambar", "Sekkizhar", "Avvaiyar", "Bharathiyar"],
     },
     {
         id: 'q3131',
@@ -1402,7 +1257,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Kannada Vachanas, a Bhakti poet-saint of the 12th century?',
         correctPool: ['Basavanna'],
-        wrongPool: ['Pampa', 'Kuvempu', 'Purandara Dasa'],
+        wrongPool: ["Pampa", "Kuvempu", "Purandara Dasa", "Ranna", "Harihara"],
     },
     {
         id: 'q3132',
@@ -1411,7 +1266,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Telugu Mahabharata\'s first part, the Adi Parvam?',
         correctPool: ['Nannaya'],
-        wrongPool: ['Tikkana', 'Yerrapragada', 'Potana'],
+        wrongPool: ["Tikkana", "Yerrapragada", "Potana", "Srinatha", "Molla"],
     },
     {
         id: 'q3133',
@@ -1420,7 +1275,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Who wrote the Marathi epic Dnyaneshwari?',
         correctPool: ['Dnyaneshwar'],
-        wrongPool: ['Tukaram', 'Eknath', 'Namdev'],
+        wrongPool: ["Tukaram", "Eknath", "Namdev", "Ramdas", "Sant Gora"],
     },
     {
         id: 'q3134',
@@ -1428,39 +1283,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which fairy tale features a girl who visits three bears\' house?',
         correctPool: ['Goldilocks and the Three Bears'],
-        wrongPool: ['Cinderella', 'Snow White', 'Rapunzel'],
-    },
-    {
-        id: 'q3135',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Which fairy tale character leaves a glass slipper at a ball?',
-        correctPool: ['Cinderella'],
-        wrongPool: ['Snow White', 'Rapunzel', 'Belle'],
-    },
-    {
-        id: 'q3136',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Which fairy tale princess ate a poisoned apple?',
-        correctPool: ['Snow White'],
-        wrongPool: ['Cinderella', 'Sleeping Beauty', 'Rapunzel'],
-    },
-    {
-        id: 'q3137',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'Which fairy tale princess let down her long hair from a tower?',
-        correctPool: ['Rapunzel'],
-        wrongPool: ['Cinderella', 'Belle', 'Aurora'],
-    },
-    {
-        id: 'q3138',
-        difficulty: 'easy',
-        category: 'literature',
-        prompt: 'In which story does a wooden puppet\'s nose grow when he lies?',
-        correctPool: ['Pinocchio'],
-        wrongPool: ['Peter Pan', 'Aladdin', 'Toy Story'],
+        wrongPool: ["Cinderella", "Snow White", "Rapunzel", "Little Red Riding Hood", "Hansel and Gretel"],
     },
     {
         id: 'q3139',
@@ -1468,7 +1291,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which story features a boy who climbs a giant beanstalk?',
         correctPool: ['Jack and the Beanstalk'],
-        wrongPool: ['Hansel and Gretel', 'Aladdin', 'Pinocchio'],
+        wrongPool: ["Hansel and Gretel", "Aladdin", "Pinocchio", "The Gingerbread Man", "Rumpelstiltskin"],
     },
     {
         id: 'q3140',
@@ -1476,7 +1299,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which boy wizard\'s best friends are Ron and Hermione?',
         correctPool: ['Harry Potter'],
-        wrongPool: ['Percy Jackson', 'Eragon', 'Merlin'],
+        wrongPool: ["Percy Jackson", "Eragon", "Merlin", "Artemis Fowl", "Bilbo Baggins"],
     },
     {
         id: 'q3141',
@@ -1484,7 +1307,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In which book series does Katniss Everdeen appear?',
         correctPool: ['The Hunger Games'],
-        wrongPool: ['Divergent', 'Twilight', 'Maze Runner'],
+        wrongPool: ["Divergent", "Twilight", "Maze Runner", "The Giver", "Harry Potter"],
     },
     {
         id: 'q3142',
@@ -1492,7 +1315,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In which Shakespeare play does the character Hamlet appear?',
         correctPool: ['Hamlet'],
-        wrongPool: ['Macbeth', 'Othello', 'King Lear'],
+        wrongPool: ["Macbeth", "Othello", "King Lear", "Romeo and Juliet", "The Tempest"],
     },
     {
         id: 'q3143',
@@ -1500,7 +1323,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Shakespeare play features the three witches?',
         correctPool: ['Macbeth'],
-        wrongPool: ['Hamlet', 'Othello', 'The Tempest'],
+        wrongPool: ["Hamlet", "Othello", "The Tempest", "King Lear", "Julius Caesar"],
     },
     {
         id: 'q3144',
@@ -1508,7 +1331,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Shakespeare play features the character Shylock?',
         correctPool: ['The Merchant of Venice'],
-        wrongPool: ['Othello', 'Twelfth Night', 'Julius Caesar'],
+        wrongPool: ["Othello", "Twelfth Night", "Julius Caesar", "Hamlet", "Much Ado About Nothing"],
     },
     {
         id: 'q3145',
@@ -1516,7 +1339,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which Shakespeare play is about a Moorish general and his ensign Iago?',
         correctPool: ['Othello'],
-        wrongPool: ['Hamlet', 'Macbeth', 'King Lear'],
+        wrongPool: ["Hamlet", "Macbeth", "King Lear", "Julius Caesar", "Antony and Cleopatra"],
     },
     {
         id: 'q3146',
@@ -1524,7 +1347,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'Which novel begins with the line \'Call me Ishmael\'?',
         correctPool: ['Moby-Dick'],
-        wrongPool: ['Treasure Island', 'Robinson Crusoe', 'The Old Man and the Sea'],
+        wrongPool: ["Treasure Island", "Robinson Crusoe", "The Old Man and the Sea", "Gulliver's Travels", "Kidnapped"],
     },
     {
         id: 'q3147',
@@ -1532,7 +1355,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In which book does the character Atticus Finch appear?',
         correctPool: ['To Kill a Mockingbird'],
-        wrongPool: ['The Great Gatsby', 'Of Mice and Men', 'Lord of the Flies'],
+        wrongPool: ["The Great Gatsby", "Of Mice and Men", "Lord of the Flies", "Gone with the Wind", "Catcher in the Rye"],
     },
     {
         id: 'q3148',
@@ -1540,7 +1363,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: 'In which novel does Elizabeth Bennet fall for Mr Darcy?',
         correctPool: ['Pride and Prejudice'],
-        wrongPool: ['Emma', 'Sense and Sensibility', 'Persuasion'],
+        wrongPool: ["Emma", "Sense and Sensibility", "Persuasion", "Jane Eyre", "Mansfield Park"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1550,7 +1373,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which novel opens 'It was the best of times, it was the worst of times'?",
         correctPool: ["A Tale of Two Cities"],
-        wrongPool: ["Great Expectations", "Oliver Twist", "Bleak House", "David Copperfield"],
+        wrongPool: ["Great Expectations", "Oliver Twist", "Bleak House", "David Copperfield", "Hard Times"],
     },
     {
         id: 'q4271',
@@ -1559,7 +1382,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which novel opens 'It is a truth universally acknowledged...'?",
         correctPool: ["Pride and Prejudice"],
-        wrongPool: ["Emma", "Sense and Sensibility", "Jane Eyre", "Persuasion"],
+        wrongPool: ["Emma", "Sense and Sensibility", "Jane Eyre", "Persuasion", "Northanger Abbey"],
     },
     {
         id: 'q4272',
@@ -1568,7 +1391,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which book opens 'In a hole in the ground there lived a hobbit'?",
         correctPool: ["The Hobbit"],
-        wrongPool: ["The Fellowship of the Ring", "The Silmarillion", "The Chronicles of Narnia", "Watership Down"],
+        wrongPool: ["The Fellowship of the Ring", "The Silmarillion", "The Chronicles of Narnia", "Watership Down", "The Two Towers"],
     },
     {
         id: 'q4273',
@@ -1577,7 +1400,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Gulliver's Travels'?",
         correctPool: ["Jonathan Swift"],
-        wrongPool: ["Daniel Defoe", "Henry Fielding", "Laurence Sterne", "Samuel Richardson"],
+        wrongPool: ["Daniel Defoe", "Henry Fielding", "Laurence Sterne", "Samuel Richardson", "Alexander Pope"],
     },
     {
         id: 'q4274',
@@ -1586,7 +1409,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Robinson Crusoe'?",
         correctPool: ["Daniel Defoe"],
-        wrongPool: ["Jonathan Swift", "Robert Louis Stevenson", "Walter Scott", "Henry Fielding"],
+        wrongPool: ["Jonathan Swift", "Robert Louis Stevenson", "Walter Scott", "Henry Fielding", "Jules Verne"],
     },
     {
         id: 'q4275',
@@ -1595,7 +1418,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In which fictional town are R. K. Narayan's stories set?",
         correctPool: ["Malgudi"],
-        wrongPool: ["Shivapur", "Rampur", "Swamipur", "Kittur"],
+        wrongPool: ["Shivapur", "Rampur", "Swamipur", "Kittur", "Malgonda"],
     },
     {
         id: 'q4276',
@@ -1604,7 +1427,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Guide' (1958)?",
         correctPool: ["R. K. Narayan"],
-        wrongPool: ["Mulk Raj Anand", "Raja Rao", "Ruskin Bond", "Khushwant Singh"],
+        wrongPool: ["Mulk Raj Anand", "Raja Rao", "Ruskin Bond", "Khushwant Singh", "Anita Desai"],
     },
     {
         id: 'q4277',
@@ -1613,7 +1436,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which novel contains the song 'Vande Mataram'?",
         correctPool: ["Anandamath"],
-        wrongPool: ["Gora", "Devdas", "Pather Panchali", "Kapalkundala"],
+        wrongPool: ["Gora", "Devdas", "Pather Panchali", "Kapalkundala", "Rajmohan's Wife"],
     },
     {
         id: 'q4278',
@@ -1622,7 +1445,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Tamil historical novel 'Ponniyin Selvan'?",
         correctPool: ["Kalki Krishnamurthy"],
-        wrongPool: ["Subramania Bharati", "Sujatha", "Jayakanthan", "Thiruvalluvar"],
+        wrongPool: ["Subramania Bharati", "Sujatha", "Jayakanthan", "Thiruvalluvar", "Perumal Murugan"],
     },
     {
         id: 'q4279',
@@ -1631,7 +1454,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Long Walk to Freedom'?",
         correctPool: ["Nelson Mandela"],
-        wrongPool: ["Martin Luther King Jr.", "Desmond Tutu", "Barack Obama", "Kofi Annan"],
+        wrongPool: ["Martin Luther King Jr.", "Desmond Tutu", "Barack Obama", "Kofi Annan", "Steve Biko"],
     },
     {
         id: 'q4280',
@@ -1640,7 +1463,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'Nineteen Eighty-Four', what is the all-seeing leader called?",
         correctPool: ["Big Brother"],
-        wrongPool: ["The Party", "Napoleon", "Emmanuel Goldstein", "The Controller"],
+        wrongPool: ["The Party", "Napoleon", "Emmanuel Goldstein", "The Controller", "The Thought Police"],
     },
     {
         id: 'q4281',
@@ -1649,7 +1472,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'Animal Farm', what kind of animal is the tyrant Napoleon?",
         correctPool: ["A pig"],
-        wrongPool: ["A horse", "A dog", "A donkey", "A goat"],
+        wrongPool: ["A horse", "A dog", "A donkey", "A goat", "A sheep"],
     },
     {
         id: 'q4282',
@@ -1658,7 +1481,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who is Sherlock Holmes's arch-enemy?",
         correctPool: ["Professor Moriarty"],
-        wrongPool: ["Irene Adler", "Inspector Lestrade", "Mycroft Holmes", "Sebastian Moran"],
+        wrongPool: ["Irene Adler", "Inspector Lestrade", "Mycroft Holmes", "Sebastian Moran", "Charles Augustus Milverton"],
     },
     {
         id: 'q4283',
@@ -1667,7 +1490,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Kite Runner'?",
         correctPool: ["Khaled Hosseini"],
-        wrongPool: ["Orhan Pamuk", "Mohsin Hamid", "Rohinton Mistry", "Salman Rushdie"],
+        wrongPool: ["Orhan Pamuk", "Mohsin Hamid", "Rohinton Mistry", "Salman Rushdie", "Elif Shafak"],
     },
     {
         id: 'q4284',
@@ -1676,7 +1499,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Life of Pi'?",
         correctPool: ["Yann Martel"],
-        wrongPool: ["Ian McEwan", "Kazuo Ishiguro", "Michael Ondaatje", "Julian Barnes"],
+        wrongPool: ["Ian McEwan", "Kazuo Ishiguro", "Michael Ondaatje", "Julian Barnes", "Rohinton Mistry"],
     },
     {
         id: 'q4285',
@@ -1685,7 +1508,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'The Jungle Book', what kind of animal is Bagheera?",
         correctPool: ["A black panther"],
-        wrongPool: ["A bear", "A tiger", "A wolf", "A python"],
+        wrongPool: ["A bear", "A tiger", "A wolf", "A python", "A jackal"],
     },
     {
         id: 'q4286',
@@ -1694,7 +1517,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Sapiens: A Brief History of Humankind'?",
         correctPool: ["Yuval Noah Harari"],
-        wrongPool: ["Jared Diamond", "Steven Pinker", "Malcolm Gladwell", "Richard Dawkins"],
+        wrongPool: ["Jared Diamond", "Steven Pinker", "Malcolm Gladwell", "Richard Dawkins", "Bill Bryson"],
     },
     {
         id: 'q4287',
@@ -1703,7 +1526,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "What was Samuel Clemens's pen name?",
         correctPool: ["Mark Twain"],
-        wrongPool: ["O. Henry", "Lewis Carroll", "George Eliot", "Saki"],
+        wrongPool: ["O. Henry", "Lewis Carroll", "George Eliot", "Saki", "Ambrose Bierce"],
     },
     {
         id: 'q4288',
@@ -1712,7 +1535,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which novel opens 'All happy families are alike'?",
         correctPool: ["Anna Karenina"],
-        wrongPool: ["War and Peace", "Crime and Punishment", "Madame Bovary", "The Idiot"],
+        wrongPool: ["War and Peace", "Crime and Punishment", "Madame Bovary", "The Idiot", "Fathers and Sons"],
     },
     {
         id: 'q4289',
@@ -1721,7 +1544,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who retold the Mahabharata through Draupadi in 'The Palace of Illusions'?",
         correctPool: ["Chitra Banerjee Divakaruni"],
-        wrongPool: ["Devdutt Pattanaik", "Amish Tripathi", "Kavita Kané", "Ashwin Sanghi"],
+        wrongPool: ["Devdutt Pattanaik", "Amish Tripathi", "Kavita Kané", "Ashwin Sanghi", "Chetan Bhagat"],
     },
     {
         id: 'q4290',
@@ -1730,7 +1553,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Untouchable' (1935)?",
         correctPool: ["Mulk Raj Anand"],
-        wrongPool: ["Raja Rao", "R. K. Narayan", "Premchand", "Ahmed Ali"],
+        wrongPool: ["Raja Rao", "R. K. Narayan", "Premchand", "Ahmed Ali", "Khushwant Singh"],
     },
     {
         id: 'q4291',
@@ -1739,7 +1562,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Hindi epic poem 'Kamayani'?",
         correctPool: ["Jaishankar Prasad"],
-        wrongPool: ["Mahadevi Verma", "Sumitranandan Pant", "Maithili Sharan Gupt", "Kabir"],
+        wrongPool: ["Mahadevi Verma", "Sumitranandan Pant", "Maithili Sharan Gupt", "Kabir", "Ramdhari Singh 'Dinkar'"],
     },
     {
         id: 'q4292',
@@ -1748,7 +1571,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Rashmirathi', a poem about Karna?",
         correctPool: ["Ramdhari Singh 'Dinkar'"],
-        wrongPool: ["Harivansh Rai Bachchan", "Jaishankar Prasad", "Suryakant Tripathi 'Nirala'", "Gopaldas Neeraj"],
+        wrongPool: ["Harivansh Rai Bachchan", "Jaishankar Prasad", "Suryakant Tripathi 'Nirala'", "Gopaldas Neeraj", "Maithili Sharan Gupt"],
     },
     {
         id: 'q4293',
@@ -1757,7 +1580,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Malayalam novel 'Chemmeen'?",
         correctPool: ["Thakazhi Sivasankara Pillai"],
-        wrongPool: ["Vaikom Muhammad Basheer", "M. T. Vasudevan Nair", "O. V. Vijayan", "Kamala Das"],
+        wrongPool: ["Vaikom Muhammad Basheer", "M. T. Vasudevan Nair", "O. V. Vijayan", "Kamala Das", "P. Kesavadev"],
     },
     {
         id: 'q4294',
@@ -1766,7 +1589,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which Kannada poet won the Jnanpith in 1967 for 'Sri Ramayana Darshanam'?",
         correctPool: ["Kuvempu"],
-        wrongPool: ["D. R. Bendre", "Shivaram Karanth", "Girish Karnad", "U. R. Ananthamurthy"],
+        wrongPool: ["D. R. Bendre", "Shivaram Karanth", "Girish Karnad", "U. R. Ananthamurthy", "Masti Venkatesha Iyengar"],
     },
     {
         id: 'q4295',
@@ -1775,7 +1598,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who received the first Jnanpith Award, in 1965?",
         correctPool: ["G. Sankara Kurup"],
-        wrongPool: ["Kuvempu", "Tarashankar Bandyopadhyay", "Sumitranandan Pant", "Amrita Pritam"],
+        wrongPool: ["Kuvempu", "Tarashankar Bandyopadhyay", "Sumitranandan Pant", "Amrita Pritam", "Rabindranath Tagore"],
     },
     {
         id: 'q4296',
@@ -1784,7 +1607,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'Moby-Dick', what is the name of the captain hunting the whale?",
         correctPool: ["Ahab"],
-        wrongPool: ["Nemo", "Hook", "Queequeg", "Starbuck"],
+        wrongPool: ["Nemo", "Hook", "Queequeg", "Starbuck", "Ishmael"],
     },
     {
         id: 'q4297',
@@ -1793,7 +1616,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who narrates 'The Great Gatsby'?",
         correctPool: ["Nick Carraway"],
-        wrongPool: ["Jay Gatsby", "Tom Buchanan", "Daisy Buchanan", "Jordan Baker"],
+        wrongPool: ["Jay Gatsby", "Tom Buchanan", "Daisy Buchanan", "Jordan Baker", "Myrtle Wilson"],
     },
     {
         id: 'q4298',
@@ -1802,7 +1625,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In which language did Paulo Coelho write 'The Alchemist'?",
         correctPool: ["Portuguese"],
-        wrongPool: ["Spanish", "English", "French", "Italian"],
+        wrongPool: ["Spanish", "English", "French", "Italian", "German"],
     },
     {
         id: 'q4299',
@@ -1811,7 +1634,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "What is the tiger called in 'Life of Pi'?",
         correctPool: ["Richard Parker"],
-        wrongPool: ["Shere Khan", "Rajah", "Orange Juice", "Hobbes"],
+        wrongPool: ["Shere Khan", "Rajah", "Orange Juice", "Hobbes", "Bagheera"],
     },
     {
         id: 'q4300',
@@ -1820,7 +1643,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Hitchhiker's Guide to the Galaxy'?",
         correctPool: ["Douglas Adams"],
-        wrongPool: ["Terry Pratchett", "Arthur C. Clarke", "Isaac Asimov", "Kurt Vonnegut"],
+        wrongPool: ["Terry Pratchett", "Arthur C. Clarke", "Isaac Asimov", "Kurt Vonnegut", "Neil Gaiman"],
     },
     {
         id: 'q4301',
@@ -1829,7 +1652,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'The Hitchhiker's Guide to the Galaxy', what is the answer to life, the universe and everything?",
         correctPool: ["42"],
-        wrongPool: ["7", "0", "100", "Infinity"],
+        wrongPool: ["7", "0", "100", "Infinity", "1"],
     },
     {
         id: 'q4302',
@@ -1838,7 +1661,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the play 'Waiting for Godot'?",
         correctPool: ["Samuel Beckett"],
-        wrongPool: ["Harold Pinter", "Eugène Ionesco", "Tom Stoppard", "Jean-Paul Sartre"],
+        wrongPool: ["Harold Pinter", "Eugène Ionesco", "Tom Stoppard", "Jean-Paul Sartre", "Bertolt Brecht"],
     },
     {
         id: 'q4303',
@@ -1847,7 +1670,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the play 'A Doll's House'?",
         correctPool: ["Henrik Ibsen"],
-        wrongPool: ["August Strindberg", "Anton Chekhov", "George Bernard Shaw", "Oscar Wilde"],
+        wrongPool: ["August Strindberg", "Anton Chekhov", "George Bernard Shaw", "Oscar Wilde", "Luigi Pirandello"],
     },
     {
         id: 'q4304',
@@ -1856,7 +1679,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the play 'Death of a Salesman'?",
         correctPool: ["Arthur Miller"],
-        wrongPool: ["Tennessee Williams", "Eugene O'Neill", "Edward Albee", "Sam Shepard"],
+        wrongPool: ["Tennessee Williams", "Eugene O'Neill", "Edward Albee", "Sam Shepard", "Thornton Wilder"],
     },
     {
         id: 'q4305',
@@ -1865,7 +1688,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "What was Munshi Premchand's real name?",
         correctPool: ["Dhanpat Rai Srivastava"],
-        wrongPool: ["Ram Chandra Shukla", "Devaki Nandan Khatri", "Bhagwati Charan Verma", "Jainendra Kumar"],
+        wrongPool: ["Ram Chandra Shukla", "Devaki Nandan Khatri", "Bhagwati Charan Verma", "Jainendra Kumar", "Phanishwar Nath Renu"],
     },
     {
         id: 'q4306',
@@ -1874,7 +1697,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "What was George Orwell's real name?",
         correctPool: ["Eric Arthur Blair"],
-        wrongPool: ["Hector Hugh Munro", "David Cornwell", "Charles Dodgson", "William Sydney Porter"],
+        wrongPool: ["Hector Hugh Munro", "David Cornwell", "Charles Dodgson", "William Sydney Porter", "Samuel Clemens"],
     },
     {
         id: 'q4307',
@@ -1883,7 +1706,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Urdu short story 'Toba Tek Singh'?",
         correctPool: ["Saadat Hasan Manto"],
-        wrongPool: ["Ismat Chughtai", "Krishan Chander", "Rajinder Singh Bedi", "Qurratulain Hyder"],
+        wrongPool: ["Ismat Chughtai", "Krishan Chander", "Rajinder Singh Bedi", "Qurratulain Hyder", "Ahmed Nadeem Qasmi"],
     },
     {
         id: 'q4308',
@@ -1892,7 +1715,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'The Hungry Tide' and 'Sea of Poppies'?",
         correctPool: ["Amitav Ghosh"],
-        wrongPool: ["Vikram Seth", "Anita Desai", "Rohinton Mistry", "Jhumpa Lahiri"],
+        wrongPool: ["Vikram Seth", "Anita Desai", "Rohinton Mistry", "Jhumpa Lahiri", "Upamanyu Chatterjee"],
     },
     {
         id: 'q4309',
@@ -1901,7 +1724,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who won the Pulitzer Prize for 'Interpreter of Maladies' in 2000?",
         correctPool: ["Jhumpa Lahiri"],
-        wrongPool: ["Anita Desai", "Kiran Desai", "Bharati Mukherjee", "Arundhati Roy"],
+        wrongPool: ["Anita Desai", "Kiran Desai", "Bharati Mukherjee", "Arundhati Roy", "Chitra Banerjee Divakaruni"],
     },
     {
         id: 'q4344',
@@ -1910,7 +1733,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote 'Three Thousand Stitches' and 'Wise and Otherwise'?",
         correctPool: ["Sudha Murty"],
-        wrongPool: ["Shobhaa De", "Twinkle Khanna", "Anita Nair", "Kiran Desai"],
+        wrongPool: ["Shobhaa De", "Twinkle Khanna", "Anita Nair", "Kiran Desai", "Chitra Banerjee Divakaruni"],
     },
     {
         id: 'q4345',
@@ -1919,7 +1742,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Which Shakespeare play is about lovers from the feuding Montague and Capulet families?",
         correctPool: ["Romeo and Juliet"],
-        wrongPool: ["Othello", "Twelfth Night", "Much Ado About Nothing", "The Winter's Tale"],
+        wrongPool: ["Othello", "Twelfth Night", "Much Ado About Nothing", "The Winter's Tale", "King Lear"],
     },
     {
         id: 'q4346',
@@ -1928,7 +1751,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Bengali novel 'Pather Panchali'?",
         correctPool: ["Bibhutibhushan Bandyopadhyay"],
-        wrongPool: ["Sarat Chandra Chattopadhyay", "Tarashankar Bandyopadhyay", "Manik Bandopadhyay", "Satyajit Ray"],
+        wrongPool: ["Sarat Chandra Chattopadhyay", "Tarashankar Bandyopadhyay", "Manik Bandopadhyay", "Satyajit Ray", "Rabindranath Tagore"],
     },
     {
         id: 'q4347',
@@ -1937,7 +1760,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Hindi novel 'Tamas', set during the Partition riots?",
         correctPool: ["Bhisham Sahni"],
-        wrongPool: ["Yashpal", "Kamleshwar", "Krishna Sobti", "Rahi Masoom Raza"],
+        wrongPool: ["Yashpal", "Kamleshwar", "Krishna Sobti", "Rahi Masoom Raza", "Mohan Rakesh"],
     },
     {
         id: 'q4348',
@@ -1946,7 +1769,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Punjabi novel 'Pinjar'?",
         correctPool: ["Amrita Pritam"],
-        wrongPool: ["Khushwant Singh", "Gurdial Singh", "Nanak Singh", "Shiv Kumar Batalvi"],
+        wrongPool: ["Khushwant Singh", "Gurdial Singh", "Nanak Singh", "Shiv Kumar Batalvi", "Bhisham Sahni"],
     },
     {
         id: 'q4349',
@@ -1955,7 +1778,7 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "Who wrote the Hindi play 'Aadhe Adhure'?",
         correctPool: ["Mohan Rakesh"],
-        wrongPool: ["Vijay Tendulkar", "Badal Sircar", "Habib Tanvir", "Dharamvir Bharati"],
+        wrongPool: ["Vijay Tendulkar", "Badal Sircar", "Habib Tanvir", "Dharamvir Bharati", "Girish Karnad"],
     },
     {
         id: 'q4350',
@@ -1964,6 +1787,6 @@ export const literatureQuestions: QuizQuestion[] = [
         category: 'literature',
         prompt: "In 'Hamlet', who is the young woman Hamlet loves?",
         correctPool: ["Ophelia"],
-        wrongPool: ["Desdemona", "Cordelia", "Portia", "Miranda"],
+        wrongPool: ["Desdemona", "Cordelia", "Portia", "Miranda", "Gertrude"],
     },
 ];

@@ -26,6 +26,7 @@ import {
 import BombHotPotatoScreen from "./BombHotPotatoScreen";
 import { hpDudLine } from "../../logic/timer/hotPotatoDuel";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = { group: Group; playerId: string };
 
@@ -57,7 +58,7 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [myAnswer, setMyAnswer] = useState<number | null>(null);
   const [voting, setVoting] = useState(false);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(getServerNow());
 
   const getName = (id: string) =>
     group.players.find((p) => p.id === id)?.name ?? "Unknown";
@@ -77,7 +78,7 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
   // Intro countdown display (vote window).
   useEffect(() => {
     if (stage !== "intro") return;
-    const t = setInterval(() => setNow(Date.now()), 250);
+    const t = setInterval(() => setNow(getServerNow()), 250);
     return () => clearInterval(t);
   }, [stage]);
 
@@ -90,7 +91,7 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
     const graceMs = isHost ? 0 : FAILSAFE_GRACE_MS;
     let lastAttempt = 0;
     const check = () => {
-      const t = Date.now();
+      const t = getServerNow();
       let due: number | undefined;
       if (stage === "intro") {
         const minAt = tournament?.introMinUntil ?? 0;
@@ -139,7 +140,7 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
           : everyoneIn
             ? Math.max(...stamps)
             : Math.min(...stamps) + activeQuiz.durationMs;
-      const t = Date.now();
+      const t = getServerNow();
       if (t < due + graceMs || t - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = t;
       resolveTournamentQuestion(group.id, startedAt);
@@ -162,7 +163,7 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
         setTimeLeft(null);
         return;
       }
-      const elapsed = (Date.now() - Math.min(...stamps)) / 1000;
+      const elapsed = (getServerNow() - Math.min(...stamps)) / 1000;
       setTimeLeft(Math.max(0, activeQuiz.durationMs / 1000 - elapsed));
     };
     tick();

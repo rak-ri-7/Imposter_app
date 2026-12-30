@@ -235,7 +235,8 @@ export default function GameMenuScreen({ navigation, route }: Props) {
       gameId === "clash-holdem" ||
       gameId === "court-of-thieves" ||
       gameId === "match-the-following" ||
-      gameId === "roof-race"
+      gameId === "roof-race" ||
+      gameId === "money-laundromat"
     ) {
       // online only — let host pick who's actually playing, then go straight in
       setPendingGameId(gameId);

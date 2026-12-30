@@ -21,8 +21,7 @@ export const PROFIT_PER_PLAYER = 20;  // most FP one bet can win = 20 x players
 export const STAKE_PER_PLAYER = 8;    // biggest stake = 8 x players ...
 export const MIN_MAX_STAKE = 25;      // ... never below this
 
-export const BET_SCORE_RATE = 0.1;  // share of a bet's PROFIT that also counts toward leaderboard points
-export const BET_SCORE_CAP = 10;    // most leaderboard points betting can earn a player in one game
+export const BET_SCORE_RATE = 0.1;  // share of a game-winner bet's PROFIT paid as leaderboard points
 
 // GAME-WINNER BET: pays leaderboard points only (FP can't be spent once the
 // game is over). Your FP stake stays locked until the game ends.
@@ -32,9 +31,10 @@ export const WINNER_BET_SCORE_CAP = 3; // most leaderboard points one winner bet
 // Bets that stay open across rounds instead of covering just the next one.
 // LIVE DUEL BET: spectators bet on who loses a life in the next duel round.
 // It's 50/50, so it pays 2x. No ticket needed, stake up to the whole bag,
-// and no leaderboard bonus on wins: the FP itself is cashed into points at
-// the end of the game (FP_PER_POINT), so a bonus would count the win twice.
+// and it pays Fuse Points only, like every bet but the game-winner one.
 export const DUEL_BET_MULTIPLIER = 2;
+// Older games cashed leftover FP into points at this rate; the result
+// screen still shows that for games saved before the change.
 export const FP_PER_POINT = 5;
 
 export const isGameLongMarket = (market: BetMarket): boolean =>
@@ -235,12 +235,7 @@ export const winningPick = (market: BetMarket, outcome: BetOutcome): string | nu
 export const payoutFor = (stake: number, multiplier: number): number =>
     Math.floor(stake * multiplier + 1e-9);
 
-// Leaderboard points from a win: a share of the PROFIT, within the
-// per-game cap.
-export const scoreFor = (profit: number, earnedSoFar: number): number =>
-    Math.max(0, Math.min(Math.floor(profit * BET_SCORE_RATE + 1e-9), BET_SCORE_CAP - earnedSoFar));
-
-// Leaderboard points from a correct game-winner bet: the same share of PROFIT
-// as other bets, but with its own cap so it doesn't use up the ordinary one.
+// Leaderboard points from a correct game-winner bet (the one bet that pays
+// any): a share of the PROFIT, capped.
 export const winnerBetPoints = (profit: number): number =>
     Math.max(0, Math.min(Math.floor(profit * BET_SCORE_RATE + 1e-9), WINNER_BET_SCORE_CAP));

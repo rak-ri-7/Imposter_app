@@ -768,8 +768,16 @@ export const closeArrest = (gs: CotGameState, now: number): CotGameState => {
     if (!police || !pick || pick === 'none' || !gs.seats.includes(pick)) return finishRound(gs, null, false, now);
     const judge = Object.keys(gs.roles).find((id) => gs.roles[id] === 'judge');
     const advocate = Object.keys(gs.roles).find((id) => gs.roles[id] === 'advocate');
-    // The Judge can't judge their own trial: the Advocate stands in.
-    const judgeId = judge && judge !== pick ? judge : advocate ?? police;
+    // The Judge can't judge their own trial: the Advocate stands in, else a
+    // Citizen. Never the Police (they made the arrest) and never the accused.
+    const standIn = [advocate, ...gs.seats.filter((id) => gs.roles[id] === 'citizen')].find((id) => !!id && id !== pick && id !== police);
+    const judgeId = judge && judge !== pick ? judge : standIn;
+    // Nobody fair left to rule (three players, the Judge arrested): no trial.
+    // The Judge walks free, and the round says why.
+    if (!judgeId) {
+        const done = finishRound(gs, pick, false, now);
+        return done.last ? { ...done, last: { ...done.last, notes: [...done.last.notes, 'no-trial'] } } : done;
+    }
     const speakers: CotSpeaker[] = [{ id: police, as: 'police' }];
     if (advocate && advocate !== pick && advocate !== judgeId) speakers.push({ id: advocate, as: 'advocate' });
     speakers.push({ id: pick, as: 'accused' });

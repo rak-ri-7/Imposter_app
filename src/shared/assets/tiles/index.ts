@@ -11,6 +11,7 @@ export const TILE_ART_BY_GAME: Partial<Record<GameType, number>> = {
     'court-of-thieves': require('./court-of-thieves.jpg'),
     'pass-the-bomb': require('./pass-the-bomb.jpg'),
     'quiz-board': require('./quiz-board.jpg'),
+    'money-laundromat': require('./money-laundromat.jpg'),
     'card-clash': require('./card-clash.jpg'),
     'clash-holdem': require('./clash-holdem.jpg'),
     'stop-the-timer': require('./stop-the-timer.jpg'),

@@ -7,7 +7,6 @@ import {
     maxStakeFor,
     winningPick,
     payoutFor,
-    scoreFor,
     MIN_STAKE,
     BET_CHARGES_PER_TICKET,
     DUEL_BET_MULTIPLIER,
@@ -15,6 +14,7 @@ import {
     isGameLongMarket
 } from '../../data/betOdds';
 import { applyFusePoints } from './bombHelpers';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 type PlaceResult = { success: boolean; reason?: string; multiplier?: number };
 
@@ -119,14 +119,14 @@ export const placeMatchBet = async (
 
             // Firestore rejects undefined, so forRound is only set when it exists.
             const bet: MatchBet = {
-                id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                id: `${getServerNow()}-${Math.random().toString(36).slice(2, 6)}`,
                 bettorId,
                 market,
                 pick,
                 stake,
                 multiplier: option.multiplier,
                 status: 'open',
-                placedAt: Date.now(),
+                placedAt: getServerNow(),
             };
             if (forRound !== undefined) bet.forRound = forRound;
 
@@ -211,7 +211,7 @@ export const placeDuelBet = async (
                 return;
             }
             const bet: MatchBet = {
-                id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                id: `${getServerNow()}-${Math.random().toString(36).slice(2, 6)}`,
                 bettorId,
                 market: 'duel-loser',
                 pick,
@@ -219,7 +219,7 @@ export const placeDuelBet = async (
                 multiplier: DUEL_BET_MULTIPLIER,
                 forRound,
                 status: 'open',
-                placedAt: Date.now(),
+                placedAt: getServerNow(),
             };
             const updates: Record<string, unknown> = {};
             applyFusePoints(updates, gameState, bettorId, -stake, 'Duel bet placed');
@@ -250,12 +250,8 @@ const duelRoundLoser = (gameState: BombGameState): string | null => {
 // refunded.
 export const settleBets = async (group: Group): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
-    const awards: { playerId: string; points: number }[] = [];
-
     try {
         await runTransaction(db, async (transaction) => {
-            awards.length = 0; // a retried attempt starts clean
-
             const snap = await transaction.get(groupRef);
             if (!snap.exists()) return;
             const gameState = snap.data().gameState as BombGameState;
@@ -268,7 +264,6 @@ export const settleBets = async (group: Group): Promise<void> => {
                 firstGhostId: (gameState.everGhosted ?? [])[0],
             };
             const updates: Record<string, unknown> = {};
-            const earned = { ...(gameState.betScoreEarned ?? {}) };
             const chargeRefunds: Record<string, number> = {};
             const settledRound = gameState.roundNumber;
             let changed = false;
@@ -317,10 +312,7 @@ export const settleBets = async (group: Group): Promise<void> => {
                 applyFusePoints(updates, gameState, bet.bettorId, payout, 'Bet won!');
                 // 🏆 Bets pay Fuse Points only: the leaderboard is paid once,
                 // by final place (only the game-winner bet adds a small bonus).
-                const points = 0;
-                earned[bet.bettorId] = (earned[bet.bettorId] ?? 0) + points;
-                if (points > 0) awards.push({ playerId: bet.bettorId, points });
-                return { ...bet, status: 'won', payout, scorePoints: points, settledRound };
+                return { ...bet, status: 'won', payout, settledRound };
             });
 
             if (!changed) return;
@@ -328,24 +320,10 @@ export const settleBets = async (group: Group): Promise<void> => {
                 updates[`gameState.betCharges.${id}`] = (gameState.betCharges?.[id] ?? 0) + n;
             }
             updates['gameState.matchBets'] = trimBets(settled);
-            updates['gameState.betScoreEarned'] = earned;
             transaction.update(groupRef, updates);
         });
     } catch {
-        return; // nothing was written, so nothing is awarded
-    }
-
-    // Leaderboard points go through the same addScore the rest of the game
-    // uses. Each call gets the running totals, so several winners in one
-    // settlement can't overwrite each other.
-    const scores: Record<string, number> = { ...(group.scores ?? {}) };
-    for (const award of awards) {
-        try {
-            await addScore(group.id, award.playerId, award.points, 'pass-the-bomb');
-            scores[award.playerId] = (scores[award.playerId] ?? 0) + award.points;
-        } catch {
-            // the FP side is already saved; a missed leaderboard bonus is not worth failing over
-        }
+        // nothing was written; the next replay screen tries again
     }
 };
 

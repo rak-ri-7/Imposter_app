@@ -40,14 +40,70 @@ const shuffle = <T,>(arr: T[]): T[] => {
 const pickRandomSample = <T,>(pool: T[], n: number): T[] =>
     shuffle(pool).slice(0, Math.min(n, pool.length));
 
-export const generateSingleCorrectInstance = (question: QuizQuestion): QuizInstance => {
+// 🔁 Wrong answers take turns. Each question's wrong answers sit in a fixed
+// order (shuffled once, by the question's id); the first time a group gets
+// the question it sees the first 3, the next time the next 3, and so on,
+// wrapping round. With 5 wrong answers, a question that comes back shows
+// different wrong options. `turn` = how many times this group has had the
+// question before (see quizTurnOf); without it the 3 are picked at random.
+const hashId = (s: string): number => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return h >>> 0;
+};
+const seededOrder = <T,>(arr: T[], seed: string): T[] => {
+    let a = hashId(seed) || 1;
+    const rand = () => {
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const out = [...arr];
+    for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+};
+export const wrongsForTurn = (pool: string[], questionId: string, turn: number, n = 3): string[] => {
+    if (pool.length <= n) return [...pool];
+    const order = seededOrder(pool, questionId);
+    const start = (Math.max(0, Math.floor(turn)) * n) % order.length;
+    return Array.from({ length: n }, (_, i) => order[(start + i) % order.length]);
+};
+
+// How many times a group has had each question (kept on the group doc).
+// Trimmed to `recent`, the group's seen list (newest last): an array keeps its
+// order in Firestore, while a map's keys come back sorted by name, so the map
+// itself can't say which entries are oldest. Without `recent`, the lowest
+// counts go first.
+export const QUIZ_TURNS_LIMIT = 800;
+export const quizTurnOf = (turns: Record<string, number> | undefined, questionId: string): number => turns?.[questionId] ?? 0;
+export const bumpQuizTurns = (turns: Record<string, number> | undefined, questionIds: string[], recent?: string[]): Record<string, number> => {
+    const next = { ...(turns ?? {}) };
+    for (const id of questionIds) next[id] = (next[id] ?? 0) + 1;
+    if (recent) {
+        const keep = new Set([...recent.slice(-QUIZ_TURNS_LIMIT), ...questionIds]);
+        for (const k of Object.keys(next)) if (!keep.has(k)) delete next[k];
+    }
+    const keys = Object.keys(next);
+    if (keys.length > QUIZ_TURNS_LIMIT) {
+        const fresh = new Set(questionIds);
+        const old = keys.filter((k) => !fresh.has(k)).sort((a, b) => next[a] - next[b]);
+        for (const k of old.slice(0, keys.length - QUIZ_TURNS_LIMIT)) delete next[k];
+    }
+    return next;
+};
+
+export const generateSingleCorrectInstance = (question: QuizQuestion, turn?: number): QuizInstance => {
     const { resolvedPrompt, isNegative } = resolvePromptPlaceholders(question.prompt);
 
     const effectiveCorrectPool = isNegative ? question.wrongPool : question.correctPool;
     const effectiveWrongPool = isNegative ? question.correctPool : question.wrongPool;
 
     const correct = pickRandomSample(effectiveCorrectPool, 1)[0];
-    const wrongPicks = pickRandomSample(effectiveWrongPool, 3);
+    const wrongPicks = typeof turn === 'number' ? wrongsForTurn(effectiveWrongPool, question.id, turn) : pickRandomSample(effectiveWrongPool, 3);
 
     const options = shuffle([
         { text: correct, correct: true },

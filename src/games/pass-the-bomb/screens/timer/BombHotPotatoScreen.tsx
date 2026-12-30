@@ -23,6 +23,7 @@ import {
 } from "../../logic/timer/hotPotatoDuel";
 import { FAILSAFE_GRACE_MS, FAILSAFE_RETRY_MS } from "../../logic/timer/game";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   group: Group;
@@ -95,7 +96,7 @@ export default function BombHotPotatoScreen({
   const passMode = gameState.hpPassMode ?? "each";
 
   const [acting, setActing] = useState(false);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(getServerNow());
   const [pulseAnim] = useState(() => new Animated.Value(1));
   const [moodFade] = useState(() => new Animated.Value(1));
   const [toast, setToast] = useState<string | null>(null);
@@ -124,10 +125,10 @@ export default function BombHotPotatoScreen({
   // nap banner without re-rendering every 250ms all fuse long.
   useEffect(() => {
     const nap = gameState.hpNap;
-    if (!nap || Date.now() >= nap.until) return;
-    setNow(Date.now());
+    if (!nap || getServerNow() >= nap.until) return;
+    setNow(getServerNow());
     const t = setInterval(() => {
-      const n = Date.now();
+      const n = getServerNow();
       setNow(n);
       if (n >= nap.until) clearInterval(t);
     }, 250);
@@ -151,7 +152,7 @@ export default function BombHotPotatoScreen({
       const gs = gameStateRef.current;
       const g = groupLatestRef.current;
       if (!hpIsLive(gs)) return;
-      const t = Date.now();
+      const t = getServerNow();
 
       if (t >= hpZeroAt(gs) + graceMs) {
         attempt("boom", t, () => explodeHotPotato(g));

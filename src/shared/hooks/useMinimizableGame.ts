@@ -23,6 +23,7 @@ export const GAME_ROUTES: Partial<Record<GameType, string>> = {
     'court-of-thieves': 'CotFlow',
     'match-the-following': 'MtfFlow',
     'roof-race': 'RrfFlow',
+    'money-laundromat': 'MlFlow',
 };
 export const routeForGame = (game: GameType | 'menu' | undefined | null) =>
     game && game !== 'menu' ? GAME_ROUTES[game] : undefined;

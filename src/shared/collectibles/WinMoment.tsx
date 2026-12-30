@@ -309,7 +309,7 @@ const markSeen = (key: string) => {
 };
 
 export type MomentRoute = { name: string; params?: { groupId?: string; playerId?: string } } | undefined;
-const GROUP_SCREENS = new Set(["ImposterFlow", "TimerFlow", "BombFlow", "QuizBoardFlow", "ClashFlow", "HoldemFlow", "CotFlow", "MtfFlow", "RrfFlow", "GameMenu", "GroupLobby"]);
+const GROUP_SCREENS = new Set(["ImposterFlow", "TimerFlow", "BombFlow", "QuizBoardFlow", "ClashFlow", "HoldemFlow", "CotFlow", "MtfFlow", "RrfFlow", "MlFlow", "GameMenu", "GroupLobby"]);
 
 export default function WinMomentLayer({ route }: { route: MomentRoute }) {
   const groupId = route && GROUP_SCREENS.has(route.name) ? route.params?.groupId : undefined;

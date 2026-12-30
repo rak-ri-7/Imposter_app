@@ -9,7 +9,7 @@ export type Player = {
     avatar?: string; // pixel avatar id (src/shared/avatars/sprites.ts)
 };
 
-export type GameType = 'imposter' | 'stop-the-timer' | 'pass-the-bomb' | 'quiz-board' | 'card-clash' | 'clash-holdem' | 'court-of-thieves' | 'match-the-following' | 'roof-race';
+export type GameType = 'imposter' | 'stop-the-timer' | 'pass-the-bomb' | 'quiz-board' | 'card-clash' | 'clash-holdem' | 'court-of-thieves' | 'match-the-following' | 'roof-race' | 'money-laundromat';
 
 export type ImposterSettings = {
     imposterCount: number;
@@ -80,7 +80,7 @@ export type Group = {
     currentGame: GameType | 'menu';
     menuTheme?: string; // 🎨 game-menu theme id (src/shared/themes/menuThemes.tsx)
     status: GameStatus;
-    gameState: ImposterGameState | TimerGameState | BombGameState | PassGameState | QuizBoardGameState | ClashGameState | HoldemGameState | CotGameState | MtfGameState | RrfGameState;
+    gameState: ImposterGameState | TimerGameState | BombGameState | PassGameState | QuizBoardGameState | ClashGameState | HoldemGameState | CotGameState | MtfGameState | RrfGameState | MlGameState;
     createdAt?: number;
     // Last time anything happened in the group (stale after a day), and when
     // a Firestore TTL policy may delete it.
@@ -100,6 +100,7 @@ export type Group = {
     // Quiz Board: question ids this group has already played, newest last,
     // so later boards prefer fresh questions. Survives between games.
     quizSeenIds?: string[];
+    quizTurns?: Record<string, number>; // times each question has come up (wrong answers take turns)
     // ✏️ Match the Following situations this group has already played,
     // oldest first, so new games serve unseen ones first.
     mtfSeenIds?: string[];
@@ -438,6 +439,10 @@ export type BombGameState = {
     speedMultiplier: number;
     pausedAt?: number;
     isPaused?: boolean;
+    // ⏱ Time the current holder couldn't play (pauses, quirk cards, a clingy
+    // lock), for checking the hold time their phone reports. `key` ties it to
+    // one hold: round | holder | pass count.
+    holdPause?: { key: string; ms: number };
     disputes: PassDispute[];
     penaltyPlayerId?: string;
     penaltyCorrectWire?: 'red' | 'blue';
@@ -479,7 +484,7 @@ export type BombGameState = {
     hotSeatLockedUntil?: number;  // separate from duelFffLockedUntil — escalating duration, not a fixed 3s
     revealEndsAt?: number;
     matchBets?: MatchBet[];
-    betScoreEarned?: Record<string, number>;
+    betScoreEarned?: Record<string, number>; // older games only (bets now pay FP only)
     betCharges?: Record<string, number>
     ghostEvents?: string[];
     lifePurchases?: Record<string, number>;
@@ -1307,6 +1312,82 @@ export type RrfGameState = {
     fumble?: { pid: string; at: number } | null;
     // The session teams playing as Tiger and Cobra (their own names and colours).
     sides?: Record<RrfTeamId, { name: string; color: string }>;
+    endedEarly?: boolean;
+    pointsAwarded?: boolean;
+};
+
+
+// ── 🧺 MONEY LAUNDROMAT ──────────────────────────────────────────────
+// A quiz board where players bid for the right to answer. No money is lost
+// for a wrong answer; the next bidder in line gets a go. Rules and numbers:
+// games/money-laundromat/logic/rules.ts.
+// 'wash'   = Wash Cycle: raise with black money (a fixed budget); a right
+//            answer turns the bid into white money (the score).
+// 'tender' = Lowest Bid: undercut; a right answer pays the bid.
+export type MlMode = 'wash' | 'tender';
+// 'options' = 4 choices on every phone; 'spoken' = answer out loud, judged.
+export type MlAnswerMode = 'options' | 'spoken';
+export type MlPhase = 'board' | 'bidding' | 'answering' | 'result' | 'final';
+
+export type MlTile = {
+    category: QuizCategory;
+    level: number;            // row, 1 = cheapest
+    value: number;            // rupees
+    questionId: string;
+    used: boolean;
+    winnerId?: string | null; // who answered it right (null = unsold)
+};
+
+export type MlBid = { amount: number; at: number };
+
+export type MlTry = { playerId: string; amount: number; option?: number | null; right: boolean; timedOut?: boolean };
+
+export type MlCurrent = {
+    tileIndex: number;
+    questionId: string;
+    prompt: string;
+    options: { text: string; correct: boolean }[];
+    answer: string;
+    alsoAccepted?: string[];
+    value: number;
+    openedAt: number;         // server ms the bidding opened
+    hardStopAt: number;       // bidding never runs past this
+    bids: Record<string, MlBid>;   // each player's standing bid
+    passed: Record<string, boolean>;
+    line?: string[];          // after bidding: best bid first
+    tryIndex?: number;        // which of `line` is answering now
+    tries: MlTry[];
+    knocked: number[];        // options mode: options ruled out by wrong guesses
+    winnerId?: string | null; // set once decided (null = unsold)
+};
+
+export type MlRound = {
+    tileIndex: number;
+    questionId: string;
+    value: number;
+    answer: string;
+    bids: Record<string, number>;
+    tries: MlTry[];
+    winnerId: string | null;  // null = unsold
+    paid: number;             // white money won (0 if unsold)
+};
+
+export type MlGameState = {
+    game: 'money-laundromat';
+    mode: MlMode;
+    answerMode: MlAnswerMode;
+    boardSize: QuizBoardSize;
+    phase: MlPhase;
+    categories: QuizCategory[];
+    tiles: MlTile[];
+    order: string[];          // players in the game, in picking order
+    pickerId: string;
+    current: MlCurrent | null;
+    endsAt: number | null;    // server ms: bidding closes / answer time runs out / result moves on
+    white: Record<string, number>;  // score
+    black: Record<string, number>;  // Wash Cycle only: left to bid
+    rounds: MlRound[];
+    endReason?: 'broke';            // Wash Cycle: nobody could afford a machine that was left
     endedEarly?: boolean;
     pointsAwarded?: boolean;
 };

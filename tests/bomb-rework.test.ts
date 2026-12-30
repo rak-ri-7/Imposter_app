@@ -69,7 +69,8 @@ for (let i = 0; i < 300; i++) if (/^Pass to/i.test(getRandomInstruction([], pctx
 ok(!lookInPass, 'pass mode only gets "do this" cards');
 // [NOT] flips both ways, in capitals
 let withNot = 0, withoutNot = 0;
-for (let i = 0; i < 2000; i++) {
+// (i6 is one card of many: draw enough that it reliably turns up both ways)
+for (let i = 0; i < 20000; i++) {
   const ins = getRandomInstruction([], ctx);
   if (ins.id === 'i6') (ins.text.includes(' NOT wearing') ? withNot++ : withoutNot++);
 }

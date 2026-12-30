@@ -1,4 +1,5 @@
 import { AlleyItem, BombGameState, PassDispute } from '../../../../shared/types';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 // 🧾 Adds a public receipt for an Alley purchase to a transaction's updates.
 export const addAlleyReceipt = (
@@ -10,7 +11,7 @@ export const addAlleyReceipt = (
 ): void => {
     updates['gameState.alleyReceipts'] = [
         ...(gs.alleyReceipts ?? []),
-        { playerId, item, price, round: gs.roundNumber, at: Date.now() },
+        { playerId, item, price, round: gs.roundNumber, at: getServerNow() },
     ];
 };
 
@@ -40,8 +41,8 @@ export const auctionRefundUpdates = (gameState: BombGameState): Record<string, u
     return updates;
 };
 
-export const ROUND_WIN_SCORE = 3;       // defusing, or a ghost reclaiming their life
-export const GAME_WIN_SCORE_BONUS = 15;
+// Older games paid the runner-up this; the result screen still shows it
+// for games saved before places-only scoring.
 export const RUNNER_UP_SCORE_BONUS = 5;
 
 export const applyLifeGain = (
@@ -78,11 +79,11 @@ export const applyFusePoints = (
         | undefined;
     const currentEvents = pendingEvents ?? (gameState.pointEvents ?? []);
     const newEvent = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        id: `${getServerNow()}-${Math.random().toString(36).slice(2, 6)}`,
         playerId,
         amount,
         reason,
-        timestamp: Date.now(),
+        timestamp: getServerNow(),
     };
     updates['gameState.pointEvents'] = [...currentEvents, newEvent].slice(-MAX_POINT_EVENTS);
 };

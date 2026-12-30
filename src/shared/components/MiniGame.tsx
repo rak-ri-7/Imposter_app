@@ -34,6 +34,7 @@ export const GAME_COLOR: Record<string, string> = {
   "quiz-board": "#B5179E",
   "card-clash": "#EF7A12",
   "clash-holdem": "#1B6B43",
+  "money-laundromat": "#2F8F86",
 };
 
 // One line about where the game is right now. `mine` = it's about you.
@@ -113,6 +114,18 @@ export function liveLine(group: Group, playerId: string): { text: string; mine?:
     case "match-the-following": {
       const label: Record<string, string> = { answer: "Writing answers", match: "Matching friends to answers", reveal: "The reveal", roundEnd: "Round scores", over: "Final scores" };
       return { text: s.phase === "over" ? label.over : `${of(s.round, s.roundsTotal)}${label[s.phase] ?? "Playing"}` };
+    }
+    case "money-laundromat": {
+      const left = Array.isArray(s.tiles) ? s.tiles.filter((t: any) => !t.used).length : 0;
+      const tail = left ? ` · ${left} machine${left === 1 ? "" : "s"} left` : "";
+      if (s.phase === "board") return s.pickerId === playerId ? { text: `Your pick!${tail}`, mine: true } : { text: `${nameOf(s.pickerId)} is picking${tail}` };
+      if (s.phase === "bidding") return { text: s.current?.value ? `Bidding on a ₹${s.current.value.toLocaleString("en-IN")} machine` : "Bidding open" };
+      if (s.phase === "answering") {
+        const id = s.current?.line?.[s.current?.tryIndex ?? 0];
+        return id === playerId ? { text: "Your turn to answer!", mine: true } : { text: `${nameOf(id)} is answering` };
+      }
+      if (s.phase === "final") return { text: "Final scores" };
+      return { text: `Counting the money${tail}` };
     }
     case "roof-race": {
       const label: Record<string, string> = { intro: "Getting ready", run: "Racing to the treasure", seal: "Grab the chest!", finalClaim: "Final claim", expeditionEnd: "Expedition over", over: "Final treasure" };

@@ -8,7 +8,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: '[NOT_A] part of a plant?',
         correctPool: ['Root', 'Stem', 'Leaf', 'Petal', 'Seed'],
-        wrongPool: ['Fur', 'Scale', 'Fin', 'Feather'],
+        wrongPool: ["Fur", "Scale", "Fin", "Feather", "Claw"],
     },
     {
         id: 'q117',
@@ -16,7 +16,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: '[NOT_A] type of cloud?',
         correctPool: ['Cumulus', 'Cirrus', 'Stratus', 'Cumulonimbus'],
-        wrongPool: ['Tsunami', 'Avalanche', 'Earthquake', 'Hurricane'],
+        wrongPool: ["Tsunami", "Avalanche", "Earthquake", "Hurricane", "Landslide"],
     },
     {
         id: 'q287',
@@ -24,7 +24,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'The tallest plants in the grass family are?',
         correctPool: ['Bamboo'],
-        wrongPool: ['Sugarcane', 'Elephant grass', 'Maize', 'Pampas grass'],
+        wrongPool: ["Sugarcane", "Elephant grass", "Maize", "Pampas grass", "Wheat"],
     },
     {
         id: 'q291',
@@ -32,7 +32,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree produces acorns?',
         correctPool: ['Oak'],
-        wrongPool: ['Maple', 'Beech', 'Chestnut', 'Elm'],
+        wrongPool: ["Maple", "Beech", "Chestnut", "Elm", "Pine"],
     },
     {
         id: 'q495',
@@ -67,28 +67,12 @@ export const natureQuestions: QuizQuestion[] = [
         wrongPool: ['Lithosphere', 'Hydrosphere', 'Biosphere', 'Asthenosphere', 'Mantle'],
     },
     {
-        id: 'q1001',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'Which gas makes up most of Earth\'s atmosphere?',
-        correctPool: ['Nitrogen'],
-        wrongPool: ['Oxygen', 'Carbon dioxide', 'Argon', 'Hydrogen'],
-    },
-    {
-        id: 'q1002',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'What is the largest hot desert in the world?',
-        correctPool: ['Sahara'],
-        wrongPool: ['Gobi', 'Kalahari', 'Arabian Desert', 'Thar'],
-    },
-    {
         id: 'q1003',
         difficulty: 'medium',
         category: 'nature',
         prompt: 'Which tree species is the tallest in the world?',
         correctPool: ['Coast redwood'],
-        wrongPool: ['Giant sequoia', 'Douglas fir', 'Baobab', 'Banyan'],
+        wrongPool: ["Giant sequoia", "Douglas fir", "Baobab", "Banyan", "Teak"],
     },
     {
         id: 'q1004',
@@ -96,7 +80,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which process do plants use to turn sunlight into food?',
         correctPool: ['Photosynthesis'],
-        wrongPool: ['Respiration', 'Transpiration', 'Fermentation', 'Germination'],
+        wrongPool: ["Respiration", "Transpiration", "Fermentation", "Germination", "Pollination"],
     },
     {
         id: 'q1005',
@@ -104,7 +88,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the most abundant gas in the atmosphere of Mars?',
         correctPool: ['Carbon dioxide'],
-        wrongPool: ['Nitrogen', 'Oxygen', 'Methane', 'Hydrogen'],
+        wrongPool: ["Nitrogen", "Oxygen", "Methane", "Hydrogen", "Helium"],
     },
     {
         id: 'q1006',
@@ -112,7 +96,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which ocean is the deepest?',
         correctPool: ['Pacific Ocean'],
-        wrongPool: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'Southern Ocean'],
+        wrongPool: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Southern Ocean", "Mediterranean Sea"],
     },
     {
         id: 'q1007',
@@ -120,7 +104,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which type of rock forms when magma or lava cools and hardens?',
         correctPool: ['Igneous'],
-        wrongPool: ['Sedimentary', 'Metamorphic', 'Clastic', 'Organic'],
+        wrongPool: ["Sedimentary", "Metamorphic", "Clastic", "Organic", "Fossil"],
     },
     {
         id: 'q1008',
@@ -128,7 +112,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which layer of the Earth lies between the crust and the core?',
         correctPool: ['Mantle'],
-        wrongPool: ['Troposphere', 'Stratosphere', 'Biosphere', 'Mesosphere'],
+        wrongPool: ["Troposphere", "Stratosphere", "Biosphere", "Mesosphere", "Ionosphere"],
     },
     {
         id: 'q1009',
@@ -137,7 +121,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the boundary between the Earth\'s crust and mantle called?',
         correctPool: ['Mohorovicic discontinuity'],
-        wrongPool: ['Gutenberg discontinuity', 'Lehmann discontinuity', 'Conrad discontinuity', 'Wiechert boundary'],
+        wrongPool: ["Gutenberg discontinuity", "Lehmann discontinuity", "Conrad discontinuity", "Wiechert boundary", "Ring of Fire"],
     },
     {
         id: 'q1010',
@@ -145,7 +129,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the chemical formula of ozone?',
         correctPool: ['O3'],
-        wrongPool: ['O2', 'O4', 'CO2', 'N2O'],
+        wrongPool: ["O2", "O4", "CO2", "N2O", "H2O2"],
     },
     {
         id: 'q1011',
@@ -153,7 +137,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call trees that shed their leaves every autumn?',
         correctPool: ['Deciduous'],
-        wrongPool: ['Coniferous', 'Evergreen', 'Epiphytic', 'Xerophytic'],
+        wrongPool: ["Coniferous", "Evergreen", "Epiphytic", "Xerophytic", "Perennial"],
     },
     {
         id: 'q1012',
@@ -162,7 +146,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which scale is used to rate the intensity of tornadoes?',
         correctPool: ['Enhanced Fujita scale'],
-        wrongPool: ['Beaufort scale', 'Richter scale', 'Saffir-Simpson scale', 'Mohs scale'],
+        wrongPool: ["Beaufort scale", "Richter scale", "Saffir-Simpson scale", "Mohs scale", "Mercalli scale"],
     },
     {
         id: 'q1013',
@@ -170,7 +154,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which scale classifies the strength of hurricanes?',
         correctPool: ['Saffir-Simpson scale'],
-        wrongPool: ['Richter scale', 'Beaufort scale', 'Mercalli scale', 'Mohs scale'],
+        wrongPool: ["Richter scale", "Beaufort scale", "Mercalli scale", "Mohs scale", "Fujita scale"],
     },
     {
         id: 'q1014',
@@ -179,7 +163,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which scale describes wind force from calm to hurricane based on observed effects?',
         correctPool: ['Beaufort scale'],
-        wrongPool: ['Mohs scale', 'Kelvin scale', 'Richter scale', 'Scoville scale'],
+        wrongPool: ["Mohs scale", "Kelvin scale", "Richter scale", "Scoville scale", "pH scale"],
     },
     {
         id: 'q1015',
@@ -187,7 +171,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the hardest natural mineral on the Mohs scale?',
         correctPool: ['Diamond'],
-        wrongPool: ['Quartz', 'Topaz', 'Corundum', 'Feldspar'],
+        wrongPool: ["Quartz", "Topaz", "Corundum", "Feldspar", "Granite"],
     },
     {
         id: 'q1016',
@@ -195,7 +179,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a piece of land surrounded by water on three sides called?',
         correctPool: ['Peninsula'],
-        wrongPool: ['Isthmus', 'Archipelago', 'Atoll', 'Delta'],
+        wrongPool: ["Isthmus", "Archipelago", "Atoll", "Delta", "Plateau"],
     },
     {
         id: 'q1017',
@@ -203,7 +187,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a narrow strip of land connecting two larger land masses called?',
         correctPool: ['Isthmus'],
-        wrongPool: ['Peninsula', 'Strait', 'Atoll', 'Cape'],
+        wrongPool: ["Peninsula", "Strait", "Atoll", "Cape", "Delta"],
     },
     {
         id: 'q1018',
@@ -212,7 +196,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a ring-shaped coral reef enclosing a lagoon called?',
         correctPool: ['Atoll'],
-        wrongPool: ['Fjord', 'Mesa', 'Butte', 'Estuary'],
+        wrongPool: ["Fjord", "Mesa", "Butte", "Estuary", "Canyon"],
     },
     {
         id: 'q1019',
@@ -220,7 +204,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a long, narrow, steep-sided inlet carved by a glacier called?',
         correctPool: ['Fjord'],
-        wrongPool: ['Atoll', 'Delta', 'Mesa', 'Oxbow lake'],
+        wrongPool: ["Atoll", "Delta", "Mesa", "Oxbow lake", "Lagoon"],
     },
     {
         id: 'q1020',
@@ -229,7 +213,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do you call a lake formed when a river meander is cut off?',
         correctPool: ['Oxbow lake'],
-        wrongPool: ['Kettle lake', 'Crater lake', 'Playa', 'Lagoon'],
+        wrongPool: ["Kettle lake", "Crater lake", "Playa", "Lagoon", "Glacial lake"],
     },
     {
         id: 'q1021',
@@ -237,7 +221,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the longest river in South America?',
         correctPool: ['Amazon'],
-        wrongPool: ['Orinoco', 'Parana', 'Sao Francisco', 'Magdalena'],
+        wrongPool: ["Orinoco", "Parana", "Sao Francisco", "Magdalena", "Mississippi"],
     },
     {
         id: 'q1022',
@@ -245,7 +229,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which biome has permanently frozen subsoil called permafrost?',
         correctPool: ['Tundra'],
-        wrongPool: ['Savanna', 'Desert', 'Rainforest', 'Grassland'],
+        wrongPool: ["Savanna", "Desert", "Rainforest", "Grassland", "Mangrove"],
     },
     {
         id: 'q1023',
@@ -253,7 +237,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest tropical rainforest in the world?',
         correctPool: ['Amazon rainforest'],
-        wrongPool: ['Congo rainforest', 'Daintree Rainforest', 'Valdivian rainforest', 'Sundarbans'],
+        wrongPool: ["Congo rainforest", "Daintree Rainforest", "Valdivian rainforest", "Sundarbans", "Western Ghats forest"],
     },
     {
         id: 'q1024',
@@ -262,7 +246,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'In which layer of the atmosphere does most weather occur?',
         correctPool: ['Troposphere'],
-        wrongPool: ['Stratosphere', 'Mesosphere', 'Thermosphere', 'Exosphere'],
+        wrongPool: ["Stratosphere", "Mesosphere", "Thermosphere", "Exosphere", "Ionosphere"],
     },
     {
         id: 'q1025',
@@ -270,7 +254,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'In which layer of the atmosphere is the ozone layer found?',
         correctPool: ['Stratosphere'],
-        wrongPool: ['Troposphere', 'Mesosphere', 'Thermosphere', 'Exosphere'],
+        wrongPool: ["Troposphere", "Mesosphere", "Thermosphere", "Exosphere", "Ionosphere"],
     },
     {
         id: 'q1026',
@@ -278,7 +262,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the point on Earth\'s surface directly above an earthquake\'s focus called?',
         correctPool: ['Epicentre'],
-        wrongPool: ['Hypocentre', 'Fault', 'Rift', 'Caldera'],
+        wrongPool: ["Hypocentre", "Fault", "Rift", "Caldera", "Fault line"],
     },
     {
         id: 'q1027',
@@ -286,7 +270,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is molten rock called once it erupts onto the surface?',
         correctPool: ['Lava'],
-        wrongPool: ['Magma', 'Ash', 'Tephra', 'Pumice'],
+        wrongPool: ["Magma", "Ash", "Tephra", "Pumice", "Obsidian"],
     },
     {
         id: 'q1028',
@@ -295,7 +279,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Mauna Loa in Hawaii is which type of volcano?',
         correctPool: ['Shield volcano'],
-        wrongPool: ['Stratovolcano', 'Cinder cone', 'Caldera', 'Lava dome'],
+        wrongPool: ["Stratovolcano", "Cinder cone", "Caldera", "Lava dome", "Fissure vent"],
     },
     {
         id: 'q1029',
@@ -303,7 +287,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What was the supercontinent that existed around 300 million years ago called?',
         correctPool: ['Pangaea'],
-        wrongPool: ['Gondwana', 'Laurasia', 'Rodinia', 'Columbia'],
+        wrongPool: ["Gondwana", "Laurasia", "Rodinia", "Columbia", "Atlantis"],
     },
     {
         id: 'q1030',
@@ -311,7 +295,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the main cause of ocean tides?',
         correctPool: ['The Moon\'s gravity'],
-        wrongPool: ['Wind patterns', 'Ocean currents', 'Earth\'s magnetic field', 'Solar flares'],
+        wrongPool: ["Wind patterns", "Ocean currents", "Earth's magnetic field", "Solar flares", "The Sun's heat"],
     },
     {
         id: 'q1031',
@@ -319,7 +303,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the process of water vapour turning into liquid water called?',
         correctPool: ['Condensation'],
-        wrongPool: ['Evaporation', 'Sublimation', 'Precipitation', 'Transpiration'],
+        wrongPool: ["Evaporation", "Sublimation", "Precipitation", "Transpiration", "Melting"],
     },
     {
         id: 'q1032',
@@ -327,7 +311,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the process of a solid turning directly into a gas called?',
         correctPool: ['Sublimation'],
-        wrongPool: ['Deposition', 'Condensation', 'Evaporation', 'Melting'],
+        wrongPool: ["Deposition", "Condensation", "Evaporation", "Melting", "Freezing"],
     },
     {
         id: 'q1033',
@@ -335,7 +319,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest coral reef system in the world?',
         correctPool: ['Great Barrier Reef'],
-        wrongPool: ['Belize Barrier Reef', 'Red Sea Coral Reef', 'Mesoamerican Reef', 'New Caledonia Barrier Reef'],
+        wrongPool: ["Belize Barrier Reef", "Red Sea Coral Reef", "Mesoamerican Reef", "New Caledonia Barrier Reef", "Andaman reef"],
     },
     {
         id: 'q1034',
@@ -343,7 +327,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest island in the world that is not a continent?',
         correctPool: ['Greenland'],
-        wrongPool: ['New Guinea', 'Borneo', 'Madagascar', 'Baffin Island'],
+        wrongPool: ["New Guinea", "Borneo", "Madagascar", "Baffin Island", "Iceland"],
     },
     {
         id: 'q1035',
@@ -352,7 +336,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the second largest island in the world?',
         correctPool: ['New Guinea'],
-        wrongPool: ['Borneo', 'Madagascar', 'Baffin Island', 'Sumatra'],
+        wrongPool: ["Borneo", "Madagascar", "Baffin Island", "Sumatra", "Sri Lanka"],
     },
     {
         id: 'q1036',
@@ -360,7 +344,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which continent has no permanent human population?',
         correctPool: ['Antarctica'],
-        wrongPool: ['Australia', 'Europe', 'South America', 'Africa'],
+        wrongPool: ["Australia", "Europe", "South America", "Africa", "Asia"],
     },
     {
         id: 'q1038',
@@ -368,7 +352,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the climate phenomenon of unusually warm Pacific waters off South America called?',
         correctPool: ['El Nino'],
-        wrongPool: ['La Nina', 'Monsoon', 'Jet stream', 'Gulf Stream'],
+        wrongPool: ["La Nina", "Monsoon", "Jet stream", "Gulf Stream", "Cyclone"],
     },
     {
         id: 'q1039',
@@ -377,7 +361,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which ocean current warms the climate of north-western Europe?',
         correctPool: ['North Atlantic Drift'],
-        wrongPool: ['Humboldt Current', 'Benguela Current', 'California Current', 'Labrador Current'],
+        wrongPool: ["Humboldt Current", "Benguela Current", "California Current", "Labrador Current", "Agulhas Current"],
     },
     {
         id: 'q1040',
@@ -385,7 +369,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which part of a flower produces pollen?',
         correctPool: ['Stamen'],
-        wrongPool: ['Pistil', 'Sepal', 'Petal', 'Ovary'],
+        wrongPool: ["Pistil", "Sepal", "Petal", "Ovary", "Root"],
     },
     {
         id: 'q1041',
@@ -393,7 +377,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which part of a plant mainly absorbs water from the soil?',
         correctPool: ['Roots'],
-        wrongPool: ['Leaves', 'Stem', 'Flowers', 'Bark'],
+        wrongPool: ["Leaves", "Stem", "Flowers", "Bark", "Seeds"],
     },
     {
         id: 'q1042',
@@ -401,7 +385,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the green pigment in plants that captures sunlight?',
         correctPool: ['Chlorophyll'],
-        wrongPool: ['Carotene', 'Xanthophyll', 'Anthocyanin', 'Melanin'],
+        wrongPool: ["Carotene", "Xanthophyll", "Anthocyanin", "Melanin", "Haemoglobin"],
     },
     {
         id: 'q1043',
@@ -410,7 +394,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What are plants that produce seeds enclosed in fruit called?',
         correctPool: ['Angiosperms'],
-        wrongPool: ['Gymnosperms', 'Bryophytes', 'Pteridophytes', 'Algae'],
+        wrongPool: ["Gymnosperms", "Bryophytes", "Pteridophytes", "Algae", "Ferns"],
     },
     {
         id: 'q1044',
@@ -419,7 +403,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Pine trees belong to which group of plants?',
         correctPool: ['Gymnosperms'],
-        wrongPool: ['Angiosperms', 'Bryophytes', 'Pteridophytes', 'Monocots'],
+        wrongPool: ["Angiosperms", "Bryophytes", "Pteridophytes", "Monocots", "Algae"],
     },
     {
         id: 'q1045',
@@ -428,7 +412,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'A lichen is a partnership between a fungus and what?',
         correctPool: ['Algae', 'Cyanobacteria'],
-        wrongPool: ['Ferns', 'Mosses', 'Viruses', 'Protozoa'],
+        wrongPool: ["Ferns", "Mosses", "Viruses", "Protozoa", "Grasses"],
     },
     {
         id: 'q1046',
@@ -436,7 +420,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the highest waterfall in the world?',
         correctPool: ['Angel Falls'],
-        wrongPool: ['Niagara Falls', 'Victoria Falls', 'Iguazu Falls', 'Yosemite Falls'],
+        wrongPool: ["Niagara Falls", "Victoria Falls", "Iguazu Falls", "Yosemite Falls", "Jog Falls"],
     },
     {
         id: 'q1047',
@@ -444,7 +428,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest lake in the world by surface area?',
         correctPool: ['Caspian Sea'],
-        wrongPool: ['Lake Superior', 'Lake Victoria', 'Lake Baikal', 'Lake Michigan'],
+        wrongPool: ["Lake Superior", "Lake Victoria", "Lake Baikal", "Lake Michigan", "Lake Tanganyika"],
     },
     {
         id: 'q1048',
@@ -453,7 +437,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the deepest lake in the world?',
         correctPool: ['Lake Baikal'],
-        wrongPool: ['Lake Tanganyika', 'Caspian Sea', 'Lake Superior', 'Crater Lake'],
+        wrongPool: ["Lake Tanganyika", "Caspian Sea", "Lake Superior", "Crater Lake", "Dal Lake"],
     },
     {
         id: 'q1181',
@@ -461,7 +445,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest ocean on Earth?',
         correctPool: ['Pacific Ocean'],
-        wrongPool: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'Southern Ocean'],
+        wrongPool: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Southern Ocean", "Mediterranean Sea"],
     },
     {
         id: 'q1182',
@@ -470,7 +454,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree species has the greatest volume of any single tree?',
         correctPool: ['Giant sequoia'],
-        wrongPool: ['Coast redwood', 'Banyan', 'Baobab', 'Douglas fir'],
+        wrongPool: ["Coast redwood", "Banyan", "Baobab", "Douglas fir", "Neem"],
     },
     {
         id: 'q1183',
@@ -479,7 +463,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which layer of the Earth is made of liquid iron and nickel?',
         correctPool: ['Outer core'],
-        wrongPool: ['Inner core', 'Mantle', 'Crust', 'Lithosphere'],
+        wrongPool: ["Inner core", "Mantle", "Crust", "Lithosphere", "Asthenosphere"],
     },
     {
         id: 'q1184',
@@ -487,7 +471,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which gas released by burning fossil fuels is the main driver of global warming?',
         correctPool: ['Carbon dioxide'],
-        wrongPool: ['Oxygen', 'Nitrogen', 'Argon', 'Helium'],
+        wrongPool: ["Oxygen", "Nitrogen", "Argon", "Helium", "Hydrogen"],
     },
     {
         id: 'q1185',
@@ -496,7 +480,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the sunlit upper layer of the ocean, roughly the top 200 m, called?',
         correctPool: ['Euphotic zone'],
-        wrongPool: ['Abyssal zone', 'Hadal zone', 'Bathyal zone', 'Benthic zone'],
+        wrongPool: ["Abyssal zone", "Hadal zone", "Bathyal zone", "Benthic zone", "Midnight zone"],
     },
     {
         id: 'q1749',
@@ -504,7 +488,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do plants need to make food?',
         correctPool: ['Sunlight'],
-        wrongPool: ['Moonlight', 'Plastic', 'Sand', 'Ice'],
+        wrongPool: ["Moonlight", "Plastic", "Sand", "Ice", "Salt water"],
     },
     {
         id: 'q1750',
@@ -512,23 +496,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which planet do we live on?',
         correctPool: ['Earth'],
-        wrongPool: ['Mars', 'Venus', 'Jupiter', 'Saturn'],
-    },
-    {
-        id: 'q1751',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What is the largest planet in our solar system?',
-        correctPool: ['Jupiter'],
-        wrongPool: ['Saturn', 'Earth', 'Neptune', 'Mars'],
-    },
-    {
-        id: 'q1752',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which gas do humans breathe in to live?',
-        correctPool: ['Oxygen'],
-        wrongPool: ['Carbon dioxide', 'Nitrogen', 'Hydrogen', 'Helium'],
+        wrongPool: ["Mars", "Venus", "Jupiter", "Saturn", "The Moon"],
     },
     {
         id: 'q1753',
@@ -536,7 +504,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is frozen water called?',
         correctPool: ['Ice'],
-        wrongPool: ['Steam', 'Vapour', 'Cloud', 'Dew'],
+        wrongPool: ["Steam", "Vapour", "Cloud", "Dew", "Smoke"],
     },
     {
         id: 'q1754',
@@ -544,15 +512,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which season comes after summer?',
         correctPool: ['Autumn'],
-        wrongPool: ['Spring', 'Winter', 'Monsoon', 'Summer again'],
-    },
-    {
-        id: 'q1755',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which is the largest animal on Earth?',
-        correctPool: ['Blue whale'],
-        wrongPool: ['African elephant', 'Great white shark', 'Giraffe', 'Orca'],
+        wrongPool: ["Spring", "Winter", "Monsoon", "Summer again", "Spring again"],
     },
     {
         id: 'q1756',
@@ -560,7 +520,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call a large body of salty water?',
         correctPool: ['Ocean'],
-        wrongPool: ['River', 'Pond', 'Stream', 'Lake'],
+        wrongPool: ["River", "Pond", "Stream", "Lake", "Puddle"],
     },
     {
         id: 'q1757',
@@ -568,7 +528,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the hottest planet in our solar system?',
         correctPool: ['Venus'],
-        wrongPool: ['Mercury', 'Mars', 'Jupiter', 'Saturn'],
+        wrongPool: ["Mercury", "Mars", "Jupiter", "Saturn", "Neptune"],
     },
     {
         id: 'q1758',
@@ -576,7 +536,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the tallest mountain in the world above sea level?',
         correctPool: ['Mount Everest'],
-        wrongPool: ['K2', 'Kangchenjunga', 'Mount Kilimanjaro', 'Mont Blanc'],
+        wrongPool: ["K2", "Kangchenjunga", "Mount Kilimanjaro", "Mont Blanc", "Mount Fuji"],
     },
     {
         id: 'q1759',
@@ -584,7 +544,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What falls from clouds during a storm?',
         correctPool: ['Rain'],
-        wrongPool: ['Sand', 'Leaves', 'Stars', 'Salt'],
+        wrongPool: ["Sand", "Leaves", "Stars", "Salt", "Feathers"],
     },
     {
         id: 'q1760',
@@ -592,7 +552,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which natural phenomenon produces a colourful arc after rain?',
         correctPool: ['Rainbow'],
-        wrongPool: ['Aurora', 'Eclipse', 'Lightning', 'Mirage'],
+        wrongPool: ["Aurora", "Eclipse", "Lightning", "Mirage", "Comet"],
     },
     {
         id: 'q1761',
@@ -600,15 +560,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which part of a plant is usually green and makes food?',
         correctPool: ['Leaf'],
-        wrongPool: ['Root', 'Seed', 'Flower', 'Stem'],
-    },
-    {
-        id: 'q1762',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What is the closest star to Earth?',
-        correctPool: ['The Sun'],
-        wrongPool: ['Proxima Centauri', 'Sirius', 'The Moon', 'Polaris'],
+        wrongPool: ["Root", "Seed", "Flower", "Stem", "Bark"],
     },
     {
         id: 'q1908',
@@ -616,15 +568,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What does a caterpillar turn into?',
         correctPool: ['Butterfly', 'Butterflies', 'Moth', 'A butterfly or moth'],
-        wrongPool: ['Bee', 'Dragonfly', 'Beetle', 'Grasshopper'],
-    },
-    {
-        id: 'q1909',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What is Earth\'s natural satellite?',
-        correctPool: ['The Moon', 'Moon'],
-        wrongPool: ['Mars', 'The Sun', 'Venus', 'Titan'],
+        wrongPool: ["Bee", "Dragonfly", "Beetle", "Grasshopper", "Spider"],
     },
     {
         id: 'q1910',
@@ -632,7 +576,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the coldest season of the year?',
         correctPool: ['Winter'],
-        wrongPool: ['Summer', 'Spring', 'Autumn', 'Monsoon'],
+        wrongPool: ["Summer", "Spring", "Autumn", "Monsoon", "Rainy season"],
     },
     {
         id: 'q1911',
@@ -640,7 +584,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What sweet liquid do bees collect from flowers?',
         correctPool: ['Nectar'],
-        wrongPool: ['Honey', 'Water', 'Sap', 'Milk'],
+        wrongPool: ["Honey", "Water", "Sap", "Milk", "Pollen"],
     },
     {
         id: 'q1912',
@@ -648,7 +592,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'In which direction does the Sun rise?',
         correctPool: ['East'],
-        wrongPool: ['West', 'North', 'South', 'Northwest'],
+        wrongPool: ["West", "North", "South", "Northwest", "Southwest"],
     },
     {
         id: 'q1913',
@@ -656,7 +600,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a powerful rotating storm over the Atlantic Ocean called?',
         correctPool: ['Hurricane'],
-        wrongPool: ['Tornado', 'Monsoon', 'Blizzard', 'Avalanche'],
+        wrongPool: ["Tornado", "Monsoon", "Blizzard", "Avalanche", "Sandstorm"],
     },
     {
         id: 'q1914',
@@ -664,7 +608,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call a huge mass of slowly moving ice on land?',
         correctPool: ['Glacier'],
-        wrongPool: ['Iceberg', 'Avalanche', 'Tundra', 'Snowdrift'],
+        wrongPool: ["Iceberg", "Avalanche", "Tundra", "Snowdrift", "Puddle"],
     },
     {
         id: 'q1915',
@@ -672,15 +616,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call the place where a river begins?',
         correctPool: ['Source', 'The source'],
-        wrongPool: ['Mouth', 'Delta', 'Estuary', 'Bank'],
-    },
-    {
-        id: 'q3377',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which gas do plants absorb from the air for photosynthesis?',
-        correctPool: ['Carbon dioxide'],
-        wrongPool: ['Oxygen', 'Nitrogen', 'Hydrogen'],
+        wrongPool: ["Mouth", "Delta", "Estuary", "Bank", "Bend"],
     },
     {
         id: 'q3378',
@@ -688,23 +624,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which gas do plants release during photosynthesis?',
         correctPool: ['Oxygen'],
-        wrongPool: ['Carbon dioxide', 'Nitrogen', 'Methane'],
-    },
-    {
-        id: 'q3379',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What is the green pigment in plants called?',
-        correctPool: ['Chlorophyll'],
-        wrongPool: ['Melanin', 'Carotene', 'Haemoglobin'],
-    },
-    {
-        id: 'q3380',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which part of a plant absorbs water from the soil?',
-        correctPool: ['Roots'],
-        wrongPool: ['Leaves', 'Stem', 'Flower'],
+        wrongPool: ["Carbon dioxide", "Nitrogen", "Methane", "Helium", "Hydrogen"],
     },
     {
         id: 'q3381',
@@ -712,7 +632,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which part of a plant makes food using sunlight?',
         correctPool: ['Leaves'],
-        wrongPool: ['Roots', 'Stem', 'Fruit'],
+        wrongPool: ["Roots", "Stem", "Fruit", "Seeds", "Bark"],
     },
     {
         id: 'q3382',
@@ -720,7 +640,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which part of a plant becomes a fruit?',
         correctPool: ['Flower'],
-        wrongPool: ['Root', 'Stem', 'Leaf'],
+        wrongPool: ["Root", "Stem", "Leaf", "Bark", "Thorn"],
     },
     {
         id: 'q3383',
@@ -728,7 +648,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What causes day and night on Earth?',
         correctPool: ['Earth\'s rotation'],
-        wrongPool: ['Earth\'s revolution', 'The Moon', 'The wind'],
+        wrongPool: ["Earth's revolution", "The Moon", "The wind", "Clouds", "The tides"],
     },
     {
         id: 'q3384',
@@ -736,15 +656,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What causes the seasons on Earth?',
         correctPool: ['Earth\'s tilt'],
-        wrongPool: ['Distance from the Sun', 'The Moon', 'Ocean currents'],
-    },
-    {
-        id: 'q3385',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which season is the coldest?',
-        correctPool: ['Winter'],
-        wrongPool: ['Summer', 'Autumn', 'Spring'],
+        wrongPool: ["Distance from the Sun", "The Moon", "Ocean currents", "Rainfall", "Volcanoes"],
     },
     {
         id: 'q3386',
@@ -752,7 +664,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call frozen rain that falls as balls of ice?',
         correctPool: ['Hail'],
-        wrongPool: ['Snow', 'Sleet', 'Fog'],
+        wrongPool: ["Snow", "Sleet", "Fog", "Dew", "Mist"],
     },
     {
         id: 'q3387',
@@ -760,7 +672,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call water vapour that has cooled into droplets in the sky?',
         correctPool: ['Clouds'],
-        wrongPool: ['Wind', 'Dew', 'Frost'],
+        wrongPool: ["Wind", "Dew", "Frost", "Smoke", "Ash"],
     },
     {
         id: 'q3388',
@@ -768,7 +680,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call a large, rotating storm over warm ocean waters?',
         correctPool: ['Cyclone'],
-        wrongPool: ['Tornado', 'Blizzard', 'Dust storm'],
+        wrongPool: ["Tornado", "Blizzard", "Dust storm", "Avalanche", "Heatwave"],
     },
     {
         id: 'q3389',
@@ -776,7 +688,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a rainbow made of?',
         correctPool: ['Sunlight and water droplets'],
-        wrongPool: ['Wind and clouds', 'Ice and snow', 'Lightning'],
+        wrongPool: ["Wind and clouds", "Ice and snow", "Lightning", "Dust and smoke", "Moonlight and fog"],
     },
     {
         id: 'q3390',
@@ -784,7 +696,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'How many colours are there in a rainbow?',
         correctPool: ['Seven'],
-        wrongPool: ['Five', 'Six', 'Eight'],
+        wrongPool: ["Five", "Six", "Eight", "Four", "Ten"],
     },
     {
         id: 'q3391',
@@ -792,7 +704,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which season brings heavy rain to India?',
         correctPool: ['Monsoon'],
-        wrongPool: ['Winter', 'Spring', 'Autumn'],
+        wrongPool: ["Winter", "Spring", "Autumn", "Summer", "Late winter"],
     },
     {
         id: 'q3392',
@@ -800,7 +712,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the process of water turning into vapour called?',
         correctPool: ['Evaporation'],
-        wrongPool: ['Condensation', 'Precipitation', 'Freezing'],
+        wrongPool: ["Condensation", "Precipitation", "Freezing", "Melting", "Sublimation"],
     },
     {
         id: 'q3393',
@@ -808,15 +720,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call rain, snow, hail and sleet together?',
         correctPool: ['Precipitation'],
-        wrongPool: ['Evaporation', 'Condensation', 'Transpiration'],
-    },
-    {
-        id: 'q3394',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which is the largest hot desert in the world?',
-        correctPool: ['Sahara'],
-        wrongPool: ['Gobi', 'Thar', 'Arabian'],
+        wrongPool: ["Evaporation", "Condensation", "Transpiration", "Humidity", "Erosion"],
     },
     {
         id: 'q3395',
@@ -824,7 +728,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which animal is known to build dams and lodges in rivers?',
         correctPool: ['Beaver'],
-        wrongPool: ['Otter', 'Muskrat', 'Mongoose'],
+        wrongPool: ["Otter", "Muskrat", "Mongoose", "Rabbit", "Squirrel"],
     },
     {
         id: 'q3396',
@@ -832,7 +736,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree is the national tree of India?',
         correctPool: ['Banyan'],
-        wrongPool: ['Neem', 'Peepal', 'Mango'],
+        wrongPool: ["Neem", "Peepal", "Mango", "Teak", "Sal"],
     },
     {
         id: 'q3397',
@@ -840,7 +744,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which flower is the national flower of India?',
         correctPool: ['Lotus'],
-        wrongPool: ['Rose', 'Jasmine', 'Marigold'],
+        wrongPool: ["Rose", "Jasmine", "Marigold", "Sunflower", "Lily"],
     },
     {
         id: 'q3398',
@@ -848,7 +752,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree gives us rubber?',
         correctPool: ['Rubber tree'],
-        wrongPool: ['Teak', 'Sal', 'Oak'],
+        wrongPool: ["Teak", "Sal", "Oak", "Neem", "Coconut"],
     },
     {
         id: 'q3399',
@@ -856,7 +760,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree gives us maple syrup?',
         correctPool: ['Maple'],
-        wrongPool: ['Pine', 'Oak', 'Birch'],
+        wrongPool: ["Pine", "Oak", "Birch", "Teak", "Palm"],
     },
     {
         id: 'q3400',
@@ -864,7 +768,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which plant is known for being the tallest grass in the world?',
         correctPool: ['Bamboo'],
-        wrongPool: ['Sugarcane', 'Wheat', 'Maize'],
+        wrongPool: ["Sugarcane", "Wheat", "Maize", "Rice", "Barley"],
     },
     {
         id: 'q3401',
@@ -872,23 +776,15 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the fastest growing plant in the world?',
         correctPool: ['Bamboo'],
-        wrongPool: ['Banyan', 'Sunflower', 'Beanstalk'],
+        wrongPool: ["Banyan", "Sunflower", "Beanstalk", "Oak", "Teak"],
     },
     {
         id: 'q3402',
         difficulty: 'easy',
         category: 'nature',
-        prompt: 'Which fruit tree is the national tree of Pakistan?',
+        prompt: 'Which tree is the national tree of Pakistan?',
         correctPool: ['Deodar'],
-        wrongPool: ['Mango', 'Banyan', 'Neem'],
-    },
-    {
-        id: 'q3403',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What do bees collect from flowers?',
-        correctPool: ['Nectar'],
-        wrongPool: ['Water', 'Seeds', 'Leaves'],
+        wrongPool: ["Mango", "Banyan", "Neem", "Peepal", "Chinar"],
     },
     {
         id: 'q3404',
@@ -896,7 +792,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the Earth\'s natural satellite?',
         correctPool: ['The Moon'],
-        wrongPool: ['Mars', 'Venus', 'Phobos'],
+        wrongPool: ["Mars", "Venus", "Phobos", "The Sun", "Titan"],
     },
     {
         id: 'q3405',
@@ -904,7 +800,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which natural disaster is caused by shaking of the Earth\'s crust?',
         correctPool: ['Earthquake'],
-        wrongPool: ['Flood', 'Cyclone', 'Drought'],
+        wrongPool: ["Flood", "Cyclone", "Drought", "Tornado", "Heatwave"],
     },
     {
         id: 'q3406',
@@ -912,15 +808,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which natural disaster is a huge ocean wave caused by underwater earthquakes?',
         correctPool: ['Tsunami'],
-        wrongPool: ['Cyclone', 'Flood', 'Avalanche'],
-    },
-    {
-        id: 'q3407',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which type of rock is formed from cooled lava?',
-        correctPool: ['Igneous'],
-        wrongPool: ['Sedimentary', 'Metamorphic', 'Organic'],
+        wrongPool: ["Cyclone", "Flood", "Avalanche", "Landslide", "Drought"],
     },
     {
         id: 'q3408',
@@ -928,15 +816,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which mountain is the highest in the world?',
         correctPool: ['Mount Everest'],
-        wrongPool: ['K2', 'Kilimanjaro', 'Mont Blanc'],
-    },
-    {
-        id: 'q3409',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which is the biggest ocean on Earth?',
-        correctPool: ['Pacific Ocean'],
-        wrongPool: ['Atlantic', 'Indian', 'Arctic'],
+        wrongPool: ["K2", "Kilimanjaro", "Mont Blanc", "Kangchenjunga", "Denali"],
     },
     {
         id: 'q3410',
@@ -944,7 +824,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call a mountain that erupts lava?',
         correctPool: ['Volcano'],
-        wrongPool: ['Glacier', 'Plateau', 'Hill'],
+        wrongPool: ["Glacier", "Plateau", "Hill", "Valley", "Canyon"],
     },
     {
         id: 'q3411',
@@ -952,7 +832,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for animals that eat only plants?',
         correctPool: ['Herbivores'],
-        wrongPool: ['Carnivores', 'Omnivores', 'Insectivores'],
+        wrongPool: ["Carnivores", "Omnivores", "Insectivores", "Scavengers", "Decomposers"],
     },
     {
         id: 'q3412',
@@ -960,7 +840,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for animals that eat both plants and animals?',
         correctPool: ['Omnivores'],
-        wrongPool: ['Herbivores', 'Carnivores', 'Insectivores'],
+        wrongPool: ["Herbivores", "Carnivores", "Insectivores", "Scavengers", "Parasites"],
     },
     {
         id: 'q3413',
@@ -968,7 +848,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for animals that eat only meat?',
         correctPool: ['Carnivores'],
-        wrongPool: ['Herbivores', 'Omnivores', 'Detritivores'],
+        wrongPool: ["Herbivores", "Omnivores", "Detritivores", "Scavengers", "Decomposers"],
     },
     {
         id: 'q3414',
@@ -976,7 +856,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for a plant that grows on another plant but does not harm it?',
         correctPool: ['Epiphyte'],
-        wrongPool: ['Parasite', 'Saprophyte', 'Climber'],
+        wrongPool: ["Parasite", "Saprophyte", "Climber", "Predator", "Decomposer"],
     },
     {
         id: 'q3415',
@@ -984,7 +864,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which plant is carnivorous and catches insects in a pitcher-shaped leaf?',
         correctPool: ['Pitcher plant'],
-        wrongPool: ['Cactus', 'Aloe vera', 'Fern'],
+        wrongPool: ["Cactus", "Aloe vera", "Fern", "Lotus", "Money plant"],
     },
     {
         id: 'q3416',
@@ -992,7 +872,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which plant closes its leaves when touched?',
         correctPool: ['Mimosa pudica (touch-me-not)'],
-        wrongPool: ['Aloe vera', 'Tulsi', 'Neem'],
+        wrongPool: ["Aloe vera", "Tulsi", "Neem", "Cactus", "Money plant"],
     },
     {
         id: 'q3417',
@@ -1000,7 +880,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree is considered sacred in India and is also called the Bodhi tree?',
         correctPool: ['Peepal'],
-        wrongPool: ['Banyan', 'Neem', 'Mango'],
+        wrongPool: ["Banyan", "Neem", "Mango", "Teak", "Coconut"],
     },
     {
         id: 'q3418',
@@ -1008,15 +888,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which flower is known as the largest single flower in the world?',
         correctPool: ['Rafflesia'],
-        wrongPool: ['Sunflower', 'Lotus', 'Titan arum'],
-    },
-    {
-        id: 'q3419',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'Which is the tallest tree species in the world?',
-        correctPool: ['Coast redwood'],
-        wrongPool: ['Eucalyptus', 'Banyan', 'Baobab'],
+        wrongPool: ["Sunflower", "Lotus", "Titan arum", "Hibiscus", "Rose"],
     },
     {
         id: 'q3420',
@@ -1024,23 +896,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the most massive living tree by volume?',
         correctPool: ['General Sherman (giant sequoia)'],
-        wrongPool: ['Coast redwood', 'Baobab', 'Banyan'],
-    },
-    {
-        id: 'q3421',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'Which layer of the atmosphere contains the ozone layer?',
-        correctPool: ['Stratosphere'],
-        wrongPool: ['Troposphere', 'Mesosphere', 'Thermosphere'],
-    },
-    {
-        id: 'q3422',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'Which layer of the atmosphere do we live in?',
-        correctPool: ['Troposphere'],
-        wrongPool: ['Stratosphere', 'Mesosphere', 'Exosphere'],
+        wrongPool: ["Coast redwood", "Baobab", "Banyan", "Teak", "Neem"],
     },
     {
         id: 'q3423',
@@ -1048,15 +904,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the main cause of global warming?',
         correctPool: ['Greenhouse gas emissions'],
-        wrongPool: ['Ozone layer', 'Volcanoes only', 'The Moon'],
-    },
-    {
-        id: 'q3424',
-        difficulty: 'medium',
-        category: 'nature',
-        prompt: 'Which gas is the main greenhouse gas emitted by burning fossil fuels?',
-        correctPool: ['Carbon dioxide'],
-        wrongPool: ['Oxygen', 'Nitrogen', 'Helium'],
+        wrongPool: ["Ozone layer", "Volcanoes only", "The Moon", "Earthquakes", "Ocean tides"],
     },
     {
         id: 'q3425',
@@ -1064,7 +912,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which day is celebrated as World Environment Day?',
         correctPool: ['5 June'],
-        wrongPool: ['22 April', '16 September', '21 March'],
+        wrongPool: ["22 April", "16 September", "21 March", "1 May", "10 December"],
     },
     {
         id: 'q3426',
@@ -1072,7 +920,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which day is celebrated as Earth Day?',
         correctPool: ['22 April'],
-        wrongPool: ['5 June', '16 September', '21 March'],
+        wrongPool: ["5 June", "16 September", "21 March", "1 May", "14 November"],
     },
     {
         id: 'q3427',
@@ -1080,7 +928,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for the variety of life on Earth?',
         correctPool: ['Biodiversity'],
-        wrongPool: ['Ecosystem', 'Habitat', 'Biosphere'],
+        wrongPool: ["Ecosystem", "Habitat", "Biosphere", "Geography", "Photosynthesis"],
     },
     {
         id: 'q3428',
@@ -1088,7 +936,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the term for an area\'s weather over a long time?',
         correctPool: ['Climate'],
-        wrongPool: ['Weather', 'Season', 'Atmosphere'],
+        wrongPool: ["Weather", "Season", "Atmosphere", "Humidity", "Forecast"],
     },
     {
         id: 'q3429',
@@ -1096,7 +944,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is a group of the same species living in an area called?',
         correctPool: ['Population'],
-        wrongPool: ['Community', 'Ecosystem', 'Habitat'],
+        wrongPool: ["Community", "Ecosystem", "Habitat", "Biome", "Kingdom"],
     },
     {
         id: 'q3430',
@@ -1104,7 +952,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which forest type has trees that shed their leaves in autumn?',
         correctPool: ['Deciduous forest'],
-        wrongPool: ['Rainforest', 'Taiga', 'Mangrove'],
+        wrongPool: ["Rainforest", "Taiga", "Mangrove", "Desert scrub", "Coniferous forest"],
     },
     {
         id: 'q3431',
@@ -1112,7 +960,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which forest is found in the Sundarbans?',
         correctPool: ['Mangrove forest'],
-        wrongPool: ['Deciduous forest', 'Coniferous forest', 'Alpine forest'],
+        wrongPool: ["Deciduous forest", "Coniferous forest", "Alpine forest", "Rainforest", "Grassland"],
     },
     {
         id: 'q3432',
@@ -1120,7 +968,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which biome is characterised by permafrost and no trees?',
         correctPool: ['Tundra'],
-        wrongPool: ['Savanna', 'Taiga', 'Desert'],
+        wrongPool: ["Savanna", "Taiga", "Desert", "Rainforest", "Grassland"],
     },
     {
         id: 'q3433',
@@ -1128,7 +976,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the largest living structure on Earth, made by tiny animals?',
         correctPool: ['Great Barrier Reef'],
-        wrongPool: ['Amazon rainforest', 'Coral Triangle', 'Red Sea Reef'],
+        wrongPool: ["Amazon rainforest", "Coral Triangle", "Red Sea Reef", "Sundarbans", "Sahara Desert"],
     },
     {
         id: 'q3434',
@@ -1136,7 +984,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which type of energy comes from the Sun?',
         correctPool: ['Solar energy'],
-        wrongPool: ['Wind energy', 'Tidal energy', 'Geothermal energy'],
+        wrongPool: ["Wind energy", "Tidal energy", "Geothermal energy", "Nuclear energy", "Coal energy"],
     },
     {
         id: 'q3435',
@@ -1144,7 +992,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is a renewable source of energy?',
         correctPool: ['Wind'],
-        wrongPool: ['Coal', 'Petrol', 'Natural gas'],
+        wrongPool: ["Coal", "Petrol", "Natural gas", "Diesel", "Kerosene"],
     },
     {
         id: 'q3436',
@@ -1152,7 +1000,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is a non-renewable source of energy?',
         correctPool: ['Coal'],
-        wrongPool: ['Solar', 'Wind', 'Hydro'],
+        wrongPool: ["Solar", "Wind", "Hydro", "Tidal", "Geothermal"],
     },
     {
         id: 'q3437',
@@ -1160,7 +1008,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which gas is used as a cooking fuel and is stored in cylinders in India?',
         correctPool: ['LPG'],
-        wrongPool: ['CNG', 'Methane only', 'Hydrogen'],
+        wrongPool: ["CNG", "Methane only", "Hydrogen", "Petrol", "Kerosene"],
     },
     {
         id: 'q3438',
@@ -1168,7 +1016,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which river is called the Dakshina Ganga?',
         correctPool: ['Godavari'],
-        wrongPool: ['Krishna', 'Kaveri', 'Narmada'],
+        wrongPool: ["Krishna", "Kaveri", "Narmada", "Ganga", "Yamuna"],
     },
     {
         id: 'q3439',
@@ -1176,15 +1024,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the process by which plants lose water vapour through leaves?',
         correctPool: ['Transpiration'],
-        wrongPool: ['Evaporation', 'Respiration', 'Condensation'],
-    },
-    {
-        id: 'q3440',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'What is the process by which green plants make food called?',
-        correctPool: ['Photosynthesis'],
-        wrongPool: ['Respiration', 'Transpiration', 'Germination'],
+        wrongPool: ["Evaporation", "Respiration", "Condensation", "Germination", "Pollination"],
     },
     {
         id: 'q3441',
@@ -1192,7 +1032,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the process by which seeds start to grow into plants?',
         correctPool: ['Germination'],
-        wrongPool: ['Pollination', 'Fertilisation', 'Photosynthesis'],
+        wrongPool: ["Pollination", "Fertilisation", "Photosynthesis", "Transpiration", "Respiration"],
     },
     {
         id: 'q3442',
@@ -1200,7 +1040,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the transfer of pollen from anther to stigma called?',
         correctPool: ['Pollination'],
-        wrongPool: ['Germination', 'Fertilisation', 'Transpiration'],
+        wrongPool: ["Germination", "Fertilisation", "Transpiration", "Photosynthesis", "Respiration"],
     },
     {
         id: 'q3443',
@@ -1209,7 +1049,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the relationship called when two species benefit each other?',
         correctPool: ['Mutualism'],
-        wrongPool: ['Parasitism', 'Commensalism', 'Predation'],
+        wrongPool: ["Parasitism", "Commensalism", "Predation", "Competition", "Camouflage"],
     },
     {
         id: 'q3444',
@@ -1217,7 +1057,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the relationship called where one benefits and the other is harmed?',
         correctPool: ['Parasitism'],
-        wrongPool: ['Mutualism', 'Commensalism', 'Competition'],
+        wrongPool: ["Mutualism", "Commensalism", "Competition", "Neutralism", "Predation"],
     },
     {
         id: 'q3446',
@@ -1225,7 +1065,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which fungus is used to make bread rise?',
         correctPool: ['Yeast'],
-        wrongPool: ['Mushroom', 'Mould', 'Penicillium'],
+        wrongPool: ["Mushroom", "Mould", "Penicillium", "Algae", "Lichen"],
     },
     {
         id: 'q3447',
@@ -1233,7 +1073,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which type of tree has needles and cones?',
         correctPool: ['Conifer'],
-        wrongPool: ['Deciduous', 'Palm', 'Mangrove'],
+        wrongPool: ["Deciduous", "Palm", "Mangrove", "Bamboo", "Banyan"],
     },
     {
         id: 'q3448',
@@ -1241,7 +1081,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which tree is the national tree of Canada?',
         correctPool: ['Maple'],
-        wrongPool: ['Pine', 'Oak', 'Birch'],
+        wrongPool: ["Pine", "Oak", "Birch", "Cedar", "Spruce"],
     },
     {
         id: 'q3449',
@@ -1250,7 +1090,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the national tree of Bangladesh?',
         correctPool: ['Mango tree'],
-        wrongPool: ['Banyan', 'Jackfruit', 'Neem'],
+        wrongPool: ["Banyan", "Jackfruit", "Neem", "Coconut", "Peepal"],
     },
     {
         id: 'q3450',
@@ -1259,7 +1099,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the national flower of Nepal?',
         correctPool: ['Rhododendron'],
-        wrongPool: ['Lotus', 'Rose', 'Jasmine'],
+        wrongPool: ["Lotus", "Rose", "Jasmine", "Marigold", "Orchid"],
     },
     {
         id: 'q3451',
@@ -1267,7 +1107,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the national flower of Japan?',
         correctPool: ['Cherry blossom'],
-        wrongPool: ['Chrysanthemum', 'Lotus', 'Rose'],
+        wrongPool: ["Chrysanthemum", "Lotus", "Rose", "Tulip", "Orchid"],
     },
     {
         id: 'q3452',
@@ -1276,7 +1116,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the national flower of Sri Lanka?',
         correctPool: ['Blue water lily'],
-        wrongPool: ['Lotus', 'Rose', 'Jasmine'],
+        wrongPool: ["Lotus", "Rose", "Jasmine", "Marigold", "Hibiscus"],
     },
     {
         id: 'q3453',
@@ -1285,7 +1125,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the national flower of Bangladesh?',
         correctPool: ['Water lily (Shapla)'],
-        wrongPool: ['Lotus', 'Rose', 'Jasmine'],
+        wrongPool: ["Lotus", "Rose", "Jasmine", "Marigold", "Hibiscus"],
     },
     {
         id: 'q3454',
@@ -1294,7 +1134,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What is the largest national park in India by area?',
         correctPool: ['Hemis National Park'],
-        wrongPool: ['Jim Corbett', 'Kaziranga', 'Gir'],
+        wrongPool: ["Jim Corbett", "Kaziranga", "Gir", "Sundarbans National Park", "Ranthambore"],
     },
     {
         id: 'q3455',
@@ -1303,7 +1143,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which was the first national park in India, established in 1936?',
         correctPool: ['Jim Corbett National Park'],
-        wrongPool: ['Kaziranga', 'Ranthambore', 'Gir'],
+        wrongPool: ["Kaziranga", "Ranthambore", "Gir", "Bandipur", "Periyar"],
     },
     {
         id: 'q3456',
@@ -1311,7 +1151,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which Indian project was launched in 1973 to protect tigers?',
         correctPool: ['Project Tiger'],
-        wrongPool: ['Project Elephant', 'Project Rhino', 'Project Lion'],
+        wrongPool: ["Project Elephant", "Project Rhino", "Project Lion", "Save the Forest Project", "Project Hangul"],
     },
     {
         id: 'q3457',
@@ -1320,7 +1160,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which Indian project was launched in 1992 to protect elephants?',
         correctPool: ['Project Elephant'],
-        wrongPool: ['Project Tiger', 'Project Rhino', 'Project Hangul'],
+        wrongPool: ["Project Tiger", "Project Rhino", "Project Hangul", "Project Lion", "Project Cheetah"],
     },
     {
         id: 'q3458',
@@ -1328,7 +1168,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which Indian movement in the 1970s saw villagers hug trees to save them?',
         correctPool: ['Chipko Movement'],
-        wrongPool: ['Narmada Bachao Andolan', 'Silent Valley Movement', 'Appiko Movement'],
+        wrongPool: ["Narmada Bachao Andolan", "Silent Valley Movement", "Appiko Movement", "Jungle Bachao Andolan", "Save Ganga Movement"],
     },
     {
         id: 'q3459',
@@ -1337,7 +1177,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Who is associated with the Chipko Movement?',
         correctPool: ['Sunderlal Bahuguna'],
-        wrongPool: ['Medha Patkar', 'Salim Ali', 'Vandana Shiva'],
+        wrongPool: ["Medha Patkar", "Salim Ali", "Vandana Shiva", "Jim Corbett", "M. S. Swaminathan"],
     },
     {
         id: 'q3460',
@@ -1345,7 +1185,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Who is known as the Birdman of India?',
         correctPool: ['Salim Ali'],
-        wrongPool: ['Jim Corbett', 'M. S. Swaminathan', 'Sunderlal Bahuguna'],
+        wrongPool: ["Jim Corbett", "M. S. Swaminathan", "Sunderlal Bahuguna", "Verghese Kurien", "E. K. Janaki Ammal"],
     },
     {
         id: 'q3461',
@@ -1353,7 +1193,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which agreement aimed to limit global warming to well below 2 degrees Celsius, signed in 2015?',
         correctPool: ['Paris Agreement'],
-        wrongPool: ['Kyoto Protocol', 'Montreal Protocol', 'Rio Declaration'],
+        wrongPool: ["Kyoto Protocol", "Montreal Protocol", "Rio Declaration", "Stockholm Declaration", "Ramsar Convention"],
     },
     {
         id: 'q3462',
@@ -1362,7 +1202,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which protocol aimed to phase out ozone-depleting substances?',
         correctPool: ['Montreal Protocol'],
-        wrongPool: ['Kyoto Protocol', 'Paris Agreement', 'Basel Convention'],
+        wrongPool: ["Kyoto Protocol", "Paris Agreement", "Basel Convention", "Rio Declaration", "Ramsar Convention"],
     },
     {
         id: 'q3463',
@@ -1371,7 +1211,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which convention governs wetlands of international importance?',
         correctPool: ['Ramsar Convention'],
-        wrongPool: ['Basel Convention', 'CITES', 'Stockholm Convention'],
+        wrongPool: ["Basel Convention", "CITES", "Stockholm Convention", "Montreal Protocol", "Kyoto Protocol"],
     },
     {
         id: 'q3464',
@@ -1380,7 +1220,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which Indian lake is a Ramsar site and the largest brackish water lagoon in Asia?',
         correctPool: ['Chilika Lake'],
-        wrongPool: ['Wular Lake', 'Loktak Lake', 'Sambhar Lake'],
+        wrongPool: ["Wular Lake", "Loktak Lake", "Sambhar Lake", "Pulicat Lake", "Vembanad Lake"],
     },
     {
         id: 'q3465',
@@ -1389,7 +1229,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which Indian lake is the only floating lake in the world, with phumdis?',
         correctPool: ['Loktak Lake'],
-        wrongPool: ['Chilika Lake', 'Dal Lake', 'Wular Lake'],
+        wrongPool: ["Chilika Lake", "Dal Lake", "Wular Lake", "Pulicat Lake", "Sambhar Lake"],
     },
     {
         id: 'q3466',
@@ -1398,15 +1238,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What are the floating masses of vegetation in Loktak Lake called?',
         correctPool: ['Phumdis'],
-        wrongPool: ['Kumbhs', 'Dhandis', 'Phulkaris'],
-    },
-    {
-        id: 'q3467',
-        difficulty: 'easy',
-        category: 'nature',
-        prompt: 'Which is the hardest natural substance?',
-        correctPool: ['Diamond'],
-        wrongPool: ['Quartz', 'Granite', 'Topaz'],
+        wrongPool: ["Kumbhs", "Dhandis", "Phulkaris", "Ghats", "Bunds"],
     },
     {
         id: 'q3468',
@@ -1414,7 +1246,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the hottest layer of the Earth?',
         correctPool: ['Inner core'],
-        wrongPool: ['Outer core', 'Mantle', 'Crust'],
+        wrongPool: ["Outer core", "Mantle", "Crust", "Lithosphere", "Stratosphere"],
     },
     {
         id: 'q3470',
@@ -1423,7 +1255,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which scale is used to measure earthquake intensity by effects?',
         correctPool: ['Mercalli scale'],
-        wrongPool: ['Richter scale', 'Beaufort scale', 'Kelvin scale'],
+        wrongPool: ["Richter scale", "Beaufort scale", "Kelvin scale", "Saffir-Simpson scale", "Mohs scale"],
     },
     {
         id: 'q3472',
@@ -1431,7 +1263,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which instrument measures atmospheric pressure?',
         correctPool: ['Barometer'],
-        wrongPool: ['Thermometer', 'Hygrometer', 'Anemometer'],
+        wrongPool: ["Thermometer", "Hygrometer", "Anemometer", "Seismograph", "Odometer"],
     },
     {
         id: 'q3473',
@@ -1439,7 +1271,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which instrument measures wind speed?',
         correctPool: ['Anemometer'],
-        wrongPool: ['Barometer', 'Hygrometer', 'Seismograph'],
+        wrongPool: ["Barometer", "Hygrometer", "Seismograph", "Thermometer", "Odometer"],
     },
     {
         id: 'q3474',
@@ -1447,7 +1279,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which instrument records earthquakes?',
         correctPool: ['Seismograph'],
-        wrongPool: ['Barometer', 'Anemometer', 'Hygrometer'],
+        wrongPool: ["Barometer", "Anemometer", "Hygrometer", "Thermometer", "Odometer"],
     },
     {
         id: 'q3475',
@@ -1455,7 +1287,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which is the hottest season in India?',
         correctPool: ['Summer'],
-        wrongPool: ['Winter', 'Monsoon', 'Autumn'],
+        wrongPool: ["Winter", "Monsoon", "Autumn", "Spring", "Late autumn"],
     },
     {
         id: 'q3476',
@@ -1463,7 +1295,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do roots of a plant do besides absorbing water?',
         correctPool: ['Hold the plant in the soil'],
-        wrongPool: ['Make food', 'Produce seeds', 'Attract insects'],
+        wrongPool: ["Make food", "Produce seeds", "Attract insects", "Attract bees", "Release oxygen at night"],
     },
     {
         id: 'q3477',
@@ -1471,7 +1303,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'What do we call a baby plant that has just sprouted from a seed?',
         correctPool: ['Seedling'],
-        wrongPool: ['Fruit', 'Bud', 'Branch'],
+        wrongPool: ["Fruit", "Bud", "Branch", "Petal", "Thorn"],
     },
     {
         id: 'q3478',
@@ -1479,7 +1311,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which gas do humans breathe out that plants use for photosynthesis?',
         correctPool: ['Carbon dioxide'],
-        wrongPool: ['Oxygen', 'Nitrogen', 'Hydrogen'],
+        wrongPool: ["Oxygen", "Nitrogen", "Hydrogen", "Helium", "Methane"],
     },
     {
         id: 'q3479',
@@ -1487,7 +1319,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which biome has the highest biodiversity on land?',
         correctPool: ['Tropical rainforest'],
-        wrongPool: ['Tundra', 'Desert', 'Taiga'],
+        wrongPool: ["Tundra", "Desert", "Taiga", "Grassland", "Ice sheet"],
     },
     {
         id: 'q3480',
@@ -1495,7 +1327,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which ocean current warms the western coast of Europe?',
         correctPool: ['Gulf Stream'],
-        wrongPool: ['Humboldt Current', 'Kuroshio Current', 'Benguela Current'],
+        wrongPool: ["Humboldt Current", "Kuroshio Current", "Benguela Current", "Agulhas Current", "Labrador Current"],
     },
     {
         id: 'q3481',
@@ -1503,7 +1335,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: 'Which type of rock is formed by layers of sediment pressed together?',
         correctPool: ['Sedimentary'],
-        wrongPool: ['Igneous', 'Metamorphic', 'Volcanic'],
+        wrongPool: ["Igneous", "Metamorphic", "Volcanic", "Crystal", "Basalt"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1513,7 +1345,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Marble is which type of rock?",
         correctPool: ["Metamorphic"],
-        wrongPool: ["Igneous", "Sedimentary", "Volcanic", "Meteoric"],
+        wrongPool: ["Igneous", "Sedimentary", "Volcanic", "Meteoric", "Fossil"],
     },
     {
         id: 'q4494',
@@ -1522,7 +1354,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Rock that forms in layers, like sandstone, is called what?",
         correctPool: ["Sedimentary"],
-        wrongPool: ["Igneous", "Metamorphic", "Basalt", "Granite"],
+        wrongPool: ["Igneous", "Metamorphic", "Basalt", "Granite", "Volcanic"],
     },
     {
         id: 'q4495',
@@ -1531,7 +1363,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What are the icicle-like formations that hang from cave roofs called?",
         correctPool: ["Stalactites"],
-        wrongPool: ["Stalagmites", "Geodes", "Columns", "Crystals"],
+        wrongPool: ["Stalagmites", "Geodes", "Columns", "Crystals", "Pillars of salt"],
     },
     {
         id: 'q4496',
@@ -1540,7 +1372,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which is the largest volcano in the Solar System?",
         correctPool: ["Olympus Mons"],
-        wrongPool: ["Mauna Loa", "Mount Everest", "Maxwell Montes", "Kilimanjaro"],
+        wrongPool: ["Mauna Loa", "Mount Everest", "Maxwell Montes", "Kilimanjaro", "Mount Fuji"],
     },
     {
         id: 'q4497',
@@ -1549,7 +1381,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which tall cloud brings thunderstorms?",
         correctPool: ["Cumulonimbus"],
-        wrongPool: ["Cirrus", "Stratus", "Altocumulus", "Cirrostratus"],
+        wrongPool: ["Cirrus", "Stratus", "Altocumulus", "Cirrostratus", "Cirrocumulus"],
     },
     {
         id: 'q4498',
@@ -1558,7 +1390,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which high, thin, wispy clouds are made of ice crystals?",
         correctPool: ["Cirrus"],
-        wrongPool: ["Cumulus", "Stratus", "Nimbostratus", "Altostratus"],
+        wrongPool: ["Cumulus", "Stratus", "Nimbostratus", "Altostratus", "Cumulonimbus"],
     },
     {
         id: 'q4499',
@@ -1567,7 +1399,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What causes Earth's seasons?",
         correctPool: ["The tilt of Earth's axis"],
-        wrongPool: ["Earth's distance from the Sun", "The Moon's pull", "Ocean currents", "Sunspots"],
+        wrongPool: ["Earth's distance from the Sun", "The Moon's pull", "Ocean currents", "Sunspots", "The Sun's rotation"],
     },
     {
         id: 'q4500',
@@ -1576,7 +1408,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is the hot, dry summer wind of the north Indian plains called?",
         correctPool: ["Loo"],
-        wrongPool: ["Chinook", "Mistral", "Sirocco", "Kal Baisakhi"],
+        wrongPool: ["Chinook", "Mistral", "Sirocco", "Kal Baisakhi", "Kalbaisakhi"],
     },
     {
         id: 'q4501',
@@ -1585,7 +1417,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What are the pre-monsoon showers in Kerala and Karnataka that help mangoes ripen called?",
         correctPool: ["Mango showers"],
-        wrongPool: ["Cherry showers", "Monsoon bursts", "Kal Baisakhi", "Western disturbances"],
+        wrongPool: ["Cherry showers", "Monsoon bursts", "Kal Baisakhi", "Western disturbances", "Loo"],
     },
     {
         id: 'q4502',
@@ -1594,7 +1426,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which monsoon brings most of India's rain?",
         correctPool: ["South-west monsoon"],
-        wrongPool: ["North-east monsoon", "Western disturbances", "Retreating monsoon", "Winter monsoon"],
+        wrongPool: ["North-east monsoon", "Western disturbances", "Retreating monsoon", "Winter monsoon", "Winter rains"],
     },
     {
         id: 'q4503',
@@ -1603,7 +1435,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which Indian state does the monsoon reach first each year?",
         correctPool: ["Kerala"],
-        wrongPool: ["Tamil Nadu", "Goa", "West Bengal", "Assam"],
+        wrongPool: ["Tamil Nadu", "Goa", "West Bengal", "Assam", "Maharashtra"],
     },
     {
         id: 'q4504',
@@ -1612,7 +1444,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which village in Meghalaya is often called the wettest place on Earth?",
         correctPool: ["Mawsynram"],
-        wrongPool: ["Cherrapunji", "Shillong", "Tura", "Agumbe"],
+        wrongPool: ["Cherrapunji", "Shillong", "Tura", "Agumbe", "Gangtok"],
     },
     {
         id: 'q4505',
@@ -1621,7 +1453,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which tree species includes some of the oldest living trees, nearly 5,000 years old?",
         correctPool: ["Great Basin bristlecone pine"],
-        wrongPool: ["Banyan", "Olive", "Giant sequoia", "Yew"],
+        wrongPool: ["Banyan", "Olive", "Giant sequoia", "Yew", "Neem"],
     },
     {
         id: 'q4506',
@@ -1630,7 +1462,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Silkworms feed mainly on the leaves of which plant?",
         correctPool: ["Mulberry"],
-        wrongPool: ["Banana", "Neem", "Tea", "Oak"],
+        wrongPool: ["Banana", "Neem", "Tea", "Oak", "Mango"],
     },
     {
         id: 'q4507',
@@ -1639,7 +1471,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which plant, the 'corpse flower', has the tallest flower spike in the world?",
         correctPool: ["Titan arum"],
-        wrongPool: ["Rafflesia", "Bird of paradise", "Agave", "Giant hogweed"],
+        wrongPool: ["Rafflesia", "Bird of paradise", "Agave", "Giant hogweed", "Lotus"],
     },
     {
         id: 'q4508',
@@ -1648,7 +1480,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which carnivorous plant snaps its leaves shut on insects?",
         correctPool: ["Venus flytrap"],
-        wrongPool: ["Pitcher plant", "Sundew", "Bladderwort", "Butterwort"],
+        wrongPool: ["Pitcher plant", "Sundew", "Bladderwort", "Butterwort", "Cactus"],
     },
     {
         id: 'q4509',
@@ -1657,7 +1489,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which plant tissue carries water up from the roots?",
         correctPool: ["Xylem"],
-        wrongPool: ["Phloem", "Cambium", "Epidermis", "Pith"],
+        wrongPool: ["Phloem", "Cambium", "Epidermis", "Pith", "Stomata"],
     },
     {
         id: 'q4510',
@@ -1666,7 +1498,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which plant tissue carries food made in the leaves?",
         correctPool: ["Phloem"],
-        wrongPool: ["Xylem", "Stomata", "Root hairs", "Cuticle"],
+        wrongPool: ["Xylem", "Stomata", "Root hairs", "Cuticle", "Pith"],
     },
     {
         id: 'q4511',
@@ -1675,7 +1507,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What are the tiny pores on leaves that let gases in and out called?",
         correctPool: ["Stomata"],
-        wrongPool: ["Xylem", "Chloroplasts", "Lenticels", "Veins"],
+        wrongPool: ["Xylem", "Chloroplasts", "Lenticels", "Veins", "Phloem"],
     },
     {
         id: 'q4512',
@@ -1684,7 +1516,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "The bark of which tree gives quinine, used against malaria?",
         correctPool: ["Cinchona"],
-        wrongPool: ["Neem", "Eucalyptus", "Willow", "Sandalwood"],
+        wrongPool: ["Neem", "Eucalyptus", "Willow", "Sandalwood", "Teak"],
     },
     {
         id: 'q4513',
@@ -1693,7 +1525,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which tree gives us cork?",
         correctPool: ["Cork oak"],
-        wrongPool: ["Birch", "Pine", "Teak", "Rubber tree"],
+        wrongPool: ["Birch", "Pine", "Teak", "Rubber tree", "Bamboo"],
     },
     {
         id: 'q4514',
@@ -1702,7 +1534,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "The original ingredient of aspirin was found in the bark of which tree?",
         correctPool: ["Willow"],
-        wrongPool: ["Oak", "Neem", "Cinchona", "Birch"],
+        wrongPool: ["Oak", "Neem", "Cinchona", "Birch", "Banyan"],
     },
     {
         id: 'q4515',
@@ -1711,7 +1543,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which Assam national park, on the Bhutan border, is a tiger and elephant reserve?",
         correctPool: ["Manas National Park"],
-        wrongPool: ["Nameri National Park", "Dibru-Saikhowa", "Orang National Park", "Kaziranga"],
+        wrongPool: ["Nameri National Park", "Dibru-Saikhowa", "Orang National Park", "Kaziranga", "Ranthambore"],
     },
     {
         id: 'q4516',
@@ -1720,7 +1552,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What kind of forest are the Sundarbans?",
         correctPool: ["Mangrove"],
-        wrongPool: ["Rainforest", "Deciduous", "Coniferous", "Thorn scrub"],
+        wrongPool: ["Rainforest", "Deciduous", "Coniferous", "Thorn scrub", "Alpine"],
     },
     {
         id: 'q4517',
@@ -1729,7 +1561,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which Kerala national park is known for Neelakurinji blooms?",
         correctPool: ["Eravikulam"],
-        wrongPool: ["Silent Valley", "Periyar", "Wayanad", "Mathikettan Shola"],
+        wrongPool: ["Silent Valley", "Periyar", "Wayanad", "Mathikettan Shola", "Kaziranga"],
     },
     {
         id: 'q4518',
@@ -1738,7 +1570,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "How often does the Neelakurinji shrub flower?",
         correctPool: ["Once every 12 years"],
-        wrongPool: ["Every year", "Every 3 years", "Every 25 years", "Once a century"],
+        wrongPool: ["Every year", "Every 3 years", "Every 25 years", "Once a century", "Once every 100 years"],
     },
     {
         id: 'q4519',
@@ -1747,7 +1579,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "The Valley of Flowers National Park is in which state?",
         correctPool: ["Uttarakhand"],
-        wrongPool: ["Himachal Pradesh", "Sikkim", "Jammu and Kashmir", "Arunachal Pradesh"],
+        wrongPool: ["Himachal Pradesh", "Sikkim", "Jammu and Kashmir", "Arunachal Pradesh", "Assam"],
     },
     {
         id: 'q4520',
@@ -1756,7 +1588,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which was India's first biosphere reserve, set up in 1986?",
         correctPool: ["Nilgiri"],
-        wrongPool: ["Sundarbans", "Nanda Devi", "Gulf of Mannar", "Nokrek"],
+        wrongPool: ["Sundarbans", "Nanda Devi", "Gulf of Mannar", "Nokrek", "Kaziranga"],
     },
     {
         id: 'q4521',
@@ -1765,7 +1597,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which gases mainly cause acid rain?",
         correctPool: ["Sulphur dioxide and nitrogen oxides"],
-        wrongPool: ["Oxygen and nitrogen", "Carbon dioxide and methane", "Ozone and argon", "Helium and hydrogen"],
+        wrongPool: ["Oxygen and nitrogen", "Carbon dioxide and methane", "Ozone and argon", "Helium and hydrogen", "Helium and neon"],
     },
     {
         id: 'q4522',
@@ -1774,7 +1606,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is the band of volcanoes and earthquakes around the Pacific Ocean called?",
         correctPool: ["Ring of Fire"],
-        wrongPool: ["Pacific Belt", "Circle of Flame", "Volcano Arc", "Tectonic Loop"],
+        wrongPool: ["Pacific Belt", "Circle of Flame", "Volcano Arc", "Tectonic Loop", "Equator Belt"],
     },
     {
         id: 'q4523',
@@ -1783,7 +1615,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is a boundary where two tectonic plates move apart called?",
         correctPool: ["Divergent boundary"],
-        wrongPool: ["Convergent boundary", "Transform boundary", "Subduction zone", "Fault line"],
+        wrongPool: ["Convergent boundary", "Transform boundary", "Subduction zone", "Fault line", "Fault zone"],
     },
     {
         id: 'q4524',
@@ -1792,7 +1624,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which is the longest glacier in India?",
         correctPool: ["Siachen Glacier"],
-        wrongPool: ["Gangotri Glacier", "Zemu Glacier", "Bara Shigri", "Milam Glacier"],
+        wrongPool: ["Gangotri Glacier", "Zemu Glacier", "Bara Shigri", "Milam Glacier", "Pindari Glacier"],
     },
     {
         id: 'q4525',
@@ -1801,7 +1633,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which glacier is the source of the Ganga?",
         correctPool: ["Gangotri"],
-        wrongPool: ["Yamunotri", "Siachen", "Zemu", "Pindari"],
+        wrongPool: ["Yamunotri", "Siachen", "Zemu", "Pindari", "Milam"],
     },
     {
         id: 'q4526',
@@ -1810,7 +1642,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is a scientist who studies fossils called?",
         correctPool: ["Palaeontologist"],
-        wrongPool: ["Archaeologist", "Geologist", "Anthropologist", "Zoologist"],
+        wrongPool: ["Archaeologist", "Geologist", "Anthropologist", "Zoologist", "Astronomer"],
     },
     {
         id: 'q4527',
@@ -1819,7 +1651,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "A species found naturally in only one place is called what?",
         correctPool: ["Endemic"],
-        wrongPool: ["Invasive", "Extinct", "Migratory", "Feral"],
+        wrongPool: ["Invasive", "Extinct", "Migratory", "Feral", "Domestic"],
     },
     {
         id: 'q4528',
@@ -1828,7 +1660,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is the record of threatened species kept by the IUCN called?",
         correctPool: ["The Red List"],
-        wrongPool: ["The Green Book", "The Endangered Register", "The Ark List", "The Black List"],
+        wrongPool: ["The Green Book", "The Endangered Register", "The Ark List", "The Black List", "The White Paper"],
     },
     {
         id: 'q4529',
@@ -1837,7 +1669,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "In which layer of the atmosphere do the Northern Lights happen?",
         correctPool: ["Thermosphere"],
-        wrongPool: ["Troposphere", "Stratosphere", "Mesosphere", "Exosphere"],
+        wrongPool: ["Troposphere", "Stratosphere", "Mesosphere", "Exosphere", "Ozone layer"],
     },
     {
         id: 'q4530',
@@ -1846,7 +1678,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What causes the Northern Lights?",
         correctPool: ["Charged particles from the Sun hitting the atmosphere"],
-        wrongPool: ["Moonlight on ice", "Lightning far away", "City lights reflecting", "Volcanic gases"],
+        wrongPool: ["Moonlight on ice", "Lightning far away", "City lights reflecting", "Volcanic gases", "City lights reflecting off clouds"],
     },
     {
         id: 'q4531',
@@ -1855,7 +1687,7 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "Which Western Ghats national park in Kerala is known for its untouched rainforest and lion-tailed macaques?",
         correctPool: ["Silent Valley"],
-        wrongPool: ["Periyar", "Bandipur", "Nagarhole", "Eravikulam"],
+        wrongPool: ["Periyar", "Bandipur", "Nagarhole", "Eravikulam", "Kaziranga"],
     },
     {
         id: 'q4532',
@@ -1864,6 +1696,6 @@ export const natureQuestions: QuizQuestion[] = [
         category: 'nature',
         prompt: "What is the scientific study of soils called?",
         correctPool: ["Pedology"],
-        wrongPool: ["Petrology", "Limnology", "Hydrology", "Speleology"],
+        wrongPool: ["Petrology", "Limnology", "Hydrology", "Speleology", "Ornithology"],
     },
 ];

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import * as Updates from "expo-updates";
 import type { Group } from "../../../shared/types";
 import { DEAL_OPTIONS, DEFAULT_DEAL_MS, DEFAULT_ROUNDS, MAX_PARTNERS, MIN_PLAYERS, PAYDAY, ROUND_OPTIONS } from "../logic/engine";
 import { startCot } from "../logic/game";
@@ -10,6 +11,10 @@ import HowToPlay from "../../../shared/components/HowToPlay";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = { group: Group; playerId: string };
+
+// The live game is still being tested: its entry shows on development and
+// preview builds only, never on the store (production) build.
+const TEST_BUILD = __DEV__ || Updates.channel === "preview" || Updates.channel === "development";
 
 const RULES = [
   `Each round everyone gets a secret role: 🧤 Thief, 🚓 Police, ⚖️ Judge, 💼 Advocate, and 🙂 Citizens. Your role card shows once. Remember it.`,
@@ -51,10 +56,12 @@ export default function CotLobbyScreen({ group, playerId }: Props) {
     <ScrollView style={styles.container} contentContainerStyle={[styles.content, padBottom(styles.content, bottomInset)]}>
       <Text style={styles.title}>⚖️ Court of Thieves</Text>
       <Text style={styles.sub}>{group.players.length} players · the heist, the deals, the court</Text>
-      <TouchableOpacity style={styles.liveTest} onPress={() => navigation.navigate("CotLive", { groupId: group.id, playerId, name: myName })}>
-        <Text style={styles.liveTestTitle}>🧪 Try the new Court of Thieves</Text>
-        <Text style={styles.liveTestSub}>Movement test: walk the dark house, try the torch. Everyone in the group can join.</Text>
-      </TouchableOpacity>
+      {TEST_BUILD ? (
+        <TouchableOpacity style={styles.liveTest} onPress={() => navigation.navigate("CotLive", { groupId: group.id, playerId, name: myName })}>
+          <Text style={styles.liveTestTitle}>🧪 Test build: the new live game</Text>
+          <Text style={styles.liveTestSub}>Only on development and preview builds. Everyone in the group can join.</Text>
+        </TouchableOpacity>
+      ) : null}
       <HowToPlay game="court-of-thieves" details={RULES} theme={{ text: CT.text, muted: CT.textMuted, accent: CT.gold, sheet: CT.bg, panel: CT.panel, sheetText: CT.text, sheetMuted: CT.textMuted }} />
 
       <Text style={styles.label}>ROUNDS</Text>

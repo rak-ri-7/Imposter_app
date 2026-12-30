@@ -18,7 +18,7 @@ import { listenWallet } from "./store";
 import { stickersOf, type Wallet } from "./wallet";
 import { COOLDOWN_MS, FRESH_MS, listenReactions, sendReaction } from "./reactionsStore";
 
-const GAME_SCREENS = new Set(["ImposterFlow", "TimerFlow", "BombFlow", "QuizBoardFlow", "ClashFlow", "HoldemFlow", "CotFlow", "MtfFlow", "RrfFlow"]);
+const GAME_SCREENS = new Set(["ImposterFlow", "TimerFlow", "BombFlow", "QuizBoardFlow", "ClashFlow", "HoldemFlow", "CotFlow", "MtfFlow", "RrfFlow", "MlFlow"]);
 export type ReactionRoute = { name: string; params?: { groupId?: string; playerId?: string } } | undefined;
 
 type Pop = { key: string; sticker: Sticker; name: string; x: number; y: number; tilt: number };

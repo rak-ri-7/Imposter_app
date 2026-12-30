@@ -36,6 +36,13 @@ export const HOWTO_SHOTS: Partial<Record<GameType, (ImageSourcePropType | undefi
         require('./match-the-following-3.jpg'),
         require('./match-the-following-4.jpg'),
     ],
+    'money-laundromat': [
+        require('./money-laundromat-1.jpg'),
+        require('./money-laundromat-2.jpg'),
+        require('./money-laundromat-3.jpg'),
+        require('./money-laundromat-4.jpg'),
+        require('./money-laundromat-5.jpg'),
+    ],
     'pass-the-bomb': [
         require('./pass-the-bomb-1.jpg'),
         require('./pass-the-bomb-2.jpg'),

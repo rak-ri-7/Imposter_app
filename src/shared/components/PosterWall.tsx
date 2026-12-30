@@ -18,6 +18,7 @@ const POSTERS = [
   require("../assets/posters/court-of-thieves.jpg"),
   require("../assets/posters/bomb-story.jpg"),
   require("../assets/posters/quiz-board.jpg"),
+  require("../assets/posters/money-laundromat.jpg"),
   require("../assets/posters/card-stats.jpg"),
   require("../assets/posters/holdem-deck.jpg"),
   require("../assets/posters/stop-the-timer.jpg"),

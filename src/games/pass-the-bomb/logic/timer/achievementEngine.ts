@@ -17,6 +17,7 @@ import {
     UNTOUCHABLE_MIN_HOLDS,
 } from '../../data/achievements';
 import { applyFusePoints, applyLifeGain } from './bombHelpers';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 export type GameEvent =
     | { kind: 'pass'; fromId: string; heldMs: number } // heldMs: how long the passer held it
@@ -63,7 +64,7 @@ const unlock = (
     }
     rec.earned[id] = gs.roundNumber;
     const entry: AchievementUnlock = {
-        id: `${Date.now()}-${pid}-${id}`,
+        id: `${getServerNow()}-${pid}-${id}`,
         playerId: pid,
         achievement: id,
         round: gs.roundNumber,

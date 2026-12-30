@@ -32,14 +32,13 @@
 import { doc, runTransaction, deleteField } from 'firebase/firestore';
 import { db } from '../../../../shared/firebase/config';
 import { Group, BombGameState } from '../../../../shared/types';
-import { addScore, scoreFields } from '../../../../shared/firebase/groups';
 import {
     FUSE_POINTS,
     applyFusePoints,
     applyLifeGain,
-    ROUND_WIN_SCORE,
 } from './bombHelpers';
 import { applySuperShield } from './superShield';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 export type HpMood = 'neutral' | 'angry' | 'lazy' | 'bored';
 export type HpContext = 'duel' | 'tournament';
@@ -149,7 +148,7 @@ const napOverlapMs = (gs: BombGameState, from: number, to: number): number => {
 };
 
 // Seconds of fuse left at `now`.
-export const hpRemaining = (gs: BombGameState, now = Date.now()): number => {
+export const hpRemaining = (gs: BombGameState, now = getServerNow()): number => {
     const start = gs.hpTimerStartedAt ?? now;
     const elapsedMs = Math.max(0, now - start - napOverlapMs(gs, start, now));
     return Math.max(0, (gs.hpTimerDuration ?? 0) - (elapsedMs / 1000) * (gs.hpSpeed ?? 1));
@@ -165,7 +164,7 @@ export const hpZeroAt = (gs: BombGameState): number => {
     return napStart < base ? base + Math.max(0, nap.until - napStart) : base;
 };
 
-export const hpIsNapping = (gs: BombGameState, now = Date.now()): boolean =>
+export const hpIsNapping = (gs: BombGameState, now = getServerNow()): boolean =>
     !!gs.hpNap && now >= gs.hpNap.from && now < gs.hpNap.until;
 
 // Who actually had the bomb at time t — a lazy pass only lands when it arrives.
@@ -320,7 +319,7 @@ export const hotPotatoPass = async (
                 return;
             }
 
-            const now = Date.now();
+            const now = getServerNow();
             if (now >= hpZeroAt(gs) - CLOCK_TOLERANCE_MS) return; // already blown
             if (hpOutOfPasses(gs, fromId)) {
                 result = { success: false, reason: 'no-passes' };
@@ -423,10 +422,10 @@ export const completeLazyTransfer = async (groupId: string): Promise<void> => {
             if (!snap.exists()) return;
             const gs = snap.data().gameState as BombGameState;
             if (!hpIsLive(gs) || !gs.hpLazy) return;
-            if (Date.now() < gs.hpLazy.arrivesAt - CLOCK_TOLERANCE_MS) return;
+            if (getServerNow() < gs.hpLazy.arrivesAt - CLOCK_TOLERANCE_MS) return;
             // Fuse is at or past zero: don't land the pass — explodeHotPotato
             // decides who was really holding it (hpHolderAt).
-            if (Date.now() >= hpZeroAt(gs) - CLOCK_TOLERANCE_MS) return;
+            if (getServerNow() >= hpZeroAt(gs) - CLOCK_TOLERANCE_MS) return;
 
             const to = gs.hpLazy.to;
             const updates: Record<string, unknown> = {
@@ -467,7 +466,7 @@ const tournamentOutcome = (gs: BombGameState, victim: string): Record<string, un
                 poolIds,
                 eliminatedIds,
                 lastEliminatedId: victim,
-                nextStageAt: Date.now() + HP_TOURNAMENT_BETWEEN_MS,
+                nextStageAt: getServerNow() + HP_TOURNAMENT_BETWEEN_MS,
             },
         };
     }
@@ -502,7 +501,7 @@ const tournamentDud = (gs: BombGameState, holder: string): Record<string, unknow
             stage: 'between',
             lastDudId: holder,
             lastDudLine: pickDudLine(),
-            nextStageAt: Date.now() + HP_TOURNAMENT_BETWEEN_MS,
+            nextStageAt: getServerNow() + HP_TOURNAMENT_BETWEEN_MS,
         },
     };
 };
@@ -514,14 +513,8 @@ const tournamentDud = (gs: BombGameState, holder: string): Record<string, unknow
 // passer — unless it turns out to be a dud.
 export const explodeHotPotato = async (group: Group): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
-    // Typed this way so TypeScript doesn't narrow it to `null` after the
-    // transaction (it can't see the assignment inside the callback).
-    let survivorId = null as string | null;
-
     try {
         await runTransaction(db, async (transaction) => {
-            survivorId = null; // a retried attempt must not inherit the last one's result
-
             const snap = await transaction.get(groupRef);
             if (!snap.exists()) return;
             const gs = snap.data().gameState as BombGameState;
@@ -529,7 +522,7 @@ export const explodeHotPotato = async (group: Group): Promise<void> => {
 
             const zeroAt = hpZeroAt(gs);
             // Too early — the fuse hasn't run out, or the finale is still playing.
-            if (Date.now() < zeroAt + HP_FINALE_MS - CLOCK_TOLERANCE_MS) return;
+            if (getServerNow() < zeroAt + HP_FINALE_MS - CLOCK_TOLERANCE_MS) return;
 
             const victim = hpHolderAt(gs, zeroAt);
             const dud = Math.random() < HP_DUD_CHANCE; // rolled now, never stored early
@@ -591,14 +584,9 @@ export const explodeHotPotato = async (group: Group): Promise<void> => {
             }
 
             transaction.update(groupRef, updates);
-            survivorId = survivor ?? null;
         });
     } catch (e) {
         if (__DEV__) console.warn('[explodeHotPotato] transaction failed', e);
     }
-
-    // Outside the transaction: only the call that actually exploded the bomb scores.
-    if (survivorId) {
-        await addScore(group.id, survivorId, ROUND_WIN_SCORE, 'pass-the-bomb');
-    }
+    // 🏆 No leaderboard points per round: the game pays once, by place.
 };

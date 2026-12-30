@@ -14,12 +14,12 @@
 //                    holding it when it blows is out.
 
 import { doc, updateDoc, deleteField, runTransaction } from 'firebase/firestore';
-import { scoreFields } from '../../../../shared/firebase/groups';
 import { db } from '../../../../shared/firebase/config';
 import { BombGameState, ActiveQuiz } from '../../../../shared/types';
 import { getRandomQuestion, generateQuizInstance, TIMER_QUIZ } from '../../data/quizQuestions';
-import { applyLifeGain, ROUND_WIN_SCORE } from './bombHelpers';
+import { applyLifeGain } from './bombHelpers';
 import { buildHotPotatoStart, hotPotatoResetFields } from './hotPotatoDuel';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 export type TournamentMode = 'quiz' | 'hot-potato';
 
@@ -37,7 +37,7 @@ const buildQuestion = (usedQuizQuestions: string[]) => {
     const instance = generateQuizInstance(question);
     const activeQuiz: ActiveQuiz = {
         question: instance,
-        startedAt: Date.now(),
+        startedAt: getServerNow(),
         durationMs: QUESTION_WINDOW_MS,
         answers: {},
         resolved: false,
@@ -116,7 +116,7 @@ export const beginGhostTournament = async (groupId: string): Promise<void> => {
             transaction.update(groupRef, {
                 'gameState.phase': 'ghost-tournament',
                 'gameState.ghostTournament': {
-                    ...introFields(Date.now()),
+                    ...introFields(getServerNow()),
                     wireCutterId: pending.wireCutterId,
                     contenderIds,
                     poolIds: contenderIds,
@@ -172,7 +172,7 @@ export const advanceTournamentStage = async (groupId: string): Promise<void> => 
             const gameState = snap.data().gameState as BombGameState;
             const t = gameState.ghostTournament;
             if (gameState.phase !== 'ghost-tournament' || !t) return;
-            const now = Date.now();
+            const now = getServerNow();
 
             let mode: TournamentMode;
             if (t.stage === 'intro') {
@@ -261,7 +261,7 @@ export const resolveTournamentQuestion = async (
                         poolIds,
                         eliminatedIds,
                         lastEliminatedId: loserId,
-                        nextStageAt: Date.now() + BETWEEN_MS,
+                        nextStageAt: getServerNow() + BETWEEN_MS,
                     },
                     'gameState.activeQuiz': deleteField(),
                 });

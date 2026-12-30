@@ -16,7 +16,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: '[NOT_A] string instrument?',
         correctPool: ['Violin', 'Guitar', 'Cello', 'Harp', 'Sitar'],
-        wrongPool: ['Trumpet', 'Flute', 'Drum', 'Clarinet'],
+        wrongPool: ["Trumpet", "Flute", "Drum", "Clarinet", "Tuba"],
     },
     {
         id: 'q81',
@@ -24,7 +24,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: '[NOT_A] percussion instrument?',
         correctPool: ['Drum', 'Tabla', 'Xylophone', 'Cymbals'],
-        wrongPool: ['Violin', 'Flute', 'Saxophone', 'Guitar'],
+        wrongPool: ["Violin", "Flute", "Saxophone", "Guitar", "Oboe"],
     },
     {
         id: 'q82',
@@ -32,7 +32,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: '[NOT_A] wind instrument?',
         correctPool: ['Flute', 'Trumpet', 'Saxophone', 'Clarinet'],
-        wrongPool: ['Guitar', 'Drum', 'Piano', 'Violin'],
+        wrongPool: ["Guitar", "Drum", "Piano", "Violin", "Cello"],
     },
     {
         id: 'q84',
@@ -40,7 +40,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: '[NOT_A] music genre?',
         correctPool: ['Jazz', 'Reggae', 'Classical', 'Hip-hop', 'Blues'],
-        wrongPool: ['Oregano', 'Paprika', 'Cinnamon', 'Saffron'],
+        wrongPool: ["Oregano", "Paprika", "Cinnamon", "Saffron", "Turmeric"],
     },
     {
         id: 'q166',
@@ -48,16 +48,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who painted 'Guernica'?",
         correctPool: ['Pablo Picasso'],
-        wrongPool: ['Salvador Dalí', 'Francisco Goya', 'Joan Miró', 'Henri Matisse'],
-    },
-    {
-        id: 'q167',
-        difficulty: 'hard',
-        level: 5,
-        category: 'arts',
-        prompt: "Who composed 'The Four Seasons'?",
-        correctPool: ['Antonio Vivaldi'],
-        wrongPool: ['Johann Sebastian Bach', 'George Frideric Handel', 'Wolfgang Amadeus Mozart', 'Joseph Haydn'],
+        wrongPool: ["Salvador Dalí", "Francisco Goya", "Joan Miró", "Henri Matisse", "Diego Rivera"],
     },
     {
         id: 'q319',
@@ -66,7 +57,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who sculpted \'The Thinker\'?',
         correctPool: ['Auguste Rodin'],
-        wrongPool: ['Michelangelo', 'Donatello', 'Gian Lorenzo Bernini', 'Antonio Canova'],
+        wrongPool: ["Michelangelo", "Donatello", "Gian Lorenzo Bernini", "Antonio Canova", "Henry Moore"],
     },
     {
         id: 'q320',
@@ -75,7 +66,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'How many keys does a standard modern piano have?',
         correctPool: ['88'],
-        wrongPool: ['76', '92', '84', '96'],
+        wrongPool: ["76", "92", "84", "96", "100"],
     },
     {
         id: 'q321',
@@ -83,7 +74,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which sitar maestro taught George Harrison of the Beatles?',
         correctPool: ['Ravi Shankar'],
-        wrongPool: ['Zakir Hussain', 'Bismillah Khan', 'Hariprasad Chaurasia', 'Amjad Ali Khan'],
+        wrongPool: ["Zakir Hussain", "Bismillah Khan", "Hariprasad Chaurasia", "Amjad Ali Khan", "Ali Akbar Khan"],
     },
     {
         id: 'q322',
@@ -91,15 +82,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted \'The Starry Night\'?',
         correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Claude Monet', 'Paul Cézanne', 'Edvard Munch', 'Paul Gauguin'],
-    },
-    {
-        id: 'q323',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which composer kept composing after going almost completely deaf?',
-        correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Wolfgang Amadeus Mozart', 'Johann Sebastian Bach', 'Frédéric Chopin', 'George Frideric Handel'],
+        wrongPool: ["Claude Monet", "Paul Cézanne", "Edvard Munch", "Paul Gauguin", "Henri Rousseau"],
     },
     {
         id: 'q324',
@@ -107,23 +90,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Claude Monet is a leading figure of which art movement?',
         correctPool: ['Impressionism'],
-        wrongPool: ['Cubism', 'Surrealism', 'Baroque', 'Pop Art'],
-    },
-    {
-        id: 'q325',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who painted the ceiling of the Sistine Chapel?',
-        correctPool: ['Michelangelo'],
-        wrongPool: ['Raphael', 'Leonardo da Vinci', 'Sandro Botticelli', 'Caravaggio'],
-    },
-    {
-        id: 'q326',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which band released \'The Dark Side of the Moon\'?',
-        correctPool: ['Pink Floyd'],
-        wrongPool: ['Led Zeppelin', 'The Beatles', 'Queen', 'The Rolling Stones'],
+        wrongPool: ["Cubism", "Surrealism", "Baroque", "Pop Art", "Expressionism"],
     },
     {
         id: 'q465',
@@ -151,28 +118,12 @@ export const artsQuestions: QuizQuestion[] = [
     },
 
     {
-        id: 'q1339',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who painted the Mona Lisa?',
-        correctPool: ['Leonardo da Vinci'],
-        wrongPool: ['Michelangelo', 'Raphael', 'Botticelli', 'Titian'],
-    },
-    {
-        id: 'q1341',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who painted The Scream?',
-        correctPool: ['Edvard Munch'],
-        wrongPool: ['Vincent van Gogh', 'Gustav Klimt', 'Egon Schiele', 'Paul Gauguin'],
-    },
-    {
         id: 'q1343',
         difficulty: 'medium',
         category: 'arts',
         prompt: 'Who painted The Persistence of Memory?',
         correctPool: ['Salvador Dali'],
-        wrongPool: ['Rene Magritte', 'Joan Miro', 'Max Ernst', 'Pablo Picasso'],
+        wrongPool: ["Rene Magritte", "Joan Miro", "Max Ernst", "Pablo Picasso", "Marc Chagall"],
     },
     {
         id: 'q1344',
@@ -180,7 +131,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Last Supper?',
         correctPool: ['Leonardo da Vinci'],
-        wrongPool: ['Michelangelo', 'Raphael', 'Caravaggio', 'Giotto'],
+        wrongPool: ["Michelangelo", "Raphael", "Caravaggio", "Giotto", "Tintoretto"],
     },
     {
         id: 'q1345',
@@ -188,7 +139,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted Girl with a Pearl Earring?',
         correctPool: ['Johannes Vermeer'],
-        wrongPool: ['Rembrandt', 'Frans Hals', 'Jan van Eyck', 'Peter Paul Rubens'],
+        wrongPool: ["Rembrandt", "Frans Hals", "Jan van Eyck", "Peter Paul Rubens", "Anthony van Dyck"],
     },
     {
         id: 'q1346',
@@ -197,7 +148,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Night Watch?',
         correctPool: ['Rembrandt'],
-        wrongPool: ['Vermeer', 'Rubens', 'Van Dyck', 'Frans Hals'],
+        wrongPool: ["Vermeer", "Rubens", "Van Dyck", "Frans Hals", "Jan Steen"],
     },
     {
         id: 'q1347',
@@ -206,7 +157,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Kiss (1907-08), famous for its gold leaf?',
         correctPool: ['Gustav Klimt'],
-        wrongPool: ['Egon Schiele', 'Edvard Munch', 'Henri Matisse', 'Marc Chagall'],
+        wrongPool: ["Egon Schiele", "Edvard Munch", "Henri Matisse", "Marc Chagall", "Alphonse Mucha"],
     },
     {
         id: 'q1348',
@@ -215,7 +166,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted Impression, Sunrise, which gave Impressionism its name?',
         correctPool: ['Claude Monet'],
-        wrongPool: ['Pierre-Auguste Renoir', 'Edgar Degas', 'Camille Pissarro', 'Edouard Manet'],
+        wrongPool: ["Pierre-Auguste Renoir", "Edgar Degas", "Camille Pissarro", "Edouard Manet", "Alfred Sisley"],
     },
     {
         id: 'q1349',
@@ -224,7 +175,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Birth of Venus?',
         correctPool: ['Sandro Botticelli'],
-        wrongPool: ['Raphael', 'Titian', 'Leonardo da Vinci', 'Caravaggio'],
+        wrongPool: ["Raphael", "Titian", "Leonardo da Vinci", "Caravaggio", "Fra Angelico"],
     },
     {
         id: 'q1350',
@@ -233,7 +184,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted Las Meninas?',
         correctPool: ['Diego Velazquez'],
-        wrongPool: ['Francisco Goya', 'El Greco', 'Murillo', 'Zurbaran'],
+        wrongPool: ["Francisco Goya", "El Greco", "Murillo", "Zurbaran", "Bartolomé Bermejo"],
     },
     {
         id: 'q1351',
@@ -242,7 +193,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted Liberty Leading the People?',
         correctPool: ['Eugene Delacroix'],
-        wrongPool: ['Jacques-Louis David', 'Gustave Courbet', 'Edouard Manet', 'Theodore Gericault'],
+        wrongPool: ["Jacques-Louis David", "Gustave Courbet", "Edouard Manet", "Theodore Gericault", "Jean-Auguste-Dominique Ingres"],
     },
     {
         id: 'q1352',
@@ -251,7 +202,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which art movement did Pablo Picasso co-found with Georges Braque?',
         correctPool: ['Cubism'],
-        wrongPool: ['Surrealism', 'Fauvism', 'Impressionism', 'Dadaism'],
+        wrongPool: ["Surrealism", "Fauvism", "Impressionism", "Dadaism", "Futurism"],
     },
     {
         id: 'q1353',
@@ -259,7 +210,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian painter was nicknamed the Picasso of India?',
         correctPool: ['M. F. Husain'],
-        wrongPool: ['Raja Ravi Varma', 'Amrita Sher-Gil', 'S. H. Raza', 'Jamini Roy'],
+        wrongPool: ["Raja Ravi Varma", "Amrita Sher-Gil", "S. H. Raza", "Jamini Roy", "Tyeb Mehta"],
     },
     {
         id: 'q1354',
@@ -267,15 +218,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which 19th-century Indian painter is famed for depicting Hindu gods and epics in oil?',
         correctPool: ['Raja Ravi Varma'],
-        wrongPool: ['M. F. Husain', 'Abanindranath Tagore', 'Nandalal Bose', 'Amrita Sher-Gil'],
-    },
-    {
-        id: 'q1356',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who composed the Moonlight Sonata?',
-        correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Mozart', 'Chopin', 'Liszt', 'Bach'],
+        wrongPool: ["M. F. Husain", "Abanindranath Tagore", "Nandalal Bose", "Amrita Sher-Gil", "Jamini Roy"],
     },
     {
         id: 'q1357',
@@ -283,7 +226,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed The Magic Flute?',
         correctPool: ['Wolfgang Amadeus Mozart'],
-        wrongPool: ['Beethoven', 'Bach', 'Haydn', 'Schubert'],
+        wrongPool: ["Beethoven", "Bach", "Haydn", "Schubert", "Handel"],
     },
     {
         id: 'q1358',
@@ -292,7 +235,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed the ballet Swan Lake?',
         correctPool: ['Pyotr Ilyich Tchaikovsky'],
-        wrongPool: ['Sergei Rachmaninoff', 'Igor Stravinsky', 'Dmitri Shostakovich', 'Nikolai Rimsky-Korsakov'],
+        wrongPool: ["Sergei Rachmaninoff", "Igor Stravinsky", "Dmitri Shostakovich", "Nikolai Rimsky-Korsakov", "Sergei Prokofiev"],
     },
     {
         id: 'q1359',
@@ -301,7 +244,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed The Rite of Spring?',
         correctPool: ['Igor Stravinsky'],
-        wrongPool: ['Tchaikovsky', 'Prokofiev', 'Rachmaninoff', 'Shostakovich'],
+        wrongPool: ["Tchaikovsky", "Prokofiev", "Rachmaninoff", "Shostakovich", "Debussy"],
     },
     {
         id: 'q1360',
@@ -310,7 +253,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed the Brandenburg Concertos?',
         correctPool: ['Johann Sebastian Bach'],
-        wrongPool: ['George Frideric Handel', 'Antonio Vivaldi', 'Georg Philipp Telemann', 'Joseph Haydn'],
+        wrongPool: ["George Frideric Handel", "Antonio Vivaldi", "Georg Philipp Telemann", "Joseph Haydn", "Henry Purcell"],
     },
     {
         id: 'q1361',
@@ -318,7 +261,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer wrote the Ninth Symphony containing the Ode to Joy?',
         correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Mozart', 'Brahms', 'Mahler', 'Schubert'],
+        wrongPool: ["Mozart", "Brahms", "Mahler", "Schubert", "Wagner"],
     },
     {
         id: 'q1362',
@@ -326,15 +269,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which band released the album Abbey Road?',
         correctPool: ['The Beatles'],
-        wrongPool: ['The Rolling Stones', 'Pink Floyd', 'Led Zeppelin', 'The Who'],
-    },
-    {
-        id: 'q1364',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which band was fronted by Freddie Mercury?',
-        correctPool: ['Queen'],
-        wrongPool: ['The Rolling Stones', 'Led Zeppelin', 'The Who', 'Deep Purple'],
+        wrongPool: ["The Rolling Stones", "Pink Floyd", "Led Zeppelin", "The Who", "The Kinks"],
     },
     {
         id: 'q1365',
@@ -342,7 +277,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who is known as the King of Pop?',
         correctPool: ['Michael Jackson'],
-        wrongPool: ['Prince', 'Elvis Presley', 'Justin Timberlake', 'Usher'],
+        wrongPool: ["Prince", "Elvis Presley", "Justin Timberlake", "Usher", "Stevie Wonder"],
     },
     {
         id: 'q1366',
@@ -350,7 +285,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who is known as the King of Rock and Roll?',
         correctPool: ['Elvis Presley'],
-        wrongPool: ['Chuck Berry', 'Jerry Lee Lewis', 'Little Richard', 'Buddy Holly'],
+        wrongPool: ["Chuck Berry", "Jerry Lee Lewis", "Little Richard", "Buddy Holly", "Johnny Cash"],
     },
     {
         id: 'q1367',
@@ -358,23 +293,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed the music for Slumdog Millionaire, including Jai Ho?',
         correctPool: ['A. R. Rahman'],
-        wrongPool: ['Ilaiyaraaja', 'Shankar-Ehsaan-Loy', 'Pritam', 'Vishal Bhardwaj'],
-    },
-    {
-        id: 'q1369',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which instrument is Bismillah Khan famous for?',
-        correctPool: ['Shehnai'],
-        wrongPool: ['Sitar', 'Sarod', 'Tabla', 'Santoor'],
-    },
-    {
-        id: 'q1370',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Which instrument is Zakir Hussain famous for?',
-        correctPool: ['Tabla'],
-        wrongPool: ['Sitar', 'Sarod', 'Flute', 'Veena'],
+        wrongPool: ["Ilaiyaraaja", "Shankar-Ehsaan-Loy", "Pritam", "Vishal Bhardwaj", "Amit Trivedi"],
     },
     {
         id: 'q1371',
@@ -382,16 +301,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is Hariprasad Chaurasia famous for?',
         correctPool: ['Bansuri (bamboo flute)'],
-        wrongPool: ['Sitar', 'Sarod', 'Tabla', 'Santoor'],
-    },
-    {
-        id: 'q1372',
-        difficulty: 'hard',
-        level: 5,
-        category: 'arts',
-        prompt: 'Which instrument does Amjad Ali Khan play?',
-        correctPool: ['Sarod'],
-        wrongPool: ['Sitar', 'Tabla', 'Santoor', 'Shehnai'],
+        wrongPool: ["Sitar", "Sarod", "Tabla", "Santoor", "Sarangi"],
     },
     {
         id: 'q1373',
@@ -399,7 +309,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What is a gradual increase in volume in music called?',
         correctPool: ['Crescendo'],
-        wrongPool: ['Diminuendo', 'Staccato', 'Legato', 'Forte'],
+        wrongPool: ["Diminuendo", "Staccato", "Legato", "Forte", "Ritardando"],
     },
     {
         id: 'q1374',
@@ -407,7 +317,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'How many strings does a standard violin have?',
         correctPool: ['Four'],
-        wrongPool: ['Five', 'Six', 'Three', 'Eight'],
+        wrongPool: ["Five", "Six", "Three", "Eight", "Seven"],
     },
     {
         id: 'q1375',
@@ -415,15 +325,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which museum in Paris houses the Mona Lisa?',
         correctPool: ['The Louvre'],
-        wrongPool: ['Musee d\'Orsay', 'Prado Museum', 'Uffizi Gallery', 'Tate Modern'],
-    },
-    {
-        id: 'q1405',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who painted the Water Lilies series?',
-        correctPool: ['Claude Monet'],
-        wrongPool: ['Edgar Degas', 'Georges Seurat', 'Paul Cezanne', 'Pierre-Auguste Renoir'],
+        wrongPool: ["Musee d'Orsay", "Prado Museum", "Uffizi Gallery", "Tate Modern", "The Rijksmuseum"],
     },
     {
         id: 'q1406',
@@ -431,7 +333,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted the Sunflowers series?',
         correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Claude Monet', 'Paul Gauguin', 'Henri Matisse', 'Georges Seurat'],
+        wrongPool: ["Claude Monet", "Paul Gauguin", "Henri Matisse", "Georges Seurat", "Henri de Toulouse-Lautrec"],
     },
     {
         id: 'q1407',
@@ -440,7 +342,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which musical term means very soft?',
         correctPool: ['Pianissimo'],
-        wrongPool: ['Fortissimo', 'Allegro', 'Adagio', 'Forte'],
+        wrongPool: ["Fortissimo", "Allegro", "Adagio", "Forte", "Presto"],
     },
     {
         id: 'q1408',
@@ -448,7 +350,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer continued to write music after becoming almost completely deaf?',
         correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Wolfgang Amadeus Mozart', 'Johann Sebastian Bach', 'Frederic Chopin', 'Franz Schubert'],
+        wrongPool: ["Wolfgang Amadeus Mozart", "Johann Sebastian Bach", "Frederic Chopin", "Franz Schubert", "Antonio Vivaldi"],
     },
     {
         id: 'q1668',
@@ -456,15 +358,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which painter is famous for the Mona Lisa?',
         correctPool: ['Leonardo da Vinci'],
-        wrongPool: ['Picasso', 'Van Gogh', 'Michelangelo', 'Monet'],
-    },
-    {
-        id: 'q1669',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'How many colours are in a rainbow?',
-        correctPool: ['Seven'],
-        wrongPool: ['Five', 'Six', 'Eight', 'Nine'],
+        wrongPool: ["Picasso", "Van Gogh", "Michelangelo", "Monet", "Raphael"],
     },
     {
         id: 'q1670',
@@ -472,7 +366,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which colours do you mix to make green?',
         correctPool: ['Blue and yellow'],
-        wrongPool: ['Red and yellow', 'Red and blue', 'Blue and white', 'Yellow and white'],
+        wrongPool: ["Red and yellow", "Red and blue", "Blue and white", "Yellow and white", "Red and white"],
     },
     {
         id: 'q1671',
@@ -480,7 +374,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which colours do you mix to make orange?',
         correctPool: ['Red and yellow'],
-        wrongPool: ['Blue and yellow', 'Red and blue', 'Red and white', 'Blue and white'],
+        wrongPool: ["Blue and yellow", "Red and blue", "Red and white", "Blue and white", "Yellow and black"],
     },
     {
         id: 'q1672',
@@ -488,7 +382,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument has black and white keys?',
         correctPool: ['Piano'],
-        wrongPool: ['Guitar', 'Violin', 'Drum', 'Flute'],
+        wrongPool: ["Guitar", "Violin", "Drum", "Flute", "Trumpet"],
     },
     {
         id: 'q1673',
@@ -496,7 +390,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument has six strings and is often strummed?',
         correctPool: ['Guitar'],
-        wrongPool: ['Violin', 'Piano', 'Trumpet', 'Flute'],
+        wrongPool: ["Violin", "Piano", "Trumpet", "Flute", "Harp"],
     },
     {
         id: 'q1674',
@@ -504,7 +398,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument do you hit with sticks?',
         correctPool: ['Drum'],
-        wrongPool: ['Flute', 'Violin', 'Guitar', 'Trumpet'],
+        wrongPool: ["Flute", "Violin", "Guitar", "Trumpet", "Clarinet"],
     },
     {
         id: 'q1675',
@@ -512,7 +406,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which famous band had members John, Paul, George and Ringo?',
         correctPool: ['The Beatles'],
-        wrongPool: ['Queen', 'ABBA', 'The Rolling Stones', 'Coldplay'],
+        wrongPool: ["Queen", "ABBA", "The Rolling Stones", "Coldplay", "The Who"],
     },
     {
         id: 'q1676',
@@ -520,7 +414,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical instrument has a long neck and many strings and is famous through Ravi Shankar?',
         correctPool: ['Sitar'],
-        wrongPool: ['Tabla', 'Flute', 'Harmonium', 'Shehnai'],
+        wrongPool: ["Tabla", "Flute", "Harmonium", "Shehnai", "Veena"],
     },
     {
         id: 'q1832',
@@ -528,7 +422,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What do we call a painting of countryside or natural scenery?',
         correctPool: ['Landscape'],
-        wrongPool: ['Portrait', 'Still life', 'Mural', 'Self-portrait'],
+        wrongPool: ["Portrait", "Still life", "Mural", "Self-portrait", "Abstract"],
     },
     {
         id: 'q1833',
@@ -536,7 +430,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which colours do you mix to make purple?',
         correctPool: ['Red and blue'],
-        wrongPool: ['Red and yellow', 'Blue and yellow', 'Black and white', 'Green and red'],
+        wrongPool: ["Red and yellow", "Blue and yellow", "Black and white", "Green and red", "Yellow and white"],
     },
     {
         id: 'q1834',
@@ -544,7 +438,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What are the three primary colours in painting?',
         correctPool: ['Red, yellow and blue'],
-        wrongPool: ['Green, orange and purple', 'Black, white and grey', 'Pink, brown and yellow', 'Red, green and purple'],
+        wrongPool: ["Green, orange and purple", "Black, white and grey", "Pink, brown and yellow", "Red, green and purple", "Red, green and blue"],
     },
     {
         id: 'q1835',
@@ -552,7 +446,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Spanish artist co-founded Cubism?',
         correctPool: ['Pablo Picasso'],
-        wrongPool: ['Salvador Dalí', 'Joan Miró', 'Francisco Goya', 'Diego Velázquez'],
+        wrongPool: ["Salvador Dalí", "Joan Miró", "Francisco Goya", "Diego Velázquez", "Henri Matisse"],
     },
     {
         id: 'q1836',
@@ -560,7 +454,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is played with a bow and tucked under the chin?',
         correctPool: ['Violin'],
-        wrongPool: ['Cello', 'Guitar', 'Harp', 'Flute'],
+        wrongPool: ["Cello", "Guitar", "Harp", "Flute", "Double bass"],
     },
     {
         id: 'q1837',
@@ -568,7 +462,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'On which flat board does a painter mix colours?',
         correctPool: ['Palette'],
-        wrongPool: ['Easel', 'Canvas', 'Frame', 'Chisel'],
+        wrongPool: ["Easel", "Canvas", "Frame", "Chisel", "Brush"],
     },
     {
         id: 'q1838',
@@ -576,15 +470,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which stand holds a painter\'s canvas upright while they paint?',
         correctPool: ['Easel'],
-        wrongPool: ['Palette', 'Frame', 'Pedestal', 'Plinth'],
-    },
-    {
-        id: 'q1839',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Which Indian classical dance form comes from Tamil Nadu?',
-        correctPool: ['Bharatanatyam'],
-        wrongPool: ['Kathak', 'Kathakali', 'Odissi', 'Bhangra'],
+        wrongPool: ["Palette", "Frame", "Pedestal", "Plinth", "Palette knife"],
     },
     {
         id: 'q1840',
@@ -592,7 +478,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which brass instrument has a slide that moves in and out?',
         correctPool: ['Trombone'],
-        wrongPool: ['Trumpet', 'Tuba', 'French horn', 'Saxophone'],
+        wrongPool: ["Trumpet", "Tuba", "French horn", "Saxophone", "Clarinet"],
     },
     {
         id: 'q1841',
@@ -600,23 +486,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What do you call a painting of a person?',
         correctPool: ['Portrait'],
-        wrongPool: ['Landscape', 'Still life', 'Mural', 'Sketch'],
-    },
-    {
-        id: 'q2223',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Who painted Starry Night?',
-        correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Claude Monet', 'Pablo Picasso', 'Salvador Dalí'],
-    },
-    {
-        id: 'q2224',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Which instrument has 88 keys?',
-        correctPool: ['Piano'],
-        wrongPool: ['Guitar', 'Violin', 'Harp'],
+        wrongPool: ["Landscape", "Still life", "Mural", "Sketch", "Collage"],
     },
     {
         id: 'q2225',
@@ -624,15 +494,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'How many strings does a standard guitar have?',
         correctPool: ['Six'],
-        wrongPool: ['Four', 'Five', 'Eight'],
-    },
-    {
-        id: 'q2226',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Which instrument is played with a bow?',
-        correctPool: ['Violin'],
-        wrongPool: ['Flute', 'Trumpet', 'Drums'],
+        wrongPool: ["Four", "Five", "Eight", "Seven", "Twelve"],
     },
     {
         id: 'q2227',
@@ -640,7 +502,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What are the three primary colours?',
         correctPool: ['Red, blue and yellow'],
-        wrongPool: ['Red, green and yellow', 'Orange, green and purple', 'Black, white and grey'],
+        wrongPool: ["Red, green and yellow", "Orange, green and purple", "Black, white and grey", "Red, green and blue", "Purple, pink and brown"],
     },
     {
         id: 'q2228',
@@ -648,7 +510,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Mixing blue and yellow makes which colour?',
         correctPool: ['Green'],
-        wrongPool: ['Purple', 'Orange', 'Brown'],
+        wrongPool: ["Purple", "Orange", "Brown", "Red", "Black"],
     },
     {
         id: 'q2229',
@@ -656,7 +518,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Mixing red and yellow makes which colour?',
         correctPool: ['Orange'],
-        wrongPool: ['Green', 'Purple', 'Pink'],
+        wrongPool: ["Green", "Purple", "Pink", "Brown", "Blue"],
     },
     {
         id: 'q2230',
@@ -664,7 +526,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is Zakir Hussain famous for playing?',
         correctPool: ['Tabla'],
-        wrongPool: ['Sitar', 'Flute', 'Sarod'],
+        wrongPool: ["Sitar", "Flute", "Sarod", "Santoor", "Shehnai"],
     },
     {
         id: 'q2231',
@@ -672,7 +534,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is Ravi Shankar famous for playing?',
         correctPool: ['Sitar'],
-        wrongPool: ['Tabla', 'Veena', 'Santoor'],
+        wrongPool: ["Tabla", "Veena", "Santoor", "Sarod", "Sarangi"],
     },
     {
         id: 'q2232',
@@ -680,7 +542,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian dance form is from Kerala and features elaborate face makeup?',
         correctPool: ['Kathakali'],
-        wrongPool: ['Bharatanatyam', 'Garba', 'Bhangra'],
+        wrongPool: ["Bharatanatyam", "Garba", "Bhangra", "Odissi", "Kathak"],
     },
     {
         id: 'q2233',
@@ -688,7 +550,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which dance is famous in Punjab?',
         correctPool: ['Bhangra'],
-        wrongPool: ['Garba', 'Lavani', 'Ghoomar'],
+        wrongPool: ["Garba", "Lavani", "Ghoomar", "Kathakali", "Bihu"],
     },
     {
         id: 'q2234',
@@ -696,15 +558,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which dance is famous in Gujarat during Navratri?',
         correctPool: ['Garba'],
-        wrongPool: ['Bhangra', 'Kathak', 'Bihu'],
-    },
-    {
-        id: 'q2235',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Which Indian classical instrument has a long neck, strings and gourds?',
-        correctPool: ['Sitar'],
-        wrongPool: ['Tabla', 'Dholak', 'Mridangam'],
+        wrongPool: ["Bhangra", "Kathak", "Bihu", "Ghoomar", "Bharatanatyam"],
     },
     {
         id: 'q2236',
@@ -712,7 +566,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which band sang Hey Jude?',
         correctPool: ['The Beatles'],
-        wrongPool: ['The Rolling Stones', 'Queen', 'Pink Floyd'],
+        wrongPool: ["The Rolling Stones", "Queen", "Pink Floyd", "Led Zeppelin", "The Who"],
     },
     {
         id: 'q2237',
@@ -720,31 +574,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which band had the lead singer Freddie Mercury?',
         correctPool: ['Queen'],
-        wrongPool: ['The Beatles', 'Led Zeppelin', 'ABBA'],
-    },
-    {
-        id: 'q2238',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Who sang Shape of You?',
-        correctPool: ['Ed Sheeran'],
-        wrongPool: ['Justin Bieber', 'Shawn Mendes', 'Bruno Mars'],
-    },
-    {
-        id: 'q2239',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Who is known as the Melody Queen of India?',
-        correctPool: ['Lata Mangeshkar'],
-        wrongPool: ['Asha Bhosle', 'Shreya Ghoshal', 'Sunidhi Chauhan'],
-    },
-    {
-        id: 'q2240',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Who composed the music for Slumdog Millionaire\'s Jai Ho?',
-        correctPool: ['A. R. Rahman'],
-        wrongPool: ['Pritam', 'Anu Malik', 'Shankar Mahadevan'],
+        wrongPool: ["The Beatles", "Led Zeppelin", "ABBA", "The Who", "Pink Floyd"],
     },
     {
         id: 'q2241',
@@ -752,7 +582,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who is known as the Mozart of Madras?',
         correctPool: ['A. R. Rahman'],
-        wrongPool: ['Ilaiyaraaja', 'Shankar Mahadevan', 'Hariharan'],
+        wrongPool: ["Ilaiyaraaja", "Shankar Mahadevan", "Hariharan", "Harris Jayaraj", "Anirudh Ravichander"],
     },
     {
         id: 'q2242',
@@ -760,7 +590,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which colour do you get by mixing red and white?',
         correctPool: ['Pink'],
-        wrongPool: ['Orange', 'Purple', 'Brown'],
+        wrongPool: ["Orange", "Purple", "Brown", "Green", "Grey"],
     },
     {
         id: 'q2243',
@@ -768,7 +598,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What is a person who paints called?',
         correctPool: ['Painter'],
-        wrongPool: ['Sculptor', 'Potter', 'Weaver'],
+        wrongPool: ["Sculptor", "Potter", "Weaver", "Carpenter", "Singer"],
     },
     {
         id: 'q2244',
@@ -776,7 +606,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What is a person who carves statues called?',
         correctPool: ['Sculptor'],
-        wrongPool: ['Painter', 'Poet', 'Dancer'],
+        wrongPool: ["Painter", "Poet", "Dancer", "Potter", "Weaver"],
     },
     {
         id: 'q2245',
@@ -784,7 +614,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What is the art of folding paper called?',
         correctPool: ['Origami'],
-        wrongPool: ['Calligraphy', 'Pottery', 'Embroidery'],
+        wrongPool: ["Calligraphy", "Pottery", "Embroidery", "Ikebana", "Batik"],
     },
     {
         id: 'q2246',
@@ -792,7 +622,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which musical instrument has pedals and a pipe?',
         correctPool: ['Organ'],
-        wrongPool: ['Violin', 'Flute', 'Drum'],
+        wrongPool: ["Violin", "Flute", "Drum", "Guitar", "Trumpet"],
     },
     {
         id: 'q2247',
@@ -800,7 +630,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is blown to produce music and is associated with Lord Krishna?',
         correctPool: ['Flute'],
-        wrongPool: ['Sitar', 'Veena', 'Tabla'],
+        wrongPool: ["Sitar", "Veena", "Tabla", "Shehnai", "Harmonium"],
     },
     {
         id: 'q2248',
@@ -808,7 +638,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What is the traditional Indian painting form from Bihar called?',
         correctPool: ['Madhubani'],
-        wrongPool: ['Warli', 'Pattachitra', 'Kalamkari'],
+        wrongPool: ["Warli", "Pattachitra", "Kalamkari", "Gond", "Tanjore"],
     },
     {
         id: 'q2249',
@@ -816,7 +646,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which art form from Maharashtra uses white geometric patterns on mud walls?',
         correctPool: ['Warli'],
-        wrongPool: ['Madhubani', 'Gond', 'Kalamkari'],
+        wrongPool: ["Madhubani", "Gond", "Kalamkari", "Pattachitra", "Phad"],
     },
     {
         id: 'q2250',
@@ -824,7 +654,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which singer is known as Queen B?',
         correctPool: ['Beyoncé'],
-        wrongPool: ['Rihanna', 'Adele', 'Taylor Swift'],
+        wrongPool: ["Rihanna", "Adele", "Taylor Swift", "Lady Gaga", "Lizzo"],
     },
     {
         id: 'q2251',
@@ -832,7 +662,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What do you call the person who leads an orchestra?',
         correctPool: ['Conductor'],
-        wrongPool: ['Composer', 'Director', 'Producer'],
+        wrongPool: ["Composer", "Director", "Producer", "Lyricist", "Soloist"],
     },
     {
         id: 'q2252',
@@ -840,7 +670,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Persistence of Memory with melting clocks?',
         correctPool: ['Salvador Dalí'],
-        wrongPool: ['Pablo Picasso', 'Claude Monet', 'René Magritte'],
+        wrongPool: ["Pablo Picasso", "Claude Monet", "René Magritte", "Max Ernst", "Joan Miró"],
     },
     {
         id: 'q2253',
@@ -848,7 +678,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which artist painted The Scream?',
         correctPool: ['Edvard Munch'],
-        wrongPool: ['Gustav Klimt', 'Vincent van Gogh', 'Paul Gauguin'],
+        wrongPool: ["Gustav Klimt", "Vincent van Gogh", "Paul Gauguin", "Egon Schiele", "Henri Matisse"],
     },
     {
         id: 'q2254',
@@ -856,7 +686,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which painter is known for water lilies?',
         correctPool: ['Claude Monet'],
-        wrongPool: ['Edgar Degas', 'Pierre-Auguste Renoir', 'Paul Cézanne'],
+        wrongPool: ["Edgar Degas", "Pierre-Auguste Renoir", "Paul Cézanne", "Georges Seurat", "Edouard Manet"],
     },
     {
         id: 'q2255',
@@ -864,23 +694,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which painting shows a girl with a pearl earring?',
         correctPool: ['Girl with a Pearl Earring'],
-        wrongPool: ['Mona Lisa', 'The Kiss', 'Lady with an Ermine'],
-    },
-    {
-        id: 'q2256',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who painted The Kiss?',
-        correctPool: ['Gustav Klimt'],
-        wrongPool: ['Egon Schiele', 'Edvard Munch', 'Henri Matisse'],
-    },
-    {
-        id: 'q2257',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who sculpted David?',
-        correctPool: ['Michelangelo'],
-        wrongPool: ['Donatello', 'Bernini', 'Rodin'],
+        wrongPool: ["Mona Lisa", "The Kiss", "Lady with an Ermine", "The Milkmaid", "Venus of Urbino"],
     },
     {
         id: 'q2259',
@@ -888,7 +702,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer wrote the Four Seasons?',
         correctPool: ['Antonio Vivaldi'],
-        wrongPool: ['Johann Sebastian Bach', 'Mozart', 'Beethoven'],
+        wrongPool: ["Johann Sebastian Bach", "Mozart", "Beethoven", "Handel", "Haydn"],
     },
     {
         id: 'q2260',
@@ -896,7 +710,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer wrote the Moonlight Sonata?',
         correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Mozart', 'Chopin', 'Bach'],
+        wrongPool: ["Mozart", "Chopin", "Bach", "Liszt", "Schubert"],
     },
     {
         id: 'q2261',
@@ -904,7 +718,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer was deaf in his later years?',
         correctPool: ['Ludwig van Beethoven'],
-        wrongPool: ['Mozart', 'Bach', 'Chopin'],
+        wrongPool: ["Mozart", "Bach", "Chopin", "Handel", "Haydn"],
     },
     {
         id: 'q2262',
@@ -912,7 +726,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical form is associated with storytelling and spins, from North India?',
         correctPool: ['Kathak'],
-        wrongPool: ['Bharatanatyam', 'Kuchipudi', 'Mohiniyattam'],
+        wrongPool: ["Bharatanatyam", "Kuchipudi", "Mohiniyattam", "Odissi", "Kathakali"],
     },
     {
         id: 'q2263',
@@ -920,7 +734,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical dance is from Andhra Pradesh?',
         correctPool: ['Kuchipudi'],
-        wrongPool: ['Odissi', 'Kathak', 'Manipuri'],
+        wrongPool: ["Odissi", "Kathak", "Manipuri", "Bharatanatyam", "Sattriya"],
     },
     {
         id: 'q2264',
@@ -928,7 +742,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical dance is from Odisha?',
         correctPool: ['Odissi'],
-        wrongPool: ['Kathak', 'Kuchipudi', 'Mohiniyattam'],
+        wrongPool: ["Kathak", "Kuchipudi", "Mohiniyattam", "Bharatanatyam", "Sattriya"],
     },
     {
         id: 'q2265',
@@ -936,7 +750,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical dance is from Manipur?',
         correctPool: ['Manipuri'],
-        wrongPool: ['Odissi', 'Kathak', 'Sattriya'],
+        wrongPool: ["Odissi", "Kathak", "Sattriya", "Kuchipudi", "Bharatanatyam"],
     },
     {
         id: 'q2266',
@@ -944,7 +758,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which is the folk dance of Rajasthan performed by women in swirling skirts?',
         correctPool: ['Ghoomar'],
-        wrongPool: ['Garba', 'Bihu', 'Lavani'],
+        wrongPool: ["Garba", "Bihu", "Lavani", "Bhangra", "Kathak"],
     },
     {
         id: 'q2267',
@@ -952,15 +766,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which dance is the folk dance of Assam, celebrating Bihu?',
         correctPool: ['Bihu'],
-        wrongPool: ['Garba', 'Bhangra', 'Lavani'],
-    },
-    {
-        id: 'q2268',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Who is known as the Nightingale of India?',
-        correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Lata Mangeshkar', 'Asha Bhosle', 'M. S. Subbulakshmi'],
+        wrongPool: ["Garba", "Bhangra", "Lavani", "Ghoomar", "Kathakali"],
     },
     {
         id: 'q2269',
@@ -968,7 +774,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed the Indian national anthem Jana Gana Mana?',
         correctPool: ['Rabindranath Tagore'],
-        wrongPool: ['Bankim Chandra Chatterjee', 'Muhammad Iqbal', 'Subramania Bharati'],
+        wrongPool: ["Bankim Chandra Chatterjee", "Muhammad Iqbal", "Subramania Bharati", "Sarojini Naidu", "Mahatma Gandhi"],
     },
     {
         id: 'q2270',
@@ -976,7 +782,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Hindustani classical musician was known as the Sitar Maestro and Bharat Ratna awardee?',
         correctPool: ['Ravi Shankar'],
-        wrongPool: ['Bismillah Khan', 'Zakir Hussain', 'Hariprasad Chaurasia'],
+        wrongPool: ["Bismillah Khan", "Zakir Hussain", "Hariprasad Chaurasia", "Shivkumar Sharma", "Ustad Amjad Ali Khan"],
     },
     {
         id: 'q2271',
@@ -984,7 +790,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument was Ustad Bismillah Khan famous for?',
         correctPool: ['Shehnai'],
-        wrongPool: ['Sarod', 'Sitar', 'Tabla'],
+        wrongPool: ["Sarod", "Sitar", "Tabla", "Santoor", "Flute"],
     },
     {
         id: 'q2272',
@@ -992,7 +798,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument is Amjad Ali Khan famous for?',
         correctPool: ['Sarod'],
-        wrongPool: ['Sitar', 'Santoor', 'Veena'],
+        wrongPool: ["Sitar", "Santoor", "Veena", "Tabla", "Shehnai"],
     },
     {
         id: 'q2273',
@@ -1000,7 +806,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Beatles member was nicknamed the quiet Beatle?',
         correctPool: ['George Harrison'],
-        wrongPool: ['John Lennon', 'Paul McCartney', 'Ringo Starr'],
+        wrongPool: ["John Lennon", "Paul McCartney", "Ringo Starr", "Pete Best", "Stuart Sutcliffe"],
     },
     {
         id: 'q2274',
@@ -1008,7 +814,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which band released the album The Dark Side of the Moon?',
         correctPool: ['Pink Floyd'],
-        wrongPool: ['Led Zeppelin', 'The Who', 'Genesis'],
+        wrongPool: ["Led Zeppelin", "The Who", "Genesis", "Queen", "The Beatles"],
     },
     {
         id: 'q2275',
@@ -1016,7 +822,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which singer released the album Thriller?',
         correctPool: ['Michael Jackson'],
-        wrongPool: ['Prince', 'Madonna', 'Whitney Houston'],
+        wrongPool: ["Prince", "Madonna", "Whitney Houston", "Stevie Wonder", "Lionel Richie"],
     },
     {
         id: 'q2276',
@@ -1024,7 +830,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who was the lead singer of the band U2?',
         correctPool: ['Bono'],
-        wrongPool: ['The Edge', 'Sting', 'Chris Martin'],
+        wrongPool: ["The Edge", "Sting", "Chris Martin", "Bruce Springsteen", "Mick Jagger"],
     },
     {
         id: 'q2277',
@@ -1032,23 +838,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which pop star is known as the Material Girl?',
         correctPool: ['Madonna'],
-        wrongPool: ['Cher', 'Lady Gaga', 'Britney Spears'],
-    },
-    {
-        id: 'q2278',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which art movement is Claude Monet associated with?',
-        correctPool: ['Impressionism'],
-        wrongPool: ['Cubism', 'Surrealism', 'Baroque'],
-    },
-    {
-        id: 'q2279',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which art movement is Pablo Picasso associated with?',
-        correctPool: ['Cubism'],
-        wrongPool: ['Impressionism', 'Baroque', 'Romanticism'],
+        wrongPool: ["Cher", "Lady Gaga", "Britney Spears", "Kylie Minogue", "Mariah Carey"],
     },
     {
         id: 'q2280',
@@ -1056,23 +846,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'In painting, what are the colours opposite each other on the colour wheel called?',
         correctPool: ['Complementary colours'],
-        wrongPool: ['Primary colours', 'Tertiary colours', 'Analogous colours'],
-    },
-    {
-        id: 'q2281',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which Indian painter is known as the Picasso of India?',
-        correctPool: ['M. F. Husain'],
-        wrongPool: ['Raja Ravi Varma', 'Amrita Sher-Gil', 'S. H. Raza'],
-    },
-    {
-        id: 'q2282',
-        difficulty: 'medium',
-        category: 'arts',
-        prompt: 'Which Indian painter is famous for mythological paintings in the 19th century?',
-        correctPool: ['Raja Ravi Varma'],
-        wrongPool: ['M. F. Husain', 'Nandalal Bose', 'Abanindranath Tagore'],
+        wrongPool: ["Primary colours", "Tertiary colours", "Analogous colours", "Warm colours", "Neutral colours"],
     },
     {
         id: 'q2283',
@@ -1080,7 +854,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian painter founded the Bengal School of Art?',
         correctPool: ['Abanindranath Tagore'],
-        wrongPool: ['Raja Ravi Varma', 'Nandalal Bose', 'Jamini Roy'],
+        wrongPool: ["Raja Ravi Varma", "Nandalal Bose", "Jamini Roy", "Amrita Sher-Gil", "M. F. Husain"],
     },
     {
         id: 'q2286',
@@ -1089,15 +863,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Garden of Earthly Delights?',
         correctPool: ['Hieronymus Bosch'],
-        wrongPool: ['Pieter Bruegel', 'Jan van Eyck', 'Albrecht Dürer'],
-    },
-    {
-        id: 'q2287',
-        difficulty: 'easy',
-        category: 'arts',
-        prompt: 'Who painted Sunflowers?',
-        correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Claude Monet', 'Paul Gauguin', 'Camille Pissarro'],
+        wrongPool: ["Pieter Bruegel", "Jan van Eyck", "Albrecht Dürer", "Hans Holbein", "Rembrandt"],
     },
     {
         id: 'q2288',
@@ -1106,7 +872,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Dutch graphic artist created impossible constructions like Relativity?',
         correctPool: ['M. C. Escher'],
-        wrongPool: ['Piet Mondrian', 'René Magritte', 'Vermeer'],
+        wrongPool: ["Piet Mondrian", "René Magritte", "Vermeer", "Rembrandt", "Karel Appel"],
     },
     {
         id: 'q2289',
@@ -1115,7 +881,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted Composition with Red, Blue and Yellow?',
         correctPool: ['Piet Mondrian'],
-        wrongPool: ['Wassily Kandinsky', 'Paul Klee', 'Kazimir Malevich'],
+        wrongPool: ["Wassily Kandinsky", "Paul Klee", "Kazimir Malevich", "Mark Rothko", "Joan Miró"],
     },
     {
         id: 'q2290',
@@ -1123,7 +889,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which artist is known for Campbell\'s Soup Cans?',
         correctPool: ['Andy Warhol'],
-        wrongPool: ['Roy Lichtenstein', 'Jackson Pollock', 'Jasper Johns'],
+        wrongPool: ["Roy Lichtenstein", "Jackson Pollock", "Jasper Johns", "Keith Haring", "Banksy"],
     },
     {
         id: 'q2291',
@@ -1132,7 +898,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which artist is known for drip painting?',
         correctPool: ['Jackson Pollock'],
-        wrongPool: ['Mark Rothko', 'Willem de Kooning', 'Andy Warhol'],
+        wrongPool: ["Mark Rothko", "Willem de Kooning", "Andy Warhol", "Salvador Dalí", "Paul Klee"],
     },
     {
         id: 'q2292',
@@ -1141,7 +907,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted The Treachery of Images, which says "This is not a pipe"?',
         correctPool: ['René Magritte'],
-        wrongPool: ['Salvador Dalí', 'Max Ernst', 'Joan Miró'],
+        wrongPool: ["Salvador Dalí", "Max Ernst", "Joan Miró", "Marcel Duchamp", "Man Ray"],
     },
     {
         id: 'q2293',
@@ -1149,7 +915,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Mexican artist painted self-portraits with her unibrow?',
         correctPool: ['Frida Kahlo'],
-        wrongPool: ['Georgia O\'Keeffe', 'Tamara de Lempicka', 'Mary Cassatt'],
+        wrongPool: ["Georgia O'Keeffe", "Tamara de Lempicka", "Mary Cassatt", "Remedios Varo", "Leonora Carrington"],
     },
     {
         id: 'q2294',
@@ -1157,7 +923,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer wrote the opera The Marriage of Figaro?',
         correctPool: ['Mozart'],
-        wrongPool: ['Verdi', 'Puccini', 'Rossini'],
+        wrongPool: ["Verdi", "Puccini", "Rossini", "Wagner", "Bizet"],
     },
     {
         id: 'q2297',
@@ -1166,7 +932,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which composer wrote the opera La Traviata?',
         correctPool: ['Giuseppe Verdi'],
-        wrongPool: ['Puccini', 'Rossini', 'Wagner'],
+        wrongPool: ["Puccini", "Rossini", "Wagner", "Bizet", "Mozart"],
     },
     {
         id: 'q2298',
@@ -1175,7 +941,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who composed the Ring Cycle of operas?',
         correctPool: ['Richard Wagner'],
-        wrongPool: ['Verdi', 'Mozart', 'Puccini'],
+        wrongPool: ["Verdi", "Mozart", "Puccini", "Rossini", "Beethoven"],
     },
     {
         id: 'q2299',
@@ -1184,7 +950,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Carnatic composer is known as the Father of Carnatic Music?',
         correctPool: ['Purandara Dasa'],
-        wrongPool: ['Tyagaraja', 'Muthuswami Dikshitar', 'Syama Sastri'],
+        wrongPool: ["Tyagaraja", "Muthuswami Dikshitar", "Syama Sastri", "Annamacharya", "Swati Tirunal"],
     },
     {
         id: 'q2300',
@@ -1193,7 +959,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which three composers are known as the Trinity of Carnatic music?',
         correctPool: ['Tyagaraja, Muthuswami Dikshitar and Syama Sastri'],
-        wrongPool: ['Purandara Dasa, Annamacharya and Kshetrayya', 'Tansen, Baiju and Gopal Nayak', 'Swati Thirunal, Tyagaraja and Dikshitar'],
+        wrongPool: ["Purandara Dasa, Annamacharya and Kshetrayya", "Tansen, Baiju and Gopal Nayak", "Swati Thirunal, Tyagaraja and Dikshitar", "Tansen, Baiju Bawra and Swami Haridas", "Ravi Shankar, Ali Akbar Khan and Bismillah Khan"],
     },
     {
         id: 'q2301',
@@ -1201,7 +967,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Mughal court musician was one of the Navaratnas of Akbar?',
         correctPool: ['Tansen'],
-        wrongPool: ['Amir Khusrau', 'Baiju Bawra', 'Swami Haridas'],
+        wrongPool: ["Amir Khusrau", "Baiju Bawra", "Swami Haridas", "Bismillah Khan", "Bade Ghulam Ali Khan"],
     },
     {
         id: 'q2302',
@@ -1210,7 +976,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which poet and musician is credited with inventing the sitar and tabla in legend?',
         correctPool: ['Amir Khusrau'],
-        wrongPool: ['Tansen', 'Baiju Bawra', 'Swami Haridas'],
+        wrongPool: ["Tansen", "Baiju Bawra", "Swami Haridas", "Ustad Allauddin Khan", "Bade Ghulam Ali Khan"],
     },
     {
         id: 'q2303',
@@ -1219,7 +985,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian painter Amrita Sher-Gil was born to a Sikh father and a mother from which country?',
         correctPool: ['Hungary'],
-        wrongPool: ['France', 'Austria', 'Italy'],
+        wrongPool: ["France", "Austria", "Italy", "Germany", "Poland"],
     },
     {
         id: 'q2304',
@@ -1228,7 +994,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Who painted the Mahabharata and Ramayana characters and set up Ravi Varma Press?',
         correctPool: ['Raja Ravi Varma'],
-        wrongPool: ['Nandalal Bose', 'Abanindranath Tagore', 'M. F. Husain'],
+        wrongPool: ["Nandalal Bose", "Abanindranath Tagore", "M. F. Husain", "Jamini Roy", "Amrita Sher-Gil"],
     },
     {
         id: 'q2305',
@@ -1237,7 +1003,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Santiniketan artist painted the Dandi March sketch of Mahatma Gandhi?',
         correctPool: ['Nandalal Bose'],
-        wrongPool: ['Abanindranath Tagore', 'Jamini Roy', 'Raja Ravi Varma'],
+        wrongPool: ["Abanindranath Tagore", "Jamini Roy", "Raja Ravi Varma", "Amrita Sher-Gil", "M. F. Husain"],
     },
     {
         id: 'q2306',
@@ -1246,7 +1012,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which art form from Andhra Pradesh uses hand-painted or block-printed cotton textile?',
         correctPool: ['Kalamkari'],
-        wrongPool: ['Madhubani', 'Warli', 'Pattachitra'],
+        wrongPool: ["Madhubani", "Warli", "Pattachitra", "Gond", "Phad"],
     },
     {
         id: 'q2307',
@@ -1255,7 +1021,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which art form from Odisha is a cloth-based scroll painting?',
         correctPool: ['Pattachitra'],
-        wrongPool: ['Kalamkari', 'Madhubani', 'Warli'],
+        wrongPool: ["Kalamkari", "Madhubani", "Warli", "Gond", "Phad"],
     },
     {
         id: 'q2308',
@@ -1264,7 +1030,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Bengali painter is known for folk-style paintings with bold lines and Santhal themes?',
         correctPool: ['Jamini Roy'],
-        wrongPool: ['Nandalal Bose', 'Gaganendranath Tagore', 'Abanindranath Tagore'],
+        wrongPool: ["Nandalal Bose", "Gaganendranath Tagore", "Abanindranath Tagore", "Raja Ravi Varma", "Amrita Sher-Gil"],
     },
     {
         id: 'q2309',
@@ -1273,7 +1039,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian sculptor is the creator of the Statue of Unity?',
         correctPool: ['Ram V. Sutar'],
-        wrongPool: ['M. F. Husain', 'Nek Chand', 'Anish Kapoor'],
+        wrongPool: ["M. F. Husain", "Nek Chand", "Anish Kapoor", "Satish Gujral", "Sudarsan Pattnaik"],
     },
     {
         id: 'q2310',
@@ -1282,7 +1048,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Chandigarh artist built the Rock Garden from waste materials?',
         correctPool: ['Nek Chand'],
-        wrongPool: ['Ram V. Sutar', 'Satish Gujral', 'Anish Kapoor'],
+        wrongPool: ["Ram V. Sutar", "Satish Gujral", "Anish Kapoor", "Sudarsan Pattnaik", "Le Corbusier"],
     },
     {
         id: 'q2313',
@@ -1291,7 +1057,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which musical term means slowly and broadly?',
         correctPool: ['Largo'],
-        wrongPool: ['Presto', 'Allegro', 'Vivace'],
+        wrongPool: ["Presto", "Allegro", "Vivace", "Fortissimo", "Staccato"],
     },
     {
         id: 'q2314',
@@ -1299,7 +1065,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'How many lines are there in a standard musical staff?',
         correctPool: ['Five'],
-        wrongPool: ['Four', 'Six', 'Seven'],
+        wrongPool: ["Four", "Six", "Seven", "Three", "Eight"],
     },
     {
         id: 'q2315',
@@ -1307,7 +1073,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which instrument has a long neck and is played by strumming strings, popular in rock bands?',
         correctPool: ['Electric guitar'],
-        wrongPool: ['Violin', 'Cello', 'Piano'],
+        wrongPool: ["Violin", "Cello", "Piano", "Flute", "Trumpet"],
     },
     {
         id: 'q2316',
@@ -1315,7 +1081,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which colour is made by mixing blue and red?',
         correctPool: ['Purple'],
-        wrongPool: ['Green', 'Orange', 'Brown'],
+        wrongPool: ["Green", "Orange", "Brown", "Pink", "Grey"],
     },
     {
         id: 'q2317',
@@ -1323,7 +1089,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which musical instrument is a hand drum used in Indian music?',
         correctPool: ['Dholak'],
-        wrongPool: ['Sitar', 'Flute', 'Violin'],
+        wrongPool: ["Sitar", "Flute", "Violin", "Veena", "Harmonium"],
     },
     {
         id: 'q2318',
@@ -1331,7 +1097,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'What do we call a group of singers performing together?',
         correctPool: ['Choir'],
-        wrongPool: ['Orchestra', 'Band', 'Duet'],
+        wrongPool: ["Orchestra", "Band", "Duet", "Solo", "Quartet"],
     },
     {
         id: 'q2319',
@@ -1339,7 +1105,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which singer is famous for the song Baby?',
         correctPool: ['Justin Bieber'],
-        wrongPool: ['Ed Sheeran', 'Shawn Mendes', 'Drake'],
+        wrongPool: ["Ed Sheeran", "Shawn Mendes", "Drake", "Bruno Mars", "Charlie Puth"],
     },
     {
         id: 'q2320',
@@ -1347,7 +1113,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which painter is famous for cutting off part of his own ear?',
         correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Pablo Picasso', 'Claude Monet', 'Salvador Dalí'],
+        wrongPool: ["Pablo Picasso", "Claude Monet", "Salvador Dalí", "Paul Gauguin", "Rembrandt"],
     },
     {
         id: 'q2321',
@@ -1355,7 +1121,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian singer is known as the Voice of Bollywood and sang Tum Hi Ho?',
         correctPool: ['Arijit Singh'],
-        wrongPool: ['Sonu Nigam', 'Atif Aslam', 'Udit Narayan'],
+        wrongPool: ["Sonu Nigam", "Atif Aslam", "Udit Narayan", "Mohit Chauhan", "KK"],
     },
     {
         id: 'q2322',
@@ -1363,7 +1129,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian singer is called the Queen of Indian Pop?',
         correctPool: ['Alisha Chinai'],
-        wrongPool: ['Lata Mangeshkar', 'Asha Bhosle', 'Shreya Ghoshal'],
+        wrongPool: ["Lata Mangeshkar", "Asha Bhosle", "Shreya Ghoshal", "Usha Uthup", "Sunidhi Chauhan"],
     },
     {
         id: 'q2323',
@@ -1371,7 +1137,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which painting is also known as La Gioconda?',
         correctPool: ['Mona Lisa'],
-        wrongPool: ['The Last Supper', 'The Kiss', 'The Birth of Venus'],
+        wrongPool: ["The Last Supper", "The Kiss", "The Birth of Venus", "Girl with a Pearl Earring", "The Night Watch"],
     },
     {
         id: 'q2324',
@@ -1379,7 +1145,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Dutch artist cut off part of his ear after a quarrel with Paul Gauguin?',
         correctPool: ['Vincent van Gogh'],
-        wrongPool: ['Rembrandt', 'Vermeer', 'Piet Mondrian'],
+        wrongPool: ["Rembrandt", "Vermeer", "Piet Mondrian", "Frans Hals", "Hieronymus Bosch"],
     },
     {
         id: 'q2325',
@@ -1387,7 +1153,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which musical instrument is the largest in the string family of an orchestra?',
         correctPool: ['Double bass'],
-        wrongPool: ['Cello', 'Viola', 'Harp'],
+        wrongPool: ["Cello", "Viola", "Harp", "Violin", "Mandolin"],
     },
     {
         id: 'q2326',
@@ -1395,7 +1161,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Italian artist painted the School of Athens?',
         correctPool: ['Raphael'],
-        wrongPool: ['Michelangelo', 'Leonardo da Vinci', 'Caravaggio'],
+        wrongPool: ["Michelangelo", "Leonardo da Vinci", "Caravaggio", "Botticelli", "Titian"],
     },
     {
         id: 'q2327',
@@ -1403,7 +1169,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which Indian classical music tradition is associated with South India?',
         correctPool: ['Carnatic'],
-        wrongPool: ['Hindustani', 'Dhrupad', 'Khyal'],
+        wrongPool: ["Hindustani", "Dhrupad", "Khyal", "Thumri", "Ghazal"],
     },
     {
         id: 'q2329',
@@ -1412,7 +1178,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: 'Which sculptor made The Kiss in marble in 1882?',
         correctPool: ['Auguste Rodin'],
-        wrongPool: ['Michelangelo', 'Bernini', 'Canova'],
+        wrongPool: ["Michelangelo", "Bernini", "Canova", "Donatello", "Henry Moore"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1422,7 +1188,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which Japanese artist made 'The Great Wave off Kanagawa'?",
         correctPool: ["Katsushika Hokusai"],
-        wrongPool: ["Utagawa Hiroshige", "Kitagawa Utamaro", "Yayoi Kusama", "Takashi Murakami"],
+        wrongPool: ["Utagawa Hiroshige", "Kitagawa Utamaro", "Yayoi Kusama", "Takashi Murakami", "Yoshitoshi"],
     },
     {
         id: 'q4231',
@@ -1431,7 +1197,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who painted 'American Gothic', the farmer with a pitchfork?",
         correctPool: ["Grant Wood"],
-        wrongPool: ["Edward Hopper", "Norman Rockwell", "Andrew Wyeth", "Winslow Homer"],
+        wrongPool: ["Edward Hopper", "Norman Rockwell", "Andrew Wyeth", "Winslow Homer", "Grandma Moses"],
     },
     {
         id: 'q4232',
@@ -1440,7 +1206,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who painted 'Nighthawks', the late-night diner scene?",
         correctPool: ["Edward Hopper"],
-        wrongPool: ["Grant Wood", "Jackson Pollock", "Mark Rothko", "Georgia O'Keeffe"],
+        wrongPool: ["Grant Wood", "Jackson Pollock", "Mark Rothko", "Georgia O'Keeffe", "Andy Warhol"],
     },
     {
         id: 'q4233',
@@ -1449,7 +1215,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Salvador Dalí belonged to which art movement?",
         correctPool: ["Surrealism"],
-        wrongPool: ["Cubism", "Impressionism", "Pop Art", "Baroque"],
+        wrongPool: ["Cubism", "Impressionism", "Pop Art", "Baroque", "Fauvism"],
     },
     {
         id: 'q4234',
@@ -1458,7 +1224,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "In which city is the Uffizi Gallery?",
         correctPool: ["Florence"],
-        wrongPool: ["Rome", "Venice", "Milan", "Naples"],
+        wrongPool: ["Rome", "Venice", "Milan", "Naples", "Turin"],
     },
     {
         id: 'q4235',
@@ -1467,7 +1233,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Kuchipudi, a classical dance named after a village, comes from which state?",
         correctPool: ["Andhra Pradesh"],
-        wrongPool: ["Tamil Nadu", "Kerala", "Odisha", "Karnataka"],
+        wrongPool: ["Tamil Nadu", "Kerala", "Odisha", "Karnataka", "Maharashtra"],
     },
     {
         id: 'q4236',
@@ -1476,7 +1242,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which instrument was Pandit Shivkumar Sharma famous for?",
         correctPool: ["Santoor"],
-        wrongPool: ["Sitar", "Sarangi", "Sarod", "Tabla"],
+        wrongPool: ["Sitar", "Sarangi", "Sarod", "Tabla", "Veena"],
     },
     {
         id: 'q4237',
@@ -1485,7 +1251,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "What is the rhythmic cycle in Indian classical music called?",
         correctPool: ["Tala"],
-        wrongPool: ["Raga", "Alap", "Swara", "Sruti"],
+        wrongPool: ["Raga", "Alap", "Swara", "Sruti", "Thaat"],
     },
     {
         id: 'q4238',
@@ -1494,7 +1260,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which singer became the first Indian musician to perform at the United Nations, in 1966?",
         correctPool: ["M. S. Subbulakshmi"],
-        wrongPool: ["Lata Mangeshkar", "Ravi Shankar", "Bismillah Khan", "Kishori Amonkar"],
+        wrongPool: ["Lata Mangeshkar", "Ravi Shankar", "Bismillah Khan", "Kishori Amonkar", "Asha Bhosle"],
     },
     {
         id: 'q4239',
@@ -1503,7 +1269,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed 'Für Elise'?",
         correctPool: ["Ludwig van Beethoven"],
-        wrongPool: ["Wolfgang Amadeus Mozart", "Frédéric Chopin", "Franz Schubert", "Johannes Brahms"],
+        wrongPool: ["Wolfgang Amadeus Mozart", "Frédéric Chopin", "Franz Schubert", "Johannes Brahms", "Joseph Haydn"],
     },
     {
         id: 'q4240',
@@ -1512,7 +1278,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed the ballet 'The Nutcracker'?",
         correctPool: ["Pyotr Ilyich Tchaikovsky"],
-        wrongPool: ["Igor Stravinsky", "Sergei Prokofiev", "Johann Strauss II", "Claude Debussy"],
+        wrongPool: ["Igor Stravinsky", "Sergei Prokofiev", "Johann Strauss II", "Claude Debussy", "Anton Arensky"],
     },
     {
         id: 'q4241',
@@ -1521,7 +1287,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "What does 'a cappella' mean in music?",
         correctPool: ["Singing without instruments"],
-        wrongPool: ["Singing very fast", "Singing in a church", "Singing in harmony", "Singing very softly"],
+        wrongPool: ["Singing very fast", "Singing in a church", "Singing in harmony", "Singing very softly", "Singing in a round"],
     },
     {
         id: 'q4242',
@@ -1530,7 +1296,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which architect planned the city of Chandigarh?",
         correctPool: ["Le Corbusier"],
-        wrongPool: ["Frank Lloyd Wright", "Edwin Lutyens", "Charles Correa", "Laurie Baker"],
+        wrongPool: ["Frank Lloyd Wright", "Edwin Lutyens", "Charles Correa", "Laurie Baker", "Christopher Benninger"],
     },
     {
         id: 'q4243',
@@ -1539,7 +1305,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which architect designed the Sagrada Família in Barcelona?",
         correctPool: ["Antoni Gaudí"],
-        wrongPool: ["Le Corbusier", "Frank Gehry", "Santiago Calatrava", "Joan Miró"],
+        wrongPool: ["Le Corbusier", "Frank Gehry", "Santiago Calatrava", "Joan Miró", "Lluís Domènech i Montaner"],
     },
     {
         id: 'q4244',
@@ -1548,7 +1314,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which famous Michelangelo statue stands in Florence?",
         correctPool: ["David"],
-        wrongPool: ["The Thinker", "Venus de Milo", "Perseus", "The Kiss"],
+        wrongPool: ["The Thinker", "Venus de Milo", "Perseus", "The Kiss", "The Pietà"],
     },
     {
         id: 'q4245',
@@ -1557,7 +1323,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which folk painting style from Bihar uses bright colours and bold patterns?",
         correctPool: ["Madhubani"],
-        wrongPool: ["Warli", "Pattachitra", "Kalamkari", "Gond"],
+        wrongPool: ["Warli", "Pattachitra", "Kalamkari", "Gond", "Kalighat"],
     },
     {
         id: 'q4246',
@@ -1566,7 +1332,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which painting style flourished at the courts of Akbar and Jahangir?",
         correctPool: ["Mughal miniature"],
-        wrongPool: ["Tanjore painting", "Kalighat painting", "Bengal School", "Company painting"],
+        wrongPool: ["Tanjore painting", "Kalighat painting", "Bengal School", "Company painting", "Pahari painting"],
     },
     {
         id: 'q4247',
@@ -1575,7 +1341,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who painted 'The Arnolfini Portrait' (1434)?",
         correctPool: ["Jan van Eyck"],
-        wrongPool: ["Hieronymus Bosch", "Albrecht Dürer", "Pieter Bruegel", "Hans Holbein"],
+        wrongPool: ["Hieronymus Bosch", "Albrecht Dürer", "Pieter Bruegel", "Hans Holbein", "Rogier van der Weyden"],
     },
     {
         id: 'q4248',
@@ -1584,7 +1350,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "How many classical dance forms does the Sangeet Natak Akademi recognise?",
         correctPool: ["8"],
-        wrongPool: ["6", "7", "9", "11"],
+        wrongPool: ["6", "7", "9", "11", "10"],
     },
     {
         id: 'q4249',
@@ -1593,7 +1359,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which instrument was Ustad Ali Akbar Khan famous for?",
         correctPool: ["Sarod"],
-        wrongPool: ["Sitar", "Shehnai", "Sarangi", "Santoor"],
+        wrongPool: ["Sitar", "Shehnai", "Sarangi", "Santoor", "Tabla"],
     },
     {
         id: 'q4250',
@@ -1602,7 +1368,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which instrument did U. Srinivas bring into Carnatic music?",
         correctPool: ["Mandolin"],
-        wrongPool: ["Guitar", "Saxophone", "Violin", "Keyboard"],
+        wrongPool: ["Guitar", "Saxophone", "Violin", "Keyboard", "Sitar"],
     },
     {
         id: 'q4251',
@@ -1611,7 +1377,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which instrument is L. Subramaniam known for?",
         correctPool: ["Violin"],
-        wrongPool: ["Veena", "Mridangam", "Flute", "Nadaswaram"],
+        wrongPool: ["Veena", "Mridangam", "Flute", "Nadaswaram", "Sitar"],
     },
     {
         id: 'q4252',
@@ -1620,7 +1386,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which Kirana gharana vocalist received the Bharat Ratna in 2009?",
         correctPool: ["Pandit Bhimsen Joshi"],
-        wrongPool: ["Pandit Jasraj", "Kumar Gandharva", "Gangubai Hangal", "Pandit Ravi Shankar"],
+        wrongPool: ["Pandit Jasraj", "Kumar Gandharva", "Gangubai Hangal", "Pandit Ravi Shankar", "Pandit Hariprasad Chaurasia"],
     },
     {
         id: 'q4253',
@@ -1629,7 +1395,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "A concert pedal harp usually has how many strings?",
         correctPool: ["47"],
-        wrongPool: ["36", "40", "52", "61"],
+        wrongPool: ["36", "40", "52", "61", "22"],
     },
     {
         id: 'q4254',
@@ -1638,7 +1404,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed 'Clair de Lune'?",
         correctPool: ["Claude Debussy"],
-        wrongPool: ["Maurice Ravel", "Erik Satie", "Frédéric Chopin", "Franz Liszt"],
+        wrongPool: ["Maurice Ravel", "Erik Satie", "Frédéric Chopin", "Franz Liszt", "Gabriel Fauré"],
     },
     {
         id: 'q4255',
@@ -1647,7 +1413,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed 'Boléro'?",
         correctPool: ["Maurice Ravel"],
-        wrongPool: ["Claude Debussy", "Georges Bizet", "Camille Saint-Saëns", "Hector Berlioz"],
+        wrongPool: ["Claude Debussy", "Georges Bizet", "Camille Saint-Saëns", "Hector Berlioz", "Erik Satie"],
     },
     {
         id: 'q4256',
@@ -1656,7 +1422,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed 'The Blue Danube' waltz?",
         correctPool: ["Johann Strauss II"],
-        wrongPool: ["Franz Schubert", "Joseph Haydn", "Richard Strauss", "Franz Lehár"],
+        wrongPool: ["Franz Schubert", "Joseph Haydn", "Richard Strauss", "Franz Lehár", "Joseph Lanner"],
     },
     {
         id: 'q4257',
@@ -1665,7 +1431,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed the opera 'Carmen'?",
         correctPool: ["Georges Bizet"],
-        wrongPool: ["Giuseppe Verdi", "Giacomo Puccini", "Jules Massenet", "Gioachino Rossini"],
+        wrongPool: ["Giuseppe Verdi", "Giacomo Puccini", "Jules Massenet", "Gioachino Rossini", "Charles Gounod"],
     },
     {
         id: 'q4258',
@@ -1674,7 +1440,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed the opera 'Madama Butterfly'?",
         correctPool: ["Giacomo Puccini"],
-        wrongPool: ["Giuseppe Verdi", "Georges Bizet", "Gioachino Rossini", "Vincenzo Bellini"],
+        wrongPool: ["Giuseppe Verdi", "Georges Bizet", "Gioachino Rossini", "Vincenzo Bellini", "Pietro Mascagni"],
     },
     {
         id: 'q4259',
@@ -1683,7 +1449,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who composed 'The Planets' suite?",
         correctPool: ["Gustav Holst"],
-        wrongPool: ["Edward Elgar", "Ralph Vaughan Williams", "Benjamin Britten", "Henry Purcell"],
+        wrongPool: ["Edward Elgar", "Ralph Vaughan Williams", "Benjamin Britten", "Henry Purcell", "Gustav Mahler"],
     },
     {
         id: 'q4260',
@@ -1692,7 +1458,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which period of Western music came between Baroque and Romantic?",
         correctPool: ["Classical"],
-        wrongPool: ["Renaissance", "Medieval", "Modern", "Impressionist"],
+        wrongPool: ["Renaissance", "Medieval", "Modern", "Impressionist", "Baroque"],
     },
     {
         id: 'q4261',
@@ -1701,7 +1467,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "What is the musical term for gradually getting softer?",
         correctPool: ["Diminuendo"],
-        wrongPool: ["Crescendo", "Staccato", "Allegro", "Fortissimo"],
+        wrongPool: ["Crescendo", "Staccato", "Allegro", "Fortissimo", "Accelerando"],
     },
     {
         id: 'q4262',
@@ -1710,7 +1476,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who designed the Guggenheim Museum in Bilbao?",
         correctPool: ["Frank Gehry"],
-        wrongPool: ["Zaha Hadid", "Renzo Piano", "I. M. Pei", "Norman Foster"],
+        wrongPool: ["Zaha Hadid", "Renzo Piano", "I. M. Pei", "Norman Foster", "Frank Lloyd Wright"],
     },
     {
         id: 'q4263',
@@ -1719,7 +1485,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Who designed the Lotus Temple in Delhi?",
         correctPool: ["Fariborz Sahba"],
-        wrongPool: ["Charles Correa", "Le Corbusier", "B. V. Doshi", "Laurie Baker"],
+        wrongPool: ["Charles Correa", "Le Corbusier", "B. V. Doshi", "Laurie Baker", "Hafeez Contractor"],
     },
     {
         id: 'q4264',
@@ -1728,7 +1494,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Painting with tiny dots of colour, as Georges Seurat did, is called what?",
         correctPool: ["Pointillism"],
-        wrongPool: ["Cubism", "Fauvism", "Futurism", "Expressionism"],
+        wrongPool: ["Cubism", "Fauvism", "Futurism", "Expressionism", "Cubo-Futurism"],
     },
     {
         id: 'q4265',
@@ -1737,7 +1503,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which Rajasthani scroll painting tells the stories of folk heroes like Pabuji?",
         correctPool: ["Phad"],
-        wrongPool: ["Pichwai", "Kalamkari", "Pattachitra", "Cheriyal"],
+        wrongPool: ["Pichwai", "Kalamkari", "Pattachitra", "Cheriyal", "Madhubani"],
     },
     {
         id: 'q4266',
@@ -1746,7 +1512,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which painter's 'Three Girls' won a gold medal in Bombay in 1937?",
         correctPool: ["Amrita Sher-Gil"],
-        wrongPool: ["Jamini Roy", "Raja Ravi Varma", "Nandalal Bose", "S. H. Raza"],
+        wrongPool: ["Jamini Roy", "Raja Ravi Varma", "Nandalal Bose", "S. H. Raza", "M. F. Husain"],
     },
     {
         id: 'q4267',
@@ -1755,7 +1521,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which tabla maestro won three Grammy Awards in one night in 2024?",
         correctPool: ["Zakir Hussain"],
-        wrongPool: ["Bickram Ghosh", "Trilok Gurtu", "Alla Rakha", "Anindo Chatterjee"],
+        wrongPool: ["Bickram Ghosh", "Trilok Gurtu", "Alla Rakha", "Anindo Chatterjee", "Rakesh Chaurasia"],
     },
     {
         id: 'q4268',
@@ -1764,7 +1530,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Sattriya, one of India's classical dances, comes from which state?",
         correctPool: ["Assam"],
-        wrongPool: ["Manipur", "West Bengal", "Odisha", "Tripura"],
+        wrongPool: ["Manipur", "West Bengal", "Odisha", "Tripura", "Mizoram"],
     },
     {
         id: 'q4269',
@@ -1773,7 +1539,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which Indian architect won the Pritzker Prize in 2018?",
         correctPool: ["B. V. Doshi"],
-        wrongPool: ["Charles Correa", "Raj Rewal", "Laurie Baker", "Hafeez Contractor"],
+        wrongPool: ["Charles Correa", "Raj Rewal", "Laurie Baker", "Hafeez Contractor", "Achyut Kanvinde"],
     },
     {
         id: 'q4363',
@@ -1782,7 +1548,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which Indian painter is known for his 'Bindu' paintings?",
         correctPool: ["S. H. Raza"],
-        wrongPool: ["F. N. Souza", "Tyeb Mehta", "Ram Kumar", "V. S. Gaitonde"],
+        wrongPool: ["F. N. Souza", "Tyeb Mehta", "Ram Kumar", "V. S. Gaitonde", "M. F. Husain"],
     },
     {
         id: 'q4364',
@@ -1791,7 +1557,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which artist founded the Progressive Artists' Group in Bombay in 1947?",
         correctPool: ["F. N. Souza"],
-        wrongPool: ["M. F. Husain", "S. H. Raza", "Akbar Padamsee", "K. H. Ara"],
+        wrongPool: ["M. F. Husain", "S. H. Raza", "Akbar Padamsee", "K. H. Ara", "Tyeb Mehta"],
     },
     {
         id: 'q4365',
@@ -1800,7 +1566,7 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which double-headed barrel drum is the main percussion in Carnatic music?",
         correctPool: ["Mridangam"],
-        wrongPool: ["Tabla", "Dholak", "Pakhawaj", "Chenda"],
+        wrongPool: ["Tabla", "Dholak", "Pakhawaj", "Chenda", "Ghatam"],
     },
     {
         id: 'q4366',
@@ -1809,6 +1575,6 @@ export const artsQuestions: QuizQuestion[] = [
         category: 'arts',
         prompt: "Which long wind instrument is played at South Indian temples and weddings?",
         correctPool: ["Nadaswaram"],
-        wrongPool: ["Shehnai", "Bansuri", "Thavil", "Pungi"],
+        wrongPool: ["Shehnai", "Bansuri", "Thavil", "Pungi", "Shankh"],
     },
 ];

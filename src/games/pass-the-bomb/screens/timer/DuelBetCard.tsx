@@ -1,13 +1,12 @@
 // Live duel bets, on the duel screen before each duel round. Knocked-out
-// players bet FP on who loses a life this round (2x), or keep their FP:
-// at the end of the game it's cashed in at FP_PER_POINT FP = 1 point.
+// players bet FP on who loses a life this round (2x), or keep their FP.
+// Pays Fuse Points only: the leaderboard pays by final place.
 import { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { Group, BombGameState } from "../../../../shared/types";
 import { placeDuelBet } from "../../logic/timer/betEngine";
 import {
   DUEL_BET_MULTIPLIER,
-  FP_PER_POINT,
   MIN_STAKE,
 } from "../../data/betOdds";
 

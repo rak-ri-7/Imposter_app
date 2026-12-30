@@ -34,6 +34,7 @@ import {
   stopSound,
 } from "../../../../shared/sounds/soundManager";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   group: Group;
@@ -245,7 +246,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
     gameState.panicStartedAt &&
     anchorRef.current?.key !== gameState.panicStartedAt
   ) {
-    const now = Date.now();
+    const now = getServerNow();
     const lag = Math.min(
       Math.max(0, now - gameState.panicStartedAt),
       MAX_TRUSTED_LAG_MS,
@@ -259,7 +260,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
   const localPanicRemaining = () => {
     const a = anchorRef.current;
     return a
-      ? Math.max(0, PANIC_THRESHOLD - (Date.now() - a.at) / 1000)
+      ? Math.max(0, PANIC_THRESHOLD - (getServerNow() - a.at) / 1000)
       : PANIC_THRESHOLD;
   };
 
@@ -291,7 +292,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
     }
     const endsAt = gameState.ghostWindowEndsAt;
     const tick = () => {
-      setGhostWindowRemaining(Math.max(0, (endsAt - Date.now()) / 1000));
+      setGhostWindowRemaining(Math.max(0, (endsAt - getServerNow()) / 1000));
     };
     tick();
     const interval = setInterval(tick, 100);
@@ -317,7 +318,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
       const gs = gameStateRef.current;
       const g = groupLatestRef.current;
       if (gs.phase !== "panic") return;
-      const now = Date.now();
+      const now = getServerNow();
 
       if (gs.ghostWindowEndsAt) {
         // Stage 1: ghost window — the floor if everyone has responded,
@@ -405,7 +406,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
     const clingyTick = () => {
       const remaining = Math.max(
         0,
-        (gameState.clingy!.until - Date.now()) / 1000,
+        (gameState.clingy!.until - getServerNow()) / 1000,
       );
       setClingyRemaining(remaining);
     };

@@ -140,11 +140,14 @@ const decided = (s: Showdown, winnerId: string, reason: string, now: number): Sh
 
 // Try to settle it now. Returns the updated showdown, or null if it isn't
 // time yet / nothing changed. `names` only for the result line.
+// `gone`: judges not to wait for any more (left the group, or their phone
+// is away). Their votes still count if they voted before going.
 export const settle = (
     s: Showdown,
     now: number,
     name: (id: string) => string,
-    rng: () => number = Math.random
+    rng: () => number = Math.random,
+    gone: string[] = []
 ): Showdown | null => {
     if (s.resolvedAt) return null;
     if (s.kind === 'reflex') {
@@ -200,9 +203,13 @@ export const settle = (
     }
     // name 3
     const votes = s.votes ?? {};
-    const judges = s.judges ?? [];
-    const allIn = judges.length > 0 && judges.every((j) => !!votes[j]);
-    if (!allIn && now < (s.voteBy ?? 0)) return null;
+    const waitingFor = (s.judges ?? []).filter((j) => !gone.includes(j));
+    const allIn = waitingFor.every((j) => !!votes[j]);
+    // Every judge still here has voted (or none are left): close the vote.
+    // When it's because judges went, not before the intro card has ended.
+    const someGone = waitingFor.length < (s.judges ?? []).length;
+    const early = allIn && (s.judges ?? []).length > 0 && (!someGone || now >= s.startedAt + INTRO_MS);
+    if (!early && now < (s.voteBy ?? 0)) return null;
     const va = Object.values(votes).filter((v) => v === s.a).length;
     const vb = Object.values(votes).filter((v) => v === s.b).length;
     if (va === vb) {

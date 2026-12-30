@@ -52,18 +52,17 @@ import { potCapFor, potForHold } from './bombPot';
 import { HEAT_MAX_MS, StallRule, heatAfterHold, heatAt, heatPct, speedOutcome } from './stallRules';
 import { allowanceFor } from '../../data/prompts';
 import { buildActiveQuiz } from './Fastestfinger';
-import { FUSE_POINTS, applyFusePoints, auctionRefundUpdates, ROUND_WIN_SCORE, GAME_WIN_SCORE_BONUS, RUNNER_UP_SCORE_BONUS, markDisputeOutcome, addAlleyReceipt } from './bombHelpers';
+import { FUSE_POINTS, applyFusePoints, auctionRefundUpdates, markDisputeOutcome, addAlleyReceipt } from './bombHelpers';
 import { settleBets, settleWinnerBets } from './betEngine';
-import { FP_PER_POINT } from '../../data/betOdds';
 import { payGhostStipends } from './ghostEconomy';
 import { isBoomerangPass } from './boomerang';
 import { getRunnerUp, standingsOrder } from './placings';
 import { placePoints } from '../../../../shared/utils/leaderboard';
 import { scoreFields } from '../../../../shared/firebase/groups';
-import { addScore } from '../../../../shared/firebase/groups';
 import { resultFields } from '../../../../shared/records/store';
 import { buildHotPotatoStart, hotPotatoResetFields } from './hotPotatoDuel';
 import { duelShowdownFields } from './showdown';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 
 
@@ -205,11 +204,11 @@ const claimRoundAdvance = async (groupId: string, roundNumber: number): Promise<
         if (gameState.phase !== 'replay') return;
         // Someone is already advancing this round, unless that claim is old:
         // still on the replay long after claiming means that advance failed.
-        const claimAge = Date.now() - (gameState.roundAdvanceClaimedAt ?? 0);
+        const claimAge = getServerNow() - (gameState.roundAdvanceClaimedAt ?? 0);
         if (gameState.roundAdvanceClaimed === roundNumber && claimAge < STALE_CLAIM_MS) return;
         transaction.update(groupRef, {
             'gameState.roundAdvanceClaimed': roundNumber,
-            'gameState.roundAdvanceClaimedAt': Date.now(),
+            'gameState.roundAdvanceClaimedAt': getServerNow(),
         });
         claimed = true;
     });
@@ -539,7 +538,7 @@ export const startBombGame = async (
         // Firestore refuses undefined: only copy the setup answers if there are any.
         ...(group.bombProfile ? { profile: group.bombProfile } : {}),
         phase: 'reveal',
-        revealEndsAt: Date.now() + REVEAL_DURATION_MS,
+        revealEndsAt: getServerNow() + REVEAL_DURATION_MS,
         currentHolderId: startingHolder,
         timerMode,
         timerStartedAt: 0,
@@ -643,7 +642,7 @@ export const overheatBomb = async (groupId: string): Promise<void> => {
             if (gs.stallRule !== 'heat' || gs.duelRound) return;
             if (gs.phase !== 'playing' || gs.isPaused || gs.pendingPass || gs.toxicBoom) return;
             if (!gs.heat || !gs.heatDeadline || gs.heat.holderId !== gs.currentHolderId) return;
-            const now = Date.now();
+            const now = getServerNow();
             if (gs.quirkReveal && now < gs.quirkReveal.endsAt) return;
             if (now < gs.heatDeadline - CLOCK_TOLERANCE_MS) return;
             const updates: Record<string, unknown> = {
@@ -1194,6 +1193,39 @@ const heldSince = (gs: BombGameState, holderId: string): number => {
     return lastIn && lastIn.to === holderId ? lastIn.timestamp : gs.timerStartedAt;
 };
 
+// ── ⏱ Checking the hold time a phone reports ────────────────────────
+// The holder's phone measures its own hold (only while the fuse runs for
+// it) and sends it with the pass. A modified phone could send 0 to make
+// every pass "quick" and dodge Heat, so the pass also works out a floor
+// from the shared timestamps (all on the server clock): the time since the
+// bomb arrived, minus every stretch the holder couldn't play (pauses,
+// quirk cards, a clingy lock), minus a little slack for clock error.
+export const HOLD_FLOOR_SLACK_MS = 2000;
+// One hold: this round, this holder, since this many passes.
+export const holdKeyOf = (gs: BombGameState, updates: Record<string, unknown> = {}): string => {
+    const round = (updates['gameState.roundNumber'] as number | undefined) ?? gs.roundNumber;
+    const holder = (updates['gameState.currentHolderId'] as string | undefined) ?? gs.currentHolderId;
+    const passes = ((updates['gameState.passHistory'] as unknown[] | undefined) ?? gs.passHistory ?? []).length;
+    return `${round}|${holder}|${passes}`;
+};
+// Add a stretch the current holder couldn't play to this hold's tally.
+export const addHoldPause = (updates: Record<string, unknown>, gs: BombGameState, ms: number): void => {
+    if (!(ms > 0)) return;
+    const key = holdKeyOf(gs, updates);
+    const staged = updates['gameState.holdPause'] as { key: string; ms: number } | undefined;
+    const base = staged?.key === key ? staged.ms : gs.holdPause?.key === key ? gs.holdPause.ms : 0;
+    updates['gameState.holdPause'] = { key, ms: base + ms };
+};
+// The least this holder can really have held it, by the shared timestamps.
+export const holdFloorMs = (gs: BombGameState, holderId: string, now: number): number => {
+    const since = heldSince(gs, holderId);
+    if (!since) return 0;
+    let blocked = gs.holdPause?.key === holdKeyOf(gs) ? gs.holdPause.ms : 0;
+    // a pause still running right now (a calm bomb lets you pass while frozen)
+    if (gs.isPaused && gs.pausedAt) blocked += Math.max(0, now - Math.max(gs.pausedAt, since));
+    return Math.max(0, now - since - blocked - HOLD_FLOOR_SLACK_MS);
+};
+
 export const passBomb = async (
     group: Group,
     fromId: string,
@@ -1217,7 +1249,7 @@ export const passBomb = async (
             if (!snap.exists()) return;
             const data = snap.data() as Group;
             const gameState = data.gameState as BombGameState;
-            const now = Date.now();
+            const now = getServerNow();
 
             // Stale tap: the bomb already moved on, or the round already ended.
             if (gameState.currentHolderId !== fromId) return;
@@ -1247,10 +1279,12 @@ export const passBomb = async (
             // The phone's own hold time, sanity-capped: never negative, and
             // never more than the hold the shared timestamps show plus some
             // slack for phones whose clocks disagree.
+            // And never less than the floor the timestamps prove (see holdFloorMs),
+            // so a phone can't claim a quick pass it didn't make.
             const phoneHeldMs =
                 clientHeldMs !== undefined && Number.isFinite(clientHeldMs)
                     ? Math.min(
-                        Math.max(0, clientHeldMs),
+                        Math.max(holdFloorMs(gameState, fromId, now), clientHeldMs),
                         Math.max(0, now - heldSince(gameState, fromId)) + HOLD_CLOCK_SLACK_MS
                     )
                     : undefined;
@@ -1313,6 +1347,8 @@ export const passBomb = async (
                         penaltySeconds,
                     },
                 };
+                // locked in place: not holding time they could have passed in
+                addHoldPause(wrongPassUpdates, gameState, penaltySeconds * 1000);
 
 
                 // wrong-answer branch: replace the updateDoc + return with
@@ -1487,7 +1523,7 @@ export const completePendingPass = async (group: Group): Promise<void> => {
             const pending = gameState.pendingPass;
             if (!pending) return;
             if (!['playing', 'panic'].includes(gameState.phase)) return; // cleared next round
-            const now = Date.now();
+            const now = getServerNow();
             if (now < pending.arrivesAt - CLOCK_TOLERANCE_MS) return;
 
             const updates: Record<string, unknown> = { 'gameState.pendingPass': deleteField() };
@@ -1570,7 +1606,7 @@ export const triggerPanic = async (groupId: string): Promise<void> => {
         const gameState = snap.data().gameState as BombGameState;
         if (gameState.phase !== 'playing' || gameState.isPaused) return;
 
-        const now = Date.now();
+        const now = getServerNow();
         const elapsed = ((now - gameState.timerStartedAt) / 1000) * gameState.speedMultiplier;
         const remaining = gameState.timerDuration - elapsed;
         if (remaining > PANIC_THRESHOLD + CLOCK_TOLERANCE_MS / 1000) return; // too early
@@ -1621,7 +1657,7 @@ export const endGhostWindow = async (groupId: string): Promise<void> => {
         const endsAt = gameState.ghostWindowEndsAt;
         if (gameState.phase !== 'panic' || !endsAt) return; // already ended
 
-        const now = Date.now();
+        const now = getServerNow();
         const eligible = gameState.ghosts.filter(
             (id) => (gameState.bettingTickets?.[id] ?? 0) > 0
         );
@@ -1664,7 +1700,7 @@ export const startPanicCountdown = async (groupId: string): Promise<void> => {
         if (gameState.phase !== 'panic') return;
         if (gameState.ghostWindowEndsAt || gameState.panicStartedAt) return;
 
-        const now = Date.now();
+        const now = getServerNow();
         const revealEndsAt = gameState.ghostRevealEndsAt;
         if (revealEndsAt && now < revealEndsAt - CLOCK_TOLERANCE_MS) return;
 
@@ -1705,7 +1741,7 @@ export const lockInWire = async (
             const snap = await transaction.get(groupRef);
             if (!snap.exists()) return;
             const gameState = snap.data().gameState as BombGameState;
-            const now = Date.now();
+            const now = getServerNow();
 
             // Only the current holder, only while the real countdown is running.
             if (gameState.phase !== 'panic') return;
@@ -1743,12 +1779,7 @@ export const lockInWire = async (
 // them won.
 export const resolvePanicOutcome = async (group: Group, seenSeq?: number): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
-    let scoreDefuserId: string | null = null;
-
     await runTransaction(db, async (transaction) => {
-        // A retried attempt must not inherit the last attempt's result.
-        scoreDefuserId = null;
-
         const snap = await transaction.get(groupRef);
         if (!snap.exists()) return;
         const gameState = snap.data().gameState as BombGameState;
@@ -1764,7 +1795,7 @@ export const resolvePanicOutcome = async (group: Group, seenSeq?: number): Promi
             // The caller timed the 5s on its own clock. If the bomb has been
             // passed since, that countdown is gone — do nothing.
             if ((gameState.panicSeq ?? 0) !== seenSeq) return;
-        } else if (Date.now() < gameState.panicStartedAt + PANIC_THRESHOLD * 1000 - CLOCK_TOLERANCE_MS) {
+        } else if (getServerNow() < gameState.panicStartedAt + PANIC_THRESHOLD * 1000 - CLOCK_TOLERANCE_MS) {
             return;
         }
 
@@ -1818,7 +1849,6 @@ export const resolvePanicOutcome = async (group: Group, seenSeq?: number): Promi
             applyGameEvent(updates, gameState, playerId, { kind: 'defused', playerId });
 
             transaction.update(groupRef, updates);
-            scoreDefuserId = playerId;
             return;
         }
 
@@ -1894,10 +1924,6 @@ export const resolvePanicOutcome = async (group: Group, seenSeq?: number): Promi
         }
         transaction.update(groupRef, updates);
     });
-
-    // 🏆 No leaderboard points per round any more: the game pays once, by
-    // final place, when it ends (shared/utils/leaderboard).
-    void scoreDefuserId;
 };
 
 export const startReplay = async (groupId: string): Promise<void> => {
@@ -2209,7 +2235,7 @@ export const setDuelMode = async (
 // Host only: starts the duel once every duellist is ready: a Hot Potato
 // fuse, or a showdown (reflex / wire bluff / Name 3, no quiz). Both start
 // inside the transaction, so a double tap can't start it twice.
-export const startDuel = async (group: Group): Promise<void> => {
+export const startDuel = async (group: Group, away: string[] = []): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
     await runTransaction(db, async (transaction) => {
         const snap = await transaction.get(groupRef);
@@ -2228,7 +2254,7 @@ export const startDuel = async (group: Group): Promise<void> => {
         if (chosen === 'showdown' && duellists.length === 2) {
             transaction.update(groupRef, {
                 'gameState.duelMode': 'showdown',
-                ...duelShowdownFields(gameState, players, duellists),
+                ...duelShowdownFields(gameState, players, duellists, away),
             });
             return;
         }
@@ -2236,7 +2262,7 @@ export const startDuel = async (group: Group): Promise<void> => {
             'gameState.phase': 'duel',
             'gameState.duelMode': 'hot-potato',
             ...buildHotPotatoStart({
-                now: Date.now(),
+                now: getServerNow(),
                 players: duellists,
                 holderId: gameState.currentHolderId,
                 context: 'duel',
@@ -2376,7 +2402,7 @@ const advanceRound = async (staleGroup: Group): Promise<void> => {
 
     const updates: Record<string, unknown> = {
         'gameState.phase': 'reveal',
-        'gameState.revealEndsAt': Date.now() + REVEAL_DURATION_MS,
+        'gameState.revealEndsAt': getServerNow() + REVEAL_DURATION_MS,
         'gameState.currentHolderId': startingHolder,
         'gameState.timerStartedAt': 0,
         'gameState.timerDuration': duration,
@@ -2565,7 +2591,7 @@ export const pauseTimer = async (groupId: string): Promise<void> => {
         if (gameState.phase !== 'playing') return;
         if (gameState.personalityEffect !== 'calm' || gameState.isPaused) return;
 
-        const now = Date.now();
+        const now = getServerNow();
         const elapsed = ((now - gameState.timerStartedAt) / 1000) * gameState.speedMultiplier;
         // Too close to panic — pausing now would just stall the threshold.
         if (gameState.timerDuration - elapsed <= PANIC_THRESHOLD) return;
@@ -2590,11 +2616,11 @@ export const resumeTimer = async (groupId: string): Promise<void> => {
         const gameState = snap.data().gameState as BombGameState;
         if (!gameState.isPaused || !gameState.pausedAt) return; // already resumed
 
-        const now = Date.now();
+        const now = getServerNow();
         if (gameState.pauseResumeAt && now < gameState.pauseResumeAt - CLOCK_TOLERANCE_MS) return;
 
         const paused = now - gameState.pausedAt;
-        transaction.update(groupRef, {
+        const updates: Record<string, unknown> = {
             'gameState.isPaused': false,
             'gameState.pausedAt': deleteField(),
             'gameState.pauseResumeAt': deleteField(),
@@ -2606,7 +2632,10 @@ export const resumeTimer = async (groupId: string): Promise<void> => {
                       'gameState.heatDeadline': gameState.heatDeadline + paused,
                   }
                 : {}),
-        });
+        };
+        // ⏱ the holder couldn't play while it was frozen
+        addHoldPause(updates, gameState, now - Math.max(gameState.pausedAt, heldSince(gameState, gameState.currentHolderId)));
+        transaction.update(groupRef, updates);
     });
 };
 
@@ -2665,7 +2694,7 @@ export const placeBet = async (
             if (
                 gameState.phase !== 'panic' ||
                 !gameState.ghostWindowEndsAt ||
-                Date.now() >= gameState.ghostWindowEndsAt
+                getServerNow() >= gameState.ghostWindowEndsAt
             ) {
                 result = { success: false, reason: 'window-closed' };
                 return;
@@ -2689,7 +2718,7 @@ export const placeBet = async (
                 ghostId,
                 guessedWire,
                 targetPlayerId: gameState.currentHolderId,
-                placedAt: Date.now(),
+                placedAt: getServerNow(),
                 resolved: false,
             };
 
@@ -2721,7 +2750,7 @@ export const declineBet = async (
             if (
                 gameState.phase !== 'panic' ||
                 !gameState.ghostWindowEndsAt ||
-                Date.now() >= gameState.ghostWindowEndsAt
+                getServerNow() >= gameState.ghostWindowEndsAt
             ) return;
             const responded = gameState.ghostResponded ?? [];
             if (responded.includes(ghostId) || gameState.activeBets?.[ghostId]) return;
@@ -2743,7 +2772,7 @@ export const endPersonalityReveal = async (groupId: string): Promise<void> => {
         if (!snap.exists()) return;
         const gameState = snap.data().gameState as BombGameState;
         if (gameState.phase !== 'reveal') return; // already started
-        const now = Date.now();
+        const now = getServerNow();
         if (gameState.revealEndsAt && now < gameState.revealEndsAt - CLOCK_TOLERANCE_MS) return;
 
         transaction.update(groupRef, {
@@ -2811,7 +2840,7 @@ export const forceEndRound = async (group: Group): Promise<void> => {
 // Every phone computes the timer from shared timestamps instead of
 // waiting for the host to sync it. A calm-bomb pause freezes the clock
 // at pausedAt.
-export const computeRoundRemaining = (gs: BombGameState, now = Date.now()): number => {
+export const computeRoundRemaining = (gs: BombGameState, now = getServerNow()): number => {
     if (!gs.timerStartedAt) return gs.timerDuration; // still in the reveal
     const effectiveNow = gs.isPaused && gs.pausedAt ? gs.pausedAt : now;
     const elapsed = ((effectiveNow - gs.timerStartedAt) / 1000) * gs.speedMultiplier;

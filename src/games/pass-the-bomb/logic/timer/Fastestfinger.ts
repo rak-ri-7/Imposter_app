@@ -8,7 +8,7 @@ import {
 import { db } from '../../../../shared/firebase/config';
 import { Group, BombGameState, ActiveQuiz } from '../../../../shared/types';
 import { getRandomQuestion, generateQuizInstance, TIMER_QUIZ } from '../../data/quizQuestions';
-// import { applyLifeGain, ROUND_WIN_SCORE } from './bombHelpers';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 const QUESTION_DURATION_MS = 8000;
 
@@ -22,7 +22,7 @@ export const buildActiveQuiz = (
     return {
         activeQuiz: {
             question: instance,
-            startedAt: Date.now(),
+            startedAt: getServerNow(),
             durationMs: QUESTION_DURATION_MS,
             answers: {},
             resolved: false,
@@ -61,7 +61,7 @@ export const submitQuizAnswer = async (
             ...activeQuiz,
             answers: {
                 ...activeQuiz.answers,
-                [playerId]: { optionIndex, timestamp: Date.now() },
+                [playerId]: { optionIndex, timestamp: getServerNow() },
             },
         };
 

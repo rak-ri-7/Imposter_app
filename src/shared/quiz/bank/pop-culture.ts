@@ -42,7 +42,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: '[NOT_A] Harry Potter house?',
         correctPool: ['Gryffindor', 'Slytherin', 'Hufflepuff', 'Ravenclaw'],
-        wrongPool: ['Camelot', 'Narnia', 'Hogsmeade', 'Durmstrang'],
+        wrongPool: ["Camelot", "Narnia", "Hogsmeade", "Durmstrang", "Azkaban"],
     },
     {
         id: 'q77',
@@ -50,7 +50,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: '[NOT_A] Star Wars character?',
         correctPool: ['Yoda', 'Darth Vader', 'Luke Skywalker', 'Chewbacca', 'Han Solo'],
-        wrongPool: ['Gandalf', 'Spock', 'Frodo', 'Captain Kirk'],
+        wrongPool: ["Gandalf", "Spock", "Frodo", "Captain Kirk", "Hermione Granger"],
     },
     {
         id: 'q78',
@@ -58,7 +58,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: '[NOT_A] Pokemon?',
         correctPool: ['Pikachu', 'Charizard', 'Snorlax', 'Bulbasaur'],
-        wrongPool: ['Sonic', 'Kirby', 'Yoshi', 'Mario'],
+        wrongPool: ["Sonic", "Kirby", "Yoshi", "Mario", "Pac-Man"],
     },
     {
         id: 'q125',
@@ -71,7 +71,7 @@ export const popCultureQuestions: QuizQuestion[] = [
             'Coulrophobia (clowns)',
             'Acrophobia (heights)',
         ],
-        wrongPool: ['Mondayphobia', 'Pizzaphobia', 'Selfiephobia', 'Homeworkphobia'],
+        wrongPool: ["Mondayphobia", "Pizzaphobia", "Selfiephobia", "Homeworkphobia", "Sockophobia", "Remotophobia"],
     },
     {
         id: 'q126',
@@ -83,11 +83,7 @@ export const popCultureQuestions: QuizQuestion[] = [
             'A black cat crossing your path is bad luck',
             'Walking under a ladder is bad luck',
         ],
-        wrongPool: [
-            'Sneezing on a Tuesday brings wealth',
-            'Wearing socks backwards cures hiccups',
-            'Eating a carrot on Fridays makes you invisible',
-        ],
+        wrongPool: ["Sneezing on a Tuesday brings wealth", "Wearing socks backwards cures hiccups", "Eating a carrot on Fridays makes you invisible", "Tying your shoes twice brings a promotion", "Eating mangoes on Tuesday makes it rain"],
     },
     {
         id: 'q129',
@@ -99,11 +95,7 @@ export const popCultureQuestions: QuizQuestion[] = [
             'Longest fingernails',
             'Most push-ups in an hour',
         ],
-        wrongPool: [
-            'Loudest whispered secret',
-            'Fastest to blink 100 times',
-            'Longest time spent thinking about nothing',
-        ],
+        wrongPool: ["Loudest whispered secret", "Fastest to blink 100 times", "Longest time spent thinking about nothing", "Longest silent sneeze", "Fastest time to forget a name"],
     },
     {
         id: 'q272',
@@ -112,7 +104,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'In which year was the first Harry Potter book published?',
         correctPool: ['1997'],
-        wrongPool: ['1995', '1999', '2001', '1993'],
+        wrongPool: ["1995", "1999", "2001", "1993", "1990"],
     },
     {
         id: 'q274',
@@ -121,15 +113,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which character first appeared in \'Donkey Kong\' (1981) under the name \'Jumpman\'?',
         correctPool: ['Mario'],
-        wrongPool: ['Luigi', 'Link', 'Pac-Man', 'Sonic'],
-    },
-    {
-        id: 'q279',
-        difficulty: 'medium',
-        category: 'pop-culture',
-        prompt: 'Which TV series is set in Hawkins, Indiana?',
-        correctPool: ['Stranger Things'],
-        wrongPool: ['Twin Peaks', 'Riverdale', 'Dark', 'Wednesday'],
+        wrongPool: ["Luigi", "Link", "Pac-Man", "Sonic", "Donkey"],
     },
     {
         id: 'q281',
@@ -137,7 +121,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: '\'Winter is coming\' is the motto of which house in \'Game of Thrones\'?',
         correctPool: ['House Stark'],
-        wrongPool: ['House Lannister', 'House Targaryen', 'House Baratheon', 'House Greyjoy'],
+        wrongPool: ["House Lannister", "House Targaryen", "House Baratheon", "House Greyjoy", "House Tully"],
     },
     {
         id: 'q461',
@@ -172,20 +156,12 @@ export const popCultureQuestions: QuizQuestion[] = [
         wrongPool: ['Minecraft', 'Fortnite', 'Halo', 'Call of Duty', 'Grand Theft Auto'],
     },
     {
-        id: 'q1524',
-        difficulty: 'medium',
-        category: 'pop-culture',
-        prompt: 'Which TV series features the Iron Throne?',
-        correctPool: ['Game of Thrones'],
-        wrongPool: ['The Witcher', 'Vikings', 'The Crown', 'The Rings of Power'],
-    },
-    {
         id: 'q1525',
         difficulty: 'medium',
         category: 'pop-culture',
         prompt: 'Who plays Eleven in Stranger Things?',
         correctPool: ['Millie Bobby Brown'],
-        wrongPool: ['Sadie Sink', 'Maya Hawke', 'Winona Ryder', 'Natalia Dyer'],
+        wrongPool: ["Sadie Sink", "Maya Hawke", "Winona Ryder", "Natalia Dyer", "Priah Ferguson"],
     },
     {
         id: 'q1526',
@@ -193,7 +169,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show is set in the fictional town of Hawkins, Indiana?',
         correctPool: ['Stranger Things'],
-        wrongPool: ['Riverdale', 'The Walking Dead', 'Twin Peaks', 'Dark'],
+        wrongPool: ["Riverdale", "The Walking Dead", "Twin Peaks", "Dark", "Euphoria"],
     },
     {
         id: 'q1527',
@@ -201,15 +177,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which sitcom features the characters Ross, Rachel and Monica?',
         correctPool: ['Friends'],
-        wrongPool: ['Seinfeld', 'How I Met Your Mother', 'The Big Bang Theory', 'Frasier'],
-    },
-    {
-        id: 'q1528',
-        difficulty: 'medium',
-        category: 'pop-culture',
-        prompt: 'Which sitcom features the physicist Sheldon Cooper?',
-        correctPool: ['The Big Bang Theory'],
-        wrongPool: ['Friends', 'Modern Family', 'Brooklyn Nine-Nine', 'Parks and Recreation'],
+        wrongPool: ["Seinfeld", "How I Met Your Mother", "The Big Bang Theory", "Frasier", "Two and a Half Men"],
     },
     {
         id: 'q1529',
@@ -217,7 +185,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which show follows a chemistry teacher who becomes a drug manufacturer?',
         correctPool: ['Breaking Bad'],
-        wrongPool: ['Ozark', 'Narcos', 'The Wire', 'Dexter'],
+        wrongPool: ["Ozark", "Narcos", "The Wire", "Dexter", "Better Call Saul"],
     },
     {
         id: 'q1530',
@@ -225,7 +193,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which streaming service produced Squid Game?',
         correctPool: ['Netflix'],
-        wrongPool: ['Disney+', 'Amazon Prime Video', 'HBO Max', 'Apple TV+'],
+        wrongPool: ["Disney+", "Amazon Prime Video", "HBO Max", "Apple TV+", "Hulu"],
     },
     {
         id: 'q1531',
@@ -233,7 +201,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which country is the series Squid Game from?',
         correctPool: ['South Korea'],
-        wrongPool: ['Japan', 'China', 'Thailand', 'Taiwan'],
+        wrongPool: ["Japan", "China", "Thailand", "Taiwan", "Vietnam"],
     },
     {
         id: 'q1532',
@@ -241,7 +209,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is nicknamed Queen Bey?',
         correctPool: ['Beyonce'],
-        wrongPool: ['Rihanna', 'Adele', 'Lady Gaga', 'Taylor Swift'],
+        wrongPool: ["Rihanna", "Adele", "Lady Gaga", "Taylor Swift", "Dua Lipa"],
     },
     {
         id: 'q1533',
@@ -249,7 +217,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the album 1989?',
         correctPool: ['Taylor Swift'],
-        wrongPool: ['Katy Perry', 'Ariana Grande', 'Selena Gomez', 'Lorde'],
+        wrongPool: ["Katy Perry", "Ariana Grande", "Selena Gomez", "Lorde", "Billie Eilish"],
     },
     {
         id: 'q1534',
@@ -257,7 +225,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the album 21?',
         correctPool: ['Adele'],
-        wrongPool: ['Taylor Swift', 'Lady Gaga', 'Rihanna', 'Sia'],
+        wrongPool: ["Taylor Swift", "Lady Gaga", "Rihanna", "Sia", "Dua Lipa"],
     },
     {
         id: 'q1535',
@@ -265,7 +233,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which K-pop group released the single Dynamite?',
         correctPool: ['BTS'],
-        wrongPool: ['BLACKPINK', 'EXO', 'Stray Kids', 'TWICE'],
+        wrongPool: ["BLACKPINK", "EXO", "Stray Kids", "TWICE", "SEVENTEEN"],
     },
     {
         id: 'q1536',
@@ -273,7 +241,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which K-pop group released How You Like That?',
         correctPool: ['BLACKPINK'],
-        wrongPool: ['BTS', 'TWICE', 'Red Velvet', 'ITZY'],
+        wrongPool: ["BTS", "TWICE", "Red Velvet", "ITZY", "aespa"],
     },
     {
         id: 'q1537',
@@ -281,7 +249,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which short-video app is owned by ByteDance?',
         correctPool: ['TikTok'],
-        wrongPool: ['Instagram', 'Snapchat', 'Twitter', 'Pinterest'],
+        wrongPool: ["Instagram", "Snapchat", "Twitter", "Pinterest", "Facebook"],
     },
     {
         id: 'q1538',
@@ -289,7 +257,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which video game features the characters Mario and Luigi?',
         correctPool: ['Super Mario Bros.'],
-        wrongPool: ['Sonic the Hedgehog', 'The Legend of Zelda', 'Pac-Man', 'Tetris'],
+        wrongPool: ["Sonic the Hedgehog", "The Legend of Zelda", "Pac-Man", "Tetris", "Crash Bandicoot"],
     },
     {
         id: 'q1539',
@@ -297,7 +265,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which battle royale game is made by Epic Games?',
         correctPool: ['Fortnite'],
-        wrongPool: ['PUBG', 'Apex Legends', 'Call of Duty: Warzone', 'Free Fire'],
+        wrongPool: ["PUBG", "Apex Legends", "Call of Duty: Warzone", "Free Fire", "Valorant"],
     },
     {
         id: 'q1540',
@@ -305,7 +273,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which sandbox game was created by Markus Persson?',
         correctPool: ['Minecraft'],
-        wrongPool: ['Roblox', 'Terraria', 'Fortnite', 'Lego Worlds'],
+        wrongPool: ["Roblox", "Terraria", "Fortnite", "Lego Worlds", "Stardew Valley"],
     },
     {
         id: 'q1541',
@@ -313,7 +281,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game franchise stars Master Chief?',
         correctPool: ['Halo'],
-        wrongPool: ['Gears of War', 'Call of Duty', 'Destiny', 'Doom'],
+        wrongPool: ["Gears of War", "Call of Duty", "Destiny", "Doom", "Titanfall"],
     },
     {
         id: 'q1542',
@@ -321,7 +289,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game franchise features Link and Princess Zelda?',
         correctPool: ['The Legend of Zelda'],
-        wrongPool: ['Final Fantasy', 'Dragon Quest', 'Metroid', 'Kirby'],
+        wrongPool: ["Final Fantasy", "Dragon Quest", "Metroid", "Kirby", "Pokémon"],
     },
     {
         id: 'q1543',
@@ -330,7 +298,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Japanese studio developed the original Pokemon games?',
         correctPool: ['Game Freak'],
-        wrongPool: ['Capcom', 'Square Enix', 'Sega', 'Konami'],
+        wrongPool: ["Capcom", "Square Enix", "Sega", "Konami", "Nintendo EPD"],
     },
     {
         id: 'q1544',
@@ -338,7 +306,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Japanese company created Sonic the Hedgehog?',
         correctPool: ['Sega'],
-        wrongPool: ['Nintendo', 'Sony', 'Capcom', 'Namco'],
+        wrongPool: ["Nintendo", "Sony", "Capcom", "Namco", "Atari"],
     },
     {
         id: 'q1545',
@@ -346,7 +314,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Marvel film became the highest-grossing film of all time on its release in 2019?',
         correctPool: ['Avengers: Endgame'],
-        wrongPool: ['Avengers: Infinity War', 'Black Panther', 'Captain Marvel', 'Spider-Man: No Way Home'],
+        wrongPool: ["Avengers: Infinity War", "Black Panther", "Captain Marvel", "Spider-Man: No Way Home", "Avatar: The Way of Water"],
     },
     {
         id: 'q1546',
@@ -354,7 +322,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer headlined the 2023 Super Bowl halftime show?',
         correctPool: ['Rihanna'],
-        wrongPool: ['Beyonce', 'Lady Gaga', 'Taylor Swift', 'Katy Perry'],
+        wrongPool: ["Beyonce", "Lady Gaga", "Taylor Swift", "Katy Perry", "Shakira"],
     },
     {
         id: 'q1547',
@@ -362,7 +330,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer\'s Eras Tour became one of the highest-grossing concert tours ever?',
         correctPool: ['Taylor Swift'],
-        wrongPool: ['Beyonce', 'Adele', 'Ed Sheeran', 'Harry Styles'],
+        wrongPool: ["Beyonce", "Adele", "Ed Sheeran", "Harry Styles", "Coldplay"],
     },
     {
         id: 'q1548',
@@ -370,7 +338,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which talent show features judges turning their chairs to pick singers?',
         correctPool: ['The Voice'],
-        wrongPool: ['The X Factor', 'American Idol', 'Britain\'s Got Talent', 'Got Talent'],
+        wrongPool: ["The X Factor", "American Idol", "Britain's Got Talent", "Got Talent", "Indian Idol"],
     },
     {
         id: 'q1549',
@@ -378,7 +346,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which reality show has contestants stranded and voted out of a tribe?',
         correctPool: ['Survivor'],
-        wrongPool: ['Big Brother', 'The Amazing Race', 'Love Island', 'MasterChef'],
+        wrongPool: ["Big Brother", "The Amazing Race", "Love Island", "MasterChef", "Fear Factor"],
     },
     {
         id: 'q1550',
@@ -386,7 +354,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian TV sitcom features the character Jethalal?',
         correctPool: ['Taarak Mehta Ka Ooltah Chashmah'],
-        wrongPool: ['Sarabhai vs Sarabhai', 'Bhabi Ji Ghar Par Hain', 'Comedy Nights with Kapil', 'FIR'],
+        wrongPool: ["Sarabhai vs Sarabhai", "Bhabi Ji Ghar Par Hain", "Comedy Nights with Kapil", "FIR", "Khichdi"],
     },
     {
         id: 'q1551',
@@ -394,7 +362,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian quiz show hosted by Amitabh Bachchan is based on Who Wants to Be a Millionaire?',
         correctPool: ['Kaun Banega Crorepati'],
-        wrongPool: ['Bigg Boss', 'Indian Idol', 'Dance India Dance', 'Sa Re Ga Ma Pa'],
+        wrongPool: ["Bigg Boss", "Indian Idol", "Dance India Dance", "Sa Re Ga Ma Pa", "Khatron Ke Khiladi"],
     },
     {
         id: 'q1552',
@@ -402,7 +370,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series features the gangster Ganesh Gaitonde?',
         correctPool: ['Sacred Games'],
-        wrongPool: ['Mirzapur', 'The Family Man', 'Panchayat', 'Scam 1992'],
+        wrongPool: ["Mirzapur", "The Family Man", "Panchayat", "Scam 1992", "Inside Edge"],
     },
     {
         id: 'q1553',
@@ -410,7 +378,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series is based on the life of stockbroker Harshad Mehta?',
         correctPool: ['Scam 1992'],
-        wrongPool: ['Sacred Games', 'Mirzapur', 'Paatal Lok', 'Delhi Crime'],
+        wrongPool: ["Sacred Games", "Mirzapur", "Paatal Lok", "Delhi Crime", "Rocket Boys"],
     },
     {
         id: 'q1554',
@@ -418,7 +386,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series is set in the village of Phulera?',
         correctPool: ['Panchayat'],
-        wrongPool: ['Gullak', 'Mirzapur', 'Kota Factory', 'Aspirants'],
+        wrongPool: ["Gullak", "Mirzapur", "Kota Factory", "Aspirants", "TVF Pitchers"],
     },
     {
         id: 'q1555',
@@ -426,7 +394,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which actor plays Kaleen Bhaiya in Mirzapur?',
         correctPool: ['Pankaj Tripathi'],
-        wrongPool: ['Ali Fazal', 'Divyendu', 'Vikrant Massey', 'Shweta Tripathi'],
+        wrongPool: ["Ali Fazal", "Divyendu", "Vikrant Massey", "Shweta Tripathi", "Manoj Bajpayee"],
     },
     {
         id: 'q1916',
@@ -434,7 +402,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'What is Spider-Man\'s real name?',
         correctPool: ['Peter Parker'],
-        wrongPool: ['Bruce Wayne', 'Clark Kent', 'Tony Stark', 'Steve Rogers'],
+        wrongPool: ["Bruce Wayne", "Clark Kent", "Tony Stark", "Steve Rogers", "Bruce Banner"],
     },
     {
         id: 'q1917',
@@ -442,7 +410,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Hogwarts house is Harry Potter sorted into?',
         correctPool: ['Gryffindor'],
-        wrongPool: ['Slytherin', 'Hufflepuff', 'Ravenclaw', 'Durmstrang'],
+        wrongPool: ["Slytherin", "Hufflepuff", "Ravenclaw", "Durmstrang", "Hogsmeade"],
     },
     {
         id: 'q1918',
@@ -450,7 +418,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'In which video game series does a plumber rescue Princess Peach?',
         correctPool: ['Super Mario', 'Mario'],
-        wrongPool: ['Sonic the Hedgehog', 'The Legend of Zelda', 'Donkey Kong', 'Kirby'],
+        wrongPool: ["Sonic the Hedgehog", "The Legend of Zelda", "Donkey Kong", "Kirby", "Crash Bandicoot"],
     },
     {
         id: 'q1919',
@@ -458,7 +426,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which cartoon is about a cat and a mouse who are always chasing each other?',
         correctPool: ['Tom and Jerry'],
-        wrongPool: ['Looney Tunes', 'Garfield', 'Pinky and the Brain', 'Itchy & Scratchy'],
+        wrongPool: ["Looney Tunes", "Garfield", "Pinky and the Brain", "Itchy & Scratchy", "Tom and Huck"],
     },
     {
         id: 'q1920',
@@ -466,7 +434,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'What is Batman\'s real name?',
         correctPool: ['Bruce Wayne'],
-        wrongPool: ['Peter Parker', 'Clark Kent', 'Tony Stark', 'Bruce Banner'],
+        wrongPool: ["Peter Parker", "Clark Kent", "Tony Stark", "Bruce Banner", "Steve Rogers"],
     },
     {
         id: 'q1921',
@@ -474,7 +442,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer had a huge hit with Shape of You?',
         correctPool: ['Ed Sheeran'],
-        wrongPool: ['Justin Bieber', 'Shawn Mendes', 'Harry Styles', 'Sam Smith'],
+        wrongPool: ["Justin Bieber", "Shawn Mendes", "Harry Styles", "Sam Smith", "Bruno Mars"],
     },
     {
         id: 'q1922',
@@ -482,7 +450,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'In the Nintendo games, what is the name of Mario\'s brother?',
         correctPool: ['Luigi'],
-        wrongPool: ['Wario', 'Toad', 'Yoshi', 'Bowser'],
+        wrongPool: ["Wario", "Toad", "Yoshi", "Bowser", "Waluigi"],
     },
     {
         id: 'q1923',
@@ -490,7 +458,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which yellow cartoon character lives in a pineapple under the sea?',
         correctPool: ['SpongeBob SquarePants', 'SpongeBob'],
-        wrongPool: ['Patrick Star', 'Squidward', 'Mr. Krabs', 'Plankton'],
+        wrongPool: ["Patrick Star", "Squidward", "Mr. Krabs", "Plankton", "Sandy Cheeks"],
     },
     {
         id: 'q1924',
@@ -498,7 +466,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which block-building video game has Creepers and Endermen?',
         correctPool: ['Minecraft'],
-        wrongPool: ['Roblox', 'Fortnite', 'Terraria', 'The Sims'],
+        wrongPool: ["Roblox", "Fortnite", "Terraria", "The Sims", "Animal Crossing"],
     },
     {
         id: 'q1925',
@@ -506,7 +474,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which small green Jedi Master trains Luke Skywalker?',
         correctPool: ['Yoda'],
-        wrongPool: ['Chewbacca', 'R2-D2', 'Obi-Wan Kenobi', 'Jabba the Hutt'],
+        wrongPool: ["Chewbacca", "R2-D2", "Obi-Wan Kenobi", "Jabba the Hutt", "Han Solo"],
     },
     {
         id: 'q1926',
@@ -514,7 +482,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which superhero\'s secret identity is Clark Kent?',
         correctPool: ['Superman'],
-        wrongPool: ['Batman', 'The Flash', 'Green Lantern', 'Spider-Man'],
+        wrongPool: ["Batman", "The Flash", "Green Lantern", "Spider-Man", "Aquaman"],
     },
     {
         id: 'q1927',
@@ -522,7 +490,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known as the Queen of Pop?',
         correctPool: ['Madonna'],
-        wrongPool: ['Britney Spears', 'Lady Gaga', 'Beyoncé', 'Taylor Swift'],
+        wrongPool: ["Britney Spears", "Lady Gaga", "Beyoncé", "Taylor Swift", "Rihanna"],
     },
     {
         id: 'q1928',
@@ -530,7 +498,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which cartoon mouse is Disney\'s famous mascot?',
         correctPool: ['Mickey Mouse', 'Mickey'],
-        wrongPool: ['Jerry', 'Speedy Gonzales', 'Stuart Little', 'Danger Mouse'],
+        wrongPool: ["Jerry", "Speedy Gonzales", "Stuart Little", "Danger Mouse", "Mighty Mouse"],
     },
     {
         id: 'q3482',
@@ -538,15 +506,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which social media app is known for short videos and has a musical note logo?',
         correctPool: ['TikTok'],
-        wrongPool: ['Instagram', 'Snapchat', 'Twitter'],
-    },
-    {
-        id: 'q3483',
-        difficulty: 'easy',
-        category: 'pop-culture',
-        prompt: 'Which messaging app has a green logo with a white phone?',
-        correctPool: ['WhatsApp'],
-        wrongPool: ['Telegram', 'Messenger', 'Signal'],
+        wrongPool: ["Instagram", "Snapchat", "Twitter", "Pinterest", "LinkedIn"],
     },
     {
         id: 'q3484',
@@ -554,7 +514,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which video streaming site has a red play button logo?',
         correctPool: ['YouTube'],
-        wrongPool: ['Vimeo', 'Netflix', 'Twitch'],
+        wrongPool: ["Vimeo", "Netflix", "Twitch", "Dailymotion", "Spotify"],
     },
     {
         id: 'q3485',
@@ -562,15 +522,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which streaming service is known for its red N logo?',
         correctPool: ['Netflix'],
-        wrongPool: ['Prime Video', 'Hotstar', 'Hulu'],
-    },
-    {
-        id: 'q3486',
-        difficulty: 'easy',
-        category: 'pop-culture',
-        prompt: 'Which video game features a plumber named Mario?',
-        correctPool: ['Super Mario Bros.'],
-        wrongPool: ['Sonic the Hedgehog', 'Zelda', 'Pac-Man'],
+        wrongPool: ["Prime Video", "Hotstar", "Hulu", "JioCinema", "Apple TV+"],
     },
     {
         id: 'q3487',
@@ -578,7 +530,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which video game has a blue hedgehog as its hero?',
         correctPool: ['Sonic the Hedgehog'],
-        wrongPool: ['Mario', 'Pac-Man', 'Crash Bandicoot'],
+        wrongPool: ["Mario", "Pac-Man", "Crash Bandicoot", "Kirby", "Spyro"],
     },
     {
         id: 'q3488',
@@ -586,7 +538,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game is about placing blocks in a world, known for pixelated graphics?',
         correctPool: ['Minecraft'],
-        wrongPool: ['Roblox', 'Fortnite', 'Terraria'],
+        wrongPool: ["Roblox", "Fortnite", "Terraria", "The Sims", "Lego Worlds"],
     },
     {
         id: 'q3489',
@@ -594,7 +546,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game features a battle royale on an island and building structures?',
         correctPool: ['Fortnite'],
-        wrongPool: ['Minecraft', 'Among Us', 'Roblox'],
+        wrongPool: ["Minecraft", "Among Us", "Roblox", "Tetris", "FIFA"],
     },
     {
         id: 'q3490',
@@ -602,7 +554,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game has crew members and impostors on a spaceship?',
         correctPool: ['Among Us'],
-        wrongPool: ['Fortnite', 'Minecraft', 'Fall Guys'],
+        wrongPool: ["Fortnite", "Minecraft", "Fall Guys", "Clash Royale", "Roblox"],
     },
     {
         id: 'q3491',
@@ -610,7 +562,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Pokémon game mechanic involves collecting creatures?',
         correctPool: ['Catching Pokémon'],
-        wrongPool: ['Racing karts', 'Building farms', 'Solving puzzles'],
+        wrongPool: ["Racing karts", "Building farms", "Solving puzzles", "Building cities", "Cooking meals"],
     },
     {
         id: 'q3492',
@@ -618,7 +570,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which character is the mascot of Nintendo?',
         correctPool: ['Mario'],
-        wrongPool: ['Sonic', 'Pikachu', 'Link'],
+        wrongPool: ["Sonic", "Pikachu", "Link", "Kirby", "Samus"],
     },
     {
         id: 'q3493',
@@ -626,7 +578,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which console is made by Sony?',
         correctPool: ['PlayStation'],
-        wrongPool: ['Xbox', 'Switch', 'GameCube'],
+        wrongPool: ["Xbox", "Switch", "GameCube", "Game Boy", "Dreamcast"],
     },
     {
         id: 'q3494',
@@ -634,7 +586,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which console is made by Microsoft?',
         correctPool: ['Xbox'],
-        wrongPool: ['PlayStation', 'Switch', 'Wii'],
+        wrongPool: ["PlayStation", "Switch", "Wii", "GameCube", "Dreamcast"],
     },
     {
         id: 'q3495',
@@ -642,7 +594,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known for the song Shake It Off?',
         correctPool: ['Taylor Swift'],
-        wrongPool: ['Katy Perry', 'Adele', 'Rihanna'],
+        wrongPool: ["Katy Perry", "Adele", "Rihanna", "Selena Gomez", "Lady Gaga"],
     },
     {
         id: 'q3496',
@@ -650,7 +602,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known for the song Rolling in the Deep?',
         correctPool: ['Adele'],
-        wrongPool: ['Taylor Swift', 'Beyoncé', 'Lady Gaga'],
+        wrongPool: ["Taylor Swift", "Beyoncé", "Lady Gaga", "Rihanna", "Sia"],
     },
     {
         id: 'q3497',
@@ -658,7 +610,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known for the song Despacito?',
         correctPool: ['Luis Fonsi'],
-        wrongPool: ['Shakira', 'Enrique Iglesias', 'Pitbull'],
+        wrongPool: ["Shakira", "Enrique Iglesias", "Pitbull", "J Balvin", "Bad Bunny"],
     },
     {
         id: 'q3498',
@@ -666,7 +618,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Korean group is famous for the song Dynamite?',
         correctPool: ['BTS'],
-        wrongPool: ['BLACKPINK', 'EXO', 'Stray Kids'],
+        wrongPool: ["BLACKPINK", "EXO", "Stray Kids", "TWICE", "SEVENTEEN"],
     },
     {
         id: 'q3499',
@@ -674,7 +626,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which K-pop girl group is known for the song Kill This Love?',
         correctPool: ['BLACKPINK'],
-        wrongPool: ['TWICE', 'Red Velvet', 'ITZY'],
+        wrongPool: ["TWICE", "Red Velvet", "ITZY", "aespa", "NewJeans"],
     },
     {
         id: 'q3500',
@@ -682,7 +634,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Korean singer sang Gangnam Style?',
         correctPool: ['Psy'],
-        wrongPool: ['G-Dragon', 'Rain', 'Suga'],
+        wrongPool: ["G-Dragon", "Rain", "Suga", "Jay Park", "Jungkook"],
     },
     {
         id: 'q3501',
@@ -690,7 +642,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features a group of friends in a New York coffee shop called Central Perk?',
         correctPool: ['Friends'],
-        wrongPool: ['Seinfeld', 'How I Met Your Mother', 'The Office'],
+        wrongPool: ["Seinfeld", "How I Met Your Mother", "The Office", "Two and a Half Men", "The Big Bang Theory"],
     },
     {
         id: 'q3502',
@@ -698,7 +650,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show is about a high school chemistry teacher turned drug maker?',
         correctPool: ['Breaking Bad'],
-        wrongPool: ['Ozark', 'Narcos', 'Dexter'],
+        wrongPool: ["Ozark", "Narcos", "Dexter", "The Wire", "Narcos: Mexico"],
     },
     {
         id: 'q3503',
@@ -706,7 +658,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features dragons and the Iron Throne?',
         correctPool: ['Game of Thrones'],
-        wrongPool: ['The Witcher', 'Vikings', 'Lord of the Rings'],
+        wrongPool: ["The Witcher", "Vikings", "Lord of the Rings", "The Crown", "Outlander"],
     },
     {
         id: 'q3504',
@@ -714,7 +666,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which cartoon features a yellow family in Springfield?',
         correctPool: ['The Simpsons'],
-        wrongPool: ['Family Guy', 'South Park', 'Futurama'],
+        wrongPool: ["Family Guy", "South Park", "Futurama", "Bob's Burgers", "King of the Hill"],
     },
     {
         id: 'q3505',
@@ -722,15 +674,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which cartoon features a yellow sponge living under the sea?',
         correctPool: ['SpongeBob SquarePants'],
-        wrongPool: ['Rugrats', 'Fairly OddParents', 'Hey Arnold'],
-    },
-    {
-        id: 'q3506',
-        difficulty: 'easy',
-        category: 'pop-culture',
-        prompt: 'Which cartoon features a cat and mouse chasing each other?',
-        correctPool: ['Tom and Jerry'],
-        wrongPool: ['Mickey Mouse', 'Looney Tunes', 'Pink Panther'],
+        wrongPool: ["Rugrats", "Fairly OddParents", "Hey Arnold", "The Powerpuff Girls", "Dexter's Laboratory"],
     },
     {
         id: 'q3507',
@@ -738,15 +682,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which cartoon duo features a coyote chasing a Road Runner?',
         correctPool: ['Looney Tunes'],
-        wrongPool: ['Tom and Jerry', 'Scooby-Doo', 'The Flintstones'],
-    },
-    {
-        id: 'q3508',
-        difficulty: 'easy',
-        category: 'pop-culture',
-        prompt: 'Which Indian game show is hosted by Amitabh Bachchan?',
-        correctPool: ['Kaun Banega Crorepati'],
-        wrongPool: ['Bigg Boss', 'Indian Idol', 'Dance India Dance'],
+        wrongPool: ["Tom and Jerry", "Scooby-Doo", "The Flintstones", "The Jetsons", "Popeye"],
     },
     {
         id: 'q3509',
@@ -754,7 +690,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian singing reality show features judges and talented contestants?',
         correctPool: ['Indian Idol'],
-        wrongPool: ['Roadies', 'Bigg Boss', 'Khatron Ke Khiladi'],
+        wrongPool: ["Roadies", "Bigg Boss", "Khatron Ke Khiladi", "Shark Tank India", "Kaun Banega Crorepati"],
     },
     {
         id: 'q3510',
@@ -762,7 +698,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian cricketer is called the God of Cricket?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virat Kohli', 'MS Dhoni', 'Rahul Dravid'],
+        wrongPool: ["Virat Kohli", "MS Dhoni", "Rahul Dravid", "Sunil Gavaskar", "Kapil Dev"],
     },
     {
         id: 'q3511',
@@ -770,7 +706,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian cricketer is nicknamed King Kohli?',
         correctPool: ['Virat Kohli'],
-        wrongPool: ['Rohit Sharma', 'MS Dhoni', 'KL Rahul'],
+        wrongPool: ["Rohit Sharma", "MS Dhoni", "KL Rahul", "Hardik Pandya", "Shubman Gill"],
     },
     {
         id: 'q3512',
@@ -778,7 +714,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which emoji is shown for laughing until crying?',
         correctPool: ['Face with tears of joy'],
-        wrongPool: ['Winking face', 'Grinning face', 'Crying face'],
+        wrongPool: ["Winking face", "Grinning face", "Crying face", "Smiling face with sunglasses", "Thinking face"],
     },
     {
         id: 'q3513',
@@ -786,7 +722,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which food delivery app is orange and has the slogan "Bhook lagi hai"?',
         correctPool: ['Swiggy'],
-        wrongPool: ['Zomato', 'Uber Eats', 'Dunzo'],
+        wrongPool: ["Zomato", "Uber Eats", "Dunzo", "Zepto", "Blinkit"],
     },
     {
         id: 'q3514',
@@ -794,7 +730,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian food delivery app has a red logo with a fork?',
         correctPool: ['Zomato'],
-        wrongPool: ['Swiggy', 'Dunzo', 'Blinkit'],
+        wrongPool: ["Swiggy", "Dunzo", "Blinkit", "Zepto", "Uber Eats"],
     },
     {
         id: 'q3515',
@@ -802,7 +738,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'What do you call a short, funny image with text shared online?',
         correctPool: ['Meme'],
-        wrongPool: ['Emoji', 'GIF', 'Sticker'],
+        wrongPool: ["Emoji", "GIF", "Sticker", "Podcast", "Hashtag"],
     },
     {
         id: 'q3516',
@@ -810,7 +746,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'What do you call the symbol # used on social media?',
         correctPool: ['Hashtag'],
-        wrongPool: ['Pound sign', 'At sign', 'Slash'],
+        wrongPool: ["Pound sign", "At sign", "Slash", "Ampersand", "Asterisk"],
     },
     {
         id: 'q3517',
@@ -818,7 +754,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which footwear brand has a swoosh logo?',
         correctPool: ['Nike'],
-        wrongPool: ['Adidas', 'Puma', 'Reebok'],
+        wrongPool: ["Adidas", "Puma", "Reebok", "New Balance", "Fila"],
     },
     {
         id: 'q3518',
@@ -826,7 +762,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which band released the album 1989 era hit Blank Space?',
         correctPool: ['Taylor Swift (solo artist)'],
-        wrongPool: ['One Direction', 'Fifth Harmony', 'Little Mix'],
+        wrongPool: ["One Direction", "Fifth Harmony", "Little Mix", "The Pussycat Dolls", "Spice Girls"],
     },
     {
         id: 'q3519',
@@ -834,7 +770,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known as Mother Monster?',
         correctPool: ['Lady Gaga'],
-        wrongPool: ['Madonna', 'Katy Perry', 'Rihanna'],
+        wrongPool: ["Madonna", "Katy Perry", "Rihanna", "Lorde", "Billie Eilish"],
     },
     {
         id: 'q3520',
@@ -842,7 +778,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is called the Queen of Bollywood playback in the 90s?',
         correctPool: ['Alka Yagnik'],
-        wrongPool: ['Lata Mangeshkar', 'Shreya Ghoshal', 'Sunidhi Chauhan'],
+        wrongPool: ["Lata Mangeshkar", "Shreya Ghoshal", "Sunidhi Chauhan", "Asha Bhosle", "Kavita Krishnamurthy"],
     },
     {
         id: 'q3521',
@@ -850,7 +786,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which rapper is known as the Desi Hip Hop pioneer with the song Brown Rang?',
         correctPool: ['Yo Yo Honey Singh'],
-        wrongPool: ['Badshah', 'Divine', 'Raftaar'],
+        wrongPool: ["Badshah", "Divine", "Raftaar", "Mika Singh", "Guru Randhawa"],
     },
     {
         id: 'q3522',
@@ -858,7 +794,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which rapper\'s life inspired the film Gully Boy?',
         correctPool: ['Divine and Naezy'],
-        wrongPool: ['Badshah and Raftaar', 'Honey Singh and Mika', 'Eminem and Tupac'],
+        wrongPool: ["Badshah and Raftaar", "Honey Singh and Mika", "Eminem and Tupac", "Raftaar and Badshah", "Emiway and KR$NA"],
     },
     {
         id: 'q3523',
@@ -866,7 +802,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer sang the song Perfect and Shape of You?',
         correctPool: ['Ed Sheeran'],
-        wrongPool: ['Shawn Mendes', 'Justin Bieber', 'Charlie Puth'],
+        wrongPool: ["Shawn Mendes", "Justin Bieber", "Charlie Puth", "Sam Smith", "Harry Styles"],
     },
     {
         id: 'q3524',
@@ -874,7 +810,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the album Renaissance in 2022?',
         correctPool: ['Beyoncé'],
-        wrongPool: ['Rihanna', 'Adele', 'Taylor Swift'],
+        wrongPool: ["Rihanna", "Adele", "Taylor Swift", "Lady Gaga", "Lizzo"],
     },
     {
         id: 'q3525',
@@ -882,7 +818,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the album Folklore in 2020?',
         correctPool: ['Taylor Swift'],
-        wrongPool: ['Billie Eilish', 'Lorde', 'Dua Lipa'],
+        wrongPool: ["Billie Eilish", "Lorde", "Dua Lipa", "Olivia Rodrigo", "Halsey"],
     },
     {
         id: 'q3526',
@@ -890,7 +826,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the song bad guy?',
         correctPool: ['Billie Eilish'],
-        wrongPool: ['Dua Lipa', 'Olivia Rodrigo', 'Ariana Grande'],
+        wrongPool: ["Dua Lipa", "Olivia Rodrigo", "Ariana Grande", "Lorde", "Halsey"],
     },
     {
         id: 'q3527',
@@ -898,7 +834,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is famous for the song drivers license?',
         correctPool: ['Olivia Rodrigo'],
-        wrongPool: ['Billie Eilish', 'Dua Lipa', 'Sabrina Carpenter'],
+        wrongPool: ["Billie Eilish", "Dua Lipa", "Sabrina Carpenter", "Taylor Swift", "Lorde"],
     },
     {
         id: 'q3528',
@@ -906,7 +842,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is famous for the song Levitating?',
         correctPool: ['Dua Lipa'],
-        wrongPool: ['Ariana Grande', 'Doja Cat', 'Billie Eilish'],
+        wrongPool: ["Ariana Grande", "Doja Cat", "Billie Eilish", "Rihanna", "Lizzo"],
     },
     {
         id: 'q3529',
@@ -914,7 +850,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known for the song Blinding Lights?',
         correctPool: ['The Weeknd'],
-        wrongPool: ['Drake', 'Post Malone', 'Bruno Mars'],
+        wrongPool: ["Drake", "Post Malone", "Bruno Mars", "Ed Sheeran", "Justin Bieber"],
     },
     {
         id: 'q3530',
@@ -922,7 +858,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer is known for the song Uptown Funk?',
         correctPool: ['Bruno Mars (with Mark Ronson)'],
-        wrongPool: ['The Weeknd', 'Pharrell', 'Justin Timberlake'],
+        wrongPool: ["The Weeknd", "Pharrell", "Justin Timberlake", "Usher", "Chris Brown"],
     },
     {
         id: 'q3531',
@@ -930,15 +866,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Walter White?',
         correctPool: ['Breaking Bad'],
-        wrongPool: ['Better Call Saul', 'Ozark', 'The Wire'],
-    },
-    {
-        id: 'q3532',
-        difficulty: 'medium',
-        category: 'pop-culture',
-        prompt: 'Which TV show features the character Eleven and the Upside Down?',
-        correctPool: ['Stranger Things'],
-        wrongPool: ['Dark', 'The OA', 'Black Mirror'],
+        wrongPool: ["Better Call Saul", "Ozark", "The Wire", "Narcos", "Dexter"],
     },
     {
         id: 'q3533',
@@ -946,7 +874,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features a deadly game with green tracksuits?',
         correctPool: ['Squid Game'],
-        wrongPool: ['Alice in Borderland', 'Money Heist', 'Kingdom'],
+        wrongPool: ["Alice in Borderland", "Money Heist", "Kingdom", "Sweet Home", "The 8 Show"],
     },
     {
         id: 'q3534',
@@ -954,7 +882,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features a group planning a heist at the Royal Mint of Spain?',
         correctPool: ['Money Heist'],
-        wrongPool: ['Narcos', 'Lupin', 'Peaky Blinders'],
+        wrongPool: ["Narcos", "Lupin", "Peaky Blinders", "Elite", "Prison Break"],
     },
     {
         id: 'q3535',
@@ -962,7 +890,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Sheldon Cooper?',
         correctPool: ['The Big Bang Theory'],
-        wrongPool: ['Friends', 'Young Sheldon only', 'Modern Family'],
+        wrongPool: ["Friends", "Young Sheldon only", "Modern Family", "Two and a Half Men", "The Office"],
     },
     {
         id: 'q3536',
@@ -970,7 +898,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Michael Scott?',
         correctPool: ['The Office (US)'],
-        wrongPool: ['Parks and Recreation', 'Brooklyn Nine-Nine', 'Modern Family'],
+        wrongPool: ["Parks and Recreation", "Brooklyn Nine-Nine", "Modern Family", "Community", "Superstore"],
     },
     {
         id: 'q3537',
@@ -978,15 +906,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Barney Stinson?',
         correctPool: ['How I Met Your Mother'],
-        wrongPool: ['Friends', 'Seinfeld', 'The Big Bang Theory'],
-    },
-    {
-        id: 'q3538',
-        difficulty: 'medium',
-        category: 'pop-culture',
-        prompt: 'Which Indian web series features Ganesh Gaitonde?',
-        correctPool: ['Sacred Games'],
-        wrongPool: ['Mirzapur', 'The Family Man', 'Paatal Lok'],
+        wrongPool: ["Friends", "Seinfeld", "The Big Bang Theory", "Two and a Half Men", "Modern Family"],
     },
     {
         id: 'q3539',
@@ -994,7 +914,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series features Guddu Pandit and Kaleen Bhaiya?',
         correctPool: ['Mirzapur'],
-        wrongPool: ['Sacred Games', 'Paatal Lok', 'Delhi Crime'],
+        wrongPool: ["Sacred Games", "Paatal Lok", "Delhi Crime", "The Family Man", "Panchayat"],
     },
     {
         id: 'q3540',
@@ -1002,7 +922,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series features Srikant Tiwari as a secret agent?',
         correctPool: ['The Family Man'],
-        wrongPool: ['Mirzapur', 'Special Ops', 'Paatal Lok'],
+        wrongPool: ["Mirzapur", "Special Ops", "Paatal Lok", "Sacred Games", "Bard of Blood"],
     },
     {
         id: 'q3541',
@@ -1010,7 +930,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian reality show features contestants living in a house and is hosted by Salman Khan?',
         correctPool: ['Bigg Boss'],
-        wrongPool: ['Roadies', 'Khatron Ke Khiladi', 'MTV Splitsvilla'],
+        wrongPool: ["Roadies", "Khatron Ke Khiladi", "MTV Splitsvilla", "Indian Idol", "Shark Tank India"],
     },
     {
         id: 'q3542',
@@ -1018,7 +938,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian reality show is hosted by Rohit Shetty and features stunts?',
         correctPool: ['Khatron Ke Khiladi'],
-        wrongPool: ['Bigg Boss', 'Roadies', 'Fear Factor India'],
+        wrongPool: ["Bigg Boss", "Roadies", "Fear Factor India", "MasterChef India", "Indian Idol"],
     },
     {
         id: 'q3543',
@@ -1026,7 +946,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian business reality show features investors called Sharks?',
         correctPool: ['Shark Tank India'],
-        wrongPool: ['Dragons\' Den India', 'Kaun Banega Crorepati', 'Startup Idols'],
+        wrongPool: ["Dragons' Den India", "Kaun Banega Crorepati", "Startup Idols", "Bigg Boss", "Indian Idol"],
     },
     {
         id: 'q3544',
@@ -1034,7 +954,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian YouTuber is known for the channel Carryminati?',
         correctPool: ['Ajey Nagar'],
-        wrongPool: ['Bhuvan Bam', 'Ashish Chanchlani', 'Triggered Insaan'],
+        wrongPool: ["Bhuvan Bam", "Ashish Chanchlani", "Triggered Insaan", "Harsh Beniwal", "Prajakta Koli"],
     },
     {
         id: 'q3545',
@@ -1042,7 +962,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian YouTuber is known for BB Ki Vines?',
         correctPool: ['Bhuvan Bam'],
-        wrongPool: ['Ajey Nagar', 'Ashish Chanchlani', 'Amit Bhadana'],
+        wrongPool: ["Ajey Nagar", "Ashish Chanchlani", "Amit Bhadana", "Harsh Beniwal", "Prajakta Koli"],
     },
     {
         id: 'q3546',
@@ -1050,7 +970,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which app was banned in India in 2020 and was known for short videos?',
         correctPool: ['TikTok'],
-        wrongPool: ['Instagram Reels', 'YouTube Shorts', 'Moj'],
+        wrongPool: ["Instagram Reels", "YouTube Shorts", "Moj", "Snapchat", "Facebook"],
     },
     {
         id: 'q3547',
@@ -1058,7 +978,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian short-video app was launched after the TikTok ban?',
         correctPool: ['Moj'],
-        wrongPool: ['Instagram', 'Snapchat', 'Triller'],
+        wrongPool: ["Instagram", "Snapchat", "Triller", "Likee", "Clubhouse"],
     },
     {
         id: 'q3548',
@@ -1066,7 +986,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which company owns Instagram and WhatsApp?',
         correctPool: ['Meta'],
-        wrongPool: ['Google', 'Microsoft', 'Amazon'],
+        wrongPool: ["Google", "Microsoft", "Amazon", "Apple", "Twitter"],
     },
     {
         id: 'q3549',
@@ -1074,7 +994,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which company owns YouTube?',
         correctPool: ['Google (Alphabet)'],
-        wrongPool: ['Meta', 'Amazon', 'Apple'],
+        wrongPool: ["Meta", "Amazon", "Apple", "Microsoft", "Netflix"],
     },
     {
         id: 'q3550',
@@ -1082,7 +1002,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which company founded by Elon Musk makes electric cars?',
         correctPool: ['Tesla'],
-        wrongPool: ['Rivian', 'Lucid', 'NIO'],
+        wrongPool: ["Rivian", "Lucid", "NIO", "BYD", "Ford"],
     },
     {
         id: 'q3551',
@@ -1090,7 +1010,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand uses the slogan Just Do It?',
         correctPool: ['Nike'],
-        wrongPool: ['Adidas', 'Puma', 'Reebok'],
+        wrongPool: ["Adidas", "Puma", "Reebok", "New Balance", "Under Armour"],
     },
     {
         id: 'q3552',
@@ -1098,7 +1018,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand uses the slogan Think Different?',
         correctPool: ['Apple'],
-        wrongPool: ['Microsoft', 'Samsung', 'Sony'],
+        wrongPool: ["Microsoft", "Samsung", "Sony", "Google", "Dell"],
     },
     {
         id: 'q3553',
@@ -1106,7 +1026,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand uses the slogan I\'m lovin\' it?',
         correctPool: ['McDonald\'s'],
-        wrongPool: ['KFC', 'Burger King', 'Subway'],
+        wrongPool: ["KFC", "Burger King", "Subway", "Pizza Hut", "Domino's"],
     },
     {
         id: 'q3554',
@@ -1114,7 +1034,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand uses the slogan Taste the Feeling?',
         correctPool: ['Coca-Cola'],
-        wrongPool: ['Pepsi', 'Sprite', 'Fanta'],
+        wrongPool: ["Pepsi", "Sprite", "Fanta", "7 Up", "Thums Up"],
     },
     {
         id: 'q3555',
@@ -1122,7 +1042,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand uses the slogan Utterly Butterly Delicious?',
         correctPool: ['Amul'],
-        wrongPool: ['Mother Dairy', 'Nandini', 'Britannia'],
+        wrongPool: ["Mother Dairy", "Nandini", "Britannia", "Kwality Walls", "Nestlé"],
     },
     {
         id: 'q3556',
@@ -1130,7 +1050,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which brand mascot is a red-nosed ginger-haired clown?',
         correctPool: ['Ronald McDonald'],
-        wrongPool: ['Colonel Sanders', 'Jack in the Box', 'Wendy'],
+        wrongPool: ["Colonel Sanders", "Jack in the Box", "Wendy", "Bozo", "Krusty"],
     },
     {
         id: 'q3557',
@@ -1139,7 +1059,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer holds the record for most Grammy wins by a woman?',
         correctPool: ['Beyoncé'],
-        wrongPool: ['Taylor Swift', 'Adele', 'Alison Krauss'],
+        wrongPool: ["Taylor Swift", "Adele", "Alison Krauss", "Aretha Franklin", "Whitney Houston"],
     },
     {
         id: 'q3558',
@@ -1148,7 +1068,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer holds the record for most Grammy Album of the Year wins?',
         correctPool: ['Taylor Swift'],
-        wrongPool: ['Stevie Wonder', 'Frank Sinatra', 'Paul Simon'],
+        wrongPool: ["Stevie Wonder", "Frank Sinatra", "Paul Simon", "Adele", "Billie Eilish"],
     },
     {
         id: 'q3559',
@@ -1156,7 +1076,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian composer won two Oscars in 2009?',
         correctPool: ['A. R. Rahman'],
-        wrongPool: ['Shankar Mahadevan', 'Pritam', 'Vishal Bhardwaj'],
+        wrongPool: ["Shankar Mahadevan", "Pritam", "Vishal Bhardwaj", "Ilaiyaraaja", "Shankar–Ehsaan–Loy"],
     },
     {
         id: 'q3560',
@@ -1164,7 +1084,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which album is the best-selling of all time?',
         correctPool: ['Thriller'],
-        wrongPool: ['Back in Black', 'The Dark Side of the Moon', 'Rumours'],
+        wrongPool: ["Back in Black", "The Dark Side of the Moon", "Rumours", "Bat Out of Hell", "Abbey Road"],
     },
     {
         id: 'q3561',
@@ -1173,7 +1093,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer released the album Lemonade in 2016?',
         correctPool: ['Beyoncé'],
-        wrongPool: ['Rihanna', 'Solange', 'Adele'],
+        wrongPool: ["Rihanna", "Solange", "Adele", "Lady Gaga", "Kelly Rowland"],
     },
     {
         id: 'q3562',
@@ -1181,7 +1101,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which K-pop group has members RM, Jin, Suga, J-Hope, Jimin, V and Jungkook?',
         correctPool: ['BTS'],
-        wrongPool: ['EXO', 'SEVENTEEN', 'Stray Kids'],
+        wrongPool: ["EXO", "SEVENTEEN", "Stray Kids", "BIGBANG", "TXT"],
     },
     {
         id: 'q3563',
@@ -1189,7 +1109,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which K-pop girl group has members Jisoo, Jennie, Rosé and Lisa?',
         correctPool: ['BLACKPINK'],
-        wrongPool: ['TWICE', 'Red Velvet', 'aespa'],
+        wrongPool: ["TWICE", "Red Velvet", "aespa", "NewJeans", "ITZY"],
     },
     {
         id: 'q3564',
@@ -1197,7 +1117,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which South Korean series became Netflix\'s most-watched in 2021?',
         correctPool: ['Squid Game'],
-        wrongPool: ['Kingdom', 'Hellbound', 'All of Us Are Dead'],
+        wrongPool: ["Kingdom", "Hellbound", "All of Us Are Dead", "Crash Landing on You", "Sweet Home"],
     },
     {
         id: 'q3565',
@@ -1205,7 +1125,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which South Korean film was directed by Bong Joon-ho and won four Oscars in 2020?',
         correctPool: ['Parasite'],
-        wrongPool: ['Oldboy', 'Train to Busan', 'Burning'],
+        wrongPool: ["Oldboy", "Train to Busan", "Burning", "Memories of Murder", "The Handmaiden"],
     },
     {
         id: 'q3566',
@@ -1213,7 +1133,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV series features the Targaryen civil war, a prequel to Game of Thrones?',
         correctPool: ['House of the Dragon'],
-        wrongPool: ['The Rings of Power', 'The Witcher', 'Vikings'],
+        wrongPool: ["The Rings of Power", "The Witcher", "Vikings", "Westworld", "Outlander"],
     },
     {
         id: 'q3567',
@@ -1221,7 +1141,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which streaming show features the Upside Down in Hawkins, Indiana?',
         correctPool: ['Stranger Things'],
-        wrongPool: ['Dark', 'The OA', 'Locke & Key'],
+        wrongPool: ["Dark", "The OA", "Locke & Key", "Riverdale", "Wednesday"],
     },
     {
         id: 'q3568',
@@ -1229,7 +1149,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show is set in the fictional Dunder Mifflin?',
         correctPool: ['The Office'],
-        wrongPool: ['Parks and Recreation', 'Brooklyn Nine-Nine', 'Superstore'],
+        wrongPool: ["Parks and Recreation", "Brooklyn Nine-Nine", "Superstore", "Community", "Scrubs"],
     },
     {
         id: 'q3569',
@@ -1237,7 +1157,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Tyrion Lannister?',
         correctPool: ['Game of Thrones'],
-        wrongPool: ['The Witcher', 'Vikings', 'Rome'],
+        wrongPool: ["The Witcher", "Vikings", "Rome", "The Last Kingdom", "Spartacus"],
     },
     {
         id: 'q3570',
@@ -1245,7 +1165,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which actor plays Tyrion Lannister?',
         correctPool: ['Peter Dinklage'],
-        wrongPool: ['Kit Harington', 'Nikolaj Coster-Waldau', 'Iain Glen'],
+        wrongPool: ["Kit Harington", "Nikolaj Coster-Waldau", "Iain Glen", "Sean Bean", "Charles Dance"],
     },
     {
         id: 'q3571',
@@ -1253,7 +1173,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which actress plays Daenerys Targaryen?',
         correctPool: ['Emilia Clarke'],
-        wrongPool: ['Sophie Turner', 'Maisie Williams', 'Lena Headey'],
+        wrongPool: ["Sophie Turner", "Maisie Williams", "Lena Headey", "Natalie Dormer", "Gwendoline Christie"],
     },
     {
         id: 'q3572',
@@ -1262,7 +1182,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV series features Don Draper in 1960s advertising?',
         correctPool: ['Mad Men'],
-        wrongPool: ['The Crown', 'Boardwalk Empire', 'Suits'],
+        wrongPool: ["The Crown", "Boardwalk Empire", "Suits", "Succession", "Billions"],
     },
     {
         id: 'q3573',
@@ -1271,7 +1191,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which actor played the Doctor in Doctor Who from 2005 to 2010 as the tenth?',
         correctPool: ['David Tennant'],
-        wrongPool: ['Matt Smith', 'Christopher Eccleston', 'Peter Capaldi'],
+        wrongPool: ["Matt Smith", "Christopher Eccleston", "Peter Capaldi", "Jodie Whittaker", "Tom Baker"],
     },
     {
         id: 'q3574',
@@ -1279,7 +1199,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian TV serial was based on the Mahabharata and aired on Doordarshan in 1988?',
         correctPool: ['Mahabharat'],
-        wrongPool: ['Ramayan', 'Chanakya', 'Buniyaad'],
+        wrongPool: ["Ramayan", "Chanakya", "Buniyaad", "Shrimaan Shrimati", "Malgudi Days"],
     },
     {
         id: 'q3575',
@@ -1287,7 +1207,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian TV serial by Ramanand Sagar aired in 1987?',
         correctPool: ['Ramayan'],
-        wrongPool: ['Mahabharat', 'Chanakya', 'Shaktimaan'],
+        wrongPool: ["Mahabharat", "Chanakya", "Shaktimaan", "Hum Log", "Buniyaad"],
     },
     {
         id: 'q3576',
@@ -1295,7 +1215,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian actor plays Shaktimaan?',
         correctPool: ['Mukesh Khanna'],
-        wrongPool: ['Mukesh Rishi', 'Shahrukh Khan', 'Anil Kapoor'],
+        wrongPool: ["Mukesh Rishi", "Shahrukh Khan", "Anil Kapoor", "Nitish Bharadwaj", "Arun Govil"],
     },
     {
         id: 'q3577',
@@ -1304,7 +1224,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian TV serial was the first daily soap, aired in 1984?',
         correctPool: ['Hum Log'],
-        wrongPool: ['Buniyaad', 'Nukkad', 'Malgudi Days'],
+        wrongPool: ["Buniyaad", "Nukkad", "Malgudi Days", "Mahabharat", "Ramayan"],
     },
     {
         id: 'q3578',
@@ -1312,7 +1232,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian comic features Suppandi?',
         correctPool: ['Tinkle'],
-        wrongPool: ['Champak', 'Chandamama', 'Chacha Chaudhary'],
+        wrongPool: ["Champak", "Chandamama", "Chacha Chaudhary", "Amar Chitra Katha", "Nandan"],
     },
     {
         id: 'q3579',
@@ -1321,7 +1241,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian children\'s magazine is known for Vikram and Betaal stories?',
         correctPool: ['Chandamama'],
-        wrongPool: ['Tinkle', 'Champak', 'Target'],
+        wrongPool: ["Tinkle", "Champak", "Target", "Balarama", "Nandan"],
     },
     {
         id: 'q3581',
@@ -1329,7 +1249,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Nintendo character is the hero of The Legend of Zelda?',
         correctPool: ['Link'],
-        wrongPool: ['Zelda', 'Ganon', 'Mario'],
+        wrongPool: ["Zelda", "Ganon", "Mario", "Navi", "Samus"],
     },
     {
         id: 'q3583',
@@ -1337,7 +1257,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game series features Kratos?',
         correctPool: ['God of War'],
-        wrongPool: ['Devil May Cry', 'Bayonetta', 'Assassin\'s Creed'],
+        wrongPool: ["Devil May Cry", "Bayonetta", "Assassin's Creed", "Darksiders", "Dante's Inferno"],
     },
     {
         id: 'q3584',
@@ -1345,7 +1265,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game series features Lara Croft?',
         correctPool: ['Tomb Raider'],
-        wrongPool: ['Uncharted', 'Resident Evil', 'Hitman'],
+        wrongPool: ["Uncharted", "Resident Evil", "Hitman", "Prince of Persia", "Far Cry"],
     },
     {
         id: 'q3585',
@@ -1354,7 +1274,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which game series features Solid Snake?',
         correctPool: ['Metal Gear Solid'],
-        wrongPool: ['Splinter Cell', 'Hitman', 'Ghost Recon'],
+        wrongPool: ["Splinter Cell", "Hitman", "Ghost Recon", "Syphon Filter", "Deus Ex"],
     },
     {
         id: 'q3586',
@@ -1362,7 +1282,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian mobile game was banned in 2020 and was a battle royale?',
         correctPool: ['PUBG Mobile'],
-        wrongPool: ['Free Fire', 'Call of Duty Mobile', 'Garena'],
+        wrongPool: ["Free Fire", "Call of Duty Mobile", "Garena", "Clash of Clans", "Fortnite"],
     },
     {
         id: 'q3587',
@@ -1370,7 +1290,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which e-sports game is the Indian game BGMI based on?',
         correctPool: ['PUBG'],
-        wrongPool: ['Fortnite', 'Apex Legends', 'Valorant'],
+        wrongPool: ["Fortnite", "Apex Legends", "Valorant", "Free Fire", "Call of Duty"],
     },
     {
         id: 'q3588',
@@ -1378,7 +1298,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which online meme features a dog with a Shiba Inu face?',
         correctPool: ['Doge'],
-        wrongPool: ['Grumpy Cat', 'Pepe', 'Rickroll'],
+        wrongPool: ["Grumpy Cat", "Pepe", "Rickroll", "Keyboard Cat", "Distracted Boyfriend"],
     },
     {
         id: 'q3589',
@@ -1386,7 +1306,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which prank link meme involves a Rick Astley song?',
         correctPool: ['Rickroll'],
-        wrongPool: ['Doge', 'Nyan Cat', 'Harlem Shake'],
+        wrongPool: ["Doge", "Nyan Cat", "Harlem Shake", "Gangnam Style", "Dancing Baby"],
     },
     {
         id: 'q3590',
@@ -1394,7 +1314,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which dance went viral in 2012 with Psy\'s song?',
         correctPool: ['Gangnam Style'],
-        wrongPool: ['Harlem Shake', 'Macarena', 'Floss'],
+        wrongPool: ["Harlem Shake", "Macarena", "Floss", "Ice Bucket", "Kiki"],
     },
     {
         id: 'q3591',
@@ -1402,7 +1322,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which 2014 Internet challenge involved dumping ice water on one's head?",
         correctPool: ['Ice Bucket Challenge'],
-        wrongPool: ['Mannequin Challenge', 'Planking', 'Cinnamon Challenge'],
+        wrongPool: ["Mannequin Challenge", "Planking", "Cinnamon Challenge", "Kiki Challenge", "Bottle Cap Challenge"],
     },
     {
         id: 'q3592',
@@ -1410,7 +1330,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which band had the hit Bohemian Rhapsody?',
         correctPool: ['Queen'],
-        wrongPool: ['The Beatles', 'Led Zeppelin', 'Pink Floyd'],
+        wrongPool: ["The Beatles", "Led Zeppelin", "Pink Floyd", "The Rolling Stones", "AC/DC"],
     },
     {
         id: 'q3593',
@@ -1418,7 +1338,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which band had the hit Stairway to Heaven?',
         correctPool: ['Led Zeppelin'],
-        wrongPool: ['Queen', 'Deep Purple', 'The Who'],
+        wrongPool: ["Queen", "Deep Purple", "The Who", "Pink Floyd", "Black Sabbath"],
     },
     {
         id: 'q3594',
@@ -1426,7 +1346,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which band had the hit Wonderwall?',
         correctPool: ['Oasis'],
-        wrongPool: ['Blur', 'Coldplay', 'Radiohead'],
+        wrongPool: ["Blur", "Coldplay", "Radiohead", "The Verve", "Pulp"],
     },
     {
         id: 'q3595',
@@ -1434,7 +1354,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which band had the hit Yellow and Viva la Vida?',
         correctPool: ['Coldplay'],
-        wrongPool: ['U2', 'Muse', 'Radiohead'],
+        wrongPool: ["U2", "Muse", "Radiohead", "Keane", "Snow Patrol"],
     },
     {
         id: 'q3596',
@@ -1442,7 +1362,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which rapper\'s real name is Marshall Mathers?',
         correctPool: ['Eminem'],
-        wrongPool: ['Jay-Z', 'Drake', 'Kendrick Lamar'],
+        wrongPool: ["Jay-Z", "Drake", "Kendrick Lamar", "50 Cent", "Snoop Dogg"],
     },
     {
         id: 'q3597',
@@ -1450,7 +1370,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer\'s real name is Stefani Germanotta?',
         correctPool: ['Lady Gaga'],
-        wrongPool: ['Katy Perry', 'Lorde', 'Pink'],
+        wrongPool: ["Katy Perry", "Lorde", "Pink", "Madonna", "Ariana Grande"],
     },
     {
         id: 'q3598',
@@ -1458,7 +1378,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer\'s real name is Robyn Fenty?',
         correctPool: ['Rihanna'],
-        wrongPool: ['Beyoncé', 'Nicki Minaj', 'Alicia Keys'],
+        wrongPool: ["Beyoncé", "Nicki Minaj", "Alicia Keys", "Cardi B", "Ciara"],
     },
     {
         id: 'q3599',
@@ -1467,7 +1387,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which singer\'s real name is Aubrey Graham?',
         correctPool: ['Drake'],
-        wrongPool: ['The Weeknd', 'Post Malone', 'Travis Scott'],
+        wrongPool: ["The Weeknd", "Post Malone", "Travis Scott", "Kanye West", "J. Cole"],
     },
     {
         id: 'q3600',
@@ -1475,7 +1395,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which actor\'s real name is Dwayne Johnson?',
         correctPool: ['The Rock'],
-        wrongPool: ['John Cena', 'Vin Diesel', 'Dave Bautista'],
+        wrongPool: ["John Cena", "Vin Diesel", "Dave Bautista", "Jason Statham", "Hulk Hogan"],
     },
     {
         id: 'q3601',
@@ -1483,7 +1403,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Joey Tribbiani?',
         correctPool: ['Friends'],
-        wrongPool: ['Seinfeld', 'Frasier', 'Cheers'],
+        wrongPool: ["Seinfeld", "Frasier", "Cheers", "Two and a Half Men", "How I Met Your Mother"],
     },
     {
         id: 'q3602',
@@ -1491,7 +1411,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Dwight Schrute?',
         correctPool: ['The Office'],
-        wrongPool: ['Parks and Recreation', 'Superstore', 'Community'],
+        wrongPool: ["Parks and Recreation", "Superstore", "Community", "Scrubs", "Modern Family"],
     },
     {
         id: 'q3603',
@@ -1500,7 +1420,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the fictional town of Sunnydale?',
         correctPool: ['Buffy the Vampire Slayer'],
-        wrongPool: ['Charmed', 'Supernatural', 'Angel'],
+        wrongPool: ["Charmed", "Supernatural", "Angel", "The Vampire Diaries", "Smallville"],
     },
     {
         id: 'q3605',
@@ -1508,7 +1428,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the character Rachel Green?',
         correctPool: ['Friends'],
-        wrongPool: ['Seinfeld', 'Frasier', 'Will & Grace'],
+        wrongPool: ["Seinfeld", "Frasier", "Will & Grace", "Cheers", "Two and a Half Men"],
     },
     {
         id: 'q3606',
@@ -1516,7 +1436,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which TV show features the Mandalorian and Baby Yoda?',
         correctPool: ['The Mandalorian'],
-        wrongPool: ['The Witcher', 'Andor', 'The Book of Boba Fett'],
+        wrongPool: ["The Witcher", "Andor", "The Book of Boba Fett", "Obi-Wan Kenobi", "Ahsoka"],
     },
     {
         id: 'q3607',
@@ -1524,7 +1444,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian web series features the characters Jitendra Kumar as Jeetu Bhaiya?',
         correctPool: ['Kota Factory'],
-        wrongPool: ['Panchayat', 'Gullak', 'Aspirants'],
+        wrongPool: ["Panchayat", "Gullak", "Aspirants", "TVF Pitchers", "Hostel Daze"],
     },
     {
         id: 'q3608',
@@ -1533,7 +1453,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian singer sang Kal Ho Naa Ho title track?',
         correctPool: ['Sonu Nigam'],
-        wrongPool: ['Shankar Mahadevan', 'Udit Narayan', 'Kumar Sanu'],
+        wrongPool: ["Shankar Mahadevan", "Udit Narayan", "Kumar Sanu", "Arijit Singh", "KK"],
     },
     {
         id: 'q3609',
@@ -1541,7 +1461,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: 'Which Indian singer sang Tum Hi Ho from Aashiqui 2?',
         correctPool: ['Arijit Singh'],
-        wrongPool: ['Atif Aslam', 'Mohit Chauhan', 'Sonu Nigam'],
+        wrongPool: ["Atif Aslam", "Mohit Chauhan", "Sonu Nigam", "KK", "Javed Ali"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1551,7 +1471,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Indian Idol is based on which British talent show?",
         correctPool: ["Pop Idol"],
-        wrongPool: ["American Idol", "The X Factor", "The Voice", "Britain's Got Talent"],
+        wrongPool: ["American Idol", "The X Factor", "The Voice", "Britain's Got Talent", "Fame Academy"],
     },
     {
         id: 'q4158',
@@ -1560,7 +1480,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which is the most expensive property on the classic UK Monopoly board?",
         correctPool: ["Mayfair"],
-        wrongPool: ["Park Lane", "Oxford Street", "Bond Street", "Regent Street"],
+        wrongPool: ["Park Lane", "Oxford Street", "Bond Street", "Regent Street", "Trafalgar Square"],
     },
     {
         id: 'q4159',
@@ -1569,7 +1489,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which 1972 Atari game was the first big commercial video game hit?",
         correctPool: ["Pong"],
-        wrongPool: ["Pac-Man", "Space Invaders", "Tetris", "Asteroids"],
+        wrongPool: ["Pac-Man", "Space Invaders", "Tetris", "Asteroids", "Breakout"],
     },
     {
         id: 'q4160',
@@ -1578,7 +1498,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the best-selling video game of all time?",
         correctPool: ["Minecraft"],
-        wrongPool: ["Grand Theft Auto V", "Tetris", "Wii Sports", "PUBG"],
+        wrongPool: ["Grand Theft Auto V", "Tetris", "Wii Sports", "PUBG", "Mario Kart 8"],
     },
     {
         id: 'q4161',
@@ -1587,7 +1507,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which actor sang the viral 2011 song 'Why This Kolaveri Di'?",
         correctPool: ["Dhanush"],
-        wrongPool: ["Anirudh Ravichander", "Rajinikanth", "Vijay", "Suriya"],
+        wrongPool: ["Anirudh Ravichander", "Rajinikanth", "Vijay", "Suriya", "Siddharth"],
     },
     {
         id: 'q4162',
@@ -1596,7 +1516,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which film has the song 'Chaiyya Chaiyya', danced on top of a train?",
         correctPool: ["Dil Se"],
-        wrongPool: ["Bombay", "Taal", "Kuch Kuch Hota Hai", "Swades"],
+        wrongPool: ["Bombay", "Taal", "Kuch Kuch Hota Hai", "Swades", "Rangeela"],
     },
     {
         id: 'q4163',
@@ -1605,7 +1525,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which 2008 film began the Marvel Cinematic Universe?",
         correctPool: ["Iron Man"],
-        wrongPool: ["The Incredible Hulk", "Captain America: The First Avenger", "Thor", "The Avengers"],
+        wrongPool: ["The Incredible Hulk", "Captain America: The First Avenger", "Thor", "The Avengers", "Spider-Man"],
     },
     {
         id: 'q4164',
@@ -1614,7 +1534,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'The Lord of the Rings', who is Frodo's loyal gardener friend?",
         correctPool: ["Samwise Gamgee"],
-        wrongPool: ["Meriadoc Brandybuck", "Peregrin Took", "Bilbo Baggins", "Gollum"],
+        wrongPool: ["Meriadoc Brandybuck", "Peregrin Took", "Bilbo Baggins", "Gollum", "Aragorn"],
     },
     {
         id: 'q4165',
@@ -1623,7 +1543,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which position does Harry Potter play in Quidditch?",
         correctPool: ["Seeker"],
-        wrongPool: ["Keeper", "Chaser", "Beater", "Captain"],
+        wrongPool: ["Keeper", "Chaser", "Beater", "Captain", "Striker"],
     },
     {
         id: 'q4166',
@@ -1632,7 +1552,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the coffee shop in 'Friends' called?",
         correctPool: ["Central Perk"],
-        wrongPool: ["Central Park", "Java Joe's", "The Daily Grind", "Monk's Café"],
+        wrongPool: ["Central Park", "Java Joe's", "The Daily Grind", "Monk's Café", "Café Nervosa"],
     },
     {
         id: 'q4167',
@@ -1641,7 +1561,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What alias does Walter White use in 'Breaking Bad'?",
         correctPool: ["Heisenberg"],
-        wrongPool: ["Einstein", "Gus", "Saul", "The Cook"],
+        wrongPool: ["Einstein", "Gus", "Saul", "The Cook", "Mr. Lambert"],
     },
     {
         id: 'q4168',
@@ -1650,7 +1570,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which band was put together on The X Factor in 2010?",
         correctPool: ["One Direction"],
-        wrongPool: ["Take That", "Westlife", "Little Mix", "The Wanted"],
+        wrongPool: ["Take That", "Westlife", "Little Mix", "The Wanted", "JLS"],
     },
     {
         id: 'q4169',
@@ -1659,7 +1579,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is Sherlock Holmes's famous address?",
         correctPool: ["221B Baker Street"],
-        wrongPool: ["10 Downing Street", "12 Grimmauld Place", "4 Privet Drive", "7 Savile Row"],
+        wrongPool: ["10 Downing Street", "12 Grimmauld Place", "4 Privet Drive", "7 Savile Row", "221A Baker Street"],
     },
     {
         id: 'q4170',
@@ -1668,7 +1588,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the name of Tintin's dog?",
         correctPool: ["Snowy"],
-        wrongPool: ["Milo", "Pluto", "Scooby", "Idefix"],
+        wrongPool: ["Milo", "Pluto", "Scooby", "Idefix", "Dogmatix"],
     },
     {
         id: 'q4171',
@@ -1677,7 +1597,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Asterix', what gives the Gauls their superhuman strength?",
         correctPool: ["A magic potion"],
-        wrongPool: ["Wild boar meat", "A golden sickle", "A lucky menhir", "Mistletoe tea"],
+        wrongPool: ["Wild boar meat", "A golden sickle", "A lucky menhir", "Mistletoe tea", "Roman gold"],
     },
     {
         id: 'q4172',
@@ -1686,7 +1606,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which 2016 mobile game had people walking outdoors to catch virtual creatures?",
         correctPool: ["Pokémon Go"],
-        wrongPool: ["Candy Crush", "Clash of Clans", "Angry Birds", "Subway Surfers"],
+        wrongPool: ["Candy Crush", "Clash of Clans", "Angry Birds", "Subway Surfers", "Temple Run"],
     },
     {
         id: 'q4173',
@@ -1695,7 +1615,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the Weasley family's home called in Harry Potter?",
         correctPool: ["The Burrow"],
-        wrongPool: ["The Leaky Cauldron", "Shell Cottage", "Godric's Hollow", "Malfoy Manor"],
+        wrongPool: ["The Leaky Cauldron", "Shell Cottage", "Godric's Hollow", "Malfoy Manor", "The Den"],
     },
     {
         id: 'q4174',
@@ -1704,7 +1624,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which Indian TV series follows ACP Pradyuman, Daya and Abhijeet?",
         correctPool: ["CID"],
-        wrongPool: ["Crime Patrol", "Aahat", "Byomkesh Bakshi", "Savdhaan India"],
+        wrongPool: ["Crime Patrol", "Aahat", "Byomkesh Bakshi", "Savdhaan India", "Adaalat"],
     },
     {
         id: 'q4175',
@@ -1713,7 +1633,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Who created the game Tetris in 1984?",
         correctPool: ["Alexey Pajitnov"],
-        wrongPool: ["Shigeru Miyamoto", "Hideo Kojima", "Nolan Bushnell", "Will Wright"],
+        wrongPool: ["Shigeru Miyamoto", "Hideo Kojima", "Nolan Bushnell", "Will Wright", "John Romero"],
     },
     {
         id: 'q4176',
@@ -1722,7 +1642,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Who composed the music for 'Why This Kolaveri Di'?",
         correctPool: ["Anirudh Ravichander"],
-        wrongPool: ["A. R. Rahman", "Ilaiyaraaja", "Harris Jayaraj", "Yuvan Shankar Raja"],
+        wrongPool: ["A. R. Rahman", "Ilaiyaraaja", "Harris Jayaraj", "Yuvan Shankar Raja", "Santhosh Narayanan"],
     },
     {
         id: 'q4177',
@@ -1731,7 +1651,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Money Heist', which building is the gang's first target?",
         correctPool: ["The Royal Mint of Spain"],
-        wrongPool: ["The Bank of Spain", "The Prado Museum", "The Royal Palace", "Madrid's stock exchange"],
+        wrongPool: ["The Bank of Spain", "The Prado Museum", "The Royal Palace", "Madrid's stock exchange", "The Bank of England"],
     },
     {
         id: 'q4178',
@@ -1740,7 +1660,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which quizmaster hosted 'Quiz Time' on Doordarshan in the 1980s?",
         correctPool: ["Siddhartha Basu"],
-        wrongPool: ["Derek O'Brien", "Amitabh Bachchan", "Barry O'Brien", "Shekhar Suman"],
+        wrongPool: ["Derek O'Brien", "Amitabh Bachchan", "Barry O'Brien", "Shekhar Suman", "Harsha Bhogle"],
     },
     {
         id: 'q4179',
@@ -1749,7 +1669,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What was Pac-Man originally called in Japan?",
         correctPool: ["Puck Man"],
-        wrongPool: ["Paku Man", "Pac-Chan", "Dot Eater", "Munch Man"],
+        wrongPool: ["Paku Man", "Pac-Chan", "Dot Eater", "Munch Man", "Pakkun"],
     },
     {
         id: 'q4180',
@@ -1758,7 +1678,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which studio made 'The Witcher 3: Wild Hunt'?",
         correctPool: ["CD Projekt Red"],
-        wrongPool: ["Ubisoft", "BioWare", "Bethesda", "Rockstar Games"],
+        wrongPool: ["Ubisoft", "BioWare", "Bethesda", "Rockstar Games", "Bungie"],
     },
     {
         id: 'q4181',
@@ -1767,7 +1687,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which studio makes the Grand Theft Auto games?",
         correctPool: ["Rockstar Games"],
-        wrongPool: ["Electronic Arts", "Ubisoft", "Activision", "Valve"],
+        wrongPool: ["Electronic Arts", "Ubisoft", "Activision", "Valve", "Nintendo"],
     },
     {
         id: 'q4182',
@@ -1776,7 +1696,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Friends', what is the name of Ross's pet monkey?",
         correctPool: ["Marcel"],
-        wrongPool: ["George", "Bubbles", "Charlie", "Coco"],
+        wrongPool: ["George", "Bubbles", "Charlie", "Coco", "Bobo"],
     },
     {
         id: 'q4183',
@@ -1785,7 +1705,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Game of Thrones', what is Jon Snow's direwolf called?",
         correctPool: ["Ghost"],
-        wrongPool: ["Summer", "Nymeria", "Grey Wind", "Shaggydog"],
+        wrongPool: ["Summer", "Nymeria", "Grey Wind", "Shaggydog", "Lady"],
     },
     {
         id: 'q4184',
@@ -1794,7 +1714,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which actor played Jesse Pinkman in 'Breaking Bad'?",
         correctPool: ["Aaron Paul"],
-        wrongPool: ["Bryan Cranston", "Bob Odenkirk", "Giancarlo Esposito", "Dean Norris"],
+        wrongPool: ["Bryan Cranston", "Bob Odenkirk", "Giancarlo Esposito", "Dean Norris", "RJ Mitte"],
     },
     {
         id: 'q4185',
@@ -1803,7 +1723,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the robot called in the Tamil film 'Enthiran' (Robot)?",
         correctPool: ["Chitti"],
-        wrongPool: ["Vaseegaran", "Bora", "Sana", "Tron"],
+        wrongPool: ["Vaseegaran", "Bora", "Sana", "Tron", "Bot"],
     },
     {
         id: 'q4186',
@@ -1812,7 +1732,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Who voiced adult Simba in the Hindi version of 'The Lion King' (2019)?",
         correctPool: ["Aryan Khan"],
-        wrongPool: ["Shah Rukh Khan", "Ranbir Kapoor", "Varun Dhawan", "Tiger Shroff"],
+        wrongPool: ["Shah Rukh Khan", "Ranbir Kapoor", "Varun Dhawan", "Tiger Shroff", "Abram Khan"],
     },
     {
         id: 'q4187',
@@ -1821,7 +1741,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which was the first YouTube video to pass one billion views?",
         correctPool: ["Gangnam Style"],
-        wrongPool: ["Baby", "Despacito", "Charlie Bit My Finger", "See You Again"],
+        wrongPool: ["Baby", "Despacito", "Charlie Bit My Finger", "See You Again", "Gentleman"],
     },
     {
         id: 'q4188',
@@ -1830,7 +1750,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Squid Game', what is Seong Gi-hun's player number?",
         correctPool: ["456"],
-        wrongPool: ["001", "218", "067", "199"],
+        wrongPool: ["001", "218", "067", "199", "100"],
     },
     {
         id: 'q4189',
@@ -1839,7 +1759,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is the dragon in 'The Hobbit' called?",
         correctPool: ["Smaug"],
-        wrongPool: ["Drogon", "Toothless", "Glaurung", "Falkor"],
+        wrongPool: ["Drogon", "Toothless", "Glaurung", "Falkor", "Smeagol"],
     },
     {
         id: 'q4190',
@@ -1848,7 +1768,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which cartoonist created Chacha Chaudhary?",
         correctPool: ["Pran"],
-        wrongPool: ["R. K. Laxman", "Anant Pai", "Mario Miranda", "Abid Surti"],
+        wrongPool: ["R. K. Laxman", "Anant Pai", "Mario Miranda", "Abid Surti", "Uncle Pai"],
     },
     {
         id: 'q4191',
@@ -1857,7 +1777,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which Indian publisher created Nagraj and Super Commando Dhruv?",
         correctPool: ["Raj Comics"],
-        wrongPool: ["Diamond Comics", "Amar Chitra Katha", "Tinkle", "Manoj Comics"],
+        wrongPool: ["Diamond Comics", "Amar Chitra Katha", "Tinkle", "Manoj Comics", "Radha Comics"],
     },
     {
         id: 'q4192',
@@ -1866,7 +1786,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What was the first music video played on MTV in 1981?",
         correctPool: ["Video Killed the Radio Star"],
-        wrongPool: ["Thriller", "Bohemian Rhapsody", "Money for Nothing", "Like a Virgin"],
+        wrongPool: ["Thriller", "Bohemian Rhapsody", "Money for Nothing", "Like a Virgin", "Hungry Like the Wolf"],
     },
     {
         id: 'q4193',
@@ -1875,7 +1795,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which Beatles album cover shows the band walking across a zebra crossing?",
         correctPool: ["Abbey Road"],
-        wrongPool: ["Let It Be", "Revolver", "Help!", "Rubber Soul"],
+        wrongPool: ["Let It Be", "Revolver", "Help!", "Rubber Soul", "Sgt. Pepper's Lonely Hearts Club Band"],
     },
     {
         id: 'q4194',
@@ -1884,7 +1804,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'The Simpsons', what is the bar Homer goes to called?",
         correctPool: ["Moe's Tavern"],
-        wrongPool: ["Duff Gardens", "The Kwik-E-Mart", "Krusty Burger", "Barney's Bowlarama"],
+        wrongPool: ["Duff Gardens", "The Kwik-E-Mart", "Krusty Burger", "Barney's Bowlarama", "Flanders' Bar"],
     },
     {
         id: 'q4217',
@@ -1893,7 +1813,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "In 'Stranger Things', what is the name of the girl with psychic powers?",
         correctPool: ["Eleven"],
-        wrongPool: ["Seven", "Max", "Nancy", "Robin"],
+        wrongPool: ["Seven", "Max", "Nancy", "Robin", "Twelve"],
     },
     {
         id: 'q4218',
@@ -1902,7 +1822,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is Sheldon Cooper's catchphrase in 'The Big Bang Theory'?",
         correctPool: ["Bazinga"],
-        wrongPool: ["How you doin'?", "D'oh!", "Cowabunga", "That's what she said"],
+        wrongPool: ["How you doin'?", "D'oh!", "Cowabunga", "That's what she said", "Yabba dabba doo"],
     },
     {
         id: 'q4219',
@@ -1911,16 +1831,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which film has the famous line 'Mogambo khush hua'?",
         correctPool: ["Mr. India"],
-        wrongPool: ["Sholay", "Karma", "Tridev", "Ram Lakhan"],
-    },
-    {
-        id: 'q4220',
-        difficulty: 'hard',
-        level: 5,
-        category: 'pop-culture',
-        prompt: "Which film has the famous line 'Kitne aadmi the?'",
-        correctPool: ["Sholay"],
-        wrongPool: ["Deewaar", "Don", "Zanjeer", "Shaan"],
+        wrongPool: ["Sholay", "Karma", "Tridev", "Ram Lakhan", "Shaan"],
     },
     {
         id: 'q4221',
@@ -1929,7 +1840,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What are the lead characters called in 'Dilwale Dulhania Le Jayenge'?",
         correctPool: ["Raj and Simran"],
-        wrongPool: ["Rahul and Anjali", "Prem and Nisha", "Rohit and Pooja", "Aman and Naina"],
+        wrongPool: ["Rahul and Anjali", "Prem and Nisha", "Rohit and Pooja", "Aman and Naina", "Rohan and Pooja"],
     },
     {
         id: 'q4222',
@@ -1938,7 +1849,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which house-elf does Harry Potter set free?",
         correctPool: ["Dobby"],
-        wrongPool: ["Kreacher", "Winky", "Hokey", "Griphook"],
+        wrongPool: ["Kreacher", "Winky", "Hokey", "Griphook", "Hedwig"],
     },
     {
         id: 'q4223',
@@ -1947,16 +1858,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Who is the regional manager in the early seasons of 'The Office' (US)?",
         correctPool: ["Michael Scott"],
-        wrongPool: ["Dwight Schrute", "Jim Halpert", "Andy Bernard", "Toby Flenderson"],
-    },
-    {
-        id: 'q4224',
-        difficulty: 'hard',
-        level: 5,
-        category: 'pop-culture',
-        prompt: "Which Indian web series follows the spy Srikant Tiwari?",
-        correctPool: ["The Family Man"],
-        wrongPool: ["Special Ops", "Mirzapur", "Paatal Lok", "Bard of Blood"],
+        wrongPool: ["Dwight Schrute", "Jim Halpert", "Andy Bernard", "Toby Flenderson", "Darryl Philbin"],
     },
     {
         id: 'q4225',
@@ -1965,7 +1867,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which actor played Mogambo in 'Mr. India'?",
         correctPool: ["Amrish Puri"],
-        wrongPool: ["Prem Chopra", "Amjad Khan", "Pran", "Gulshan Grover"],
+        wrongPool: ["Prem Chopra", "Amjad Khan", "Pran", "Gulshan Grover", "Danny Denzongpa"],
     },
     {
         id: 'q4226',
@@ -1974,7 +1876,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Which Pokémon is number 001 in the Pokédex?",
         correctPool: ["Bulbasaur"],
-        wrongPool: ["Pikachu", "Charmander", "Squirtle", "Mew"],
+        wrongPool: ["Pikachu", "Charmander", "Squirtle", "Mew", "Eevee"],
     },
     {
         id: 'q4227',
@@ -1983,7 +1885,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "Who is the evil king in 'The Legend of Zelda' games?",
         correctPool: ["Ganon"],
-        wrongPool: ["Bowser", "Dr. Robotnik", "King K. Rool", "Ridley"],
+        wrongPool: ["Bowser", "Dr. Robotnik", "King K. Rool", "Ridley", "King Dedede"],
     },
     {
         id: 'q4228',
@@ -1992,7 +1894,7 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is Chandler's surname in 'Friends'?",
         correctPool: ["Bing"],
-        wrongPool: ["Geller", "Tribbiani", "Buffay", "Green"],
+        wrongPool: ["Geller", "Tribbiani", "Buffay", "Green", "Gunther"],
     },
     {
         id: 'q4229',
@@ -2001,6 +1903,6 @@ export const popCultureQuestions: QuizQuestion[] = [
         category: 'pop-culture',
         prompt: "What is Sartaj Singh's job in 'Sacred Games'?",
         correctPool: ["Police inspector"],
-        wrongPool: ["Journalist", "Gangster", "RAW agent", "Lawyer"],
+        wrongPool: ["Journalist", "Gangster", "RAW agent", "Lawyer", "Bank manager"],
     },
 ];

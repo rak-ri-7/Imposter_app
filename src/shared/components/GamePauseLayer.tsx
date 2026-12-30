@@ -42,6 +42,7 @@ const GAME_SCREENS = new Set([
   "CotFlow",
   "MtfFlow",
   "RrfFlow",
+  "MlFlow",
 ]);
 const GROUP_SCREENS = new Set([...GAME_SCREENS, "GameMenu", "GroupLobby"]);
 

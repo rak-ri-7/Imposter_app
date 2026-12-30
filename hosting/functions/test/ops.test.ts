@@ -171,6 +171,47 @@ const result = (key: string, ranks: [string, number][], at: number) => ({ key, a
         check((await ops.claimTagWallet(db, 'me', 'T1')).moved === 0 && db.wallet('me').coins === 800, 'claiming twice moves nothing more');
     }
 
+    // ── Forged results don't pay ───────────────────────────────────────
+    {
+        // a fake result in a group you're not in
+        const db = setup({ a: 0, b: 0 });
+        db.docs['profiles/x'] = { uid: 'x', total: 0, wallet: { coins: 0, earned: 0, seen: [], owned: [], equipped: {} } };
+        db.group().lastResult = result('f1', [['x', 1], ['a', 2]], db.t);
+        check((await ops.syncMe(db, 'x', 'G')).coins === 0 && db.wallet('x').coins === 0, 'not in the group: no coins');
+        // your own group, a result with only you in it
+        db.docs['groups/H'] = { players: [{ id: 'x', name: 'x' }], hostId: 'x', lastResult: result('f2', [['x', 1]], db.t) };
+        check((await ops.syncMe(db, 'x', 'H')).coins === 0, 'a result listing only you: no coins');
+        // your group with you alone, the result padding the list with made-up players
+        db.docs['groups/H'] = { players: [{ id: 'x', name: 'x' }], hostId: 'x', lastResult: result('f3', [['x', 1], ['ghost1', 2], ['ghost2', 3]], db.t) };
+        check((await ops.syncMe(db, 'x', 'H')).coins === 0, 'made-up players who aren\u2019t in the group don\u2019t count');
+        // an old result
+        db.group().lastResult = result('f4', [['a', 1], ['b', 2]], db.t - ops.RESULT_FRESH_MS - 60_000);
+        check((await ops.syncMe(db, 'a', 'G')).coins === 0, 'a result from over 30 minutes ago: no coins');
+        // a result dated in the future
+        db.group().lastResult = result('f5', [['a', 1], ['b', 2]], db.t + ops.RESULT_FRESH_MS + 60_000);
+        check((await ops.syncMe(db, 'a', 'G')).coins === 0, 'a result dated in the future: no coins');
+        // the real thing still pays, and someone who left mid-game doesn't spoil it
+        db.group().lastResult = result('ok1', [['a', 1], ['b', 2], ['left', 3]], db.t - 5 * 60_000);
+        check((await ops.syncMe(db, 'a', 'G')).coins > 0, 'a real, recent game pays (someone who left is just skipped)');
+        // looks still sync even when there are no coins
+        const r = await ops.syncMe(db, 'b', 'G');
+        check(r.coins > 0 && !!r.looks, 'the other player in the game is paid too, and gets their looks back');
+    }
+
+    // ── Wallet moves: once a month, and no passing them along ──────────
+    {
+        const DAY = 24 * 60 * 60 * 1000;
+        const db = setup({ a: 300, b: 300, c: 300, d: 0 });
+        db.docs['tags/T1'] = { uid: 'd', prev: 'a' };
+        check((await ops.claimTagWallet(db, 'd', 'T1')).moved === 300 && db.wallet('d').coins === 300, 'first move works');
+        db.docs['tags/T2'] = { uid: 'd', prev: 'b' };
+        check(await refused(ops.claimTagWallet(db, 'd', 'T2'), /recently/) && db.wallet('d').coins === 300, 'a second wallet into the same phone the same month is refused');
+        db.docs['tags/T3'] = { uid: 'c', prev: 'd' };
+        check(await refused(ops.claimTagWallet(db, 'c', 'T3'), /only just moved/) && db.wallet('c').coins === 300, 'a wallet that just moved in can\u2019t be passed on');
+        db.t += 31 * DAY;
+        check((await ops.claimTagWallet(db, 'd', 'T2')).moved === 300 && db.wallet('d').coins === 600, 'a month later it works again');
+    }
+
     console.log(`\n${passed} passed, ${failed} failed`);
     if (failed) process.exit(1);
 })();

@@ -32,6 +32,7 @@ import PixelAvatar from "../../../../shared/avatars/PixelAvatar";
 import { avatarIdFor } from "../../../../shared/avatars/sprites";
 import { haptics } from "../../../../shared/haptics";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   group: Group;
@@ -100,7 +101,7 @@ export default function BombPlayScreen({ group, playerId }: Props) {
     const clingyTick = () => {
       const remaining = Math.max(
         0,
-        (gameState.clingy!.until - Date.now()) / 1000,
+        (gameState.clingy!.until - getServerNow()) / 1000,
       );
       setClingyRemaining(remaining);
     };
@@ -226,17 +227,17 @@ export default function BombPlayScreen({ group, playerId }: Props) {
   }, [holdKey]);
   useEffect(() => {
     if (!fuseRunningForMe) return;
-    holdRunningSinceRef.current = Date.now();
+    holdRunningSinceRef.current = getServerNow();
     return () => {
       if (holdRunningSinceRef.current !== null) {
-        holdBankedRef.current += Date.now() - holdRunningSinceRef.current;
+        holdBankedRef.current += getServerNow() - holdRunningSinceRef.current;
       }
       holdRunningSinceRef.current = null;
     };
   }, [fuseRunningForMe, holdKey]);
   const readHoldMs = () =>
     holdBankedRef.current +
-    (holdRunningSinceRef.current !== null ? Date.now() - holdRunningSinceRef.current : 0);
+    (holdRunningSinceRef.current !== null ? getServerNow() - holdRunningSinceRef.current : 0);
 
   // ── 💰 The pot (hidden / mixed games, Liar rounds) ────────────────
   const potCap = gameState.phase === "playing" ? potCapFor(gameState) : 0;
@@ -278,7 +279,7 @@ export default function BombPlayScreen({ group, playerId }: Props) {
   // Everyone hears about the sneaky moves (the reveal card covers the rest).
   const lastEvent = gameState.passHistory[gameState.passHistory.length - 1];
   useEffect(() => {
-    if (!lastEvent || Date.now() - lastEvent.timestamp > 4000) return;
+    if (!lastEvent || getServerNow() - lastEvent.timestamp > 4000) return;
     const to = group.players.find((p) => p.id === lastEvent.to)?.name ?? "someone";
     if (lastEvent.instruction === "(snuck back 😈)")
       flash(`😈 It snuck back to ${lastEvent.to === playerId ? "you" : to}!`, 3000);

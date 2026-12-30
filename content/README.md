@@ -48,18 +48,23 @@ retried on the following start).
       "level": 6,
       "prompt": "Near which city was India's only Formula One Grand Prix track built, in 2011?",
       "correctPool": ["Greater Noida"],
-      "wrongPool": ["Chennai", "Hyderabad", "Gurugram", "Pune"]
+      "wrongPool": ["Chennai", "Hyderabad", "Gurugram", "Pune", "Bengaluru"]
     }
   ],
   "retire": ["q123"]
 }
 ```
-- `category`: language, logic, pop-culture, movies, anime, arts, literature,
-  geography, india, history, science, technology, women, animals, food, sport,
-  football, nature
+- `category`: language, logic (shown as Riddles & Puzzles), everyday (shown as
+  Things Around Us), pop-culture, movies, anime, arts, literature, geography,
+  india, history, science, technology, women, animals, food, sport, football,
+  nature
 - `difficulty`: easy, medium or hard. Hard questions can have `"level": 5`
   (second-top row) or `6` (top row: the hardest).
-- at least 1 right answer and 3 wrong ones.
+- at least 1 right answer and 3 wrong ones. Give 5 wrong ones: the screen
+  shows 3 at a time, and each time a group gets the same question again it
+  shows the next 3 in a fixed order per question, so the wrong answers rotate.
+- A new category needs an app update first: phones on older versions reject
+  categories they don't know, so add it in the app's bank, then use this file.
 
 ### mtf.json
 ```json

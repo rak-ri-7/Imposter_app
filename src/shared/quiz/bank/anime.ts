@@ -8,7 +8,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Studio Ghibli film won the Oscar for Best Animated Feature?',
         correctPool: ['Spirited Away'],
-        wrongPool: ['My Neighbor Totoro', 'Princess Mononoke', 'Howl\'s Moving Castle', 'Ponyo'],
+        wrongPool: ["My Neighbor Totoro", "Princess Mononoke", "Howl's Moving Castle", "Ponyo", "Kiki's Delivery Service"],
     },
     {
         id: 'q332',
@@ -16,7 +16,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a boy who wants to become King of the Pirates?',
         correctPool: ['One Piece'],
-        wrongPool: ['Naruto', 'Bleach', 'Black Clover', 'Fairy Tail'],
+        wrongPool: ["Naruto", "Bleach", "Black Clover", "Fairy Tail", "Hunter x Hunter"],
     },
     {
         id: 'q333',
@@ -24,7 +24,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Pikachu is which type of Pokémon?',
         correctPool: ['Electric'],
-        wrongPool: ['Fire', 'Water', 'Grass', 'Psychic'],
+        wrongPool: ["Fire", "Water", "Grass", "Psychic", "Normal"],
     },
     {
         id: 'q334',
@@ -32,7 +32,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the Survey Corps fighting giant humanoids?',
         correctPool: ['Attack on Titan'],
-        wrongPool: ['Demon Slayer', 'Tokyo Ghoul', 'Fullmetal Alchemist', 'Death Note'],
+        wrongPool: ["Demon Slayer", "Tokyo Ghoul", "Fullmetal Alchemist", "Death Note", "Neon Genesis Evangelion"],
     },
     {
         id: 'q335',
@@ -40,7 +40,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which village is Naruto Uzumaki from?',
         correctPool: ['The Hidden Leaf Village'],
-        wrongPool: ['The Hidden Sand Village', 'The Hidden Mist Village', 'The Hidden Cloud Village', 'The Hidden Stone Village'],
+        wrongPool: ["The Hidden Sand Village", "The Hidden Mist Village", "The Hidden Cloud Village", "The Hidden Stone Village", "The Hidden Rain Village"],
     },
     {
         id: 'q336',
@@ -48,7 +48,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main character of \'Death Note\'?',
         correctPool: ['Light Yagami'],
-        wrongPool: ['L Lawliet', 'Ryuk', 'Misa Amane', 'Near'],
+        wrongPool: ["L Lawliet", "Ryuk", "Misa Amane", "Near", "Teru Mikami"],
     },
     {
         id: 'q337',
@@ -56,7 +56,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'Dragon Ball Z\', what race is Goku?',
         correctPool: ['Saiyan'],
-        wrongPool: ['Namekian', 'Majin', 'Android', 'Kai'],
+        wrongPool: ["Namekian", "Majin", "Android", "Kai", "Human"],
     },
     {
         id: 'q338',
@@ -64,7 +64,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime follows Tanjiro Kamado, whose sister has been turned into a demon?',
         correctPool: ['Demon Slayer'],
-        wrongPool: ['Jujutsu Kaisen', 'Bleach', 'Chainsaw Man', 'Blue Exorcist'],
+        wrongPool: ["Jujutsu Kaisen", "Bleach", "Chainsaw Man", "Blue Exorcist", "Mob Psycho 100"],
     },
     {
         id: 'q339',
@@ -72,7 +72,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'My Hero Academia\', what are people\'s superpowers called?',
         correctPool: ['Quirks'],
-        wrongPool: ['Gifts', 'Nen', 'Stands', 'Breathing styles'],
+        wrongPool: ["Gifts", "Nen", "Stands", "Breathing styles", "Curses"],
     },
     {
         id: 'q340',
@@ -80,7 +80,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'Fullmetal Alchemist\', what did Alphonse Elric lose, leaving his soul bound to a suit of armour?',
         correctPool: ['His entire body'],
-        wrongPool: ['His right arm', 'His left leg', 'His voice', 'His memories'],
+        wrongPool: ["His right arm", "His left leg", "His voice", "His memories", "His eyes"],
     },
     {
         id: 'q341',
@@ -88,7 +88,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of Monkey D. Luffy\'s pirate crew?',
         correctPool: ['The Straw Hat Pirates'],
-        wrongPool: ['The Red Hair Pirates', 'The Heart Pirates', 'The Whitebeard Pirates', 'The Blackbeard Pirates'],
+        wrongPool: ["The Red Hair Pirates", "The Heart Pirates", "The Whitebeard Pirates", "The Blackbeard Pirates", "The Roger Pirates"],
     },
     {
         id: 'q342',
@@ -97,7 +97,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which studio animated \'Demon Slayer: Kimetsu no Yaiba\'?',
         correctPool: ['Ufotable'],
-        wrongPool: ['MAPPA', 'Studio Ghibli', 'Toei Animation', 'Madhouse'],
+        wrongPool: ["MAPPA", "Studio Ghibli", "Toei Animation", "Madhouse", "Wit Studio"],
     },
     {
         id: 'q343',
@@ -105,7 +105,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed \'My Neighbor Totoro\'?',
         correctPool: ['Hayao Miyazaki'],
-        wrongPool: ['Makoto Shinkai', 'Satoshi Kon', 'Mamoru Hosoda', 'Katsuhiro Otomo'],
+        wrongPool: ["Makoto Shinkai", "Satoshi Kon", "Mamoru Hosoda", "Katsuhiro Otomo", "Hideaki Anno"],
     },
     {
         id: 'q344',
@@ -113,7 +113,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Makoto Shinkai film features two teenagers who swap bodies?',
         correctPool: ['Your Name'],
-        wrongPool: ['Weathering with You', 'Suzume', 'A Silent Voice', 'The Garden of Words'],
+        wrongPool: ["Weathering with You", "Suzume", "A Silent Voice", "The Garden of Words", "5 Centimeters per Second"],
     },
     {
         id: 'q345',
@@ -122,7 +122,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'One Punch Man\', which hero class is Saitama placed in when he first registers?',
         correctPool: ['C-Class'],
-        wrongPool: ['S-Class', 'A-Class', 'B-Class', 'D-Class'],
+        wrongPool: ["S-Class", "A-Class", "B-Class", "D-Class", "Z-Class"],
     },
     {
         id: 'q346',
@@ -130,7 +130,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'Jujutsu Kaisen\', what does Yuji Itadori swallow?',
         correctPool: ['One of Ryomen Sukuna\'s fingers'],
-        wrongPool: ['One of Sukuna\'s eyes', 'A cursed sword', 'Gojo\'s blindfold', 'A cursed womb'],
+        wrongPool: ["One of Sukuna's eyes", "A cursed sword", "Gojo's blindfold", "A cursed womb", "A cursed coin"],
     },
     {
         id: 'q347',
@@ -138,7 +138,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In \'Hunter x Hunter\', the life-energy power system is called?',
         correctPool: ['Nen'],
-        wrongPool: ['Chakra', 'Haki', 'Reiatsu', 'Cursed energy'],
+        wrongPool: ["Chakra", "Haki", "Reiatsu", "Cursed energy", "Alchemy"],
     },
     {
         id: 'q426',
@@ -186,7 +186,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main protagonist of Naruto?',
         correctPool: ['Naruto Uzumaki'],
-        wrongPool: ['Sasuke Uchiha', 'Kakashi Hatake', 'Rock Lee', 'Shikamaru Nara'],
+        wrongPool: ["Sasuke Uchiha", "Kakashi Hatake", "Rock Lee", "Shikamaru Nara", "Gaara"],
     },
     {
         id: 'q1050',
@@ -194,23 +194,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Dragon Ball, what is Goku\'s Saiyan birth name?',
         correctPool: ['Kakarot'],
-        wrongPool: ['Vegeta', 'Raditz', 'Bardock', 'Turles'],
-    },
-    {
-        id: 'q1051',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Which anime follows the Survey Corps fighting giant Titans?',
-        correctPool: ['Attack on Titan'],
-        wrongPool: ['Tokyo Ghoul', 'Parasyte', 'Vinland Saga', 'Fire Force'],
-    },
-    {
-        id: 'q1052',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Who wrote the manga One Piece?',
-        correctPool: ['Eiichiro Oda'],
-        wrongPool: ['Masashi Kishimoto', 'Akira Toriyama', 'Tite Kubo', 'Hajime Isayama'],
+        wrongPool: ["Vegeta", "Raditz", "Bardock", "Turles", "Gohan"],
     },
     {
         id: 'q1053',
@@ -218,7 +202,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Dragon Ball?',
         correctPool: ['Akira Toriyama'],
-        wrongPool: ['Eiichiro Oda', 'Masashi Kishimoto', 'Yoshihiro Togashi', 'Hirohiko Araki'],
+        wrongPool: ["Eiichiro Oda", "Masashi Kishimoto", "Yoshihiro Togashi", "Hirohiko Araki", "Kohei Horikoshi"],
     },
     {
         id: 'q1054',
@@ -226,7 +210,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which studio produced Spirited Away?',
         correctPool: ['Studio Ghibli'],
-        wrongPool: ['Madhouse', 'Bones', 'Toei Animation', 'Kyoto Animation'],
+        wrongPool: ["Madhouse", "Bones", "Toei Animation", "Kyoto Animation", "Ufotable"],
     },
     {
         id: 'q1055',
@@ -234,15 +218,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Death Note, which Shinigami drops his notebook into the human world?',
         correctPool: ['Ryuk'],
-        wrongPool: ['Rem', 'L', 'Misa Amane', 'Near'],
-    },
-    {
-        id: 'q1056',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Who is the protagonist of Death Note?',
-        correctPool: ['Light Yagami'],
-        wrongPool: ['Ryuk', 'Near', 'Mello', 'Misa Amane'],
+        wrongPool: ["Rem", "L", "Misa Amane", "Near", "Gelus"],
     },
     {
         id: 'q1057',
@@ -250,7 +226,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Demon Slayer, what is Tanjiro\'s sister\'s name?',
         correctPool: ['Nezuko'],
-        wrongPool: ['Kanao', 'Shinobu', 'Mitsuri', 'Aoi'],
+        wrongPool: ["Kanao", "Shinobu", "Mitsuri", "Aoi", "Tamayo"],
     },
     {
         id: 'q1058',
@@ -258,7 +234,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which breathing style does Tanjiro mainly use in Demon Slayer?',
         correctPool: ['Water Breathing'],
-        wrongPool: ['Flame Breathing', 'Thunder Breathing', 'Wind Breathing', 'Stone Breathing'],
+        wrongPool: ["Flame Breathing", "Thunder Breathing", "Wind Breathing", "Stone Breathing", "Mist Breathing"],
     },
     {
         id: 'q1059',
@@ -266,15 +242,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the hero school in My Hero Academia?',
         correctPool: ['U.A. High School'],
-        wrongPool: ['Shiketsu High School', 'Ketsubutsu Academy', 'Seiai Academy', 'Tokyo Jujutsu High'],
-    },
-    {
-        id: 'q1060',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Who is known as the Symbol of Peace in My Hero Academia?',
-        correctPool: ['All Might'],
-        wrongPool: ['Endeavor', 'Hawks', 'Eraser Head', 'Best Jeanist'],
+        wrongPool: ["Shiketsu High School", "Ketsubutsu Academy", "Seiai Academy", "Tokyo Jujutsu High", "Ouran Academy"],
     },
     {
         id: 'q1061',
@@ -282,7 +250,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Jujutsu Kaisen, which powerful cursed spirit lives inside Yuji Itadori?',
         correctPool: ['Ryomen Sukuna'],
-        wrongPool: ['Mahito', 'Jogo', 'Hanami', 'Choso'],
+        wrongPool: ["Mahito", "Jogo", "Hanami", "Choso", "Geto"],
     },
     {
         id: 'q1062',
@@ -290,7 +258,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which sorcerer in Jujutsu Kaisen is known for his Six Eyes and Limitless technique?',
         correctPool: ['Satoru Gojo'],
-        wrongPool: ['Suguru Geto', 'Kento Nanami', 'Megumi Fushiguro', 'Toji Fushiguro'],
+        wrongPool: ["Suguru Geto", "Kento Nanami", "Megumi Fushiguro", "Toji Fushiguro", "Yuta Okkotsu"],
     },
     {
         id: 'q1063',
@@ -298,7 +266,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the profession of the main characters in Cowboy Bebop?',
         correctPool: ['Bounty hunters'],
-        wrongPool: ['Pirates', 'Detectives', 'Samurai', 'Soldiers'],
+        wrongPool: ["Pirates", "Detectives", "Samurai", "Soldiers", "Ninjas"],
     },
     {
         id: 'q1064',
@@ -307,7 +275,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed the 1988 anime film Akira?',
         correctPool: ['Katsuhiro Otomo'],
-        wrongPool: ['Hayao Miyazaki', 'Satoshi Kon', 'Mamoru Oshii', 'Isao Takahata'],
+        wrongPool: ["Hayao Miyazaki", "Satoshi Kon", "Mamoru Oshii", "Isao Takahata", "Shinichiro Watanabe"],
     },
     {
         id: 'q1065',
@@ -316,7 +284,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed Perfect Blue and Paprika?',
         correctPool: ['Satoshi Kon'],
-        wrongPool: ['Hayao Miyazaki', 'Mamoru Hosoda', 'Makoto Shinkai', 'Katsuhiro Otomo'],
+        wrongPool: ["Hayao Miyazaki", "Mamoru Hosoda", "Makoto Shinkai", "Katsuhiro Otomo", "Hideaki Anno"],
     },
     {
         id: 'q1066',
@@ -324,7 +292,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed the 2016 film Your Name?',
         correctPool: ['Makoto Shinkai'],
-        wrongPool: ['Mamoru Hosoda', 'Hayao Miyazaki', 'Isao Takahata', 'Satoshi Kon'],
+        wrongPool: ["Mamoru Hosoda", "Hayao Miyazaki", "Isao Takahata", "Satoshi Kon", "Naoko Yamada"],
     },
     {
         id: 'q1067',
@@ -332,15 +300,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Spirited Away, which type of building does Chihiro work in?',
         correctPool: ['A bathhouse'],
-        wrongPool: ['A bakery', 'A school', 'A hospital', 'A train station'],
-    },
-    {
-        id: 'q1068',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Which Ghibli film features a forest spirit named Totoro?',
-        correctPool: ['My Neighbor Totoro'],
-        wrongPool: ['Ponyo', 'Kiki\'s Delivery Service', 'Porco Rosso', 'Whisper of the Heart'],
+        wrongPool: ["A bakery", "A school", "A hospital", "A train station", "A library"],
     },
     {
         id: 'q1069',
@@ -349,7 +309,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Isao Takahata film follows two siblings struggling to survive in wartime Japan?',
         correctPool: ['Grave of the Fireflies'],
-        wrongPool: ['The Tale of the Princess Kaguya', 'Only Yesterday', 'Pom Poko', 'My Neighbors the Yamadas'],
+        wrongPool: ["The Tale of the Princess Kaguya", "Only Yesterday", "Pom Poko", "My Neighbors the Yamadas", "Spirited Away"],
     },
     {
         id: 'q1070',
@@ -358,7 +318,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Neon Genesis Evangelion, which organisation led by Gendo Ikari operates the Evas?',
         correctPool: ['NERV'],
-        wrongPool: ['WILLE', 'Section 9', 'Gotei 13', 'Soul Society'],
+        wrongPool: ["WILLE", "Section 9", "Gotei 13", "Soul Society", "SEELE"],
     },
     {
         id: 'q1071',
@@ -366,7 +326,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who pilots Evangelion Unit-01?',
         correctPool: ['Shinji Ikari'],
-        wrongPool: ['Rei Ayanami', 'Asuka Langley Soryu', 'Kaworu Nagisa', 'Toji Suzuhara'],
+        wrongPool: ["Rei Ayanami", "Asuka Langley Soryu", "Kaworu Nagisa", "Toji Suzuhara", "Mari Makinami"],
     },
     {
         id: 'q1072',
@@ -374,7 +334,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Bleach, what is Ichigo Kurosaki\'s zanpakuto called?',
         correctPool: ['Zangetsu'],
-        wrongPool: ['Zabimaru', 'Senbonzakura', 'Hyorinmaru', 'Benihime'],
+        wrongPool: ["Zabimaru", "Senbonzakura", "Hyorinmaru", "Benihime", "Sode no Shirayuki"],
     },
     {
         id: 'q1073',
@@ -383,7 +343,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Bleach, what is the world of the Hollows called?',
         correctPool: ['Hueco Mundo'],
-        wrongPool: ['Karakura Town', 'Hell', 'Soul Society', 'Rukongai'],
+        wrongPool: ["Karakura Town", "Hell", "Soul Society", "Rukongai", "Dangai"],
     },
     {
         id: 'q1074',
@@ -391,7 +351,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Hunter x Hunter, what is Gon\'s father\'s name?',
         correctPool: ['Ging Freecss'],
-        wrongPool: ['Kite', 'Isaac Netero', 'Hisoka', 'Illumi Zoldyck'],
+        wrongPool: ["Kite", "Isaac Netero", "Hisoka", "Illumi Zoldyck", "Leorio"],
     },
     {
         id: 'q1075',
@@ -400,7 +360,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Hunter x Hunter arc introduces the Phantom Troupe?',
         correctPool: ['Yorknew City arc'],
-        wrongPool: ['Greed Island arc', 'Chimera Ant arc', 'Hunter Exam arc', 'Election arc'],
+        wrongPool: ["Greed Island arc", "Chimera Ant arc", "Hunter Exam arc", "Election arc", "Heavens Arena arc"],
     },
     {
         id: 'q1076',
@@ -408,7 +368,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Fairy Tail, what kind of magic does Natsu Dragneel use?',
         correctPool: ['Fire Dragon Slayer magic'],
-        wrongPool: ['Ice-Make magic', 'Celestial Spirit magic', 'Requip magic', 'Take Over magic'],
+        wrongPool: ["Ice-Make magic", "Celestial Spirit magic", "Requip magic", "Take Over magic", "Water magic"],
     },
     {
         id: 'q1077',
@@ -416,7 +376,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What ability does Luffy\'s Devil Fruit give him in One Piece?',
         correctPool: ['A rubber body'],
-        wrongPool: ['Fire manipulation', 'Ice manipulation', 'Invisibility', 'Flight'],
+        wrongPool: ["Fire manipulation", "Ice manipulation", "Invisibility", "Flight", "Super strength"],
     },
     {
         id: 'q1078',
@@ -424,7 +384,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of Luffy\'s pirate crew in One Piece?',
         correctPool: ['Straw Hat Pirates'],
-        wrongPool: ['Red Hair Pirates', 'Heart Pirates', 'Whitebeard Pirates', 'Blackbeard Pirates'],
+        wrongPool: ["Red Hair Pirates", "Heart Pirates", "Whitebeard Pirates", "Blackbeard Pirates", "Roger Pirates"],
     },
     {
         id: 'q1079',
@@ -432,7 +392,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which swordsman in the Straw Hat crew fights with three swords?',
         correctPool: ['Roronoa Zoro'],
-        wrongPool: ['Sanji', 'Usopp', 'Jinbe', 'Franky'],
+        wrongPool: ["Sanji", "Usopp", "Jinbe", "Franky", "Brook"],
     },
     {
         id: 'q1080',
@@ -440,7 +400,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Dragon Ball Z, who is the tyrant Goku fights on Namek, reaching Super Saiyan?',
         correctPool: ['Frieza'],
-        wrongPool: ['Cell', 'Majin Buu', 'Raditz', 'Nappa'],
+        wrongPool: ["Cell", "Majin Buu", "Raditz", "Nappa", "Zarbon"],
     },
     {
         id: 'q1081',
@@ -448,7 +408,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Naruto, what is the name of the Nine-Tailed Fox sealed inside Naruto?',
         correctPool: ['Kurama'],
-        wrongPool: ['Shukaku', 'Matatabi', 'Gyuki', 'Isobu'],
+        wrongPool: ["Shukaku", "Matatabi", "Gyuki", "Isobu", "Chomei"],
     },
     {
         id: 'q1082',
@@ -456,7 +416,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the Fourth Hokage in Naruto?',
         correctPool: ['Minato Namikaze'],
-        wrongPool: ['Hiruzen Sarutobi', 'Tsunade', 'Jiraiya', 'Kakashi Hatake'],
+        wrongPool: ["Hiruzen Sarutobi", "Tsunade", "Jiraiya", "Kakashi Hatake", "Hashirama Senju"],
     },
     {
         id: 'q1083',
@@ -465,7 +425,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the protagonist of Steins;Gate?',
         correctPool: ['Rintaro Okabe'],
-        wrongPool: ['Itaru Hashida', 'Kurisu Makise', 'Mayuri Shiina', 'Ruka Urushibara'],
+        wrongPool: ["Itaru Hashida", "Kurisu Makise", "Mayuri Shiina", "Ruka Urushibara", "Suzuha Amane"],
     },
     {
         id: 'q1084',
@@ -473,7 +433,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is built around the principle of Equivalent Exchange?',
         correctPool: ['Fullmetal Alchemist'],
-        wrongPool: ['Soul Eater', 'Black Clover', 'Fairy Tail', 'Code Geass'],
+        wrongPool: ["Soul Eater", "Black Clover", "Fairy Tail", "Code Geass", "Hunter x Hunter"],
     },
     {
         id: 'q1085',
@@ -481,7 +441,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Code Geass, what power does Lelouch gain?',
         correctPool: ['The power of absolute obedience'],
-        wrongPool: ['Mind reading', 'Time travel', 'Shape-shifting', 'Invisibility'],
+        wrongPool: ["Mind reading", "Time travel", "Shape-shifting", "Invisibility", "Super speed"],
     },
     {
         id: 'q1086',
@@ -489,7 +449,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Attack on Titan, who is the protagonist who vows to wipe out the Titans?',
         correctPool: ['Eren Yeager'],
-        wrongPool: ['Armin Arlert', 'Levi Ackerman', 'Reiner Braun', 'Jean Kirstein'],
+        wrongPool: ["Armin Arlert", "Levi Ackerman", "Reiner Braun", "Jean Kirstein", "Bertholdt Hoover"],
     },
     {
         id: 'q1087',
@@ -497,7 +457,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Attack on Titan, who is known as humanity\'s strongest soldier?',
         correctPool: ['Levi Ackerman'],
-        wrongPool: ['Erwin Smith', 'Mikasa Ackerman', 'Hange Zoe', 'Eren Yeager'],
+        wrongPool: ["Erwin Smith", "Mikasa Ackerman", "Hange Zoe", "Eren Yeager", "Reiner Braun"],
     },
     {
         id: 'q1659',
@@ -505,7 +465,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which yellow Pokemon is Ash\'s partner?',
         correctPool: ['Pikachu'],
-        wrongPool: ['Charmander', 'Squirtle', 'Bulbasaur', 'Eevee'],
+        wrongPool: ["Charmander", "Squirtle", "Bulbasaur", "Eevee", "Togepi"],
     },
     {
         id: 'q1660',
@@ -513,7 +473,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features a boy who wants to become Hokage?',
         correctPool: ['Naruto'],
-        wrongPool: ['One Piece', 'Bleach', 'Dragon Ball', 'Death Note'],
+        wrongPool: ["One Piece", "Bleach", "Dragon Ball", "Death Note", "Hunter x Hunter"],
     },
     {
         id: 'q1661',
@@ -521,7 +481,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Doraemon, what is Doraemon?',
         correctPool: ['A robotic cat'],
-        wrongPool: ['A dog', 'A rabbit', 'A raccoon', 'A bear'],
+        wrongPool: ["A dog", "A rabbit", "A raccoon", "A bear", "A mouse"],
     },
     {
         id: 'q1662',
@@ -529,7 +489,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features Goku and the Dragon Balls?',
         correctPool: ['Dragon Ball'],
-        wrongPool: ['Naruto', 'One Piece', 'Bleach', 'Fairy Tail'],
+        wrongPool: ["Naruto", "One Piece", "Bleach", "Fairy Tail", "Death Note"],
     },
     {
         id: 'q1663',
@@ -537,7 +497,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the boy hero of Doraemon?',
         correctPool: ['Nobita'],
-        wrongPool: ['Shinchan', 'Naruto', 'Goku', 'Luffy'],
+        wrongPool: ["Shinchan", "Naruto", "Goku", "Luffy", "Kenichi"],
     },
     {
         id: 'q1664',
@@ -545,7 +505,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which character always wears a straw hat in One Piece?',
         correctPool: ['Monkey D. Luffy'],
-        wrongPool: ['Zoro', 'Sanji', 'Usopp', 'Nami'],
+        wrongPool: ["Zoro", "Sanji", "Usopp", "Nami", "Chopper"],
     },
     {
         id: 'q1665',
@@ -553,7 +513,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Japanese word is used for animated cartoons from Japan?',
         correctPool: ['Anime'],
-        wrongPool: ['Manga', 'Origami', 'Sushi', 'Kabuki'],
+        wrongPool: ["Manga", "Origami", "Sushi", "Kabuki", "Bonsai"],
     },
     {
         id: 'q1666',
@@ -561,7 +521,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Japanese word is used for Japanese comics?',
         correctPool: ['Manga'],
-        wrongPool: ['Anime', 'Haiku', 'Sumo', 'Ramen'],
+        wrongPool: ["Anime", "Haiku", "Sumo", "Ramen", "Kanji"],
     },
     {
         id: 'q1667',
@@ -569,7 +529,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Studio Ghibli film features a giant fluffy creature named Totoro?',
         correctPool: ['My Neighbor Totoro'],
-        wrongPool: ['Spirited Away', 'Ponyo', 'Howl\'s Moving Castle', 'Princess Mononoke'],
+        wrongPool: ["Spirited Away", "Ponyo", "Howl's Moving Castle", "Princess Mononoke", "Kiki's Delivery Service"],
     },
     {
         id: 'q1821',
@@ -577,7 +537,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Pokémon does Charmeleon evolve into?',
         correctPool: ['Charizard'],
-        wrongPool: ['Charmander', 'Blastoise', 'Dragonite', 'Venusaur'],
+        wrongPool: ["Charmander", "Blastoise", "Dragonite", "Venusaur", "Moltres"],
     },
     {
         id: 'q1822',
@@ -585,7 +545,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the silver-haired leader of Team 7 in Naruto?',
         correctPool: ['Kakashi Hatake', 'Kakashi'],
-        wrongPool: ['Jiraiya', 'Iruka Umino', 'Might Guy', 'Asuma Sarutobi'],
+        wrongPool: ["Jiraiya", "Iruka Umino", "Might Guy", "Asuma Sarutobi", "Orochimaru"],
     },
     {
         id: 'q1823',
@@ -593,7 +553,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Demon Slayer, which hero carries his demon sister in a wooden box?',
         correctPool: ['Tanjiro Kamado', 'Tanjiro'],
-        wrongPool: ['Zenitsu Agatsuma', 'Inosuke Hashibira', 'Giyu Tomioka', 'Kyojuro Rengoku'],
+        wrongPool: ["Zenitsu Agatsuma", "Inosuke Hashibira", "Giyu Tomioka", "Kyojuro Rengoku", "Kanao Tsuyuri"],
     },
     {
         id: 'q1824',
@@ -601,7 +561,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the main Pokémon trainer in the original Pokémon anime?',
         correctPool: ['Ash Ketchum', 'Ash'],
-        wrongPool: ['Gary Oak', 'Brock', 'Misty', 'Tracey'],
+        wrongPool: ["Gary Oak", "Brock", "Misty", "Tracey", "Professor Oak"],
     },
     {
         id: 'q1825',
@@ -609,7 +569,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Doraemon, which big bully loves to sing but sings terribly?',
         correctPool: ['Gian', 'Takeshi Goda'],
-        wrongPool: ['Suneo', 'Dekisugi', 'Nobita', 'Shizuka'],
+        wrongPool: ["Suneo", "Dekisugi", "Nobita", "Shizuka", "Doraemon"],
     },
     {
         id: 'q1826',
@@ -617,7 +577,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which proud Saiyan prince is Goku\'s great rival?',
         correctPool: ['Vegeta'],
-        wrongPool: ['Piccolo', 'Frieza', 'Gohan', 'Trunks'],
+        wrongPool: ["Piccolo", "Frieza", "Gohan", "Trunks", "Cell"],
     },
     {
         id: 'q1827',
@@ -625,7 +585,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Naruto, which ninja village is Naruto from?',
         correctPool: ['Hidden Leaf Village', 'Konoha'],
-        wrongPool: ['Hidden Sand Village', 'Hidden Mist Village', 'Hidden Cloud Village', 'Hidden Stone Village'],
+        wrongPool: ["Hidden Sand Village", "Hidden Mist Village", "Hidden Cloud Village", "Hidden Stone Village", "Hidden Rain Village"],
     },
     {
         id: 'q1828',
@@ -633,7 +593,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a cheeky five-year-old boy named Shinnosuke Nohara?',
         correctPool: ['Crayon Shin-chan', 'Shinchan'],
-        wrongPool: ['Doraemon', 'Chibi Maruko-chan', 'Ninja Hattori', 'Kiteretsu'],
+        wrongPool: ["Doraemon", "Chibi Maruko-chan", "Ninja Hattori", "Kiteretsu", "Pokémon"],
     },
     {
         id: 'q1829',
@@ -641,7 +601,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which ninja boy lives with his friend Kenichi in a popular anime shown on Indian TV?',
         correctPool: ['Ninja Hattori'],
-        wrongPool: ['Naruto', 'Shinchan', 'Kakashi', 'Kiteretsu'],
+        wrongPool: ["Naruto", "Shinchan", "Kakashi", "Kiteretsu", "Doraemon"],
     },
     {
         id: 'q1830',
@@ -649,7 +609,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Doraemon, which girl is Nobita\'s crush?',
         correctPool: ['Shizuka', 'Shizuka Minamoto'],
-        wrongPool: ['Jaiko', 'Dorami', 'Mii-chan', 'Tamako'],
+        wrongPool: ["Jaiko", "Dorami", "Mii-chan", "Tamako", "Sewashi"],
     },
     {
         id: 'q1831',
@@ -657,7 +617,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Dragon Ball, how many Dragon Balls must be gathered to summon the dragon?',
         correctPool: ['Seven'],
-        wrongPool: ['Five', 'Six', 'Eight', 'Nine'],
+        wrongPool: ["Five", "Six", "Eight", "Nine", "Twelve"],
     },
     {
         id: 'q2116',
@@ -665,7 +625,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the yellow Pokémon that evolves into Raichu?',
         correctPool: ['Pikachu'],
-        wrongPool: ['Pichu', 'Jigglypuff', 'Meowth', 'Psyduck'],
+        wrongPool: ["Pichu", "Jigglypuff", "Meowth", "Psyduck", "Togepi"],
     },
     {
         id: 'q2117',
@@ -673,15 +633,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Pokémon evolves from Pikachu?',
         correctPool: ['Raichu'],
-        wrongPool: ['Pichu', 'Pidgeot', 'Voltorb', 'Eevee'],
-    },
-    {
-        id: 'q2118',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'Who is the main character of Naruto?',
-        correctPool: ['Naruto Uzumaki'],
-        wrongPool: ['Sasuke Uchiha', 'Kakashi Hatake', 'Itachi Uchiha', 'Rock Lee'],
+        wrongPool: ["Pichu", "Pidgeot", "Voltorb", "Eevee", "Plusle"],
     },
     {
         id: 'q2119',
@@ -689,7 +641,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main character of Dragon Ball?',
         correctPool: ['Goku'],
-        wrongPool: ['Vegeta', 'Gohan', 'Piccolo', 'Krillin'],
+        wrongPool: ["Vegeta", "Gohan", "Piccolo", "Krillin", "Master Roshi"],
     },
     {
         id: 'q2120',
@@ -697,7 +649,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features a notebook that kills anyone whose name is written in it?',
         correctPool: ['Death Note'],
-        wrongPool: ['Tokyo Ghoul', 'Code Geass', 'Bleach', 'Fairy Tail'],
+        wrongPool: ["Tokyo Ghoul", "Code Geass", "Bleach", "Fairy Tail", "Psycho-Pass"],
     },
     {
         id: 'q2121',
@@ -705,7 +657,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is Doraemon\'s best friend and owner?',
         correctPool: ['Nobita'],
-        wrongPool: ['Suneo', 'Gian', 'Shizuka', 'Dekisugi'],
+        wrongPool: ["Suneo", "Gian", "Shizuka", "Dekisugi", "Sewashi"],
     },
     {
         id: 'q2122',
@@ -713,7 +665,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime hero wears a straw hat and has a rubber body?',
         correctPool: ['Monkey D. Luffy'],
-        wrongPool: ['Zoro', 'Sanji', 'Usopp', 'Ace'],
+        wrongPool: ["Zoro", "Sanji", "Usopp", "Ace", "Chopper"],
     },
     {
         id: 'q2123',
@@ -721,7 +673,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which studio created My Neighbor Totoro?',
         correctPool: ['Studio Ghibli'],
-        wrongPool: ['Toei Animation', 'Madhouse', 'Bones', 'Pixar'],
+        wrongPool: ["Toei Animation", "Madhouse", "Bones", "Pixar", "Sunrise"],
     },
     {
         id: 'q2124',
@@ -729,7 +681,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the large fluffy forest spirit in My Neighbor Totoro called?',
         correctPool: ['Totoro'],
-        wrongPool: ['Catbus', 'Calcifer', 'No-Face', 'Jiji'],
+        wrongPool: ["Catbus", "Calcifer", "No-Face", "Jiji", "Kodama"],
     },
     {
         id: 'q2125',
@@ -737,7 +689,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is Ash\'s first Pokémon partner?',
         correctPool: ['Pikachu'],
-        wrongPool: ['Charmander', 'Squirtle', 'Bulbasaur', 'Eevee'],
+        wrongPool: ["Charmander", "Squirtle", "Bulbasaur", "Eevee", "Pidgey"],
     },
     {
         id: 'q2126',
@@ -745,15 +697,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Pokémon is the fire-type starter from Kanto?',
         correctPool: ['Charmander'],
-        wrongPool: ['Squirtle', 'Bulbasaur', 'Torchic', 'Cyndaquil'],
-    },
-    {
-        id: 'q2127',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'What are Japanese comics called?',
-        correctPool: ['Manga'],
-        wrongPool: ['Anime', 'Cosplay', 'Origami', 'Haiku'],
+        wrongPool: ["Squirtle", "Bulbasaur", "Torchic", "Cyndaquil", "Chikorita"],
     },
     {
         id: 'q2128',
@@ -761,7 +705,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is Japanese animation called?',
         correctPool: ['Anime'],
-        wrongPool: ['Manga', 'Kabuki', 'Sushi', 'Karate'],
+        wrongPool: ["Manga", "Kabuki", "Sushi", "Karate", "Ikebana"],
     },
     {
         id: 'q2129',
@@ -769,7 +713,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features Saitama, who defeats enemies with a single punch?',
         correctPool: ['One Punch Man'],
-        wrongPool: ['Mob Psycho 100', 'Hunter x Hunter', 'Bleach', 'Blue Lock'],
+        wrongPool: ["Mob Psycho 100", "Hunter x Hunter", "Bleach", "Blue Lock", "One Piece"],
     },
     {
         id: 'q2130',
@@ -777,7 +721,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which hero in My Hero Academia is known as the Symbol of Peace?',
         correctPool: ['All Might'],
-        wrongPool: ['Endeavor', 'Deku', 'Bakugo', 'Eraser Head'],
+        wrongPool: ["Endeavor", "Deku", "Bakugo", "Eraser Head", "Mirio"],
     },
     {
         id: 'q2131',
@@ -785,7 +729,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which pink Pokémon sings and puts others to sleep?',
         correctPool: ['Jigglypuff'],
-        wrongPool: ['Clefairy', 'Snorlax', 'Meowth', 'Chansey'],
+        wrongPool: ["Clefairy", "Snorlax", "Meowth", "Chansey", "Togepi"],
     },
     {
         id: 'q2132',
@@ -793,7 +737,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What do Goku and friends collect in Dragon Ball to summon a dragon?',
         correctPool: ['Dragon Balls'],
-        wrongPool: ['Chaos Emeralds', 'Poké Balls', 'Infinity Stones', 'Pearls'],
+        wrongPool: ["Chaos Emeralds", "Poké Balls", "Infinity Stones", "Pearls", "Spirit Gems"],
     },
     {
         id: 'q2133',
@@ -801,7 +745,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the Saiyan prince in Dragon Ball Z?',
         correctPool: ['Vegeta'],
-        wrongPool: ['Goku', 'Gohan', 'Trunks', 'Piccolo'],
+        wrongPool: ["Goku", "Gohan", "Trunks", "Piccolo", "Nappa"],
     },
     {
         id: 'q2134',
@@ -809,15 +753,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a boy named Tanjiro who fights demons?',
         correctPool: ['Demon Slayer'],
-        wrongPool: ['Naruto', 'Bleach', 'Jujutsu Kaisen', 'Black Clover'],
-    },
-    {
-        id: 'q2135',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'What is Tanjiro\'s younger sister called?',
-        correctPool: ['Nezuko'],
-        wrongPool: ['Mitsuri', 'Shinobu', 'Kanao', 'Tamayo'],
+        wrongPool: ["Naruto", "Bleach", "Jujutsu Kaisen", "Black Clover", "Hell's Paradise"],
     },
     {
         id: 'q2136',
@@ -825,23 +761,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the Straw Hat Pirates?',
         correctPool: ['One Piece'],
-        wrongPool: ['Naruto', 'Bleach', 'Fairy Tail', 'Dragon Ball'],
-    },
-    {
-        id: 'q2137',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'What is Naruto\'s home village called?',
-        correctPool: ['Hidden Leaf Village'],
-        wrongPool: ['Hidden Sand Village', 'Hidden Mist Village', 'Hidden Cloud Village', 'Hidden Rain Village'],
-    },
-    {
-        id: 'q2138',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'What is the nine-tailed fox sealed inside Naruto called?',
-        correctPool: ['Kurama'],
-        wrongPool: ['Shukaku', 'Gaara', 'Matatabi', 'Isobu'],
+        wrongPool: ["Naruto", "Bleach", "Fairy Tail", "Dragon Ball", "Black Clover"],
     },
     {
         id: 'q2139',
@@ -849,7 +769,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is Ash\'s rival from Pallet Town?',
         correctPool: ['Gary Oak'],
-        wrongPool: ['Brock', 'Misty', 'Tracey', 'Giovanni'],
+        wrongPool: ["Brock", "Misty", "Tracey", "Giovanni", "Lt. Surge"],
     },
     {
         id: 'q2140',
@@ -857,7 +777,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the device used to catch Pokémon called?',
         correctPool: ['Poké Ball'],
-        wrongPool: ['Dragon Ball', 'Net Ball', 'Magic Ball', 'Mega Ball'],
+        wrongPool: ["Dragon Ball", "Net Ball", "Magic Ball", "Mega Ball", "Capsule"],
     },
     {
         id: 'q2141',
@@ -865,7 +785,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Ghibli film features a girl who works in a bathhouse for spirits?',
         correctPool: ['Spirited Away'],
-        wrongPool: ['Ponyo', 'Kiki\'s Delivery Service', 'Howl\'s Moving Castle', 'Princess Mononoke'],
+        wrongPool: ["Ponyo", "Kiki's Delivery Service", "Howl's Moving Castle", "Princess Mononoke", "Castle in the Sky"],
     },
     {
         id: 'q2142',
@@ -873,7 +793,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main hero of Attack on Titan?',
         correctPool: ['Eren Yeager'],
-        wrongPool: ['Levi', 'Armin', 'Mikasa', 'Reiner'],
+        wrongPool: ["Levi", "Armin", "Mikasa", "Reiner", "Erwin"],
     },
     {
         id: 'q2143',
@@ -881,7 +801,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Pokémon is known for sleeping all day and blocking roads?',
         correctPool: ['Snorlax'],
-        wrongPool: ['Pikachu', 'Meowth', 'Psyduck', 'Onix'],
+        wrongPool: ["Pikachu", "Meowth", "Psyduck", "Onix", "Slowpoke"],
     },
     {
         id: 'q2144',
@@ -889,15 +809,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main character of Sailor Moon?',
         correctPool: ['Usagi Tsukino'],
-        wrongPool: ['Ami Mizuno', 'Rei Hino', 'Makoto Kino', 'Minako Aino'],
-    },
-    {
-        id: 'q2145',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'Who is the detective that rivals Light in Death Note?',
-        correctPool: ['L'],
-        wrongPool: ['Ryuk', 'Near', 'Mello', 'Misa'],
+        wrongPool: ["Ami Mizuno", "Rei Hino", "Makoto Kino", "Minako Aino", "Chibiusa"],
     },
     {
         id: 'q2146',
@@ -905,7 +817,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Japanese paper-folding art often appears in anime?',
         correctPool: ['Origami'],
-        wrongPool: ['Ikebana', 'Kintsugi', 'Sumi-e', 'Bonsai'],
+        wrongPool: ["Ikebana", "Kintsugi", "Sumi-e", "Bonsai", "Calligraphy"],
     },
     {
         id: 'q2147',
@@ -913,7 +825,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the Pokémon professor from Pallet Town?',
         correctPool: ['Professor Oak'],
-        wrongPool: ['Professor Elm', 'Professor Birch', 'Professor Rowan', 'Professor Juniper'],
+        wrongPool: ["Professor Elm", "Professor Birch", "Professor Rowan", "Professor Juniper", "Professor Kukui"],
     },
     {
         id: 'q2148',
@@ -921,7 +833,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Pokémon is Ash\'s friend Misty\'s favourite type?',
         correctPool: ['Water'],
-        wrongPool: ['Fire', 'Grass', 'Electric', 'Rock'],
+        wrongPool: ["Fire", "Grass", "Electric", "Rock", "Psychic"],
     },
     {
         id: 'q2149',
@@ -929,7 +841,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the pig-like Pokémon often seen with Team Rocket?',
         correctPool: ['Meowth'],
-        wrongPool: ['Koffing', 'Arbok', 'Wobbuffet', 'Psyduck'],
+        wrongPool: ["Koffing", "Arbok", "Wobbuffet", "Psyduck", "Ekans"],
     },
     {
         id: 'q2150',
@@ -937,7 +849,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which character in One Piece is a talking reindeer doctor?',
         correctPool: ['Tony Tony Chopper'],
-        wrongPool: ['Brook', 'Franky', 'Usopp', 'Robin'],
+        wrongPool: ["Brook", "Franky", "Usopp", "Robin", "Nami"],
     },
     {
         id: 'q2151',
@@ -945,7 +857,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a talking cat robot with a four-dimensional pocket?',
         correctPool: ['Doraemon'],
-        wrongPool: ['Pokémon', 'Digimon', 'Naruto', 'Beyblade'],
+        wrongPool: ["Pokémon", "Digimon", "Naruto", "Beyblade", "Hamtaro"],
     },
     {
         id: 'q2152',
@@ -953,7 +865,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the author of One Piece?',
         correctPool: ['Eiichiro Oda'],
-        wrongPool: ['Akira Toriyama', 'Masashi Kishimoto', 'Tite Kubo', 'Hajime Isayama'],
+        wrongPool: ["Akira Toriyama", "Masashi Kishimoto", "Tite Kubo", "Hajime Isayama", "Hiro Mashima"],
     },
     {
         id: 'q2153',
@@ -961,7 +873,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the author of Naruto?',
         correctPool: ['Masashi Kishimoto'],
-        wrongPool: ['Eiichiro Oda', 'Akira Toriyama', 'Kentaro Miura', 'Yoshihiro Togashi'],
+        wrongPool: ["Eiichiro Oda", "Akira Toriyama", "Kentaro Miura", "Yoshihiro Togashi", "Tite Kubo"],
     },
     {
         id: 'q2154',
@@ -969,15 +881,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed Spirited Away?',
         correctPool: ['Hayao Miyazaki'],
-        wrongPool: ['Makoto Shinkai', 'Isao Takahata', 'Mamoru Hosoda', 'Satoshi Kon'],
-    },
-    {
-        id: 'q2155',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Who directed Your Name?',
-        correctPool: ['Makoto Shinkai'],
-        wrongPool: ['Hayao Miyazaki', 'Mamoru Hosoda', 'Isao Takahata', 'Satoshi Kon'],
+        wrongPool: ["Makoto Shinkai", "Isao Takahata", "Mamoru Hosoda", "Satoshi Kon", "Hideaki Anno"],
     },
     {
         id: 'q2156',
@@ -985,15 +889,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Fullmetal Alchemist, what are the brothers called?',
         correctPool: ['Edward and Alphonse Elric'],
-        wrongPool: ['Light and Ryuk', 'Naruto and Sasuke', 'Ichigo and Rukia', 'Eren and Armin'],
-    },
-    {
-        id: 'q2157',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'What is the name of Ichigo\'s sword in Bleach?',
-        correctPool: ['Zangetsu'],
-        wrongPool: ['Senbonzakura', 'Zabimaru', 'Hyorinmaru', 'Benihime'],
+        wrongPool: ["Light and Ryuk", "Naruto and Sasuke", "Ichigo and Rukia", "Eren and Armin", "Goku and Gohan"],
     },
     {
         id: 'q2158',
@@ -1001,7 +897,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main character of Hunter x Hunter?',
         correctPool: ['Gon Freecss'],
-        wrongPool: ['Killua Zoldyck', 'Kurapika', 'Leorio', 'Hisoka'],
+        wrongPool: ["Killua Zoldyck", "Kurapika", "Leorio", "Hisoka", "Ging"],
     },
     {
         id: 'q2159',
@@ -1009,7 +905,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the main character of Jujutsu Kaisen?',
         correctPool: ['Yuji Itadori'],
-        wrongPool: ['Satoru Gojo', 'Megumi Fushiguro', 'Nobara Kugisaki', 'Sukuna'],
+        wrongPool: ["Satoru Gojo", "Megumi Fushiguro", "Nobara Kugisaki", "Sukuna", "Toge Inumaki"],
     },
     {
         id: 'q2160',
@@ -1017,7 +913,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a volleyball team from Karasuno High?',
         correctPool: ['Haikyuu!!'],
-        wrongPool: ['Kuroko\'s Basketball', 'Slam Dunk', 'Blue Lock', 'Yowamushi Pedal'],
+        wrongPool: ["Kuroko's Basketball", "Slam Dunk", "Blue Lock", "Yowamushi Pedal", "Ace of Diamond"],
     },
     {
         id: 'q2161',
@@ -1025,23 +921,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features Spike Spiegel as a bounty hunter in space?',
         correctPool: ['Cowboy Bebop'],
-        wrongPool: ['Trigun', 'Samurai Champloo', 'Outlaw Star', 'Gundam'],
-    },
-    {
-        id: 'q2162',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Who is the swordsman of the Straw Hat crew in One Piece?',
-        correctPool: ['Roronoa Zoro'],
-        wrongPool: ['Sanji', 'Usopp', 'Nami', 'Brook'],
-    },
-    {
-        id: 'q2163',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Which anime features Lelouch vi Britannia?',
-        correctPool: ['Code Geass'],
-        wrongPool: ['Death Note', 'Gurren Lagann', 'Steins Gate', 'Fate Zero'],
+        wrongPool: ["Trigun", "Samurai Champloo", "Outlaw Star", "Gundam", "Space Dandy"],
     },
     {
         id: 'q2164',
@@ -1049,7 +929,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which region is Pallet Town in?',
         correctPool: ['Kanto'],
-        wrongPool: ['Johto', 'Hoenn', 'Sinnoh', 'Unova'],
+        wrongPool: ["Johto", "Hoenn", "Sinnoh", "Unova", "Kalos"],
     },
     {
         id: 'q2165',
@@ -1057,7 +937,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What kind of game is Yu-Gi-Oh! based on?',
         correctPool: ['Card game'],
-        wrongPool: ['Board game', 'Video game', 'Chess', 'Dice game'],
+        wrongPool: ["Board game", "Video game", "Chess", "Dice game", "Sports"],
     },
     {
         id: 'q2166',
@@ -1065,7 +945,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which technique does Goku famously use?',
         correctPool: ['Kamehameha'],
-        wrongPool: ['Rasengan', 'Chidori', 'Bankai', 'Getsuga Tensho'],
+        wrongPool: ["Rasengan", "Chidori", "Bankai", "Getsuga Tensho", "Spirit Gun"],
     },
     {
         id: 'q2167',
@@ -1073,7 +953,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of Sasuke\'s older brother?',
         correctPool: ['Itachi Uchiha'],
-        wrongPool: ['Obito', 'Madara', 'Shisui', 'Kakashi'],
+        wrongPool: ["Obito", "Madara", "Shisui", "Kakashi", "Indra"],
     },
     {
         id: 'q2168',
@@ -1081,15 +961,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the giant robot that Shinji pilots in Neon Genesis Evangelion?',
         correctPool: ['Eva Unit-01'],
-        wrongPool: ['Gundam', 'Mazinger Z', 'Voltron', 'Gurren Lagann'],
-    },
-    {
-        id: 'q2169',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Which anime studio produced Demon Slayer?',
-        correctPool: ['Ufotable'],
-        wrongPool: ['Bones', 'Madhouse', 'Mappa', 'Wit Studio'],
+        wrongPool: ["Gundam", "Mazinger Z", "Voltron", "Gurren Lagann", "Getter Robo"],
     },
     {
         id: 'q2170',
@@ -1097,7 +969,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is Luffy\'s dream in One Piece?',
         correctPool: ['Become the Pirate King'],
-        wrongPool: ['Find a legendary sword', 'Be a Marine admiral', 'Defeat Blackbeard', 'Rule Wano'],
+        wrongPool: ["Find a legendary sword", "Be a Marine admiral", "Defeat Blackbeard", "Rule Wano", "Find his father"],
     },
     {
         id: 'q2171',
@@ -1105,7 +977,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Ghibli film features Ashitaka and San?',
         correctPool: ['Princess Mononoke'],
-        wrongPool: ['Spirited Away', 'Castle in the Sky', 'Ponyo', 'Porco Rosso'],
+        wrongPool: ["Spirited Away", "Castle in the Sky", "Ponyo", "Porco Rosso", "Nausicaä of the Valley of the Wind"],
     },
     {
         id: 'q2172',
@@ -1113,7 +985,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is set in a world where Hunters take exams and Gon searches for his father?',
         correctPool: ['Hunter x Hunter'],
-        wrongPool: ['Naruto', 'Bleach', 'Black Clover', 'Fairy Tail'],
+        wrongPool: ["Naruto", "Bleach", "Black Clover", "Fairy Tail", "Dragon Ball"],
     },
     {
         id: 'q2173',
@@ -1121,7 +993,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the Soul Society and Hollows?',
         correctPool: ['Bleach'],
-        wrongPool: ['Naruto', 'One Piece', 'Fairy Tail', 'Soul Eater'],
+        wrongPool: ["Naruto", "One Piece", "Fairy Tail", "Soul Eater", "Death Note"],
     },
     {
         id: 'q2174',
@@ -1129,7 +1001,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is Goku\'s eldest son?',
         correctPool: ['Gohan'],
-        wrongPool: ['Goten', 'Trunks', 'Pan', 'Uub'],
+        wrongPool: ["Goten", "Trunks", "Pan", "Uub", "Bardock"],
     },
     {
         id: 'q2175',
@@ -1137,7 +1009,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which character in Naruto uses the Byakugan?',
         correctPool: ['Hinata Hyuga'],
-        wrongPool: ['Sakura Haruno', 'Ino Yamanaka', 'Tenten', 'Temari'],
+        wrongPool: ["Sakura Haruno", "Ino Yamanaka", "Tenten", "Temari", "Kurenai Yuhi"],
     },
     {
         id: 'q2176',
@@ -1145,7 +1017,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime follows the Kuroko no Basket sport?',
         correctPool: ['Basketball'],
-        wrongPool: ['Volleyball', 'Football', 'Tennis', 'Baseball'],
+        wrongPool: ["Volleyball", "Football", "Tennis", "Baseball", "Cricket"],
     },
     {
         id: 'q2177',
@@ -1153,7 +1025,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Pokémon, what type is Squirtle?',
         correctPool: ['Water'],
-        wrongPool: ['Fire', 'Grass', 'Electric', 'Ice'],
+        wrongPool: ["Fire", "Grass", "Electric", "Ice", "Ground"],
     },
     {
         id: 'q2178',
@@ -1161,7 +1033,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the Phantom Troupe?',
         correctPool: ['Hunter x Hunter'],
-        wrongPool: ['Naruto', 'One Piece', 'Bleach', 'Fairy Tail'],
+        wrongPool: ["Naruto", "One Piece", "Bleach", "Fairy Tail", "Death Note"],
     },
     {
         id: 'q2179',
@@ -1169,7 +1041,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the strongest sorcerer in Jujutsu Kaisen, with white hair and blindfold?',
         correctPool: ['Satoru Gojo'],
-        wrongPool: ['Yuta Okkotsu', 'Suguru Geto', 'Toji Fushiguro', 'Kento Nanami'],
+        wrongPool: ["Yuta Okkotsu", "Suguru Geto", "Toji Fushiguro", "Kento Nanami", "Maki Zenin"],
     },
     {
         id: 'q2180',
@@ -1177,7 +1049,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the shape-shifting cat companion in Fairy Tail?',
         correctPool: ['Happy'],
-        wrongPool: ['Carla', 'Lector', 'Frosch', 'Plue'],
+        wrongPool: ["Carla", "Lector", "Frosch", "Plue", "Panther Lily"],
     },
     {
         id: 'q2181',
@@ -1185,7 +1057,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is about a young alchemist and his armour-clad brother?',
         correctPool: ['Fullmetal Alchemist'],
-        wrongPool: ['Soul Eater', 'Black Clover', 'Magi', 'Fairy Tail'],
+        wrongPool: ["Soul Eater", "Black Clover", "Magi", "Fairy Tail", "Dr. Stone"],
     },
     {
         id: 'q2182',
@@ -1193,7 +1065,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the captain of the Straw Hat Pirates?',
         correctPool: ['Monkey D. Luffy'],
-        wrongPool: ['Zoro', 'Sanji', 'Nami', 'Usopp'],
+        wrongPool: ["Zoro", "Sanji", "Nami", "Usopp", "Brook"],
     },
     {
         id: 'q2183',
@@ -1202,7 +1074,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who composed the music for most Studio Ghibli films?',
         correctPool: ['Joe Hisaishi'],
-        wrongPool: ['Yoko Kanno', 'Hiroyuki Sawano', 'Kenji Kawai', 'Nobuo Uematsu'],
+        wrongPool: ["Yoko Kanno", "Hiroyuki Sawano", "Kenji Kawai", "Nobuo Uematsu", "Yoshiki"],
     },
     {
         id: 'q2184',
@@ -1211,7 +1083,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime is based on the manga by Tsugumi Ohba and Takeshi Obata?',
         correctPool: ['Death Note'],
-        wrongPool: ['Bleach', 'Naruto', 'Fullmetal Alchemist', 'Hunter x Hunter'],
+        wrongPool: ["Bleach", "Naruto", "Fullmetal Alchemist", "Hunter x Hunter", "One Piece"],
     },
     {
         id: 'q2185',
@@ -1220,7 +1092,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the first film released by Studio Ghibli in 1986?',
         correctPool: ['Castle in the Sky'],
-        wrongPool: ['My Neighbor Totoro', 'Nausicaä of the Valley of the Wind', 'Kiki\'s Delivery Service', 'Grave of the Fireflies'],
+        wrongPool: ["My Neighbor Totoro", "Nausicaä of the Valley of the Wind", "Kiki's Delivery Service", "Grave of the Fireflies", "Porco Rosso"],
     },
     {
         id: 'q2187',
@@ -1228,7 +1100,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features Kaneki Ken as a half-ghoul?',
         correctPool: ['Tokyo Ghoul'],
-        wrongPool: ['Parasyte', 'Hellsing', 'Blood-C', 'Black Bullet'],
+        wrongPool: ["Parasyte", "Hellsing", "Blood-C", "Black Bullet", "Vampire Knight"],
     },
     {
         id: 'q2188',
@@ -1237,7 +1109,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Attack on Titan?',
         correctPool: ['Hajime Isayama'],
-        wrongPool: ['Kohei Horikoshi', 'Tite Kubo', 'Eiichiro Oda', 'Gege Akutami'],
+        wrongPool: ["Kohei Horikoshi", "Tite Kubo", "Eiichiro Oda", "Gege Akutami", "Tatsuki Fujimoto"],
     },
     {
         id: 'q2189',
@@ -1246,7 +1118,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Berserk?',
         correctPool: ['Kentaro Miura'],
-        wrongPool: ['Yoshihiro Togashi', 'Naoki Urasawa', 'Takehiko Inoue', 'Hirohiko Araki'],
+        wrongPool: ["Yoshihiro Togashi", "Naoki Urasawa", "Takehiko Inoue", "Hirohiko Araki", "Hiromu Arakawa"],
     },
     {
         id: 'q2190',
@@ -1255,7 +1127,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Jujutsu Kaisen?',
         correctPool: ['Gege Akutami'],
-        wrongPool: ['Koyoharu Gotouge', 'Tite Kubo', 'Hajime Isayama', 'Kohei Horikoshi'],
+        wrongPool: ["Koyoharu Gotouge", "Tite Kubo", "Hajime Isayama", "Kohei Horikoshi", "Yuki Tabata"],
     },
     {
         id: 'q2191',
@@ -1264,7 +1136,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Demon Slayer?',
         correctPool: ['Koyoharu Gotouge'],
-        wrongPool: ['Gege Akutami', 'Eiichiro Oda', 'Tatsuki Fujimoto', 'Yuki Tabata'],
+        wrongPool: ["Gege Akutami", "Eiichiro Oda", "Tatsuki Fujimoto", "Yuki Tabata", "Kohei Horikoshi"],
     },
     {
         id: 'q2192',
@@ -1273,7 +1145,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created My Hero Academia?',
         correctPool: ['Kohei Horikoshi'],
-        wrongPool: ['Hajime Isayama', 'Tite Kubo', 'Gege Akutami', 'Yoshihiro Togashi'],
+        wrongPool: ["Hajime Isayama", "Tite Kubo", "Gege Akutami", "Yoshihiro Togashi", "Koyoharu Gotouge"],
     },
     {
         id: 'q2193',
@@ -1281,7 +1153,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the Stand ability system?',
         correctPool: ['JoJo\'s Bizarre Adventure'],
-        wrongPool: ['Hunter x Hunter', 'Bleach', 'Fairy Tail', 'Black Clover'],
+        wrongPool: ["Hunter x Hunter", "Bleach", "Fairy Tail", "Black Clover", "Naruto"],
     },
     {
         id: 'q2194',
@@ -1290,16 +1162,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created JoJo\'s Bizarre Adventure?',
         correctPool: ['Hirohiko Araki'],
-        wrongPool: ['Yoshihiro Togashi', 'Akira Toriyama', 'Eiichiro Oda', 'Takehiko Inoue'],
-    },
-    {
-        id: 'q2195',
-        difficulty: 'hard',
-        level: 5,
-        category: 'anime',
-        prompt: 'Who is Gon\'s father in Hunter x Hunter?',
-        correctPool: ['Ging Freecss'],
-        wrongPool: ['Netero', 'Kite', 'Wing', 'Silva Zoldyck'],
+        wrongPool: ["Yoshihiro Togashi", "Akira Toriyama", "Eiichiro Oda", "Takehiko Inoue", "Hiro Mashima"],
     },
     {
         id: 'q2196',
@@ -1308,7 +1171,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Hunter x Hunter?',
         correctPool: ['Yoshihiro Togashi'],
-        wrongPool: ['Eiichiro Oda', 'Tite Kubo', 'Naoki Urasawa', 'Kentaro Miura'],
+        wrongPool: ["Eiichiro Oda", "Tite Kubo", "Naoki Urasawa", "Kentaro Miura", "Hirohiko Araki"],
     },
     {
         id: 'q2197',
@@ -1317,7 +1180,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Black Clover?',
         correctPool: ['Yuki Tabata'],
-        wrongPool: ['Tite Kubo', 'Hiro Mashima', 'Masashi Kishimoto', 'Kohei Horikoshi'],
+        wrongPool: ["Tite Kubo", "Hiro Mashima", "Masashi Kishimoto", "Kohei Horikoshi", "Akira Toriyama"],
     },
     {
         id: 'q2198',
@@ -1326,7 +1189,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Neon Genesis Evangelion, what are the mysterious enemies called?',
         correctPool: ['Angels'],
-        wrongPool: ['Titans', 'Kaiju', 'Demons', 'Espers'],
+        wrongPool: ["Titans", "Kaiju", "Demons", "Espers", "Hollows"],
     },
     {
         id: 'q2200',
@@ -1335,7 +1198,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed Cowboy Bebop?',
         correctPool: ['Shinichiro Watanabe'],
-        wrongPool: ['Hideaki Anno', 'Satoshi Kon', 'Mamoru Oshii', 'Makoto Shinkai'],
+        wrongPool: ["Hideaki Anno", "Satoshi Kon", "Mamoru Oshii", "Makoto Shinkai", "Hayao Miyazaki"],
     },
     {
         id: 'q2201',
@@ -1344,7 +1207,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed Neon Genesis Evangelion?',
         correctPool: ['Hideaki Anno'],
-        wrongPool: ['Shinichiro Watanabe', 'Mamoru Hosoda', 'Isao Takahata', 'Masaaki Yuasa'],
+        wrongPool: ["Shinichiro Watanabe", "Mamoru Hosoda", "Isao Takahata", "Masaaki Yuasa", "Katsuhiro Otomo"],
     },
     {
         id: 'q2203',
@@ -1353,7 +1216,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Isao Takahata film from 2013 was his last?',
         correctPool: ['The Tale of the Princess Kaguya'],
-        wrongPool: ['Pom Poko', 'Only Yesterday', 'My Neighbors the Yamadas', 'The Cat Returns'],
+        wrongPool: ["Pom Poko", "Only Yesterday", "My Neighbors the Yamadas", "The Cat Returns", "Spirited Away"],
     },
     {
         id: 'q2204',
@@ -1362,7 +1225,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Miyazaki film is based on a novel by Diana Wynne Jones?',
         correctPool: ['Howl\'s Moving Castle'],
-        wrongPool: ['Kiki\'s Delivery Service', 'Ponyo', 'Castle in the Sky', 'Porco Rosso'],
+        wrongPool: ["Kiki's Delivery Service", "Ponyo", "Castle in the Sky", "Porco Rosso", "Princess Mononoke"],
     },
     {
         id: 'q2205',
@@ -1370,7 +1233,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What was the name of the Straw Hats\' first ship?',
         correctPool: ['Going Merry'],
-        wrongPool: ['Thousand Sunny', 'Moby Dick', 'Red Force', 'Oro Jackson'],
+        wrongPool: ["Thousand Sunny", "Moby Dick", "Red Force", "Oro Jackson", "Baratie"],
     },
     {
         id: 'q2206',
@@ -1378,15 +1241,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the devil fruit that Luffy ate?',
         correctPool: ['Gomu Gomu no Mi'],
-        wrongPool: ['Mera Mera no Mi', 'Hito Hito no Mi', 'Gura Gura no Mi', 'Yami Yami no Mi'],
-    },
-    {
-        id: 'q2207',
-        difficulty: 'easy',
-        category: 'anime',
-        prompt: 'Who is the leader of Team 7 in Naruto?',
-        correctPool: ['Kakashi Hatake'],
-        wrongPool: ['Jiraiya', 'Iruka', 'Might Guy', 'Asuma'],
+        wrongPool: ["Mera Mera no Mi", "Hito Hito no Mi", "Gura Gura no Mi", "Yami Yami no Mi", "Bara Bara no Mi"],
     },
     {
         id: 'q2208',
@@ -1394,7 +1249,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which Ghibli film is about a young witch who delivers parcels by broom?',
         correctPool: ['Kiki\'s Delivery Service'],
-        wrongPool: ['Howl\'s Moving Castle', 'Spirited Away', 'Ponyo', 'My Neighbor Totoro'],
+        wrongPool: ["Howl's Moving Castle", "Spirited Away", "Ponyo", "My Neighbor Totoro", "Princess Mononoke"],
     },
     {
         id: 'q2209',
@@ -1403,7 +1258,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Naruto\'s rival series Bleach?',
         correctPool: ['Tite Kubo'],
-        wrongPool: ['Masashi Kishimoto', 'Eiichiro Oda', 'Hiro Mashima', 'Yoshihiro Togashi'],
+        wrongPool: ["Masashi Kishimoto", "Eiichiro Oda", "Hiro Mashima", "Yoshihiro Togashi", "Akira Toriyama"],
     },
     {
         id: 'q2210',
@@ -1411,7 +1266,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who directed Weathering with You?',
         correctPool: ['Makoto Shinkai'],
-        wrongPool: ['Mamoru Hosoda', 'Hayao Miyazaki', 'Satoshi Kon', 'Hideaki Anno'],
+        wrongPool: ["Mamoru Hosoda", "Hayao Miyazaki", "Satoshi Kon", "Hideaki Anno", "Mamoru Oshii"],
     },
     {
         id: 'q2211',
@@ -1420,7 +1275,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime film is directed by Mamoru Hosoda about a girl who leaps through time?',
         correctPool: ['The Girl Who Leapt Through Time'],
-        wrongPool: ['Your Name', 'Summer Wars', 'Wolf Children', 'Belle'],
+        wrongPool: ["Your Name", "Summer Wars", "Wolf Children", "Belle", "Ponyo"],
     },
     {
         id: 'q2212',
@@ -1429,7 +1284,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the studio that animated Attack on Titan seasons 1 to 3?',
         correctPool: ['Wit Studio'],
-        wrongPool: ['Mappa', 'Ufotable', 'Bones', 'Madhouse'],
+        wrongPool: ["Mappa", "Ufotable", "Bones", "Madhouse", "Production I.G"],
     },
     {
         id: 'q2213',
@@ -1438,7 +1293,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'What is the name of the studio behind Fullmetal Alchemist: Brotherhood?',
         correctPool: ['Bones'],
-        wrongPool: ['Madhouse', 'Ufotable', 'Mappa', 'Sunrise'],
+        wrongPool: ["Madhouse", "Ufotable", "Mappa", "Sunrise", "Kyoto Animation"],
     },
     {
         id: 'q2214',
@@ -1446,7 +1301,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime sports series follows Hinata and Kageyama?',
         correctPool: ['Haikyuu!!'],
-        wrongPool: ['Kuroko\'s Basketball', 'Blue Lock', 'Slam Dunk', 'Inazuma Eleven'],
+        wrongPool: ["Kuroko's Basketball", "Blue Lock", "Slam Dunk", "Inazuma Eleven", "Prince of Tennis"],
     },
     {
         id: 'q2215',
@@ -1455,7 +1310,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime studio is known for Attack on Titan\'s final season?',
         correctPool: ['Mappa'],
-        wrongPool: ['Wit Studio', 'Ufotable', 'Bones', 'Trigger'],
+        wrongPool: ["Wit Studio", "Ufotable", "Bones", "Trigger", "Madhouse"],
     },
     {
         id: 'q2216',
@@ -1464,15 +1319,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the author of Fairy Tail?',
         correctPool: ['Hiro Mashima'],
-        wrongPool: ['Eiichiro Oda', 'Tite Kubo', 'Yuki Tabata', 'Masashi Kishimoto'],
-    },
-    {
-        id: 'q2217',
-        difficulty: 'medium',
-        category: 'anime',
-        prompt: 'Which anime features the Gotei 13?',
-        correctPool: ['Bleach'],
-        wrongPool: ['Naruto', 'One Piece', 'Soul Eater', 'Fairy Tail'],
+        wrongPool: ["Eiichiro Oda", "Tite Kubo", "Yuki Tabata", "Masashi Kishimoto", "Hajime Isayama"],
     },
     {
         id: 'q2218',
@@ -1480,7 +1327,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'In Naruto, who founded the Hidden Leaf Village alongside Madara Uchiha?',
         correctPool: ['Hashirama Senju'],
-        wrongPool: ['Tobirama Senju', 'Minato Namikaze', 'Hiruzen Sarutobi', 'Jiraiya'],
+        wrongPool: ["Tobirama Senju", "Minato Namikaze", "Hiruzen Sarutobi", "Jiraiya", "Itachi Uchiha"],
     },
     {
         id: 'q2219',
@@ -1488,7 +1335,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Which anime features the character Lelouch giving commands using Geass?',
         correctPool: ['Code Geass'],
-        wrongPool: ['Death Note', 'Steins', 'Gate Zero', 'Fate Stay Night'],
+        wrongPool: ["Death Note", "Steins", "Gate Zero", "Fate Stay Night", "Bleach"],
     },
     {
         id: 'q2220',
@@ -1497,7 +1344,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who is the author of Fullmetal Alchemist?',
         correctPool: ['Hiromu Arakawa'],
-        wrongPool: ['Rumiko Takahashi', 'Naoko Takeuchi', 'Kohei Horikoshi', 'Hajime Isayama'],
+        wrongPool: ["Rumiko Takahashi", "Naoko Takeuchi", "Kohei Horikoshi", "Hajime Isayama", "Gege Akutami"],
     },
     {
         id: 'q2221',
@@ -1506,7 +1353,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Sailor Moon?',
         correctPool: ['Naoko Takeuchi'],
-        wrongPool: ['Rumiko Takahashi', 'Hiromu Arakawa', 'Yoshihiro Togashi', 'Hiro Mashima'],
+        wrongPool: ["Rumiko Takahashi", "Hiromu Arakawa", "Yoshihiro Togashi", "Hiro Mashima", "Akira Toriyama"],
     },
     {
         id: 'q2222',
@@ -1515,7 +1362,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: 'Who created Inuyasha and Ranma 1/2?',
         correctPool: ['Rumiko Takahashi'],
-        wrongPool: ['Naoko Takeuchi', 'Hiromu Arakawa', 'Masashi Kishimoto', 'Akira Toriyama'],
+        wrongPool: ["Naoko Takeuchi", "Hiromu Arakawa", "Masashi Kishimoto", "Akira Toriyama", "Eiichiro Oda"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1525,7 +1372,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Naruto', which jutsu does Naruto use to make copies of himself?",
         correctPool: ["Shadow Clone Jutsu"],
-        wrongPool: ["Rasengan", "Chidori", "Sexy Jutsu", "Substitution Jutsu"],
+        wrongPool: ["Rasengan", "Chidori", "Sexy Jutsu", "Substitution Jutsu", "Fireball Jutsu"],
     },
     {
         id: 'q4654',
@@ -1534,7 +1381,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Naruto', which clan does Sasuke belong to?",
         correctPool: ["Uchiha"],
-        wrongPool: ["Hyuga", "Senju", "Uzumaki", "Nara"],
+        wrongPool: ["Hyuga", "Senju", "Uzumaki", "Nara", "Sarutobi"],
     },
     {
         id: 'q4655',
@@ -1543,7 +1390,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Naruto', what is the name of Itachi's powerful genjutsu?",
         correctPool: ["Tsukuyomi"],
-        wrongPool: ["Amaterasu", "Susanoo", "Izanagi", "Kamui"],
+        wrongPool: ["Amaterasu", "Susanoo", "Izanagi", "Kamui", "Kotoamatsukami"],
     },
     {
         id: 'q4656',
@@ -1552,7 +1399,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'One Piece', what is Zoro's fighting style?",
         correctPool: ["Three-sword style"],
-        wrongPool: ["Black leg style", "Fishman karate", "Rokushiki", "Iaido"],
+        wrongPool: ["Black leg style", "Fishman karate", "Rokushiki", "Iaido", "Two-sword style"],
     },
     {
         id: 'q4657',
@@ -1561,7 +1408,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'One Piece', who is the Straw Hat Pirates' cook?",
         correctPool: ["Sanji"],
-        wrongPool: ["Usopp", "Brook", "Franky", "Nami"],
+        wrongPool: ["Usopp", "Brook", "Franky", "Nami", "Jinbe"],
     },
     {
         id: 'q4658',
@@ -1570,7 +1417,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "What is the name of the Straw Hats' second ship?",
         correctPool: ["Thousand Sunny"],
-        wrongPool: ["Going Merry", "Red Force", "Oro Jackson", "Moby Dick"],
+        wrongPool: ["Going Merry", "Red Force", "Oro Jackson", "Moby Dick", "Polar Tang"],
     },
     {
         id: 'q4659',
@@ -1579,7 +1426,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Dragon Ball Z', who is Goku's older brother?",
         correctPool: ["Raditz"],
-        wrongPool: ["Vegeta", "Nappa", "Broly", "Turles"],
+        wrongPool: ["Vegeta", "Nappa", "Broly", "Turles", "Bardock"],
     },
     {
         id: 'q4660',
@@ -1588,7 +1435,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Death Note', what is the great detective known as?",
         correctPool: ["L"],
-        wrongPool: ["Near", "Mello", "Kira", "Watari"],
+        wrongPool: ["Near", "Mello", "Kira", "Watari", "N"],
     },
     {
         id: 'q4661',
@@ -1597,7 +1444,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Attack on Titan', which is the outermost of the three walls?",
         correctPool: ["Wall Maria"],
-        wrongPool: ["Wall Rose", "Wall Sina", "Wall Liberio", "Wall Paradis"],
+        wrongPool: ["Wall Rose", "Wall Sina", "Wall Liberio", "Wall Paradis", "Wall Shiganshina"],
     },
     {
         id: 'q4662',
@@ -1606,7 +1453,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Attack on Titan', who is Eren's adoptive sister?",
         correctPool: ["Mikasa Ackerman"],
-        wrongPool: ["Annie Leonhart", "Historia Reiss", "Sasha Blouse", "Hange Zoë"],
+        wrongPool: ["Annie Leonhart", "Historia Reiss", "Sasha Blouse", "Hange Zoë", "Pieck Finger"],
     },
     {
         id: 'q4663',
@@ -1615,7 +1462,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Demon Slayer', who is the first demon and king of all demons?",
         correctPool: ["Muzan Kibutsuji"],
-        wrongPool: ["Akaza", "Douma", "Kokushibo", "Rui"],
+        wrongPool: ["Akaza", "Douma", "Kokushibo", "Rui", "Kaigaku"],
     },
     {
         id: 'q4664',
@@ -1624,7 +1471,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'My Hero Academia', what is Deku's real name?",
         correctPool: ["Izuku Midoriya"],
-        wrongPool: ["Katsuki Bakugo", "Shoto Todoroki", "Tenya Iida", "Toshinori Yagi"],
+        wrongPool: ["Katsuki Bakugo", "Shoto Todoroki", "Tenya Iida", "Toshinori Yagi", "Mirio Togata"],
     },
     {
         id: 'q4665',
@@ -1633,7 +1480,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'My Hero Academia', what is the name of the power All Might passes to Deku?",
         correctPool: ["One For All"],
-        wrongPool: ["All For One", "Half-Cold Half-Hot", "Explosion", "Zero Gravity"],
+        wrongPool: ["All For One", "Half-Cold Half-Hot", "Explosion", "Zero Gravity", "Quirk Erasure"],
     },
     {
         id: 'q4666',
@@ -1642,7 +1489,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Jujutsu Kaisen', which technique does Megumi Fushiguro use?",
         correctPool: ["Ten Shadows Technique"],
-        wrongPool: ["Limitless", "Cursed Speech", "Straw Doll Technique", "Boogie Woogie"],
+        wrongPool: ["Limitless", "Cursed Speech", "Straw Doll Technique", "Boogie Woogie", "Blood Manipulation"],
     },
     {
         id: 'q4667',
@@ -1651,7 +1498,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Fullmetal Alchemist', what does Alphonse Elric lose in the failed transmutation?",
         correctPool: ["His whole body"],
-        wrongPool: ["His left leg", "His right arm", "His memory", "His voice"],
+        wrongPool: ["His left leg", "His right arm", "His memory", "His voice", "His left eye"],
     },
     {
         id: 'q4668',
@@ -1660,7 +1507,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Pokémon', what is Ash's home town?",
         correctPool: ["Pallet Town"],
-        wrongPool: ["Viridian City", "Cerulean City", "Pewter City", "Vermilion City"],
+        wrongPool: ["Viridian City", "Cerulean City", "Pewter City", "Vermilion City", "Celadon City"],
     },
     {
         id: 'q4669',
@@ -1669,7 +1516,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Doraemon', from which century does Doraemon come?",
         correctPool: ["22nd century"],
-        wrongPool: ["21st century", "23rd century", "30th century", "20th century"],
+        wrongPool: ["21st century", "23rd century", "30th century", "20th century", "25th century"],
     },
     {
         id: 'q4670',
@@ -1678,7 +1525,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Doraemon', what is Nobita's family name?",
         correctPool: ["Nobi"],
-        wrongPool: ["Minamoto", "Goda", "Honekawa", "Dekisugi"],
+        wrongPool: ["Minamoto", "Goda", "Honekawa", "Dekisugi", "Shizuka"],
     },
     {
         id: 'q4671',
@@ -1687,7 +1534,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Crayon Shin-chan', what is Shin-chan's family name?",
         correctPool: ["Nohara"],
-        wrongPool: ["Sakurada", "Kazama", "Satō", "Nobi"],
+        wrongPool: ["Sakurada", "Kazama", "Satō", "Nobi", "Nobita"],
     },
     {
         id: 'q4672',
@@ -1696,7 +1543,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "What is the girl's name in 'Spirited Away'?",
         correctPool: ["Chihiro"],
-        wrongPool: ["Kiki", "Satsuki", "Sophie", "Nausicaä"],
+        wrongPool: ["Kiki", "Satsuki", "Sophie", "Nausicaä", "Mei"],
     },
     {
         id: 'q4673',
@@ -1705,7 +1552,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Spirited Away', what new name does Yubaba give Chihiro?",
         correctPool: ["Sen"],
-        wrongPool: ["Haku", "Lin", "Boh", "Kamaji"],
+        wrongPool: ["Haku", "Lin", "Boh", "Kamaji", "Chi"],
     },
     {
         id: 'q4674',
@@ -1714,7 +1561,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'My Neighbor Totoro', what magical vehicle does Totoro ride?",
         correctPool: ["Catbus"],
-        wrongPool: ["Dragon train", "Flying broom", "Cloud bus", "Paper plane"],
+        wrongPool: ["Dragon train", "Flying broom", "Cloud bus", "Paper plane", "Flying fish"],
     },
     {
         id: 'q4675',
@@ -1723,7 +1570,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Princess Mononoke', what is the name of the cursed prince?",
         correctPool: ["Ashitaka"],
-        wrongPool: ["Haku", "Howl", "Pazu", "Jiro"],
+        wrongPool: ["Haku", "Howl", "Pazu", "Jiro", "Asbel"],
     },
     {
         id: 'q4676',
@@ -1732,7 +1579,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Who is the main character of 'Cowboy Bebop'?",
         correctPool: ["Spike Spiegel"],
-        wrongPool: ["Jet Black", "Vicious", "Faye Valentine", "Ed"],
+        wrongPool: ["Jet Black", "Vicious", "Faye Valentine", "Ed", "Julia"],
     },
     {
         id: 'q4677',
@@ -1741,7 +1588,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Sword Art Online', what is the hero's player name?",
         correctPool: ["Kirito"],
-        wrongPool: ["Asuna", "Klein", "Heathcliff", "Sinon"],
+        wrongPool: ["Asuna", "Klein", "Heathcliff", "Sinon", "Yui"],
     },
     {
         id: 'q4678',
@@ -1750,7 +1597,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Hunter x Hunter', which family of assassins does Killua come from?",
         correctPool: ["Zoldyck"],
-        wrongPool: ["Lucilfer", "Freecss", "Kurta", "Netero"],
+        wrongPool: ["Lucilfer", "Freecss", "Kurta", "Netero", "Sylvain"],
     },
     {
         id: 'q4679',
@@ -1759,7 +1606,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Naruto', which village is hidden in the sand?",
         correctPool: ["Sunagakure"],
-        wrongPool: ["Konohagakure", "Kirigakure", "Kumogakure", "Iwagakure"],
+        wrongPool: ["Konohagakure", "Kirigakure", "Kumogakure", "Iwagakure", "Amegakure"],
     },
     {
         id: 'q4680',
@@ -1768,7 +1615,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Haikyuu!!', which high school do Hinata and Kageyama play for?",
         correctPool: ["Karasuno"],
-        wrongPool: ["Aoba Johsai", "Nekoma", "Shiratorizawa", "Fukurodani"],
+        wrongPool: ["Aoba Johsai", "Nekoma", "Shiratorizawa", "Fukurodani", "Inarizaki"],
     },
     {
         id: 'q4681',
@@ -1777,7 +1624,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which mangaka created both 'One-Punch Man' and 'Mob Psycho 100'?",
         correctPool: ["ONE"],
-        wrongPool: ["Yusuke Murata", "Eiichiro Oda", "Masashi Kishimoto", "Tatsuki Fujimoto"],
+        wrongPool: ["Yusuke Murata", "Eiichiro Oda", "Masashi Kishimoto", "Tatsuki Fujimoto", "Hajime Isayama"],
     },
     {
         id: 'q4682',
@@ -1786,7 +1633,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which anime follows the spy Loid Forger and the telepathic girl Anya?",
         correctPool: ["Spy × Family"],
-        wrongPool: ["Chainsaw Man", "Bungo Stray Dogs", "Mashle", "Dr. Stone"],
+        wrongPool: ["Chainsaw Man", "Bungo Stray Dogs", "Mashle", "Dr. Stone", "Lycoris Recoil"],
     },
     {
         id: 'q4683',
@@ -1795,7 +1642,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which anime features the chainsaw devil Pochita?",
         correctPool: ["Chainsaw Man"],
-        wrongPool: ["Jujutsu Kaisen", "Hell's Paradise", "Fire Force", "Dorohedoro"],
+        wrongPool: ["Jujutsu Kaisen", "Hell's Paradise", "Fire Force", "Dorohedoro", "Kaiju No. 8"],
     },
     {
         id: 'q4684',
@@ -1804,7 +1651,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which anime follows Thorfinn, a young Viking warrior?",
         correctPool: ["Vinland Saga"],
-        wrongPool: ["Berserk", "Kingdom", "Golden Kamuy", "Claymore"],
+        wrongPool: ["Berserk", "Kingdom", "Golden Kamuy", "Claymore", "Attack on Titan"],
     },
     {
         id: 'q4685',
@@ -1813,7 +1660,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which anime follows an elf mage after her hero companion dies?",
         correctPool: ["Frieren: Beyond Journey's End"],
-        wrongPool: ["Mushoku Tensei", "Re:Zero", "Overlord", "The Ancient Magus' Bride"],
+        wrongPool: ["Mushoku Tensei", "Re:Zero", "Overlord", "The Ancient Magus' Bride", "Spice and Wolf"],
     },
     {
         id: 'q4686',
@@ -1822,7 +1669,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "What does 'isekai' anime usually involve?",
         correctPool: ["Being transported to another world"],
-        wrongPool: ["High school sports", "Giant robots", "Cooking contests", "Detective work"],
+        wrongPool: ["High school sports", "Giant robots", "Cooking contests", "Detective work", "Slice of life at home"],
     },
     {
         id: 'q4687',
@@ -1831,7 +1678,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "What does 'chibi' mean in anime art?",
         correctPool: ["A small, cute, exaggerated style"],
-        wrongPool: ["A villain's lair", "A type of sword", "A school uniform", "A magical girl"],
+        wrongPool: ["A villain's lair", "A type of sword", "A school uniform", "A magical girl", "A hero's catchphrase"],
     },
     {
         id: 'q4688',
@@ -1840,7 +1687,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which weekly magazine publishes 'One Piece'?",
         correctPool: ["Weekly Shōnen Jump"],
-        wrongPool: ["Weekly Shōnen Magazine", "Shōnen Sunday", "Young Jump", "Monthly Shōnen Gangan"],
+        wrongPool: ["Weekly Shōnen Magazine", "Shōnen Sunday", "Young Jump", "Monthly Shōnen Gangan", "Weekly Shōnen Champion"],
     },
     {
         id: 'q4689',
@@ -1849,7 +1696,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "Which character says 'Believe it!' in the English dub of his show?",
         correctPool: ["Naruto Uzumaki"],
-        wrongPool: ["Monkey D. Luffy", "Goku", "Ichigo Kurosaki", "Edward Elric"],
+        wrongPool: ["Monkey D. Luffy", "Goku", "Ichigo Kurosaki", "Edward Elric", "Kirito"],
     },
     {
         id: 'q4690',
@@ -1858,7 +1705,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "What happens when all seven Dragon Balls are gathered?",
         correctPool: ["The dragon Shenron grants a wish"],
-        wrongPool: ["Goku turns Super Saiyan", "The world ends", "A tournament begins", "Frieza is revived"],
+        wrongPool: ["Goku turns Super Saiyan", "The world ends", "A tournament begins", "Frieza is revived", "The Saiyans return home"],
     },
     {
         id: 'q4691',
@@ -1867,7 +1714,7 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Fullmetal Alchemist', which military rank does Roy Mustang hold at the start?",
         correctPool: ["Colonel"],
-        wrongPool: ["General", "Major", "Lieutenant", "Captain"],
+        wrongPool: ["General", "Major", "Lieutenant", "Captain", "Brigadier General"],
     },
     {
         id: 'q4692',
@@ -1876,6 +1723,6 @@ export const animeQuestions: QuizQuestion[] = [
         category: 'anime',
         prompt: "In 'Attack on Titan', which Titan power does Eren first have?",
         correctPool: ["Attack Titan"],
-        wrongPool: ["Colossal Titan", "Armored Titan", "Beast Titan", "Cart Titan"],
+        wrongPool: ["Colossal Titan", "Armored Titan", "Beast Titan", "Cart Titan", "Jaw Titan"],
     },
 ];

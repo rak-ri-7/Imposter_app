@@ -8,7 +8,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: '[NOT_A] Pixar movie?',
         correctPool: ['Up', 'Coco', 'Cars', 'Brave', 'Soul'],
-        wrongPool: ['Shrek', 'Minions', 'Madagascar', 'Kung Fu Panda'],
+        wrongPool: ["Shrek", "Minions", "Madagascar", "Kung Fu Panda", "Ice Age"],
     },
     {
         id: 'q76',
@@ -16,7 +16,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: '[NOT_A] James Bond actor?',
         correctPool: ['Sean Connery', 'Daniel Craig', 'Pierce Brosnan', 'Roger Moore', 'Timothy Dalton'],
-        wrongPool: ['Tom Cruise', 'Hugh Jackman', 'Liam Neeson', 'Matt Damon'],
+        wrongPool: ["Tom Cruise", "Hugh Jackman", "Liam Neeson", "Matt Damon", "Brad Pitt"],
     },
     {
         id: 'q79',
@@ -24,7 +24,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: '[NOT_A] Toy Story character?',
         correctPool: ['Woody', 'Buzz Lightyear', 'Jessie', 'Rex', 'Mr. Potato Head'],
-        wrongPool: ['Shrek', 'Donkey', 'Po', 'Nemo'],
+        wrongPool: ["Shrek", "Donkey", "Po", "Nemo", "Simba"],
     },
     {
         id: 'q269',
@@ -33,7 +33,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won the first-ever Academy Award for Best Picture?',
         correctPool: ['Wings'],
-        wrongPool: ['The Jazz Singer', 'Metropolis', 'Ben-Hur', 'Gone with the Wind'],
+        wrongPool: ["The Jazz Singer", "Metropolis", "Ben-Hur", "Gone with the Wind", "Sunrise"],
     },
     {
         id: 'q270',
@@ -41,7 +41,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed \'Pather Panchali\' (1955)?',
         correctPool: ['Satyajit Ray'],
-        wrongPool: ['Ritwik Ghatak', 'Mrinal Sen', 'Guru Dutt', 'Bimal Roy'],
+        wrongPool: ["Ritwik Ghatak", "Mrinal Sen", "Guru Dutt", "Bimal Roy", "Shyam Benegal"],
     },
     {
         id: 'q271',
@@ -50,7 +50,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which was the first Indian film nominated for the Oscar for Best Foreign Language Film?',
         correctPool: ['Mother India'],
-        wrongPool: ['Lagaan', 'Salaam Bombay!', 'Pather Panchali', 'Do Bigha Zamin'],
+        wrongPool: ["Lagaan", "Salaam Bombay!", "Pather Panchali", "Do Bigha Zamin", "Guide"],
     },
     {
         id: 'q276',
@@ -58,7 +58,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'In \'The Matrix\', which pill does Neo take?',
         correctPool: ['The red pill'],
-        wrongPool: ['The blue pill', 'The green pill', 'The yellow pill', 'The white pill'],
+        wrongPool: ["The blue pill", "The green pill", "The yellow pill", "The white pill", "The purple pill"],
     },
     {
         id: 'q277',
@@ -66,7 +66,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'What is the fictional African country in \'Black Panther\'?',
         correctPool: ['Wakanda'],
-        wrongPool: ['Zamunda', 'Genovia', 'Latveria', 'Sokovia'],
+        wrongPool: ["Zamunda", "Genovia", "Latveria", "Sokovia", "Elbonia"],
     },
     {
         id: 'q280',
@@ -74,7 +74,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'What was Disney\'s first full-length animated film?',
         correctPool: ['Snow White and the Seven Dwarfs'],
-        wrongPool: ['Pinocchio', 'Fantasia', 'Bambi', 'Cinderella'],
+        wrongPool: ["Pinocchio", "Fantasia", "Bambi", "Cinderella", "Dumbo"],
     },
     {
         id: 'q348',
@@ -82,7 +82,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated film follows a clownfish searching for his son?',
         correctPool: ['Finding Nemo'],
-        wrongPool: ['Shark Tale', 'The Little Mermaid', 'Luca', 'Moana'],
+        wrongPool: ["Shark Tale", "The Little Mermaid", "Luca", "Moana", "Finding Dory"],
     },
     {
         id: 'q350',
@@ -90,7 +90,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Hindi film has run for decades at Mumbai\'s Maratha Mandir theatre?',
         correctPool: ['Dilwale Dulhania Le Jayenge'],
-        wrongPool: ['Sholay', 'Mughal-e-Azam', 'Kuch Kuch Hota Hai', 'Hum Aapke Hain Koun..!'],
+        wrongPool: ["Sholay", "Mughal-e-Azam", "Kuch Kuch Hota Hai", "Hum Aapke Hain Koun..!", "Hum Dil De Chuke Sanam"],
     },
     {
         id: 'q351',
@@ -98,7 +98,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which 1975 Hindi film features the dacoit Gabbar Singh?',
         correctPool: ['Sholay'],
-        wrongPool: ['Deewaar', 'Don', 'Zanjeer', 'Mother India'],
+        wrongPool: ["Deewaar", "Don", "Zanjeer", "Mother India", "Sholay 2"],
     },
     {
         id: 'q352',
@@ -106,7 +106,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed \'Jurassic Park\' (1993)?',
         correctPool: ['Steven Spielberg'],
-        wrongPool: ['James Cameron', 'George Lucas', 'Ridley Scott', 'Robert Zemeckis'],
+        wrongPool: ["James Cameron", "George Lucas", "Ridley Scott", "Robert Zemeckis", "Steven Soderbergh"],
     },
     {
         id: 'q353',
@@ -114,7 +114,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won 11 Oscars, tying the record set by \'Ben-Hur\' and \'Titanic\'?',
         correctPool: ['The Lord of the Rings: The Return of the King'],
-        wrongPool: ['Avatar', 'Gladiator', 'The Godfather', 'Schindler\'s List'],
+        wrongPool: ["Avatar", "Gladiator", "The Godfather", "Schindler's List", "Lawrence of Arabia"],
     },
     {
         id: 'q354',
@@ -122,7 +122,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'What is the family\'s surname in \'The Godfather\'?',
         correctPool: ['Corleone'],
-        wrongPool: ['Soprano', 'Montana', 'Gambino', 'Barzini'],
+        wrongPool: ["Soprano", "Montana", "Gambino", "Barzini", "Tattaglia"],
     },
     {
         id: 'q355',
@@ -130,7 +130,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed \'Inception\', \'Interstellar\' and \'Oppenheimer\'?',
         correctPool: ['Christopher Nolan'],
-        wrongPool: ['Denis Villeneuve', 'Ridley Scott', 'David Fincher', 'Steven Spielberg'],
+        wrongPool: ["Denis Villeneuve", "Ridley Scott", "David Fincher", "Steven Spielberg", "Quentin Tarantino"],
     },
     {
         id: 'q356',
@@ -138,7 +138,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which was the first film to gross over $2 billion worldwide?',
         correctPool: ['Avatar'],
-        wrongPool: ['Titanic', 'Avengers: Endgame', 'Star Wars: The Force Awakens', 'Jurassic World'],
+        wrongPool: ["Titanic", "Avengers: Endgame", "Star Wars: The Force Awakens", "Jurassic World", "The Avengers"],
     },
     {
         id: 'q357',
@@ -146,7 +146,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed \'Parasite\', the first non-English-language Best Picture winner?',
         correctPool: ['Bong Joon-ho'],
-        wrongPool: ['Park Chan-wook', 'Hirokazu Kore-eda', 'Ang Lee', 'Kim Jee-woon'],
+        wrongPool: ["Park Chan-wook", "Hirokazu Kore-eda", "Ang Lee", "Kim Jee-woon", "Wong Kar-wai"],
     },
     {
         id: 'q358',
@@ -155,7 +155,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who holds the record for the most Oscars won for acting?',
         correctPool: ['Katharine Hepburn'],
-        wrongPool: ['Meryl Streep', 'Daniel Day-Lewis', 'Jack Nicholson', 'Frances McDormand'],
+        wrongPool: ["Meryl Streep", "Daniel Day-Lewis", "Jack Nicholson", "Frances McDormand", "Ingrid Bergman"],
     },
     {
         id: 'q359',
@@ -164,15 +164,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which 1927 film was the first feature-length \'talkie\'?',
         correctPool: ['The Jazz Singer'],
-        wrongPool: ['Wings', 'Metropolis', 'Nosferatu', 'Sunrise'],
-    },
-    {
-        id: 'q360',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'What was India\'s first full-length feature film (1913)?',
-        correctPool: ['Raja Harishchandra'],
-        wrongPool: ['Alam Ara', 'Pather Panchali', 'Kisan Kanya', 'Achhut Kanya'],
+        wrongPool: ["Wings", "Metropolis", "Nosferatu", "Sunrise", "The Birth of a Nation"],
     },
     {
         id: 'q361',
@@ -180,7 +172,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which song from \'RRR\' won the Oscar for Best Original Song?',
         correctPool: ['Naatu Naatu'],
-        wrongPool: ['Jai Ho', 'Dosti', 'Komuram Bheemudo', 'Etthara Jenda'],
+        wrongPool: ["Jai Ho", "Dosti", "Komuram Bheemudo", "Etthara Jenda", "Nacho Nacho"],
     },
     {
         id: 'q362',
@@ -189,7 +181,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film is set mostly aboard the spaceship Nostromo?',
         correctPool: ['Alien'],
-        wrongPool: ['2001: A Space Odyssey', 'Event Horizon', 'Sunshine', 'Interstellar'],
+        wrongPool: ["2001: A Space Odyssey", "Event Horizon", "Sunshine", "Interstellar", "Prometheus"],
     },
     {
         id: 'q431',
@@ -237,15 +229,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Titanic (1997)?',
         correctPool: ['James Cameron'],
-        wrongPool: ['Steven Spielberg', 'Ridley Scott', 'Christopher Nolan', 'Martin Scorsese'],
-    },
-    {
-        id: 'q1493',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'Who directed Inception?',
-        correctPool: ['Christopher Nolan'],
-        wrongPool: ['Denis Villeneuve', 'Ridley Scott', 'David Fincher', 'Quentin Tarantino'],
+        wrongPool: ["Steven Spielberg", "Ridley Scott", "Christopher Nolan", "Martin Scorsese", "James Wan"],
     },
     {
         id: 'q1494',
@@ -253,7 +237,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Pulp Fiction?',
         correctPool: ['Quentin Tarantino'],
-        wrongPool: ['Martin Scorsese', 'David Fincher', 'Guy Ritchie', 'Brian De Palma'],
+        wrongPool: ["Martin Scorsese", "David Fincher", "Guy Ritchie", "Brian De Palma", "Robert Rodriguez"],
     },
     {
         id: 'q1495',
@@ -261,7 +245,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Schindler\'s List?',
         correctPool: ['Steven Spielberg'],
-        wrongPool: ['Martin Scorsese', 'Oliver Stone', 'Francis Ford Coppola', 'Stanley Kubrick'],
+        wrongPool: ["Martin Scorsese", "Oliver Stone", "Francis Ford Coppola", "Stanley Kubrick", "Ron Howard"],
     },
     {
         id: 'q1496',
@@ -269,7 +253,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed The Godfather?',
         correctPool: ['Francis Ford Coppola'],
-        wrongPool: ['Martin Scorsese', 'Brian De Palma', 'Sidney Lumet', 'Stanley Kubrick'],
+        wrongPool: ["Martin Scorsese", "Brian De Palma", "Sidney Lumet", "Stanley Kubrick", "Sergio Leone"],
     },
     {
         id: 'q1497',
@@ -277,7 +261,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor played Jack Dawson in Titanic?',
         correctPool: ['Leonardo DiCaprio'],
-        wrongPool: ['Brad Pitt', 'Johnny Depp', 'Matt Damon', 'Tom Cruise'],
+        wrongPool: ["Brad Pitt", "Johnny Depp", "Matt Damon", "Tom Cruise", "Billy Zane"],
     },
     {
         id: 'q1498',
@@ -285,7 +269,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor played Jack Sparrow in Pirates of the Caribbean?',
         correctPool: ['Johnny Depp'],
-        wrongPool: ['Orlando Bloom', 'Geoffrey Rush', 'Brad Pitt', 'Hugh Jackman'],
+        wrongPool: ["Orlando Bloom", "Geoffrey Rush", "Brad Pitt", "Hugh Jackman", "Keira Knightley"],
     },
     {
         id: 'q1499',
@@ -293,7 +277,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor first played Iron Man in the Marvel Cinematic Universe?',
         correctPool: ['Robert Downey Jr.'],
-        wrongPool: ['Chris Evans', 'Chris Hemsworth', 'Mark Ruffalo', 'Jeremy Renner'],
+        wrongPool: ["Chris Evans", "Chris Hemsworth", "Mark Ruffalo", "Jeremy Renner", "Paul Rudd"],
     },
     {
         id: 'q1500',
@@ -301,7 +285,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor played Wolverine in the X-Men films?',
         correctPool: ['Hugh Jackman'],
-        wrongPool: ['Patrick Stewart', 'Ian McKellen', 'Ryan Reynolds', 'Michael Fassbender'],
+        wrongPool: ["Patrick Stewart", "Ian McKellen", "Ryan Reynolds", "Michael Fassbender", "James McAvoy"],
     },
     {
         id: 'q1501',
@@ -309,7 +293,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features the line "I\'ll be back"?',
         correctPool: ['The Terminator'],
-        wrongPool: ['Predator', 'RoboCop', 'Total Recall', 'Rambo'],
+        wrongPool: ["Predator", "RoboCop", "Total Recall", "Rambo", "Die Hard"],
     },
     {
         id: 'q1502',
@@ -317,7 +301,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Pixar film is about a rat who wants to be a chef?',
         correctPool: ['Ratatouille'],
-        wrongPool: ['Finding Nemo', 'Up', 'Brave', 'Coco'],
+        wrongPool: ["Finding Nemo", "Up", "Brave", "Coco", "Cars"],
     },
     {
         id: 'q1503',
@@ -325,7 +309,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Pixar film features an old man flying his house with balloons?',
         correctPool: ['Up'],
-        wrongPool: ['Coco', 'Soul', 'Brave', 'Cars'],
+        wrongPool: ["Coco", "Soul", "Brave", "Cars", "Luca"],
     },
     {
         id: 'q1505',
@@ -333,7 +317,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won Best Picture at the Oscars held in 2020?',
         correctPool: ['Parasite'],
-        wrongPool: ['1917', 'Joker', 'Once Upon a Time in Hollywood', 'The Irishman'],
+        wrongPool: ["1917", "Joker", "Once Upon a Time in Hollywood", "The Irishman", "Ford v Ferrari"],
     },
     {
         id: 'q1506',
@@ -341,7 +325,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won Best Picture at the Oscars held in 2024?',
         correctPool: ['Oppenheimer'],
-        wrongPool: ['Barbie', 'Poor Things', 'Killers of the Flower Moon', 'Anatomy of a Fall'],
+        wrongPool: ["Barbie", "Poor Things", "Killers of the Flower Moon", "Anatomy of a Fall", "Maestro"],
     },
     {
         id: 'q1509',
@@ -349,7 +333,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed RRR?',
         correctPool: ['S. S. Rajamouli'],
-        wrongPool: ['Mani Ratnam', 'Shankar', 'Sanjay Leela Bhansali', 'Atlee'],
+        wrongPool: ["Mani Ratnam", "Shankar", "Sanjay Leela Bhansali", "Atlee", "Sukumar"],
     },
     {
         id: 'q1512',
@@ -357,7 +341,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Sholay (1975)?',
         correctPool: ['Ramesh Sippy'],
-        wrongPool: ['Yash Chopra', 'Raj Kapoor', 'Manmohan Desai', 'Subhash Ghai'],
+        wrongPool: ["Yash Chopra", "Raj Kapoor", "Manmohan Desai", "Subhash Ghai", "Prakash Mehra"],
     },
     {
         id: 'q1513',
@@ -366,7 +350,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Mughal-e-Azam (1960)?',
         correctPool: ['K. Asif'],
-        wrongPool: ['Raj Kapoor', 'Bimal Roy', 'Mehboob Khan', 'Guru Dutt'],
+        wrongPool: ["Raj Kapoor", "Bimal Roy", "Mehboob Khan", "Guru Dutt", "V. Shantaram"],
     },
     {
         id: 'q1514',
@@ -374,7 +358,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor played the dacoit Gabbar Singh in Sholay?',
         correctPool: ['Amjad Khan'],
-        wrongPool: ['Amitabh Bachchan', 'Dharmendra', 'Sanjeev Kumar', 'Danny Denzongpa'],
+        wrongPool: ["Amitabh Bachchan", "Dharmendra", "Sanjeev Kumar", "Danny Denzongpa", "Pran"],
     },
     {
         id: 'q1515',
@@ -382,7 +366,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Dilwale Dulhania Le Jayenge (1995)?',
         correctPool: ['Aditya Chopra'],
-        wrongPool: ['Karan Johar', 'Yash Chopra', 'Sooraj Barjatya', 'Sanjay Leela Bhansali'],
+        wrongPool: ["Karan Johar", "Yash Chopra", "Sooraj Barjatya", "Sanjay Leela Bhansali", "Imtiaz Ali"],
     },
     {
         id: 'q1516',
@@ -390,7 +374,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed 3 Idiots?',
         correctPool: ['Rajkumar Hirani'],
-        wrongPool: ['Aamir Khan', 'Vidhu Vinod Chopra', 'Karan Johar', 'Farhan Akhtar'],
+        wrongPool: ["Aamir Khan", "Vidhu Vinod Chopra", "Karan Johar", "Farhan Akhtar", "Rajkumar Santoshi"],
     },
     {
         id: 'q1517',
@@ -398,7 +382,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film stars Aamir Khan as a wrestler who trains his daughters?',
         correctPool: ['Dangal'],
-        wrongPool: ['Sultan', 'PK', 'Lagaan', 'Taare Zameen Par'],
+        wrongPool: ["Sultan", "PK", "Lagaan", "Taare Zameen Par", "Chak De! India"],
     },
     {
         id: 'q1519',
@@ -407,7 +391,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed 2001: A Space Odyssey?',
         correctPool: ['Stanley Kubrick'],
-        wrongPool: ['Ridley Scott', 'George Lucas', 'Steven Spielberg', 'Andrei Tarkovsky'],
+        wrongPool: ["Ridley Scott", "George Lucas", "Steven Spielberg", "Andrei Tarkovsky", "Fritz Lang"],
     },
     {
         id: 'q1520',
@@ -416,15 +400,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Blade Runner (1982)?',
         correctPool: ['Ridley Scott'],
-        wrongPool: ['James Cameron', 'Stanley Kubrick', 'Denis Villeneuve', 'Paul Verhoeven'],
-    },
-    {
-        id: 'q1521',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Who directed Oppenheimer?',
-        correctPool: ['Christopher Nolan'],
-        wrongPool: ['Denis Villeneuve', 'Martin Scorsese', 'David Fincher', 'Steven Spielberg'],
+        wrongPool: ["James Cameron", "Stanley Kubrick", "Denis Villeneuve", "Paul Verhoeven", "John Carpenter"],
     },
     {
         id: 'q1522',
@@ -432,7 +408,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who played the Joker in The Dark Knight (2008)?',
         correctPool: ['Heath Ledger'],
-        wrongPool: ['Joaquin Phoenix', 'Jared Leto', 'Jack Nicholson', 'Mark Hamill'],
+        wrongPool: ["Joaquin Phoenix", "Jared Leto", "Jack Nicholson", "Mark Hamill", "Cesar Romero"],
     },
     {
         id: 'q1523',
@@ -440,7 +416,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which 2005 film began Christopher Nolan\'s Batman trilogy?',
         correctPool: ['Batman Begins'],
-        wrongPool: ['The Dark Knight Rises', 'Batman Returns', 'Batman Forever', 'Man of Steel'],
+        wrongPool: ["The Dark Knight Rises", "Batman Returns", "Batman Forever", "Man of Steel", "The Batman"],
     },
     {
         id: 'q1740',
@@ -448,15 +424,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated film features a lion cub named Simba?',
         correctPool: ['The Lion King'],
-        wrongPool: ['Madagascar', 'Tarzan', 'Bambi', 'Zootopia'],
-    },
-    {
-        id: 'q1741',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which film features a clownfish searching for his son?',
-        correctPool: ['Finding Nemo'],
-        wrongPool: ['Shark Tale', 'Moana', 'Cars', 'Up'],
+        wrongPool: ["Madagascar", "Tarzan", "Bambi", "Zootopia", "The Jungle Book"],
     },
     {
         id: 'q1742',
@@ -464,7 +432,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a snowman named Olaf?',
         correctPool: ['Frozen'],
-        wrongPool: ['Moana', 'Tangled', 'Brave', 'Coco'],
+        wrongPool: ["Moana", "Tangled", "Brave", "Coco", "Encanto"],
     },
     {
         id: 'q1743',
@@ -472,15 +440,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which superhero is known as the Caped Crusader?',
         correctPool: ['Batman'],
-        wrongPool: ['Superman', 'Spider-Man', 'Iron Man', 'Thor'],
-    },
-    {
-        id: 'q1744',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which film features a green ogre named Shrek?',
-        correctPool: ['Shrek'],
-        wrongPool: ['Madagascar', 'Ice Age', 'Kung Fu Panda', 'Rio'],
+        wrongPool: ["Superman", "Spider-Man", "Iron Man", "Thor", "Aquaman"],
     },
     {
         id: 'q1745',
@@ -488,23 +448,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Bollywood actor is known as the King of Romance?',
         correctPool: ['Shah Rukh Khan'],
-        wrongPool: ['Salman Khan', 'Aamir Khan', 'Hrithik Roshan', 'Ranbir Kapoor'],
-    },
-    {
-        id: 'q1746',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which film series features Luke Skywalker and Darth Vader?',
-        correctPool: ['Star Wars'],
-        wrongPool: ['Star Trek', 'Avatar', 'Matrix', 'Alien'],
-    },
-    {
-        id: 'q1747',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which film series features a wizard named Harry?',
-        correctPool: ['Harry Potter'],
-        wrongPool: ['The Lord of the Rings', 'Narnia', 'Percy Jackson', 'Twilight'],
+        wrongPool: ["Salman Khan", "Aamir Khan", "Hrithik Roshan", "Ranbir Kapoor", "Ranveer Singh"],
     },
     {
         id: 'q1748',
@@ -512,7 +456,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which movie features dinosaurs brought back to life on an island park?',
         correctPool: ['Jurassic Park'],
-        wrongPool: ['King Kong', 'Godzilla', 'Avatar', 'Ice Age'],
+        wrongPool: ["King Kong", "Godzilla", "Avatar", "Ice Age", "Jumanji"],
     },
     {
         id: 'q1898',
@@ -520,7 +464,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film tells the love story of Jack and Rose on a sinking ship?',
         correctPool: ['Titanic'],
-        wrongPool: ['Pearl Harbor', 'Poseidon', 'The Notebook', 'Avatar'],
+        wrongPool: ["Pearl Harbor", "Poseidon", "The Notebook", "Avatar", "Titanic II"],
     },
     {
         id: 'q1899',
@@ -528,7 +472,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film series features Captain Jack Sparrow?',
         correctPool: ['Pirates of the Caribbean'],
-        wrongPool: ['Peter Pan', 'Treasure Island', 'Hook', 'The Mummy'],
+        wrongPool: ["Peter Pan", "Treasure Island", "Hook", "The Mummy", "Waterworld"],
     },
     {
         id: 'q1900',
@@ -536,7 +480,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'What is the name of the cowboy toy in Toy Story?',
         correctPool: ['Woody'],
-        wrongPool: ['Buzz Lightyear', 'Jessie', 'Rex', 'Hamm'],
+        wrongPool: ["Buzz Lightyear", "Jessie", "Rex", "Hamm", "Slinky"],
     },
     {
         id: 'q1901',
@@ -544,7 +488,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which superhero is known as the Man of Steel?',
         correctPool: ['Superman'],
-        wrongPool: ['Iron Man', 'Batman', 'Captain America', 'Thor'],
+        wrongPool: ["Iron Man", "Batman", "Captain America", "Thor", "The Flash"],
     },
     {
         id: 'q1902',
@@ -552,7 +496,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Disney film features a genie and a magic lamp?',
         correctPool: ['Aladdin'],
-        wrongPool: ['Mulan', 'Hercules', 'Pocahontas', 'The Little Mermaid'],
+        wrongPool: ["Mulan", "Hercules", "Pocahontas", "The Little Mermaid", "Frozen"],
     },
     {
         id: 'q1903',
@@ -560,15 +504,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Disney film is about a girl who disguises herself as a man to fight in the Chinese army?',
         correctPool: ['Mulan'],
-        wrongPool: ['Moana', 'Brave', 'Tangled', 'Pocahontas'],
-    },
-    {
-        id: 'q1904',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which Bollywood actor is known as Big B?',
-        correctPool: ['Amitabh Bachchan'],
-        wrongPool: ['Shah Rukh Khan', 'Salman Khan', 'Aamir Khan', 'Akshay Kumar'],
+        wrongPool: ["Moana", "Brave", "Tangled", "Pocahontas", "Raya and the Last Dragon"],
     },
     {
         id: 'q1905',
@@ -576,15 +512,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film introduced Gru and his yellow Minions?',
         correctPool: ['Despicable Me'],
-        wrongPool: ['Shrek', 'Madagascar', 'Ice Age', 'Kung Fu Panda'],
-    },
-    {
-        id: 'q1906',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which S. S. Rajamouli film won an Oscar for the song Naatu Naatu?',
-        correctPool: ['RRR'],
-        wrongPool: ['Baahubali', 'Eega', 'Magadheera', 'KGF'],
+        wrongPool: ["Shrek", "Madagascar", "Ice Age", "Kung Fu Panda", "Hotel Transylvania"],
     },
     {
         id: 'q1907',
@@ -592,7 +520,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'What is the name of the panda who learns kung fu in Kung Fu Panda?',
         correctPool: ['Po'],
-        wrongPool: ['Shifu', 'Tai Lung', 'Oogway', 'Mantis'],
+        wrongPool: ["Shifu", "Tai Lung", "Oogway", "Mantis", "Monkey"],
     },
     {
         id: 'q3267',
@@ -600,7 +528,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as the Badshah of Bollywood?',
         correctPool: ['Shah Rukh Khan'],
-        wrongPool: ['Salman Khan', 'Aamir Khan', 'Akshay Kumar'],
+        wrongPool: ["Salman Khan", "Aamir Khan", "Akshay Kumar", "Ranbir Kapoor", "Hrithik Roshan"],
     },
     {
         id: 'q3268',
@@ -608,7 +536,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as Big B in Bollywood?',
         correctPool: ['Amitabh Bachchan'],
-        wrongPool: ['Shah Rukh Khan', 'Dharmendra', 'Anil Kapoor'],
+        wrongPool: ["Shah Rukh Khan", "Dharmendra", "Anil Kapoor", "Salman Khan", "Rishi Kapoor"],
     },
     {
         id: 'q3269',
@@ -616,7 +544,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Bollywood actor is known as Mr Perfectionist?',
         correctPool: ['Aamir Khan'],
-        wrongPool: ['Salman Khan', 'Hrithik Roshan', 'Ajay Devgn'],
+        wrongPool: ["Salman Khan", "Hrithik Roshan", "Ajay Devgn", "Shah Rukh Khan", "Akshay Kumar"],
     },
     {
         id: 'q3270',
@@ -624,7 +552,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features the dialogue "Kitne aadmi the?"',
         correctPool: ['Sholay'],
-        wrongPool: ['Deewar', 'Don', 'Mother India'],
+        wrongPool: ["Deewar", "Don", "Mother India", "Zanjeer", "Shaan"],
     },
     {
         id: 'q3271',
@@ -632,7 +560,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features Jai and Veeru as two friends?',
         correctPool: ['Sholay'],
-        wrongPool: ['Deewar', 'Zanjeer', 'Don'],
+        wrongPool: ["Deewar", "Zanjeer", "Don", "Shaan", "Amar Akbar Anthony"],
     },
     {
         id: 'q3272',
@@ -640,7 +568,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film is the first Indian talkie (1931)?',
         correctPool: ['Alam Ara'],
-        wrongPool: ['Raja Harishchandra', 'Mother India', 'Kismet'],
+        wrongPool: ["Raja Harishchandra", "Mother India", "Kismet", "Pather Panchali", "Kisan Kanya"],
     },
     {
         id: 'q3273',
@@ -648,7 +576,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film is considered India\'s first full-length feature film (1913)?',
         correctPool: ['Raja Harishchandra'],
-        wrongPool: ['Alam Ara', 'Kismet', 'Achhut Kanya'],
+        wrongPool: ["Alam Ara", "Kismet", "Achhut Kanya", "Mother India", "Pather Panchali"],
     },
     {
         id: 'q3274',
@@ -656,7 +584,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who is called the Father of Indian Cinema?',
         correctPool: ['Dadasaheb Phalke'],
-        wrongPool: ['Satyajit Ray', 'Raj Kapoor', 'Guru Dutt'],
+        wrongPool: ["Satyajit Ray", "Raj Kapoor", "Guru Dutt", "V. Shantaram", "Yash Chopra"],
     },
     {
         id: 'q3275',
@@ -664,7 +592,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a clownfish named Nemo?',
         correctPool: ['Finding Nemo'],
-        wrongPool: ['Shark Tale', 'The Little Mermaid', 'Moana'],
+        wrongPool: ["Shark Tale", "The Little Mermaid", "Moana", "Shark Bait", "Luca"],
     },
     {
         id: 'q3276',
@@ -672,7 +600,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated film features a toy cowboy named Woody?',
         correctPool: ['Toy Story'],
-        wrongPool: ['Cars', 'Monsters Inc.', 'Up'],
+        wrongPool: ["Cars", "Monsters Inc.", "Up", "Ratatouille", "Inside Out"],
     },
     {
         id: 'q3277',
@@ -680,7 +608,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated film features an ogre named Shrek?',
         correctPool: ['Shrek'],
-        wrongPool: ['Ice Age', 'Kung Fu Panda', 'Madagascar'],
+        wrongPool: ["Ice Age", "Kung Fu Panda", "Madagascar", "Rio", "Shark Tale"],
     },
     {
         id: 'q3278',
@@ -688,7 +616,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features the song Let It Go?',
         correctPool: ['Frozen'],
-        wrongPool: ['Tangled', 'Moana', 'Encanto'],
+        wrongPool: ["Tangled", "Moana", "Encanto", "Brave", "Coco"],
     },
     {
         id: 'q3279',
@@ -696,7 +624,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Disney film features a girl named Belle and a beast?',
         correctPool: ['Beauty and the Beast'],
-        wrongPool: ['Aladdin', 'Cinderella', 'Mulan'],
+        wrongPool: ["Aladdin", "Cinderella", "Mulan", "Tangled", "Frozen"],
     },
     {
         id: 'q3280',
@@ -704,7 +632,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a robot named WALL-E?',
         correctPool: ['WALL-E'],
-        wrongPool: ['Big Hero 6', 'Robots', 'Iron Giant'],
+        wrongPool: ["Big Hero 6", "Robots", "Iron Giant", "Lightyear", "Wreck-It Ralph"],
     },
     {
         id: 'q3281',
@@ -712,7 +640,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film series features a boy wizard named Harry?',
         correctPool: ['Harry Potter'],
-        wrongPool: ['Percy Jackson', 'Narnia', 'The Hobbit'],
+        wrongPool: ["Percy Jackson", "Narnia", "The Hobbit", "Artemis Fowl", "Twilight"],
     },
     {
         id: 'q3282',
@@ -720,7 +648,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which superhero has a spider\'s powers?',
         correctPool: ['Spider-Man'],
-        wrongPool: ['Batman', 'Ant-Man', 'Daredevil'],
+        wrongPool: ["Batman", "Ant-Man", "Daredevil", "Black Panther", "Hawkeye"],
     },
     {
         id: 'q3283',
@@ -728,7 +656,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Marvel hero wears a red and gold armoured suit?',
         correctPool: ['Iron Man'],
-        wrongPool: ['Captain America', 'Thor', 'Hulk'],
+        wrongPool: ["Captain America", "Thor", "Hulk", "Spider-Man", "Black Panther"],
     },
     {
         id: 'q3284',
@@ -736,7 +664,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Marvel hero wields a hammer called Mjolnir?',
         correctPool: ['Thor'],
-        wrongPool: ['Iron Man', 'Hulk', 'Black Panther'],
+        wrongPool: ["Iron Man", "Hulk", "Black Panther", "Doctor Strange", "Captain America"],
     },
     {
         id: 'q3285',
@@ -744,15 +672,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Marvel hero is a green giant when angry?',
         correctPool: ['Hulk'],
-        wrongPool: ['Thor', 'Hawkeye', 'Vision'],
-    },
-    {
-        id: 'q3286',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Who plays Iron Man in the Marvel films?',
-        correctPool: ['Robert Downey Jr.'],
-        wrongPool: ['Chris Evans', 'Chris Hemsworth', 'Mark Ruffalo'],
+        wrongPool: ["Thor", "Hawkeye", "Vision", "Doctor Strange", "Ant-Man"],
     },
     {
         id: 'q3287',
@@ -760,7 +680,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Captain America in the Marvel films?',
         correctPool: ['Chris Evans'],
-        wrongPool: ['Chris Hemsworth', 'Chris Pratt', 'Chris Pine'],
+        wrongPool: ["Chris Hemsworth", "Chris Pratt", "Chris Pine", "Chris O'Donnell", "Sebastian Stan"],
     },
     {
         id: 'q3288',
@@ -768,15 +688,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a ship that hits an iceberg?',
         correctPool: ['Titanic'],
-        wrongPool: ['Poseidon', 'Pirates', 'Avatar'],
-    },
-    {
-        id: 'q3289',
-        difficulty: 'easy',
-        category: 'movies',
-        prompt: 'Which film features dinosaurs brought back by DNA?',
-        correctPool: ['Jurassic Park'],
-        wrongPool: ['King Kong', 'Godzilla', 'Avatar'],
+        wrongPool: ["Poseidon", "Pirates", "Avatar", "Jaws", "Cast Away"],
     },
     {
         id: 'q3290',
@@ -784,7 +696,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a blue-skinned alien race called the Na\'vi?',
         correctPool: ['Avatar'],
-        wrongPool: ['Star Wars', 'District 9', 'Alien'],
+        wrongPool: ["Star Wars", "District 9", "Alien", "Dune", "Interstellar"],
     },
     {
         id: 'q3291',
@@ -792,7 +704,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film series features a character named Luke Skywalker?',
         correctPool: ['Star Wars'],
-        wrongPool: ['Star Trek', 'Dune', 'Alien'],
+        wrongPool: ["Star Trek", "Dune", "Alien", "Interstellar", "Guardians of the Galaxy"],
     },
     {
         id: 'q3292',
@@ -800,7 +712,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a shark terrorising a beach town?',
         correctPool: ['Jaws'],
-        wrongPool: ['Deep Blue Sea', 'Sharknado', 'The Meg'],
+        wrongPool: ["Deep Blue Sea", "Sharknado", "The Meg", "Piranha", "Free Willy"],
     },
     {
         id: 'q3293',
@@ -808,7 +720,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features a giant ape climbing the Empire State Building?',
         correctPool: ['King Kong'],
-        wrongPool: ['Godzilla', 'Mighty Joe Young', 'Jurassic Park'],
+        wrongPool: ["Godzilla", "Mighty Joe Young", "Jurassic Park", "Rampage", "Kong: Skull Island"],
     },
     {
         id: 'q3294',
@@ -816,7 +728,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Indian film won the Oscar for Best Original Song for Naatu Naatu?',
         correctPool: ['RRR'],
-        wrongPool: ['Pushpa', 'KGF', 'Baahubali'],
+        wrongPool: ["Pushpa", "KGF", "Baahubali", "Kantara", "Salaar"],
     },
     {
         id: 'q3295',
@@ -824,7 +736,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor plays Baahubali?',
         correctPool: ['Prabhas'],
-        wrongPool: ['Allu Arjun', 'Ram Charan', 'Yash'],
+        wrongPool: ["Allu Arjun", "Ram Charan", "Yash", "Jr NTR", "Rana Daggubati"],
     },
     {
         id: 'q3296',
@@ -832,7 +744,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Bollywood film features a character named Rancho?',
         correctPool: ['3 Idiots'],
-        wrongPool: ['Dangal', 'PK', 'Taare Zameen Par'],
+        wrongPool: ["Dangal", "PK", "Taare Zameen Par", "Rang De Basanti", "Munna Bhai MBBS"],
     },
     {
         id: 'q3297',
@@ -840,7 +752,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Bollywood film features a wrestler father training his daughters?',
         correctPool: ['Dangal'],
-        wrongPool: ['Sultan', 'Chak De India', 'Mary Kom'],
+        wrongPool: ["Sultan", "Chak De India", "Mary Kom", "Bhaag Milkha Bhaag", "Lagaan"],
     },
     {
         id: 'q3298',
@@ -848,7 +760,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features an alien who asks "Is he an Earthling?" Aamir Khan?',
         correctPool: ['PK'],
-        wrongPool: ['Dhoom 3', 'Ghajini', 'Lagaan'],
+        wrongPool: ["Dhoom 3", "Ghajini", "Lagaan", "Koi... Mil Gaya", "Rang De Basanti"],
     },
     {
         id: 'q3299',
@@ -856,7 +768,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Bollywood film is about a village cricket match against the British?',
         correctPool: ['Lagaan'],
-        wrongPool: ['Chak De India', 'Dangal', '83'],
+        wrongPool: ["Chak De India", "Dangal", "83", "Iqbal", "Jannat"],
     },
     {
         id: 'q3300',
@@ -864,7 +776,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Rancho in 3 Idiots?',
         correctPool: ['Aamir Khan'],
-        wrongPool: ['Shah Rukh Khan', 'R. Madhavan', 'Sharman Joshi'],
+        wrongPool: ["Shah Rukh Khan", "R. Madhavan", "Sharman Joshi", "Salman Khan", "Boman Irani"],
     },
     {
         id: 'q3303',
@@ -872,7 +784,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Star Wars: A New Hope?',
         correctPool: ['George Lucas'],
-        wrongPool: ['Steven Spielberg', 'J. J. Abrams', 'Ridley Scott'],
+        wrongPool: ["Steven Spielberg", "J. J. Abrams", "Ridley Scott", "Irvin Kershner", "Richard Marquand"],
     },
     {
         id: 'q3304',
@@ -880,7 +792,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed The Lord of the Rings trilogy?',
         correctPool: ['Peter Jackson'],
-        wrongPool: ['James Cameron', 'Ridley Scott', 'Guillermo del Toro'],
+        wrongPool: ["James Cameron", "Ridley Scott", "Guillermo del Toro", "Sam Raimi", "Christopher Nolan"],
     },
     {
         id: 'q3306',
@@ -888,7 +800,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Mother India?',
         correctPool: ['Mehboob Khan'],
-        wrongPool: ['Raj Kapoor', 'Bimal Roy', 'Guru Dutt'],
+        wrongPool: ["Raj Kapoor", "Bimal Roy", "Guru Dutt", "Sohrab Modi", "V. Shantaram"],
     },
     {
         id: 'q3309',
@@ -896,15 +808,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Lagaan?',
         correctPool: ['Ashutosh Gowariker'],
-        wrongPool: ['Aamir Khan', 'Raju Hirani', 'Farah Khan'],
-    },
-    {
-        id: 'q3310',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'Who plays Jack in Titanic?',
-        correctPool: ['Leonardo DiCaprio'],
-        wrongPool: ['Brad Pitt', 'Johnny Depp', 'Matt Damon'],
+        wrongPool: ["Aamir Khan", "Raju Hirani", "Farah Khan", "Rajkumar Hirani", "Ram Gopal Varma"],
     },
     {
         id: 'q3311',
@@ -912,23 +816,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Rose in Titanic?',
         correctPool: ['Kate Winslet'],
-        wrongPool: ['Cate Blanchett', 'Nicole Kidman', 'Julia Roberts'],
-    },
-    {
-        id: 'q3312',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'Who plays Jack Sparrow in Pirates of the Caribbean?',
-        correctPool: ['Johnny Depp'],
-        wrongPool: ['Orlando Bloom', 'Geoffrey Rush', 'Brad Pitt'],
-    },
-    {
-        id: 'q3313',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'Who plays the Joker in The Dark Knight?',
-        correctPool: ['Heath Ledger'],
-        wrongPool: ['Joaquin Phoenix', 'Jared Leto', 'Jack Nicholson'],
+        wrongPool: ["Cate Blanchett", "Nicole Kidman", "Julia Roberts", "Kate Hudson", "Gwyneth Paltrow"],
     },
     {
         id: 'q3314',
@@ -936,7 +824,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Batman in The Dark Knight?',
         correctPool: ['Christian Bale'],
-        wrongPool: ['Ben Affleck', 'Michael Keaton', 'George Clooney'],
+        wrongPool: ["Ben Affleck", "Michael Keaton", "George Clooney", "Robert Pattinson", "Val Kilmer"],
     },
     {
         id: 'q3315',
@@ -944,7 +832,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Hermione Granger in Harry Potter?',
         correctPool: ['Emma Watson'],
-        wrongPool: ['Emma Stone', 'Keira Knightley', 'Natalie Portman'],
+        wrongPool: ["Emma Stone", "Keira Knightley", "Natalie Portman", "Bonnie Wright", "Evanna Lynch"],
     },
     {
         id: 'q3316',
@@ -952,7 +840,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Black Widow in Marvel films?',
         correctPool: ['Scarlett Johansson'],
-        wrongPool: ['Elizabeth Olsen', 'Gal Gadot', 'Brie Larson'],
+        wrongPool: ["Elizabeth Olsen", "Gal Gadot", "Brie Larson", "Zoe Saldana", "Florence Pugh"],
     },
     {
         id: 'q3317',
@@ -960,7 +848,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Wonder Woman in the DC films?',
         correctPool: ['Gal Gadot'],
-        wrongPool: ['Scarlett Johansson', 'Brie Larson', 'Margot Robbie'],
+        wrongPool: ["Scarlett Johansson", "Brie Larson", "Margot Robbie", "Amy Adams", "Zendaya"],
     },
     {
         id: 'q3318',
@@ -968,7 +856,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Thor in the Marvel films?',
         correctPool: ['Chris Hemsworth'],
-        wrongPool: ['Chris Evans', 'Tom Hiddleston', 'Liam Hemsworth'],
+        wrongPool: ["Chris Evans", "Tom Hiddleston", "Liam Hemsworth", "Chris Pratt", "Idris Elba"],
     },
     {
         id: 'q3319',
@@ -976,7 +864,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Loki in Marvel films?',
         correctPool: ['Tom Hiddleston'],
-        wrongPool: ['Chris Hemsworth', 'Benedict Cumberbatch', 'Idris Elba'],
+        wrongPool: ["Chris Hemsworth", "Benedict Cumberbatch", "Idris Elba", "Tom Holland", "Benedict Wong"],
     },
     {
         id: 'q3320',
@@ -984,7 +872,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who plays Doctor Strange?',
         correctPool: ['Benedict Cumberbatch'],
-        wrongPool: ['Tom Hiddleston', 'Robert Downey Jr.', 'Paul Bettany'],
+        wrongPool: ["Tom Hiddleston", "Robert Downey Jr.", "Paul Bettany", "Mads Mikkelsen", "Chiwetel Ejiofor"],
     },
     {
         id: 'q3321',
@@ -992,7 +880,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor plays Forrest Gump?',
         correctPool: ['Tom Hanks'],
-        wrongPool: ['Tom Cruise', 'Kevin Costner', 'Matt Damon'],
+        wrongPool: ["Tom Cruise", "Kevin Costner", "Matt Damon", "Robin Williams", "Jim Carrey"],
     },
     {
         id: 'q3322',
@@ -1000,7 +888,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor plays the lead role in Gladiator?',
         correctPool: ['Russell Crowe'],
-        wrongPool: ['Brad Pitt', 'Joaquin Phoenix', 'Mel Gibson'],
+        wrongPool: ["Brad Pitt", "Joaquin Phoenix", "Mel Gibson", "Russell Brand", "Gerard Butler"],
     },
     {
         id: 'q3323',
@@ -1008,7 +896,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor played Don Vito Corleone in The Godfather?',
         correctPool: ['Marlon Brando'],
-        wrongPool: ['Al Pacino', 'Robert De Niro', 'James Caan'],
+        wrongPool: ["Al Pacino", "Robert De Niro", "James Caan", "Robert Duvall", "Marlon Wayans"],
     },
     {
         id: 'q3324',
@@ -1016,7 +904,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor plays Joker in the 2019 film Joker?',
         correctPool: ['Joaquin Phoenix'],
-        wrongPool: ['Heath Ledger', 'Jared Leto', 'Jack Nicholson'],
+        wrongPool: ["Heath Ledger", "Jared Leto", "Jack Nicholson", "Barry Keoghan", "Willem Dafoe"],
     },
     {
         id: 'q3325',
@@ -1024,7 +912,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated studio made Toy Story?',
         correctPool: ['Pixar'],
-        wrongPool: ['DreamWorks', 'Illumination', 'Blue Sky'],
+        wrongPool: ["DreamWorks", "Illumination", "Blue Sky", "Laika", "Sony Pictures Animation"],
     },
     {
         id: 'q3326',
@@ -1032,7 +920,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which animated studio made Shrek?',
         correctPool: ['DreamWorks'],
-        wrongPool: ['Pixar', 'Illumination', 'Disney'],
+        wrongPool: ["Pixar", "Illumination", "Disney", "Laika", "Blue Sky"],
     },
     {
         id: 'q3327',
@@ -1040,7 +928,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which studio made the Minions films?',
         correctPool: ['Illumination'],
-        wrongPool: ['Pixar', 'DreamWorks', 'Blue Sky'],
+        wrongPool: ["Pixar", "DreamWorks", "Blue Sky", "Sony Pictures Animation", "Laika"],
     },
     {
         id: 'q3328',
@@ -1048,7 +936,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who voiced Woody in Toy Story?',
         correctPool: ['Tom Hanks'],
-        wrongPool: ['Tim Allen', 'Billy Crystal', 'Robin Williams'],
+        wrongPool: ["Tim Allen", "Billy Crystal", "Robin Williams", "Tom Cruise", "John Goodman"],
     },
     {
         id: 'q3329',
@@ -1056,7 +944,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who voiced Buzz Lightyear in Toy Story?',
         correctPool: ['Tim Allen'],
-        wrongPool: ['Tom Hanks', 'Chris Evans', 'Billy Crystal'],
+        wrongPool: ["Tom Hanks", "Chris Evans", "Billy Crystal", "Will Smith", "John Goodman"],
     },
     {
         id: 'q3330',
@@ -1064,7 +952,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who voiced Genie in Disney\'s Aladdin?',
         correctPool: ['Robin Williams'],
-        wrongPool: ['Billy Crystal', 'Jim Carrey', 'Eddie Murphy'],
+        wrongPool: ["Billy Crystal", "Jim Carrey", "Eddie Murphy", "Will Smith", "Robin Wright"],
     },
     {
         id: 'q3331',
@@ -1072,7 +960,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which was India\'s first film officially submitted to the Oscars, in 1957?',
         correctPool: ['Mother India'],
-        wrongPool: ['Pather Panchali', 'Awara', 'Guide'],
+        wrongPool: ["Pather Panchali", "Awara", "Guide", "Do Bigha Zamin", "Mughal-e-Azam"],
     },
     {
         id: 'q3332',
@@ -1080,7 +968,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Indian film was nominated for Best Foreign Language Film in 2002?',
         correctPool: ['Lagaan'],
-        wrongPool: ['Devdas', 'Black', 'Rang De Basanti'],
+        wrongPool: ["Devdas", "Black", "Rang De Basanti", "Swades", "Taare Zameen Par"],
     },
     {
         id: 'q3333',
@@ -1088,15 +976,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Indian film won the Best Documentary Short Oscar in 2023?',
         correctPool: ['The Elephant Whisperers'],
-        wrongPool: ['All That Breathes', 'RRR', 'Writing with Fire'],
-    },
-    {
-        id: 'q3334',
-        difficulty: 'medium',
-        category: 'movies',
-        prompt: 'Which actor played Gabbar Singh in Sholay?',
-        correctPool: ['Amjad Khan'],
-        wrongPool: ['Amitabh Bachchan', 'Dharmendra', 'Sanjeev Kumar'],
+        wrongPool: ["All That Breathes", "RRR", "Writing with Fire", "Period. End of Sentence.", "Smile Pinki"],
     },
     {
         id: 'q3335',
@@ -1104,7 +984,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actress starred as Radha in Mother India?',
         correctPool: ['Nargis'],
-        wrongPool: ['Madhubala', 'Meena Kumari', 'Waheeda Rehman'],
+        wrongPool: ["Madhubala", "Meena Kumari", "Waheeda Rehman", "Nutan", "Vyjayanthimala"],
     },
     {
         id: 'q3336',
@@ -1112,7 +992,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actress is known as the Dream Girl of Bollywood?',
         correctPool: ['Hema Malini'],
-        wrongPool: ['Madhuri Dixit', 'Sridevi', 'Rekha'],
+        wrongPool: ["Madhuri Dixit", "Sridevi", "Rekha", "Mumtaz", "Parveen Babi"],
     },
     {
         id: 'q3337',
@@ -1120,7 +1000,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actress is called the Dhak Dhak girl?',
         correctPool: ['Madhuri Dixit'],
-        wrongPool: ['Sridevi', 'Juhi Chawla', 'Kajol'],
+        wrongPool: ["Sridevi", "Juhi Chawla", "Kajol", "Raveena Tandon", "Karisma Kapoor"],
     },
     {
         id: 'q3338',
@@ -1128,7 +1008,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as the King of Tragedy in Bollywood?',
         correctPool: ['Dilip Kumar'],
-        wrongPool: ['Raj Kapoor', 'Dev Anand', 'Guru Dutt'],
+        wrongPool: ["Raj Kapoor", "Dev Anand", "Guru Dutt", "Rajesh Khanna", "Shammi Kapoor"],
     },
     {
         id: 'q3339',
@@ -1136,7 +1016,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as the Showman of Bollywood?',
         correctPool: ['Raj Kapoor'],
-        wrongPool: ['Dev Anand', 'Dilip Kumar', 'Shammi Kapoor'],
+        wrongPool: ["Dev Anand", "Dilip Kumar", "Shammi Kapoor", "Rajesh Khanna", "Rishi Kapoor"],
     },
     {
         id: 'q3340',
@@ -1144,7 +1024,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as the Superstar of South Indian cinema called Thalaivar?',
         correctPool: ['Rajinikanth'],
-        wrongPool: ['Kamal Haasan', 'Vijay', 'Mohanlal'],
+        wrongPool: ["Kamal Haasan", "Vijay", "Mohanlal", "Chiranjeevi", "Ajith Kumar"],
     },
     {
         id: 'q3341',
@@ -1152,7 +1032,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor is known as Ulaganayagan?',
         correctPool: ['Kamal Haasan'],
-        wrongPool: ['Rajinikanth', 'Mammootty', 'Chiranjeevi'],
+        wrongPool: ["Rajinikanth", "Mammootty", "Chiranjeevi", "Vijay", "Prabhu"],
     },
     {
         id: 'q3344',
@@ -1161,7 +1041,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Japanese filmmaker directed Seven Samurai?',
         correctPool: ['Akira Kurosawa'],
-        wrongPool: ['Hayao Miyazaki', 'Yasujiro Ozu', 'Kenji Mizoguchi'],
+        wrongPool: ["Hayao Miyazaki", "Yasujiro Ozu", "Kenji Mizoguchi", "Takeshi Kitano", "Nagisa Oshima"],
     },
     {
         id: 'q3345',
@@ -1170,7 +1050,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Italian director made La Dolce Vita?',
         correctPool: ['Federico Fellini'],
-        wrongPool: ['Vittorio De Sica', 'Luchino Visconti', 'Roberto Rossellini'],
+        wrongPool: ["Vittorio De Sica", "Luchino Visconti", "Roberto Rossellini", "Sergio Leone", "Bernardo Bertolucci"],
     },
     {
         id: 'q3346',
@@ -1179,7 +1059,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features the line "Here\'s looking at you, kid"?',
         correctPool: ['Casablanca'],
-        wrongPool: ['Gone with the Wind', 'Citizen Kane', 'The Maltese Falcon'],
+        wrongPool: ["Gone with the Wind", "Citizen Kane", "The Maltese Falcon", "Sunset Boulevard", "Roman Holiday"],
     },
     {
         id: 'q3347',
@@ -1188,7 +1068,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film features the sled named Rosebud?',
         correctPool: ['Citizen Kane'],
-        wrongPool: ['Casablanca', 'Vertigo', 'Psycho'],
+        wrongPool: ["Casablanca", "Vertigo", "Psycho", "The Godfather", "Rebecca"],
     },
     {
         id: 'q3348',
@@ -1196,7 +1076,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Psycho and Vertigo?',
         correctPool: ['Alfred Hitchcock'],
-        wrongPool: ['Stanley Kubrick', 'Billy Wilder', 'Orson Welles'],
+        wrongPool: ["Stanley Kubrick", "Billy Wilder", "Orson Welles", "Fritz Lang", "Howard Hawks"],
     },
     {
         id: 'q3350',
@@ -1205,7 +1085,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won Best Picture at the 2023 Oscars (95th ceremony)?',
         correctPool: ['Everything Everywhere All at Once'],
-        wrongPool: ['The Fabelmans', 'Top Gun: Maverick', 'Avatar: The Way of Water'],
+        wrongPool: ["The Fabelmans", "Top Gun: Maverick", "Avatar: The Way of Water", "Tár", "The Banshees of Inisherin"],
     },
     {
         id: 'q3353',
@@ -1214,7 +1094,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which actor won three Best Actor Oscars including for Lincoln and My Left Foot?',
         correctPool: ['Daniel Day-Lewis'],
-        wrongPool: ['Jack Nicholson', 'Marlon Brando', 'Tom Hanks'],
+        wrongPool: ["Jack Nicholson", "Marlon Brando", "Tom Hanks", "Denzel Washington", "Anthony Hopkins"],
     },
     {
         id: 'q3355',
@@ -1223,7 +1103,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Indian film director is known for Pyaasa and Kaagaz Ke Phool?',
         correctPool: ['Guru Dutt'],
-        wrongPool: ['Bimal Roy', 'Raj Kapoor', 'K. Asif'],
+        wrongPool: ["Bimal Roy", "Raj Kapoor", "K. Asif", "Mehboob Khan", "V. Shantaram"],
     },
     {
         id: 'q3357',
@@ -1232,7 +1112,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Pakeezah?',
         correctPool: ['Kamal Amrohi'],
-        wrongPool: ['K. Asif', 'Bimal Roy', 'Guru Dutt'],
+        wrongPool: ["K. Asif", "Bimal Roy", "Guru Dutt", "Hrishikesh Mukherjee", "Raj Kapoor"],
     },
     {
         id: 'q3358',
@@ -1240,7 +1120,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who composed the music for the film Roja and Dil Se?',
         correctPool: ['A. R. Rahman'],
-        wrongPool: ['Ilaiyaraaja', 'R. D. Burman', 'Shankar–Ehsaan–Loy'],
+        wrongPool: ["Ilaiyaraaja", "R. D. Burman", "Shankar–Ehsaan–Loy", "Anu Malik", "Vishal–Shekhar"],
     },
     {
         id: 'q3359',
@@ -1248,7 +1128,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who composed the music for Sholay and Yaadon Ki Baaraat?',
         correctPool: ['R. D. Burman'],
-        wrongPool: ['S. D. Burman', 'Laxmikant–Pyarelal', 'Kalyanji–Anandji'],
+        wrongPool: ["S. D. Burman", "Laxmikant–Pyarelal", "Kalyanji–Anandji", "Shankar–Jaikishan", "Madan Mohan"],
     },
     {
         id: 'q3360',
@@ -1257,7 +1137,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won the Palme d\'Or at Cannes in 2024?',
         correctPool: ['Anora'],
-        wrongPool: ['The Substance', 'Emilia Pérez', 'Megalopolis'],
+        wrongPool: ["The Substance", "Emilia Pérez", "Megalopolis", "Anatomy of a Fall", "All We Imagine as Light"],
     },
     {
         id: 'q3361',
@@ -1266,7 +1146,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed All We Imagine as Light?',
         correctPool: ['Payal Kapadia'],
-        wrongPool: ['Kiran Rao', 'Zoya Akhtar', 'Alankrita Shrivastava'],
+        wrongPool: ["Kiran Rao", "Zoya Akhtar", "Alankrita Shrivastava", "Aparna Sen", "Mira Nair"],
     },
     {
         id: 'q3362',
@@ -1274,7 +1154,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Gully Boy and Zindagi Na Milegi Dobara?',
         correctPool: ['Zoya Akhtar'],
-        wrongPool: ['Farah Khan', 'Gauri Shinde', 'Meghna Gulzar'],
+        wrongPool: ["Farah Khan", "Gauri Shinde", "Meghna Gulzar", "Reema Kagti", "Ashwiny Iyer Tiwari"],
     },
     {
         id: 'q3363',
@@ -1283,7 +1163,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Raazi and Talvar?',
         correctPool: ['Meghna Gulzar'],
-        wrongPool: ['Zoya Akhtar', 'Gauri Shinde', 'Kiran Rao'],
+        wrongPool: ["Zoya Akhtar", "Gauri Shinde", "Kiran Rao", "Leena Yadav", "Konkona Sen Sharma"],
     },
     {
         id: 'q3364',
@@ -1291,7 +1171,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Padmaavat and Devdas (2002)?',
         correctPool: ['Sanjay Leela Bhansali'],
-        wrongPool: ['Karan Johar', 'Ashutosh Gowariker', 'Rohit Shetty'],
+        wrongPool: ["Karan Johar", "Ashutosh Gowariker", "Rohit Shetty", "Farah Khan", "Kabir Khan"],
     },
     {
         id: 'q3365',
@@ -1299,7 +1179,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Kabir Singh and Animal?',
         correctPool: ['Sandeep Reddy Vanga'],
-        wrongPool: ['Atlee', 'Prashanth Neel', 'Rohit Shetty'],
+        wrongPool: ["Atlee", "Prashanth Neel", "Rohit Shetty", "Lokesh Kanagaraj", "Siddharth Anand"],
     },
     {
         id: 'q3366',
@@ -1307,7 +1187,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed KGF: Chapter 1?',
         correctPool: ['Prashanth Neel'],
-        wrongPool: ['Rishab Shetty', 'S. S. Rajamouli', 'Atlee'],
+        wrongPool: ["Rishab Shetty", "S. S. Rajamouli", "Atlee", "Sukumar", "Lokesh Kanagaraj"],
     },
     {
         id: 'q3367',
@@ -1315,7 +1195,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Kantara?',
         correctPool: ['Rishab Shetty'],
-        wrongPool: ['Prashanth Neel', 'Sukumar', 'Lokesh Kanagaraj'],
+        wrongPool: ["Prashanth Neel", "Sukumar", "Lokesh Kanagaraj", "Raj B. Shetty", "Atlee"],
     },
     {
         id: 'q3368',
@@ -1323,7 +1203,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Vikram (2022) and Leo?',
         correctPool: ['Lokesh Kanagaraj'],
-        wrongPool: ['Atlee', 'Shankar', 'Vetrimaaran'],
+        wrongPool: ["Atlee", "Shankar", "Vetrimaaran", "Karthik Subbaraj", "Mani Ratnam"],
     },
     {
         id: 'q3369',
@@ -1331,7 +1211,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Who directed Pushpa: The Rise?',
         correctPool: ['Sukumar'],
-        wrongPool: ['Atlee', 'Trivikram', 'Boyapati Srinu'],
+        wrongPool: ["Atlee", "Trivikram", "Boyapati Srinu", "Koratala Siva", "S. S. Rajamouli"],
     },
     {
         id: 'q3370',
@@ -1339,7 +1219,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Disney film features a young lion who must reclaim his kingdom from his uncle Scar?',
         correctPool: ['The Lion King'],
-        wrongPool: ['Bambi', 'Tarzan', 'Madagascar'],
+        wrongPool: ["Bambi", "Tarzan", "Madagascar", "The Jungle Book", "Brother Bear"],
     },
     {
         id: 'q3371',
@@ -1347,7 +1227,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which popular film series features yellow helpers called Minions?',
         correctPool: ['Despicable Me'],
-        wrongPool: ['Shrek', 'Kung Fu Panda', 'Ice Age'],
+        wrongPool: ["Shrek", "Kung Fu Panda", "Ice Age", "Sing", "Megamind"],
     },
     {
         id: 'q3372',
@@ -1355,7 +1235,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which Pixar film features a rat who loves to cook in Paris?',
         correctPool: ['Ratatouille'],
-        wrongPool: ['Cars', 'Up', 'Coco'],
+        wrongPool: ["Cars", "Up", "Coco", "Luca", "Turning Red"],
     },
     {
         id: 'q3373',
@@ -1363,7 +1243,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which composer wrote the score for Jaws and Star Wars?',
         correctPool: ['John Williams'],
-        wrongPool: ['Hans Zimmer', 'Ennio Morricone', 'Howard Shore'],
+        wrongPool: ["Hans Zimmer", "Ennio Morricone", "Howard Shore", "James Horner", "Danny Elfman"],
     },
     {
         id: 'q3374',
@@ -1371,7 +1251,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which composer wrote the score for Inception and Interstellar?',
         correctPool: ['Hans Zimmer'],
-        wrongPool: ['John Williams', 'Alan Silvestri', 'Danny Elfman'],
+        wrongPool: ["John Williams", "Alan Silvestri", "Danny Elfman", "Ludwig Göransson", "Michael Giacchino"],
     },
     {
         id: 'q3376',
@@ -1380,7 +1260,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: 'Which film won the first Academy Award for Best Animated Feature in 2002?',
         correctPool: ['Shrek'],
-        wrongPool: ['Spirited Away', 'Monsters Inc.', 'Finding Nemo'],
+        wrongPool: ["Spirited Away", "Monsters Inc.", "Finding Nemo", "Ice Age", "Lilo & Stitch"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1390,7 +1270,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film won Best Picture at the Oscars in 2025?",
         correctPool: ["Anora"],
-        wrongPool: ["The Brutalist", "Conclave", "Dune: Part Two", "Emilia Pérez"],
+        wrongPool: ["The Brutalist", "Conclave", "Dune: Part Two", "Emilia Pérez", "A Complete Unknown"],
     },
     {
         id: 'q4731',
@@ -1399,7 +1279,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film won Best Picture at the Oscars in 2022?",
         correctPool: ["CODA"],
-        wrongPool: ["The Power of the Dog", "Dune", "Belfast", "West Side Story"],
+        wrongPool: ["The Power of the Dog", "Dune", "Belfast", "West Side Story", "Don't Look Up"],
     },
     {
         id: 'q4732',
@@ -1408,7 +1288,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film won Best Picture at the Oscars in 2021?",
         correctPool: ["Nomadland"],
-        wrongPool: ["Minari", "The Father", "Mank", "Sound of Metal"],
+        wrongPool: ["Minari", "The Father", "Mank", "Sound of Metal", "Promising Young Woman"],
     },
     {
         id: 'q4733',
@@ -1417,7 +1297,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which of these films won 11 Oscars, the joint record?",
         correctPool: ["Titanic"],
-        wrongPool: ["Avatar", "Gone with the Wind", "The Godfather", "Forrest Gump"],
+        wrongPool: ["Avatar", "Gone with the Wind", "The Godfather", "Forrest Gump", "Schindler's List"],
     },
     {
         id: 'q4734',
@@ -1426,7 +1306,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Gangs of Wasseypur'?",
         correctPool: ["Anurag Kashyap"],
-        wrongPool: ["Vishal Bhardwaj", "Tigmanshu Dhulia", "Dibakar Banerjee", "Imtiaz Ali"],
+        wrongPool: ["Vishal Bhardwaj", "Tigmanshu Dhulia", "Dibakar Banerjee", "Imtiaz Ali", "Anurag Basu"],
     },
     {
         id: 'q4735',
@@ -1435,7 +1315,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Kuch Kuch Hota Hai'?",
         correctPool: ["Karan Johar"],
-        wrongPool: ["Aditya Chopra", "Yash Chopra", "Farah Khan", "Sooraj Barjatya"],
+        wrongPool: ["Aditya Chopra", "Yash Chopra", "Farah Khan", "Sooraj Barjatya", "Kunal Kohli"],
     },
     {
         id: 'q4736',
@@ -1444,7 +1324,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Dil Chahta Hai'?",
         correctPool: ["Farhan Akhtar"],
-        wrongPool: ["Zoya Akhtar", "Karan Johar", "Rakeysh Omprakash Mehra", "Abhishek Kapoor"],
+        wrongPool: ["Zoya Akhtar", "Karan Johar", "Rakeysh Omprakash Mehra", "Abhishek Kapoor", "Rohan Sippy"],
     },
     {
         id: 'q4737',
@@ -1453,7 +1333,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Andhadhun'?",
         correctPool: ["Sriram Raghavan"],
-        wrongPool: ["Anurag Kashyap", "Neeraj Pandey", "Vikramaditya Motwane", "Shoojit Sircar"],
+        wrongPool: ["Anurag Kashyap", "Neeraj Pandey", "Vikramaditya Motwane", "Shoojit Sircar", "Raj & DK"],
     },
     {
         id: 'q4738',
@@ -1462,7 +1342,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Masaan'?",
         correctPool: ["Neeraj Ghaywan"],
-        wrongPool: ["Anurag Kashyap", "Hansal Mehta", "Vikramaditya Motwane", "Chaitanya Tamhane"],
+        wrongPool: ["Anurag Kashyap", "Hansal Mehta", "Vikramaditya Motwane", "Chaitanya Tamhane", "Amit Masurkar"],
     },
     {
         id: 'q4739',
@@ -1471,7 +1351,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'The Lunchbox'?",
         correctPool: ["Ritesh Batra"],
-        wrongPool: ["Shoojit Sircar", "Anand Gandhi", "Dibakar Banerjee", "Kiran Rao"],
+        wrongPool: ["Shoojit Sircar", "Anand Gandhi", "Dibakar Banerjee", "Kiran Rao", "Nikkhil Advani"],
     },
     {
         id: 'q4740',
@@ -1480,7 +1360,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed the Malayalam film 'Drishyam' (2013)?",
         correctPool: ["Jeethu Joseph"],
-        wrongPool: ["Priyadarshan", "Lijo Jose Pellissery", "Aashiq Abu", "Mahesh Narayanan"],
+        wrongPool: ["Priyadarshan", "Lijo Jose Pellissery", "Aashiq Abu", "Mahesh Narayanan", "Fazil"],
     },
     {
         id: 'q4741',
@@ -1489,7 +1369,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed the Malayalam film 'Premam' (2015)?",
         correctPool: ["Alphonse Puthren"],
-        wrongPool: ["Anjali Menon", "Dileesh Pothan", "Basil Joseph", "Vineeth Sreenivasan"],
+        wrongPool: ["Anjali Menon", "Dileesh Pothan", "Basil Joseph", "Vineeth Sreenivasan", "Jude Anthany Joseph"],
     },
     {
         id: 'q4742',
@@ -1498,7 +1378,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed the Tamil film 'Super Deluxe' (2019)?",
         correctPool: ["Thiagarajan Kumararaja"],
-        wrongPool: ["Vetrimaaran", "Mysskin", "Karthik Subbaraj", "Pa. Ranjith"],
+        wrongPool: ["Vetrimaaran", "Mysskin", "Karthik Subbaraj", "Pa. Ranjith", "Gautham Menon"],
     },
     {
         id: 'q4743',
@@ -1507,7 +1387,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Enthiran' (Robot)?",
         correctPool: ["S. Shankar"],
-        wrongPool: ["Mani Ratnam", "A. R. Murugadoss", "K. S. Ravikumar", "Gautham Menon"],
+        wrongPool: ["Mani Ratnam", "A. R. Murugadoss", "K. S. Ravikumar", "Gautham Menon", "Lingusamy"],
     },
     {
         id: 'q4744',
@@ -1516,7 +1396,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Roja' and 'Bombay'?",
         correctPool: ["Mani Ratnam"],
-        wrongPool: ["S. Shankar", "K. Balachander", "Bharathiraja", "Priyadarshan"],
+        wrongPool: ["S. Shankar", "K. Balachander", "Bharathiraja", "Priyadarshan", "Bala"],
     },
     {
         id: 'q4745',
@@ -1525,7 +1405,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who played Jai in 'Sholay'?",
         correctPool: ["Amitabh Bachchan"],
-        wrongPool: ["Dharmendra", "Sanjeev Kumar", "Amjad Khan", "Shashi Kapoor"],
+        wrongPool: ["Dharmendra", "Sanjeev Kumar", "Amjad Khan", "Shashi Kapoor", "Rajesh Khanna"],
     },
     {
         id: 'q4746',
@@ -1534,7 +1414,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who played Veeru in 'Sholay'?",
         correctPool: ["Dharmendra"],
-        wrongPool: ["Amitabh Bachchan", "Jeetendra", "Vinod Khanna", "Rishi Kapoor"],
+        wrongPool: ["Amitabh Bachchan", "Jeetendra", "Vinod Khanna", "Rishi Kapoor", "Shatrughan Sinha"],
     },
     {
         id: 'q4747',
@@ -1543,7 +1423,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "In which village is 'Sholay' set?",
         correctPool: ["Ramgarh"],
-        wrongPool: ["Rampur", "Sitapur", "Chandanpur", "Gokuldham"],
+        wrongPool: ["Rampur", "Sitapur", "Chandanpur", "Gokuldham", "Bhadrapur"],
     },
     {
         id: 'q4748',
@@ -1552,7 +1432,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who played Thakur Baldev Singh in 'Sholay'?",
         correctPool: ["Sanjeev Kumar"],
-        wrongPool: ["Amjad Khan", "A. K. Hangal", "Pran", "Ashok Kumar"],
+        wrongPool: ["Amjad Khan", "A. K. Hangal", "Pran", "Ashok Kumar", "Om Shivpuri"],
     },
     {
         id: 'q4749',
@@ -1561,7 +1441,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "In 'Deewaar', who says the famous line 'Mere paas maa hai'?",
         correctPool: ["Shashi Kapoor"],
-        wrongPool: ["Amitabh Bachchan", "Nirupa Roy", "Iftekhar", "Parveen Babi"],
+        wrongPool: ["Amitabh Bachchan", "Nirupa Roy", "Iftekhar", "Parveen Babi", "Shatrughan Sinha"],
     },
     {
         id: 'q4750',
@@ -1570,7 +1450,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which is the highest-grossing Indian film worldwide?",
         correctPool: ["Dangal"],
-        wrongPool: ["Baahubali 2", "Pushpa 2", "RRR", "Jawan"],
+        wrongPool: ["Baahubali 2", "Pushpa 2", "RRR", "Jawan", "Animal"],
     },
     {
         id: 'q4751',
@@ -1579,7 +1459,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'The Elephant Whisperers'?",
         correctPool: ["Kartiki Gonsalves"],
-        wrongPool: ["Guneet Monga", "Shaunak Sen", "Rintu Thomas", "Payal Kapadia"],
+        wrongPool: ["Guneet Monga", "Shaunak Sen", "Rintu Thomas", "Payal Kapadia", "Anurag Kashyap"],
     },
     {
         id: 'q4752',
@@ -1588,7 +1468,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which actor plays the title role in 'Pushpa'?",
         correctPool: ["Allu Arjun"],
-        wrongPool: ["Mahesh Babu", "Jr NTR", "Ram Charan", "Prabhas"],
+        wrongPool: ["Mahesh Babu", "Jr NTR", "Ram Charan", "Prabhas", "Nani"],
     },
     {
         id: 'q4753',
@@ -1597,7 +1477,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which actor plays Rocky in 'KGF'?",
         correctPool: ["Yash"],
-        wrongPool: ["Sudeep", "Darshan", "Puneeth Rajkumar", "Rishab Shetty"],
+        wrongPool: ["Sudeep", "Darshan", "Puneeth Rajkumar", "Rishab Shetty", "Upendra"],
     },
     {
         id: 'q4754',
@@ -1606,7 +1486,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who played Bhallaladeva in 'Baahubali'?",
         correctPool: ["Rana Daggubati"],
-        wrongPool: ["Prabhas", "Sathyaraj", "Nassar", "Sudeep"],
+        wrongPool: ["Prabhas", "Sathyaraj", "Nassar", "Sudeep", "Chiranjeevi"],
     },
     {
         id: 'q4755',
@@ -1615,7 +1495,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "What was Pixar's first feature-length film?",
         correctPool: ["Toy Story"],
-        wrongPool: ["A Bug's Life", "Finding Nemo", "Monsters, Inc.", "Cars"],
+        wrongPool: ["A Bug's Life", "Finding Nemo", "Monsters, Inc.", "Cars", "Toy Story 2"],
     },
     {
         id: 'q4756',
@@ -1624,7 +1504,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film has the line 'You can't handle the truth!'?",
         correctPool: ["A Few Good Men"],
-        wrongPool: ["Scarface", "The Godfather", "Training Day", "Jerry Maguire"],
+        wrongPool: ["Scarface", "The Godfather", "Training Day", "Jerry Maguire", "Goodfellas"],
     },
     {
         id: 'q4757',
@@ -1633,7 +1513,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film has the Joker asking 'Why so serious?'",
         correctPool: ["The Dark Knight"],
-        wrongPool: ["Joker", "Batman Begins", "Suicide Squad", "Batman (1989)"],
+        wrongPool: ["Joker", "Batman Begins", "Suicide Squad", "Batman (1989)", "The Batman"],
     },
     {
         id: 'q4758',
@@ -1642,7 +1522,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which actor played James Bond the most times in the official films?",
         correctPool: ["Roger Moore"],
-        wrongPool: ["Sean Connery", "Daniel Craig", "Pierce Brosnan", "Timothy Dalton"],
+        wrongPool: ["Sean Connery", "Daniel Craig", "Pierce Brosnan", "Timothy Dalton", "Bob Holness"],
     },
     {
         id: 'q4759',
@@ -1651,7 +1531,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who was the first actor to play James Bond in a film?",
         correctPool: ["Sean Connery"],
-        wrongPool: ["Roger Moore", "George Lazenby", "David Niven", "Timothy Dalton"],
+        wrongPool: ["Roger Moore", "George Lazenby", "David Niven", "Timothy Dalton", "Pierce Brosnan"],
     },
     {
         id: 'q4760',
@@ -1660,7 +1540,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who won the Best Actress Oscar for 'La La Land'?",
         correctPool: ["Emma Stone"],
-        wrongPool: ["Natalie Portman", "Meryl Streep", "Ruth Negga", "Isabelle Huppert"],
+        wrongPool: ["Natalie Portman", "Meryl Streep", "Ruth Negga", "Isabelle Huppert", "Viola Davis"],
     },
     {
         id: 'q4761',
@@ -1669,7 +1549,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who won the Best Actor Oscar for 'Oppenheimer'?",
         correctPool: ["Cillian Murphy"],
-        wrongPool: ["Robert Downey Jr.", "Bradley Cooper", "Paul Giamatti", "Colman Domingo"],
+        wrongPool: ["Robert Downey Jr.", "Bradley Cooper", "Paul Giamatti", "Colman Domingo", "Leonardo DiCaprio"],
     },
     {
         id: 'q4762',
@@ -1678,7 +1558,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film festival awards the Golden Lion?",
         correctPool: ["Venice"],
-        wrongPool: ["Cannes", "Berlin", "Toronto", "Sundance"],
+        wrongPool: ["Cannes", "Berlin", "Toronto", "Sundance", "Karlovy Vary"],
     },
     {
         id: 'q4763',
@@ -1687,7 +1567,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film festival awards the Golden Bear?",
         correctPool: ["Berlin"],
-        wrongPool: ["Venice", "Cannes", "Locarno", "Rotterdam"],
+        wrongPool: ["Venice", "Cannes", "Locarno", "Rotterdam", "Busan"],
     },
     {
         id: 'q4764',
@@ -1696,7 +1576,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which was Satyajit Ray's only Hindi feature film?",
         correctPool: ["Shatranj Ke Khilari"],
-        wrongPool: ["Charulata", "Jalsaghar", "Nayak", "Ghare Baire"],
+        wrongPool: ["Charulata", "Jalsaghar", "Nayak", "Ghare Baire", "Pather Panchali"],
     },
     {
         id: 'q4765',
@@ -1705,7 +1585,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which actress played Basanti in 'Sholay'?",
         correctPool: ["Hema Malini"],
-        wrongPool: ["Jaya Bhaduri", "Rekha", "Zeenat Aman", "Mumtaz"],
+        wrongPool: ["Jaya Bhaduri", "Rekha", "Zeenat Aman", "Mumtaz", "Waheeda Rehman"],
     },
     {
         id: 'q4844',
@@ -1714,7 +1594,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which is considered India's first colour feature film, made in 1937?",
         correctPool: ["Kisan Kanya"],
-        wrongPool: ["Jhansi Ki Rani", "Mother India", "Aan", "Mughal-e-Azam"],
+        wrongPool: ["Jhansi Ki Rani", "Mother India", "Aan", "Mughal-e-Azam", "Kismet"],
     },
     {
         id: 'q4845',
@@ -1723,7 +1603,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who directed 'Alam Ara', India's first talkie?",
         correctPool: ["Ardeshir Irani"],
-        wrongPool: ["Dadasaheb Phalke", "V. Shantaram", "Himanshu Rai", "J. B. H. Wadia"],
+        wrongPool: ["Dadasaheb Phalke", "V. Shantaram", "Himanshu Rai", "J. B. H. Wadia", "Baburao Painter"],
     },
     {
         id: 'q4846',
@@ -1732,7 +1612,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who was the first person to receive the Dadasaheb Phalke Award?",
         correctPool: ["Devika Rani"],
-        wrongPool: ["Prithviraj Kapoor", "Raj Kapoor", "Sohrab Modi", "Durga Khote"],
+        wrongPool: ["Prithviraj Kapoor", "Raj Kapoor", "Sohrab Modi", "Durga Khote", "Lata Mangeshkar"],
     },
     {
         id: 'q4847',
@@ -1741,7 +1621,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which Indian film won the Grand Prix at Cannes in 2024?",
         correctPool: ["All We Imagine as Light"],
-        wrongPool: ["Santosh", "Girls Will Be Girls", "The Lunchbox", "Laapataa Ladies"],
+        wrongPool: ["Santosh", "Girls Will Be Girls", "The Lunchbox", "Laapataa Ladies", "Kantara"],
     },
     {
         id: 'q4848',
@@ -1750,7 +1630,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Who was the first winner of the National Film Award for Best Actor?",
         correctPool: ["Uttam Kumar"],
-        wrongPool: ["Dilip Kumar", "Raj Kapoor", "Sanjeev Kumar", "Ashok Kumar"],
+        wrongPool: ["Dilip Kumar", "Raj Kapoor", "Sanjeev Kumar", "Ashok Kumar", "Balraj Sahni"],
     },
     {
         id: 'q4849',
@@ -1759,7 +1639,7 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which film series follows street racer Dominic Toretto?",
         correctPool: ["Fast & Furious"],
-        wrongPool: ["Need for Speed", "Transformers", "Mission: Impossible", "Gone in 60 Seconds"],
+        wrongPool: ["Need for Speed", "Transformers", "Mission: Impossible", "Gone in 60 Seconds", "Drive"],
     },
     {
         id: 'q4850',
@@ -1768,6 +1648,6 @@ export const moviesQuestions: QuizQuestion[] = [
         category: 'movies',
         prompt: "Which Christopher Nolan film is about dreams within dreams?",
         correctPool: ["Inception"],
-        wrongPool: ["Interstellar", "Memento", "Tenet", "The Prestige"],
+        wrongPool: ["Interstellar", "Memento", "Tenet", "The Prestige", "Insomnia"],
     },
 ];

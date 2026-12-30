@@ -22,6 +22,7 @@ export const better = (spec: RecordSpec, a: number, b: number) => (spec.lower ? 
 export const RECORDS: Partial<Record<GameType, RecordSpec>> = {
     'stop-the-timer': { label: 'Closest stop', fmt: (n) => `${(n / 1000).toFixed(2)} s off`, lower: true },
     'quiz-board': { label: 'Best game', fmt: (n) => num(n) },
+    'money-laundromat': { label: 'Cleanest finish', fmt: (n) => `₹${num(n)}` },
     'match-the-following': { label: 'Best game', fmt: (n) => `${num(n)} pts` },
     'court-of-thieves': { label: 'Richest finish', fmt: (n) => `₹${num(n)}` },
     'clash-holdem': { label: 'Biggest stack', fmt: (n) => `${num(n)} chips` },
@@ -132,6 +133,7 @@ export const TROPHIES: Trophy[] = [
     { id: 'cardShark', emoji: '🃏', name: 'Card shark', how: 'Win Card Stats Callout 3 times', count: (r) => atLeast(3, r.wins?.['card-clash'] ?? 0) },
     { id: 'highRoller', emoji: '💰', name: 'High roller', how: 'Win Holdem Deck 3 times', count: (r) => atLeast(3, r.wins?.['clash-holdem'] ?? 0) },
     { id: 'chipLeader', emoji: '🪙', name: 'Chip leader', how: 'Finish Holdem Deck with 6,000+ chips', count: (r) => atLeast(6000, r.bests?.['clash-holdem']?.score ?? 0) },
+    { id: 'cleanHands', emoji: '🧺', name: 'Clean hands', how: 'Win Money Laundromat 3 times', count: (r) => atLeast(3, r.wins?.['money-laundromat'] ?? 0) },
     { id: 'escape', emoji: '🏛️', name: 'Escape artist', how: 'Win Race Before the Roof Falls', count: (r) => atLeast(1, r.wins?.['roof-race'] ?? 0) },
     { id: 'disguise', emoji: '🕵️', name: 'Master of disguise', how: 'Escape 3 times as the Imposter', count: (r) => atLeast(3, r.tallies?.escaped ?? 0) },
     { id: 'bloodhound', emoji: '🔎', name: 'Bloodhound', how: 'Catch the Imposter 5 times', count: (r) => atLeast(5, r.tallies?.caught ?? 0) },

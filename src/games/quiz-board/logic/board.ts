@@ -111,8 +111,8 @@ export const DEFAULT_WINDOW_MS = 30_000;
 export const LOCK_MS = 3_000;          // silent pause before the reveal
 export const SEEN_HISTORY_LIMIT = 800; // ids remembered per group
 
-// Categories that don't suit a board (riddles need thinking time, not recall).
-const EXCLUDED: QuizCategory[] = ['logic'];
+// Categories that don't suit a board (none at the moment).
+const EXCLUDED: QuizCategory[] = [];
 
 export const BOARD_CATEGORIES = (Object.keys(QUIZ_CATEGORIES) as QuizCategory[]).filter(
     (c) => !EXCLUDED.includes(c)
@@ -257,10 +257,10 @@ export const replacementQuestionId = (
 };
 
 // Resolves placeholders and picks 4 options (exactly one correct).
-export const instanceForTile = (tile: QuizBoardTile, tileIndex: number): QuizBoardCurrent => {
+export const instanceForTile = (tile: QuizBoardTile, tileIndex: number, turn?: number): QuizBoardCurrent => {
     const q = findQuestion(tile.questionId);
     if (!q) throw new Error(`Question ${tile.questionId} is missing from the bank`);
-    const inst = generateSingleCorrectInstance(q);
+    const inst = generateSingleCorrectInstance(q, turn);
     const correct = inst.options.find((o) => o.correct);
     const answer = correct?.text ?? '';
     const also = acceptedAnswers(q).filter((a) => a !== answer);

@@ -40,7 +40,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: '[NOT_A] breakfast cereal?',
         correctPool: ['Cornflakes', 'Cheerios', 'Muesli', 'Granola'],
-        wrongPool: ['Nutella', 'Ketchup', 'Mayonnaise', 'Peanut butter'],
+        wrongPool: ["Nutella", "Ketchup", "Mayonnaise", "Peanut butter", "Hummus"],
     },
     {
         id: 'q292',
@@ -49,7 +49,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Saffron comes from which part of the crocus flower?',
         correctPool: ['The stigma'],
-        wrongPool: ['The petal', 'The pollen', 'The seed', 'The root'],
+        wrongPool: ["The petal", "The pollen", "The seed", "The root", "The leaf"],
     },
     {
         id: 'q293',
@@ -58,7 +58,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'The word \'biryani\' is believed to come from which language?',
         correctPool: ['Persian'],
-        wrongPool: ['Arabic', 'Sanskrit', 'Turkish', 'Portuguese'],
+        wrongPool: ["Arabic", "Sanskrit", "Turkish", "Portuguese", "Greek"],
     },
     {
         id: 'q294',
@@ -67,7 +67,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which chilli did Guinness name the world\'s hottest in 2007?',
         correctPool: ['Bhut jolokia (ghost pepper)'],
-        wrongPool: ['Habanero', 'Jalapeño', 'Carolina Reaper', 'Scotch bonnet'],
+        wrongPool: ["Habanero", "Jalapeño", "Carolina Reaper", "Scotch bonnet", "Bird's eye chilli"],
     },
     {
         id: 'q295',
@@ -76,7 +76,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is called the \'king of fruits\' in Southeast Asia?',
         correctPool: ['Durian'],
-        wrongPool: ['Jackfruit', 'Mangosteen', 'Rambutan', 'Lychee'],
+        wrongPool: ["Jackfruit", "Mangosteen", "Rambutan", "Lychee", "Papaya"],
     },
     {
         id: 'q296',
@@ -85,7 +85,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Real wasabi is made from which part of the plant?',
         correctPool: ['The rhizome (stem)'],
-        wrongPool: ['The leaf', 'The seed', 'The flower', 'The fruit'],
+        wrongPool: ["The leaf", "The seed", "The flower", "The fruit", "The bark"],
     },
     {
         id: 'q297',
@@ -93,7 +93,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country is the world\'s largest producer of coffee?',
         correctPool: ['Brazil'],
-        wrongPool: ['Colombia', 'Vietnam', 'Ethiopia', 'India'],
+        wrongPool: ["Colombia", "Vietnam", "Ethiopia", "India", "Indonesia"],
     },
     {
         id: 'q298',
@@ -101,7 +101,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Paella is a traditional dish from which country?',
         correctPool: ['Spain'],
-        wrongPool: ['Italy', 'Mexico', 'Portugal', 'Greece'],
+        wrongPool: ["Italy", "Mexico", "Portugal", "Greece", "Argentina"],
     },
     {
         id: 'q299',
@@ -109,7 +109,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which nut is used to make marzipan?',
         correctPool: ['Almond'],
-        wrongPool: ['Cashew', 'Walnut', 'Pistachio', 'Hazelnut'],
+        wrongPool: ["Cashew", "Walnut", "Pistachio", "Hazelnut", "Peanut"],
     },
     {
         id: 'q300',
@@ -117,7 +117,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Tofu is made from which bean?',
         correctPool: ['Soybean'],
-        wrongPool: ['Kidney bean', 'Chickpea', 'Mung bean', 'Black bean'],
+        wrongPool: ["Kidney bean", "Chickpea", "Mung bean", "Black bean", "Green pea"],
     },
     {
         id: 'q301',
@@ -125,15 +125,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Kimchi is a traditional dish from which country?',
         correctPool: ['Korea'],
-        wrongPool: ['Japan', 'China', 'Vietnam', 'Thailand'],
-    },
-    {
-        id: 'q302',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Sake is brewed from which grain?',
-        correctPool: ['Rice'],
-        wrongPool: ['Barley', 'Wheat', 'Millet', 'Corn'],
+        wrongPool: ["Japan", "China", "Vietnam", "Thailand", "Mongolia"],
     },
     {
         id: 'q303',
@@ -149,7 +141,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Pho is a traditional dish from which country?',
         correctPool: ['Vietnam'],
-        wrongPool: ['Thailand', 'Cambodia', 'Laos', 'China'],
+        wrongPool: ["Thailand", "Cambodia", "Laos", "China", "Indonesia"],
     },
     {
         id: 'q305',
@@ -157,7 +149,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Rogan josh is a signature dish of which region?',
         correctPool: ['Kashmir'],
-        wrongPool: ['Punjab', 'Bengal', 'Gujarat', 'Kerala'],
+        wrongPool: ["Punjab", "Bengal", "Gujarat", "Kerala", "Tamil Nadu"],
     },
     {
         id: 'q487',
@@ -192,28 +184,12 @@ export const foodQuestions: QuizQuestion[] = [
         wrongPool: ['Dhokla', 'Rogan josh', 'Chole bhature', 'Litti chokha', 'Rasgulla'],
     },
     {
-        id: 'q1115',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which spice is the world\'s most expensive by weight?',
-        correctPool: ['Saffron'],
-        wrongPool: ['Vanilla', 'Cardamom', 'Cinnamon', 'Black pepper'],
-    },
-    {
         id: 'q1116',
         difficulty: 'medium',
         category: 'food',
         prompt: 'Which country is the origin of sushi?',
         correctPool: ['Japan'],
-        wrongPool: ['China', 'Korea', 'Thailand', 'Vietnam'],
-    },
-    {
-        id: 'q1117',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which country is the origin of paella?',
-        correctPool: ['Spain'],
-        wrongPool: ['Italy', 'Portugal', 'Greece', 'Mexico'],
+        wrongPool: ["China", "Korea", "Thailand", "Vietnam", "Mongolia"],
     },
     {
         id: 'q1118',
@@ -221,7 +197,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which cheese is traditionally used on a Greek salad?',
         correctPool: ['Feta'],
-        wrongPool: ['Halloumi', 'Mozzarella', 'Gouda', 'Brie'],
+        wrongPool: ["Halloumi", "Mozzarella", "Gouda", "Brie", "Cheddar"],
     },
     {
         id: 'q1119',
@@ -229,7 +205,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which cheese is traditionally used on a classic Margherita pizza?',
         correctPool: ['Mozzarella'],
-        wrongPool: ['Cheddar', 'Feta', 'Gouda', 'Brie'],
+        wrongPool: ["Cheddar", "Feta", "Gouda", "Brie", "Paneer"],
     },
     {
         id: 'q1120',
@@ -237,7 +213,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which grain is used to make traditional sake?',
         correctPool: ['Rice'],
-        wrongPool: ['Wheat', 'Barley', 'Corn', 'Oats'],
+        wrongPool: ["Wheat", "Barley", "Corn", "Oats", "Millet"],
     },
     {
         id: 'q1121',
@@ -245,7 +221,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of hummus?',
         correctPool: ['Chickpeas'],
-        wrongPool: ['Lentils', 'Black beans', 'Peanuts', 'Soybeans'],
+        wrongPool: ["Lentils", "Black beans", "Peanuts", "Soybeans", "Rice"],
     },
     {
         id: 'q1122',
@@ -253,7 +229,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of guacamole?',
         correctPool: ['Avocado'],
-        wrongPool: ['Tomato', 'Cucumber', 'Lime', 'Pea'],
+        wrongPool: ["Tomato", "Cucumber", "Lime", "Pea", "Banana"],
     },
     {
         id: 'q1123',
@@ -261,7 +237,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of tofu?',
         correctPool: ['Soybeans'],
-        wrongPool: ['Chickpeas', 'Rice', 'Wheat', 'Lentils'],
+        wrongPool: ["Chickpeas", "Rice", "Wheat", "Lentils", "Potatoes"],
     },
     {
         id: 'q1124',
@@ -269,15 +245,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Italian dish is made of layers of pasta, meat ragu, and béchamel?',
         correctPool: ['Lasagne'],
-        wrongPool: ['Risotto', 'Gnocchi', 'Carbonara', 'Ravioli'],
-    },
-    {
-        id: 'q1125',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which Indian dish is made of rice cooked with meat and spices in layers?',
-        correctPool: ['Biryani'],
-        wrongPool: ['Khichdi', 'Poha', 'Upma', 'Idli'],
+        wrongPool: ["Risotto", "Gnocchi", "Carbonara", "Ravioli", "Minestrone"],
     },
     {
         id: 'q1126',
@@ -285,7 +253,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is the origin of the dish dhokla?',
         correctPool: ['Gujarat'],
-        wrongPool: ['Rajasthan', 'Punjab', 'Kerala', 'West Bengal'],
+        wrongPool: ["Rajasthan", "Punjab", "Kerala", "West Bengal", "Bihar"],
     },
     {
         id: 'q1127',
@@ -293,7 +261,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is famous for the dish pav bhaji?',
         correctPool: ['Maharashtra'],
-        wrongPool: ['Gujarat', 'Karnataka', 'Tamil Nadu', 'Bihar'],
+        wrongPool: ["Gujarat", "Karnataka", "Tamil Nadu", "Bihar", "Odisha"],
     },
     {
         id: 'q1128',
@@ -301,7 +269,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian sweet is made of deep-fried dough balls soaked in sugar syrup?',
         correctPool: ['Gulab jamun'],
-        wrongPool: ['Rasgulla', 'Jalebi', 'Barfi', 'Kheer'],
+        wrongPool: ["Rasgulla", "Jalebi", "Barfi", "Kheer", "Sandesh"],
     },
     {
         id: 'q1129',
@@ -309,15 +277,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian sweet is made of spongy cottage cheese balls in syrup, originating in Bengal/Odisha?',
         correctPool: ['Rasgulla'],
-        wrongPool: ['Gulab jamun', 'Jalebi', 'Mysore pak', 'Kaju katli'],
-    },
-    {
-        id: 'q1130',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which sweet is Mysuru famous for?',
-        correctPool: ['Mysore pak'],
-        wrongPool: ['Petha', 'Soan papdi', 'Peda', 'Sandesh'],
+        wrongPool: ["Gulab jamun", "Jalebi", "Mysore pak", "Kaju katli", "Ladoo"],
     },
     {
         id: 'q1131',
@@ -325,7 +285,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet from Agra is made from ash gourd?',
         correctPool: ['Petha'],
-        wrongPool: ['Peda', 'Jalebi', 'Mysore pak', 'Sandesh'],
+        wrongPool: ["Peda", "Jalebi", "Mysore pak", "Sandesh", "Kaju katli"],
     },
     {
         id: 'q1132',
@@ -333,7 +293,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Japanese dish consists of thin noodles in broth with sliced pork, soft-boiled egg?',
         correctPool: ['Ramen'],
-        wrongPool: ['Udon', 'Soba', 'Tempura', 'Okonomiyaki'],
+        wrongPool: ["Udon", "Soba", "Tempura", "Okonomiyaki", "Sushi"],
     },
     {
         id: 'q1133',
@@ -342,7 +302,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Japanese fermented soybean paste used in soups called?',
         correctPool: ['Miso'],
-        wrongPool: ['Wasabi', 'Mirin', 'Nori', 'Tofu'],
+        wrongPool: ["Wasabi", "Mirin", "Nori", "Tofu", "Sake"],
     },
     {
         id: 'q1134',
@@ -350,7 +310,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Korean fermented cabbage dish called?',
         correctPool: ['Kimchi'],
-        wrongPool: ['Bibimbap', 'Bulgogi', 'Japchae', 'Tteokbokki'],
+        wrongPool: ["Bibimbap", "Bulgogi", "Japchae", "Tteokbokki", "Ramen"],
     },
     {
         id: 'q1135',
@@ -359,7 +319,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which French dish is a stew of beef braised in red wine with onions and mushrooms?',
         correctPool: ['Boeuf bourguignon'],
-        wrongPool: ['Ratatouille', 'Cassoulet', 'Bouillabaisse', 'Coq au vin'],
+        wrongPool: ["Ratatouille", "Cassoulet", "Bouillabaisse", "Coq au vin", "Quiche Lorraine"],
     },
     {
         id: 'q1136',
@@ -367,7 +327,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which French dish is a vegetable stew from Provence?',
         correctPool: ['Ratatouille'],
-        wrongPool: ['Cassoulet', 'Bouillabaisse', 'Boeuf bourguignon', 'Quiche Lorraine'],
+        wrongPool: ["Cassoulet", "Bouillabaisse", "Boeuf bourguignon", "Quiche Lorraine", "Quiche"],
     },
     {
         id: 'q1137',
@@ -376,7 +336,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Spanish cold tomato-based soup is served in summer?',
         correctPool: ['Gazpacho'],
-        wrongPool: ['Paella', 'Tortilla', 'Sangria', 'Churros'],
+        wrongPool: ["Paella", "Tortilla", "Sangria", "Churros", "Minestrone"],
     },
     {
         id: 'q1138',
@@ -384,7 +344,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Middle Eastern dish consists of deep-fried ground chickpea balls?',
         correctPool: ['Falafel'],
-        wrongPool: ['Shawarma', 'Kibbeh', 'Tabbouleh', 'Baba ganoush'],
+        wrongPool: ["Shawarma", "Kibbeh", "Tabbouleh", "Baba ganoush", "Baklava"],
     },
     {
         id: 'q1139',
@@ -393,7 +353,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Mexican sauce is made from chocolate and chilli?',
         correctPool: ['Mole'],
-        wrongPool: ['Salsa verde', 'Guacamole', 'Pico de gallo', 'Adobo'],
+        wrongPool: ["Salsa verde", "Guacamole", "Pico de gallo", "Adobo", "Queso"],
     },
     {
         id: 'q1140',
@@ -401,7 +361,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is known as the king of fruits in India?',
         correctPool: ['Mango'],
-        wrongPool: ['Banana', 'Jackfruit', 'Guava', 'Papaya'],
+        wrongPool: ["Banana", "Jackfruit", "Guava", "Papaya", "Apple"],
     },
     {
         id: 'q1141',
@@ -409,7 +369,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is the largest tree-borne fruit in the world?',
         correctPool: ['Jackfruit'],
-        wrongPool: ['Durian', 'Breadfruit', 'Watermelon', 'Papaya'],
+        wrongPool: ["Durian", "Breadfruit", "Watermelon", "Papaya", "Pumpkin"],
     },
     {
         id: 'q1143',
@@ -417,7 +377,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of traditional Italian pesto?',
         correctPool: ['Basil'],
-        wrongPool: ['Parsley', 'Coriander', 'Mint', 'Oregano'],
+        wrongPool: ["Parsley", "Coriander", "Mint", "Oregano", "Rosemary"],
     },
     {
         id: 'q1144',
@@ -425,15 +385,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which vitamin does citrus fruit provide in large amounts?',
         correctPool: ['Vitamin C'],
-        wrongPool: ['Vitamin D', 'Vitamin K', 'Vitamin B12', 'Vitamin A'],
-    },
-    {
-        id: 'q1145',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which spice gives curry its yellow colour?',
-        correctPool: ['Turmeric'],
-        wrongPool: ['Paprika', 'Cumin', 'Saffron', 'Coriander'],
+        wrongPool: ["Vitamin D", "Vitamin K", "Vitamin B12", "Vitamin A", "Vitamin E"],
     },
     {
         id: 'q1146',
@@ -441,7 +393,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Italian city is pizza Napoletana from?',
         correctPool: ['Naples'],
-        wrongPool: ['Rome', 'Milan', 'Venice', 'Turin'],
+        wrongPool: ["Rome", "Milan", "Venice", "Turin", "Florence"],
     },
     {
         id: 'q1186',
@@ -449,7 +401,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country is famous for the dish pad thai?',
         correctPool: ['Thailand'],
-        wrongPool: ['Vietnam', 'Laos', 'Malaysia', 'Cambodia'],
+        wrongPool: ["Vietnam", "Laos", "Malaysia", "Cambodia", "Japan"],
     },
     {
         id: 'q1187',
@@ -457,7 +409,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country is famous for the noodle soup pho?',
         correctPool: ['Vietnam'],
-        wrongPool: ['Thailand', 'Cambodia', 'Laos', 'Philippines'],
+        wrongPool: ["Thailand", "Cambodia", "Laos", "Philippines", "Japan"],
     },
     {
         id: 'q1188',
@@ -465,7 +417,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country is the origin of the dish poutine?',
         correctPool: ['Canada'],
-        wrongPool: ['France', 'Belgium', 'USA', 'Switzerland'],
+        wrongPool: ["France", "Belgium", "USA", "Switzerland", "Ireland"],
     },
     {
         id: 'q1189',
@@ -473,7 +425,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which South Indian dish is a thin crepe made from fermented rice and lentil batter?',
         correctPool: ['Dosa'],
-        wrongPool: ['Upma', 'Pongal', 'Sambar', 'Rasam'],
+        wrongPool: ["Upma", "Pongal", "Sambar", "Rasam", "Idli"],
     },
     {
         id: 'q1190',
@@ -482,7 +434,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fizzy fermented tea drink is made using a SCOBY?',
         correctPool: ['Kombucha'],
-        wrongPool: ['Kefir', 'Kvass', 'Lassi', 'Soy milk'],
+        wrongPool: ["Kefir", "Kvass", "Lassi", "Soy milk", "Buttermilk"],
     },
     {
         id: 'q1191',
@@ -491,7 +443,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fermented milk drink originated in the Caucasus?',
         correctPool: ['Kefir'],
-        wrongPool: ['Kombucha', 'Kvass', 'Lassi', 'Soy milk'],
+        wrongPool: ["Kombucha", "Kvass", "Lassi", "Soy milk", "Horchata"],
     },
     {
         id: 'q1192',
@@ -500,15 +452,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which traditional Scottish dish is made with sheep\'s offal, oatmeal and spices?',
         correctPool: ['Haggis'],
-        wrongPool: ['Black pudding', 'Cullen skink', 'Cranachan', 'Shepherd\'s pie'],
-    },
-    {
-        id: 'q1677',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which fruit is yellow and curved?',
-        correctPool: ['Banana'],
-        wrongPool: ['Apple', 'Orange', 'Grape', 'Mango'],
+        wrongPool: ["Black pudding", "Cullen skink", "Cranachan", "Shepherd's pie", "Bangers and mash"],
     },
     {
         id: 'q1678',
@@ -516,7 +460,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which vegetable makes you cry when you cut it?',
         correctPool: ['Onion'],
-        wrongPool: ['Potato', 'Carrot', 'Tomato', 'Cabbage'],
+        wrongPool: ["Potato", "Carrot", "Tomato", "Cabbage", "Cucumber"],
     },
     {
         id: 'q1679',
@@ -524,15 +468,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which food is made from milk and is often yellow or white and sliced?',
         correctPool: ['Cheese'],
-        wrongPool: ['Bread', 'Butter', 'Rice', 'Egg'],
-    },
-    {
-        id: 'q1680',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which Italian food is a flat base topped with cheese and tomato?',
-        correctPool: ['Pizza'],
-        wrongPool: ['Sushi', 'Taco', 'Burger', 'Pancake'],
+        wrongPool: ["Bread", "Butter", "Rice", "Egg", "Jam"],
     },
     {
         id: 'q1681',
@@ -540,7 +476,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Japanese food is made of rice and often raw fish?',
         correctPool: ['Sushi'],
-        wrongPool: ['Pizza', 'Pasta', 'Taco', 'Burger'],
+        wrongPool: ["Pizza", "Pasta", "Taco", "Burger", "Lasagne"],
     },
     {
         id: 'q1682',
@@ -548,7 +484,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which popular Indian bread is cooked in a tandoor?',
         correctPool: ['Naan'],
-        wrongPool: ['Pita', 'Tortilla', 'Baguette', 'Bagel'],
+        wrongPool: ["Pita", "Tortilla", "Baguette", "Bagel", "Croissant"],
     },
     {
         id: 'q1683',
@@ -556,15 +492,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is known for keeping the doctor away?',
         correctPool: ['Apple'],
-        wrongPool: ['Banana', 'Orange', 'Grape', 'Pear'],
-    },
-    {
-        id: 'q1684',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which drink is made from tea leaves?',
-        correctPool: ['Tea'],
-        wrongPool: ['Coffee', 'Juice', 'Milk', 'Lassi'],
+        wrongPool: ["Banana", "Orange", "Grape", "Pear", "Lemon"],
     },
     {
         id: 'q1685',
@@ -572,7 +500,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which South Indian dish is a soft steamed rice cake?',
         correctPool: ['Idli'],
-        wrongPool: ['Dosa', 'Vada', 'Poha', 'Paratha'],
+        wrongPool: ["Dosa", "Vada", "Poha", "Paratha", "Puri"],
     },
     {
         id: 'q1842',
@@ -580,7 +508,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of an omelette?',
         correctPool: ['Eggs', 'Egg'],
-        wrongPool: ['Milk', 'Flour', 'Cheese', 'Potatoes'],
+        wrongPool: ["Milk", "Flour", "Cheese", "Potatoes", "Rice"],
     },
     {
         id: 'q1843',
@@ -588,15 +516,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is dried to make raisins?',
         correctPool: ['Grapes', 'Grape'],
-        wrongPool: ['Plums', 'Figs', 'Dates', 'Apricots'],
-    },
-    {
-        id: 'q1844',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which vegetable are French fries made from?',
-        correctPool: ['Potato', 'Potatoes'],
-        wrongPool: ['Carrot', 'Onion', 'Yam', 'Radish'],
+        wrongPool: ["Plums", "Figs", "Dates", "Apricots", "Cherries"],
     },
     {
         id: 'q1845',
@@ -604,7 +524,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which orange vegetable is said to be good for your eyesight?',
         correctPool: ['Carrot'],
-        wrongPool: ['Pumpkin', 'Sweet potato', 'Beetroot', 'Radish'],
+        wrongPool: ["Pumpkin", "Sweet potato", "Beetroot", "Radish", "Brinjal"],
     },
     {
         id: 'q1846',
@@ -612,7 +532,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of chocolate?',
         correctPool: ['Cocoa', 'Cacao', 'Cocoa beans'],
-        wrongPool: ['Coffee beans', 'Vanilla', 'Carob', 'Hazelnuts'],
+        wrongPool: ["Coffee beans", "Vanilla", "Carob", "Hazelnuts", "Peanuts"],
     },
     {
         id: 'q1847',
@@ -620,7 +540,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian sweet is an orange spiral of fried batter soaked in syrup?',
         correctPool: ['Jalebi'],
-        wrongPool: ['Gulab jamun', 'Rasgulla', 'Ladoo', 'Barfi'],
+        wrongPool: ["Gulab jamun", "Rasgulla", "Ladoo", "Barfi", "Peda"],
     },
     {
         id: 'q1848',
@@ -628,7 +548,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Popcorn is made by heating the kernels of which grain?',
         correctPool: ['Corn', 'Maize'],
-        wrongPool: ['Rice', 'Wheat', 'Barley', 'Oats'],
+        wrongPool: ["Rice", "Wheat", "Barley", "Oats", "Millet"],
     },
     {
         id: 'q1849',
@@ -636,7 +556,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which red fruit has its seeds on the outside?',
         correctPool: ['Strawberry'],
-        wrongPool: ['Raspberry', 'Cherry', 'Pomegranate', 'Watermelon'],
+        wrongPool: ["Raspberry", "Cherry", "Pomegranate", "Watermelon", "Tomato"],
     },
     {
         id: 'q1850',
@@ -644,15 +564,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit has a hard brown shell with white flesh and water inside?',
         correctPool: ['Coconut'],
-        wrongPool: ['Walnut', 'Papaya', 'Jackfruit', 'Durian'],
-    },
-    {
-        id: 'q2330',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which Indian bread is cooked in a tandoor?',
-        correctPool: ['Naan'],
-        wrongPool: ['Chapati', 'Paratha', 'Puri', 'Bhatura'],
+        wrongPool: ["Walnut", "Papaya", "Jackfruit", "Durian", "Pineapple"],
     },
     {
         id: 'q2331',
@@ -660,23 +572,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fried puffed Indian bread is served with chole?',
         correctPool: ['Bhatura'],
-        wrongPool: ['Roti', 'Naan', 'Dosa', 'Idli'],
-    },
-    {
-        id: 'q2332',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which South Indian dish is a steamed rice cake?',
-        correctPool: ['Idli'],
-        wrongPool: ['Dosa', 'Vada', 'Upma', 'Pongal'],
-    },
-    {
-        id: 'q2333',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which South Indian dish is a thin crispy crepe made of rice and lentil batter?',
-        correctPool: ['Dosa'],
-        wrongPool: ['Idli', 'Uttapam', 'Appam', 'Puttu'],
+        wrongPool: ["Roti", "Naan", "Dosa", "Idli", "Appam"],
     },
     {
         id: 'q2334',
@@ -684,7 +580,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which vegetable is used to make french fries?',
         correctPool: ['Potato'],
-        wrongPool: ['Carrot', 'Sweet potato', 'Cassava', 'Onion'],
+        wrongPool: ["Carrot", "Sweet potato", "Cassava", "Onion", "Beetroot"],
     },
     {
         id: 'q2335',
@@ -692,15 +588,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Italian dish is a flat round bread topped with cheese and tomato?',
         correctPool: ['Pizza'],
-        wrongPool: ['Pasta', 'Lasagna', 'Risotto', 'Focaccia'],
-    },
-    {
-        id: 'q2336',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which country is sushi from?',
-        correctPool: ['Japan'],
-        wrongPool: ['China', 'Korea', 'Thailand', 'Vietnam'],
+        wrongPool: ["Pasta", "Lasagna", "Risotto", "Focaccia", "Burrito"],
     },
     {
         id: 'q2337',
@@ -708,15 +596,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country is the origin of pasta in popular belief?',
         correctPool: ['Italy'],
-        wrongPool: ['France', 'Greece', 'Spain', 'Germany'],
-    },
-    {
-        id: 'q2338',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'What is the main ingredient in guacamole?',
-        correctPool: ['Avocado'],
-        wrongPool: ['Tomato', 'Cucumber', 'Pea', 'Lime'],
+        wrongPool: ["France", "Greece", "Spain", "Germany", "China"],
     },
     {
         id: 'q2339',
@@ -724,15 +604,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet is made of milk solids soaked in sugar syrup and is round and brown?',
         correctPool: ['Gulab jamun'],
-        wrongPool: ['Rasgulla', 'Jalebi', 'Barfi', 'Laddu'],
-    },
-    {
-        id: 'q2340',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which Indian sweet is a spiral orange sweet soaked in syrup?',
-        correctPool: ['Jalebi'],
-        wrongPool: ['Gulab jamun', 'Rasgulla', 'Kheer', 'Peda'],
+        wrongPool: ["Rasgulla", "Jalebi", "Barfi", "Laddu", "Kaju katli"],
     },
     {
         id: 'q2341',
@@ -740,7 +612,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Bengali sweet is made from chhena and is white and spongy?',
         correctPool: ['Rasgulla'],
-        wrongPool: ['Gulab jamun', 'Sandesh', 'Mysore pak', 'Kaju katli'],
+        wrongPool: ["Gulab jamun", "Sandesh", "Mysore pak", "Kaju katli", "Peda"],
     },
     {
         id: 'q2342',
@@ -748,7 +620,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet is made from cashew nuts and sugar and is diamond-shaped?',
         correctPool: ['Kaju katli'],
-        wrongPool: ['Barfi', 'Jalebi', 'Soan papdi', 'Peda'],
+        wrongPool: ["Barfi", "Jalebi", "Soan papdi", "Peda", "Rasgulla"],
     },
     {
         id: 'q2343',
@@ -756,7 +628,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which drink is made by steeping dried leaves in hot water?',
         correctPool: ['Tea'],
-        wrongPool: ['Coffee', 'Lassi', 'Juice', 'Milk'],
+        wrongPool: ["Coffee", "Lassi", "Juice", "Milk", "Soda"],
     },
     {
         id: 'q2344',
@@ -764,7 +636,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dairy product is made by churning cream?',
         correctPool: ['Butter'],
-        wrongPool: ['Cheese', 'Curd', 'Paneer', 'Ghee'],
+        wrongPool: ["Cheese", "Curd", "Paneer", "Ghee", "Yoghurt"],
     },
     {
         id: 'q2345',
@@ -772,15 +644,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dairy product is made by curdling milk and pressing it?',
         correctPool: ['Paneer'],
-        wrongPool: ['Butter', 'Ghee', 'Khoya', 'Curd'],
-    },
-    {
-        id: 'q2346',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'Which fruit has seeds on the outside?',
-        correctPool: ['Strawberry'],
-        wrongPool: ['Apple', 'Banana', 'Grape', 'Mango'],
+        wrongPool: ["Butter", "Ghee", "Khoya", "Curd", "Cream"],
     },
     {
         id: 'q2347',
@@ -788,7 +652,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian snack is a fried pastry with spiced potato filling?',
         correctPool: ['Samosa'],
-        wrongPool: ['Pakora', 'Kachori', 'Bhel', 'Vada pav'],
+        wrongPool: ["Pakora", "Kachori", "Bhel", "Vada pav", "Idli"],
     },
     {
         id: 'q2348',
@@ -796,7 +660,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Mumbai street food is a spicy potato fritter in a bun?',
         correctPool: ['Vada pav'],
-        wrongPool: ['Pav bhaji', 'Bhel puri', 'Misal pav', 'Dabeli'],
+        wrongPool: ["Pav bhaji", "Bhel puri", "Misal pav", "Dabeli", "Samosa"],
     },
     {
         id: 'q2349',
@@ -804,7 +668,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dish is made of rice, spices and meat or vegetables cooked together and is popular in Hyderabad?',
         correctPool: ['Biryani'],
-        wrongPool: ['Pulao', 'Khichdi', 'Fried rice', 'Kheer'],
+        wrongPool: ["Pulao", "Khichdi", "Fried rice", "Kheer", "Upma"],
     },
     {
         id: 'q2350',
@@ -812,7 +676,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the yellow spice that gives curry its colour?',
         correctPool: ['Turmeric'],
-        wrongPool: ['Saffron', 'Cumin', 'Paprika', 'Ginger'],
+        wrongPool: ["Saffron", "Cumin", "Paprika", "Ginger", "Chilli"],
     },
     {
         id: 'q2351',
@@ -820,7 +684,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which is the most expensive spice in the world by weight?',
         correctPool: ['Saffron'],
-        wrongPool: ['Vanilla', 'Cardamom', 'Cinnamon', 'Pepper'],
+        wrongPool: ["Vanilla", "Cardamom", "Cinnamon", "Pepper", "Salt"],
     },
     {
         id: 'q2352',
@@ -828,7 +692,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which spice is called the king of spices?',
         correctPool: ['Black pepper'],
-        wrongPool: ['Cardamom', 'Cumin', 'Clove', 'Turmeric'],
+        wrongPool: ["Cardamom", "Cumin", "Clove", "Turmeric", "Fennel"],
     },
     {
         id: 'q2353',
@@ -836,7 +700,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian drink is made of yoghurt blended with water or fruits?',
         correctPool: ['Lassi'],
-        wrongPool: ['Chai', 'Thandai', 'Nimbu pani', 'Jaljeera'],
+        wrongPool: ["Chai", "Thandai", "Nimbu pani", "Jaljeera", "Sugarcane juice"],
     },
     {
         id: 'q2354',
@@ -844,7 +708,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which cereal grain is used to make the popular South Indian dish upma?',
         correctPool: ['Semolina'],
-        wrongPool: ['Rice', 'Wheat flour', 'Oats', 'Corn'],
+        wrongPool: ["Rice", "Wheat flour", "Oats", "Corn", "Maize"],
     },
     {
         id: 'q2355',
@@ -852,15 +716,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which city is famous for Hyderabadi biryani?',
         correctPool: ['Hyderabad'],
-        wrongPool: ['Lucknow', 'Kolkata', 'Chennai', 'Delhi'],
-    },
-    {
-        id: 'q2356',
-        difficulty: 'easy',
-        category: 'food',
-        prompt: 'What is the main ingredient in chocolate?',
-        correctPool: ['Cocoa'],
-        wrongPool: ['Coffee', 'Vanilla', 'Caramel', 'Sugar cane'],
+        wrongPool: ["Lucknow", "Kolkata", "Chennai", "Delhi", "Mumbai"],
     },
     {
         id: 'q2358',
@@ -868,7 +724,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Gujarati snack is made of steamed fermented gram flour?',
         correctPool: ['Dhokla'],
-        wrongPool: ['Thepla', 'Fafda', 'Khakhra', 'Handvo'],
+        wrongPool: ["Thepla", "Fafda", "Khakhra", "Handvo", "Pani puri"],
     },
     {
         id: 'q2359',
@@ -876,7 +732,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dish has a base of rice and lentils cooked together?',
         correctPool: ['Khichdi'],
-        wrongPool: ['Pulao', 'Biryani', 'Pongal', 'Upma'],
+        wrongPool: ["Pulao", "Biryani", "Pongal", "Upma", "Poha"],
     },
     {
         id: 'q2361',
@@ -884,7 +740,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fast food chain\'s logo is golden arches?',
         correctPool: ['McDonald\'s'],
-        wrongPool: ['KFC', 'Burger King', 'Subway', 'Domino\'s'],
+        wrongPool: ["KFC", "Burger King", "Subway", "Domino's", "Pizza Hut"],
     },
     {
         id: 'q2362',
@@ -892,7 +748,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which seafood is used in sushi rolls to wrap the rice?',
         correctPool: ['Seaweed'],
-        wrongPool: ['Fish skin', 'Lettuce', 'Rice paper', 'Banana leaf'],
+        wrongPool: ["Fish skin", "Lettuce", "Rice paper", "Banana leaf", "Cabbage leaf"],
     },
     {
         id: 'q2363',
@@ -900,23 +756,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which snack is made by popping kernels of corn?',
         correctPool: ['Popcorn'],
-        wrongPool: ['Cornflakes', 'Chips', 'Nachos', 'Granola'],
-    },
-    {
-        id: 'q2364',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which country is famous for the dish paella?',
-        correctPool: ['Spain'],
-        wrongPool: ['Italy', 'Portugal', 'Mexico', 'France'],
-    },
-    {
-        id: 'q2365',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which country does kimchi come from?',
-        correctPool: ['Korea'],
-        wrongPool: ['Japan', 'China', 'Thailand', 'Vietnam'],
+        wrongPool: ["Cornflakes", "Chips", "Nachos", "Granola", "Muesli"],
     },
     {
         id: 'q2366',
@@ -924,23 +764,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which country does the taco originate from?',
         correctPool: ['Mexico'],
-        wrongPool: ['Spain', 'Brazil', 'Argentina', 'Chile'],
-    },
-    {
-        id: 'q2367',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which cheese is traditionally used in a Greek salad?',
-        correctPool: ['Feta'],
-        wrongPool: ['Mozzarella', 'Cheddar', 'Parmesan', 'Brie'],
-    },
-    {
-        id: 'q2368',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which cheese is traditionally used on pizza Margherita?',
-        correctPool: ['Mozzarella'],
-        wrongPool: ['Cheddar', 'Feta', 'Gouda', 'Parmesan'],
+        wrongPool: ["Spain", "Brazil", "Argentina", "Chile", "Peru"],
     },
     {
         id: 'q2369',
@@ -948,7 +772,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which spice comes from the dried stigmas of the crocus flower?',
         correctPool: ['Saffron'],
-        wrongPool: ['Turmeric', 'Paprika', 'Cumin', 'Clove'],
+        wrongPool: ["Turmeric", "Paprika", "Cumin", "Clove", "Cinnamon"],
     },
     {
         id: 'q2370',
@@ -956,7 +780,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is famous for dhokla?',
         correctPool: ['Gujarat'],
-        wrongPool: ['Rajasthan', 'Punjab', 'Maharashtra', 'Kerala'],
+        wrongPool: ["Rajasthan", "Punjab", "Maharashtra", "Kerala", "Assam"],
     },
     {
         id: 'q2371',
@@ -964,7 +788,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is famous for sarson da saag and makki di roti?',
         correctPool: ['Punjab'],
-        wrongPool: ['Gujarat', 'Bengal', 'Kerala', 'Goa'],
+        wrongPool: ["Gujarat", "Bengal", "Kerala", "Goa", "Tamil Nadu"],
     },
     {
         id: 'q2372',
@@ -972,7 +796,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is famous for appam and stew?',
         correctPool: ['Kerala'],
-        wrongPool: ['Tamil Nadu', 'Karnataka', 'Goa', 'Telangana'],
+        wrongPool: ["Tamil Nadu", "Karnataka", "Goa", "Telangana", "Punjab"],
     },
     {
         id: 'q2373',
@@ -980,7 +804,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is famous for litti chokha?',
         correctPool: ['Bihar'],
-        wrongPool: ['Punjab', 'Rajasthan', 'Gujarat', 'Odisha'],
+        wrongPool: ["Punjab", "Rajasthan", "Gujarat", "Odisha", "Kerala"],
     },
     {
         id: 'q2374',
@@ -988,7 +812,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian city is famous for petha?',
         correctPool: ['Agra'],
-        wrongPool: ['Jaipur', 'Lucknow', 'Varanasi', 'Kanpur'],
+        wrongPool: ["Jaipur", "Lucknow", "Varanasi", "Kanpur", "Mysuru"],
     },
     {
         id: 'q2376',
@@ -996,7 +820,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian sweet is Mysuru famous for?',
         correctPool: ['Mysore pak'],
-        wrongPool: ['Peda', 'Barfi', 'Rasgulla', 'Sandesh'],
+        wrongPool: ["Peda", "Barfi", "Rasgulla", "Sandesh", "Jalebi"],
     },
     {
         id: 'q2377',
@@ -1004,7 +828,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian city is famous for its chaat and tunday kebabs?',
         correctPool: ['Lucknow'],
-        wrongPool: ['Bhopal', 'Jaipur', 'Kanpur', 'Amritsar'],
+        wrongPool: ["Bhopal", "Jaipur", "Kanpur", "Amritsar", "Chennai"],
     },
     {
         id: 'q2378',
@@ -1012,7 +836,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian city is famous for amritsari kulcha?',
         correctPool: ['Amritsar'],
-        wrongPool: ['Ludhiana', 'Jalandhar', 'Chandigarh', 'Patiala'],
+        wrongPool: ["Ludhiana", "Jalandhar", "Chandigarh", "Patiala", "Kochi"],
     },
     {
         id: 'q2379',
@@ -1020,7 +844,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet is Mathura famous for?',
         correctPool: ['Peda'],
-        wrongPool: ['Rasgulla', 'Petha', 'Jalebi', 'Gulab jamun'],
+        wrongPool: ["Rasgulla", "Petha", "Jalebi", "Gulab jamun", "Mysore pak"],
     },
     {
         id: 'q2380',
@@ -1028,7 +852,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dish is made of fermented rice and urad dal batter and is cooked on a griddle with a thick spongy texture?',
         correctPool: ['Uttapam'],
-        wrongPool: ['Dosa', 'Appam', 'Idli', 'Medu vada'],
+        wrongPool: ["Dosa", "Appam", "Idli", "Medu vada", "Chapati"],
     },
     {
         id: 'q2381',
@@ -1036,7 +860,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of the Italian dish risotto?',
         correctPool: ['Rice'],
-        wrongPool: ['Pasta', 'Potato', 'Bread', 'Polenta'],
+        wrongPool: ["Pasta", "Potato", "Bread", "Polenta", "Couscous"],
     },
     {
         id: 'q2382',
@@ -1044,7 +868,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of ratatouille?',
         correctPool: ['Vegetables'],
-        wrongPool: ['Meat', 'Fish', 'Pasta', 'Eggs'],
+        wrongPool: ["Meat", "Fish", "Pasta", "Eggs", "Rice"],
     },
     {
         id: 'q2383',
@@ -1052,7 +876,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is the main ingredient of a Black Forest cake besides chocolate?',
         correctPool: ['Cherries'],
-        wrongPool: ['Strawberries', 'Raspberries', 'Blueberries', 'Plums'],
+        wrongPool: ["Strawberries", "Raspberries", "Blueberries", "Plums", "Bananas"],
     },
     {
         id: 'q2384',
@@ -1060,7 +884,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the French word for a flaky crescent-shaped pastry?',
         correctPool: ['Croissant'],
-        wrongPool: ['Baguette', 'Brioche', 'Éclair', 'Macaron'],
+        wrongPool: ["Baguette", "Brioche", "Éclair", "Macaron", "Crêpe"],
     },
     {
         id: 'q2385',
@@ -1068,7 +892,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Japanese rice wine called?',
         correctPool: ['Sake'],
-        wrongPool: ['Soju', 'Baijiu', 'Mirin', 'Shochu'],
+        wrongPool: ["Soju", "Baijiu", "Mirin", "Shochu", "Tequila"],
     },
     {
         id: 'q2386',
@@ -1076,7 +900,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Japanese noodle soup with broth and noodles often topped with egg called?',
         correctPool: ['Ramen'],
-        wrongPool: ['Udon', 'Soba', 'Pho', 'Laksa'],
+        wrongPool: ["Udon", "Soba", "Pho", "Laksa", "Sashimi"],
     },
     {
         id: 'q2387',
@@ -1084,7 +908,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Vietnamese noodle soup called?',
         correctPool: ['Pho'],
-        wrongPool: ['Ramen', 'Laksa', 'Tom yum', 'Udon'],
+        wrongPool: ["Ramen", "Laksa", "Tom yum", "Udon", "Pad thai"],
     },
     {
         id: 'q2388',
@@ -1092,7 +916,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Thai soup is hot and sour with shrimp and lemongrass?',
         correctPool: ['Tom yum'],
-        wrongPool: ['Pho', 'Laksa', 'Ramen', 'Miso soup'],
+        wrongPool: ["Pho", "Laksa", "Ramen", "Miso soup", "Borscht"],
     },
     {
         id: 'q2389',
@@ -1100,7 +924,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Italian dessert made of coffee-soaked ladyfingers and mascarpone?',
         correctPool: ['Tiramisu'],
-        wrongPool: ['Panna cotta', 'Gelato', 'Cannoli', 'Zabaglione'],
+        wrongPool: ["Panna cotta", "Gelato", "Cannoli", "Zabaglione", "Crème brûlée"],
     },
     {
         id: 'q2390',
@@ -1108,7 +932,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which nut is the main ingredient in pesto?',
         correctPool: ['Pine nuts'],
-        wrongPool: ['Almonds', 'Walnuts', 'Peanuts', 'Cashews'],
+        wrongPool: ["Almonds", "Walnuts", "Peanuts", "Cashews", "Coconut"],
     },
     {
         id: 'q2391',
@@ -1116,7 +940,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is used to make wine?',
         correctPool: ['Grapes'],
-        wrongPool: ['Apples', 'Plums', 'Mangoes', 'Oranges'],
+        wrongPool: ["Apples", "Plums", "Mangoes", "Oranges", "Bananas"],
     },
     {
         id: 'q2392',
@@ -1124,15 +948,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which grain is beer mainly made from?',
         correctPool: ['Barley'],
-        wrongPool: ['Rice', 'Wheat', 'Oats', 'Rye'],
-    },
-    {
-        id: 'q2393',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'What is the national dish of Scotland made from sheep\'s offal?',
-        correctPool: ['Haggis'],
-        wrongPool: ['Black pudding', 'Stovies', 'Cullen skink', 'Neeps'],
+        wrongPool: ["Rice", "Wheat", "Oats", "Rye", "Maize"],
     },
     {
         id: 'q2394',
@@ -1140,7 +956,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which cuisine is known for dishes such as dim sum?',
         correctPool: ['Cantonese'],
-        wrongPool: ['Sichuan', 'Korean', 'Thai', 'Japanese'],
+        wrongPool: ["Sichuan", "Korean", "Thai", "Japanese", "Mexican"],
     },
     {
         id: 'q2395',
@@ -1148,15 +964,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Korean dish of rice topped with vegetables and meat, served in a hot stone bowl?',
         correctPool: ['Bibimbap'],
-        wrongPool: ['Bulgogi', 'Kimbap', 'Tteokbokki', 'Japchae'],
-    },
-    {
-        id: 'q2396',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which Indian state is the biggest producer of tea?',
-        correctPool: ['Assam'],
-        wrongPool: ['Kerala', 'West Bengal', 'Tamil Nadu', 'Karnataka'],
+        wrongPool: ["Bulgogi", "Kimbap", "Tteokbokki", "Japchae", "Sushi"],
     },
     {
         id: 'q2397',
@@ -1164,7 +972,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian state is the largest producer of coffee?',
         correctPool: ['Karnataka'],
-        wrongPool: ['Kerala', 'Tamil Nadu', 'Assam', 'Andhra Pradesh'],
+        wrongPool: ["Kerala", "Tamil Nadu", "Assam", "Andhra Pradesh", "Punjab"],
     },
     {
         id: 'q2398',
@@ -1172,15 +980,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which is the largest producer of mangoes in the world?',
         correctPool: ['India'],
-        wrongPool: ['China', 'Brazil', 'Mexico', 'Thailand'],
-    },
-    {
-        id: 'q2399',
-        difficulty: 'medium',
-        category: 'food',
-        prompt: 'Which is the national fruit of India?',
-        correctPool: ['Mango'],
-        wrongPool: ['Banana', 'Jackfruit', 'Guava', 'Apple'],
+        wrongPool: ["China", "Brazil", "Mexico", "Thailand", "Russia"],
     },
     {
         id: 'q2400',
@@ -1189,7 +989,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which cuisine does the dish rendang belong to?',
         correctPool: ['Indonesian'],
-        wrongPool: ['Thai', 'Malaysian', 'Filipino', 'Vietnamese'],
+        wrongPool: ["Thai", "Malaysian", "Filipino", "Vietnamese", "Japanese"],
     },
     {
         id: 'q2401',
@@ -1198,7 +998,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Peruvian dish is raw fish cured in citrus juice?',
         correctPool: ['Ceviche'],
-        wrongPool: ['Empanada', 'Churrasco', 'Arepa', 'Feijoada'],
+        wrongPool: ["Empanada", "Churrasco", "Arepa", "Feijoada", "Paella"],
     },
     {
         id: 'q2402',
@@ -1207,7 +1007,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the national dish of Brazil, a black bean stew with pork?',
         correctPool: ['Feijoada'],
-        wrongPool: ['Ceviche', 'Empanada', 'Asado', 'Moqueca'],
+        wrongPool: ["Ceviche", "Empanada", "Asado", "Moqueca", "Paella"],
     },
     {
         id: 'q2403',
@@ -1216,7 +1016,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Moroccan dish is slow-cooked in a conical clay pot?',
         correctPool: ['Tagine'],
-        wrongPool: ['Couscous', 'Harira', 'Shakshuka', 'Pastilla'],
+        wrongPool: ["Couscous", "Harira", "Shakshuka", "Pastilla", "Kebab"],
     },
     {
         id: 'q2404',
@@ -1225,7 +1025,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Middle Eastern dish of poached eggs in spiced tomato sauce?',
         correctPool: ['Shakshuka'],
-        wrongPool: ['Falafel', 'Hummus', 'Tabbouleh', 'Shawarma'],
+        wrongPool: ["Falafel", "Hummus", "Tabbouleh", "Shawarma", "Baba ghanoush"],
     },
     {
         id: 'q2405',
@@ -1234,7 +1034,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the Georgian cheese-filled bread boat called?',
         correctPool: ['Khachapuri'],
-        wrongPool: ['Lavash', 'Pita', 'Naan', 'Focaccia'],
+        wrongPool: ["Lavash", "Pita", "Naan", "Focaccia", "Bagel"],
     },
     {
         id: 'q2407',
@@ -1243,7 +1043,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Hungarian stew is flavoured heavily with paprika?',
         correctPool: ['Goulash'],
-        wrongPool: ['Borscht', 'Pierogi', 'Schnitzel', 'Stroganoff'],
+        wrongPool: ["Borscht", "Pierogi", "Schnitzel", "Stroganoff", "Ratatouille"],
     },
     {
         id: 'q2408',
@@ -1252,7 +1052,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Russian soup is made with beetroot?',
         correctPool: ['Borscht'],
-        wrongPool: ['Goulash', 'Shchi', 'Solyanka', 'Okroshka'],
+        wrongPool: ["Goulash", "Shchi", "Solyanka", "Okroshka", "Gazpacho"],
     },
     {
         id: 'q2409',
@@ -1260,7 +1060,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient in the Indian dessert gajar ka halwa?',
         correctPool: ['Carrots'],
-        wrongPool: ['Beetroot', 'Pumpkin', 'Sweet potato', 'Radish'],
+        wrongPool: ["Beetroot", "Pumpkin", "Sweet potato", "Radish", "Potato"],
     },
     {
         id: 'q2410',
@@ -1269,7 +1069,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the main ingredient of rasmalai?',
         correctPool: ['Chhena'],
-        wrongPool: ['Khoya', 'Rice', 'Milk powder', 'Flour'],
+        wrongPool: ["Khoya", "Rice", "Milk powder", "Flour", "Semolina"],
     },
     {
         id: 'q2411',
@@ -1277,7 +1077,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian spice mix literally means "mixture of spices"?',
         correctPool: ['Garam masala'],
-        wrongPool: ['Chaat masala', 'Panch phoron', 'Sambar powder', 'Curry powder'],
+        wrongPool: ["Chaat masala", "Panch phoron", "Sambar powder", "Curry powder", "Rasam powder"],
     },
     {
         id: 'q2412',
@@ -1286,7 +1086,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which five-spice blend is used in Bengali cooking?',
         correctPool: ['Panch phoron'],
-        wrongPool: ['Garam masala', 'Sambar powder', 'Rasam powder', 'Chaat masala'],
+        wrongPool: ["Garam masala", "Sambar powder", "Rasam powder", "Chaat masala", "Kitchen king masala"],
     },
     {
         id: 'q2413',
@@ -1295,7 +1095,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'What is the traditional Kashmiri wazwan\'s famous dish of meatballs in red gravy?',
         correctPool: ['Rista'],
-        wrongPool: ['Gushtaba', 'Tabak maaz', 'Yakhni', 'Dum aloo'],
+        wrongPool: ["Gushtaba", "Tabak maaz", "Yakhni", "Dum aloo", "Shami kebab"],
     },
     {
         id: 'q2414',
@@ -1303,7 +1103,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Rajasthani dish consists of baked wheat balls with lentils and churma?',
         correctPool: ['Dal baati churma'],
-        wrongPool: ['Gatte ki sabzi', 'Ker sangri', 'Laal maas', 'Bajre ki roti'],
+        wrongPool: ["Gatte ki sabzi", "Ker sangri", "Laal maas", "Bajre ki roti", "Pav bhaji"],
     },
     {
         id: 'q2415',
@@ -1311,7 +1111,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Goan dish is a spicy, tangy pork curry?',
         correctPool: ['Vindaloo'],
-        wrongPool: ['Xacuti', 'Cafreal', 'Sorpotel', 'Balchão'],
+        wrongPool: ["Xacuti", "Cafreal", "Sorpotel", "Balchão", "Rogan josh"],
     },
     {
         id: 'q2416',
@@ -1320,7 +1120,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Parsi dish is made of rice, lentils and meat or masala-spiced?',
         correctPool: ['Dhansak'],
-        wrongPool: ['Patra ni machhi', 'Sali boti', 'Lagan nu custard', 'Akuri'],
+        wrongPool: ["Patra ni machhi", "Sali boti", "Lagan nu custard", "Akuri", "Biryani"],
     },
     {
         id: 'q2417',
@@ -1328,7 +1128,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Chettinad speciality is a spicy pepper chicken from Tamil Nadu?',
         correctPool: ['Chicken Chettinad'],
-        wrongPool: ['Chicken 65', 'Butter chicken', 'Kozhi curry', 'Malabar chicken'],
+        wrongPool: ["Chicken 65", "Butter chicken", "Kozhi curry", "Malabar chicken", "Tandoori chicken"],
     },
     {
         id: 'q2419',
@@ -1336,7 +1136,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which beverage is called the national drink of Scotland?',
         correctPool: ['Whisky'],
-        wrongPool: ['Gin', 'Beer', 'Mead', 'Cider'],
+        wrongPool: ["Gin", "Beer", "Mead", "Cider", "Vodka"],
     },
     {
         id: 'q2421',
@@ -1344,7 +1144,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which coffee drink consists of espresso with steamed milk foam in equal parts?',
         correctPool: ['Cappuccino'],
-        wrongPool: ['Latte', 'Macchiato', 'Americano', 'Ristretto'],
+        wrongPool: ["Latte", "Macchiato", "Americano", "Ristretto", "Flat white"],
     },
     {
         id: 'q2422',
@@ -1353,7 +1153,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which tea is semi-oxidised and between green and black tea?',
         correctPool: ['Oolong'],
-        wrongPool: ['White tea', 'Matcha', 'Rooibos', 'Earl Grey'],
+        wrongPool: ["White tea", "Matcha", "Rooibos", "Earl Grey", "Masala chai"],
     },
     {
         id: 'q2423',
@@ -1362,7 +1162,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which tea is flavoured with bergamot oil?',
         correctPool: ['Earl Grey'],
-        wrongPool: ['Darjeeling', 'Assam', 'Oolong', 'Chamomile'],
+        wrongPool: ["Darjeeling", "Assam", "Oolong", "Chamomile", "Green tea"],
     },
     {
         id: 'q2424',
@@ -1370,7 +1170,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Japanese tea is a powdered green tea used in ceremonies?',
         correctPool: ['Matcha'],
-        wrongPool: ['Sencha', 'Genmaicha', 'Hojicha', 'Gyokuro'],
+        wrongPool: ["Sencha", "Genmaicha", "Hojicha", "Gyokuro", "Kombucha"],
     },
     {
         id: 'q2425',
@@ -1378,7 +1178,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian region is famous for Darjeeling tea?',
         correctPool: ['West Bengal'],
-        wrongPool: ['Assam', 'Sikkim', 'Himachal Pradesh', 'Kerala'],
+        wrongPool: ["Assam", "Sikkim", "Himachal Pradesh", "Kerala", "Tamil Nadu"],
     },
     {
         id: 'q2426',
@@ -1386,7 +1186,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet is known as Mithai of Bengal made of cottage cheese, shaped as a flower?',
         correctPool: ['Sandesh'],
-        wrongPool: ['Rasgulla', 'Mishti doi', 'Chomchom', 'Pantua'],
+        wrongPool: ["Rasgulla", "Mishti doi", "Chomchom", "Pantua", "Kaju katli"],
     },
     {
         id: 'q2427',
@@ -1395,7 +1195,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is the Philippines national fruit?',
         correctPool: ['Mango'],
-        wrongPool: ['Banana', 'Pineapple', 'Durian', 'Coconut'],
+        wrongPool: ["Banana", "Pineapple", "Durian", "Coconut", "Apple"],
     },
     {
         id: 'q2429',
@@ -1404,15 +1204,15 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is the national fruit of Bangladesh?',
         correctPool: ['Jackfruit'],
-        wrongPool: ['Mango', 'Banana', 'Lychee', 'Guava'],
+        wrongPool: ["Mango", "Banana", "Lychee", "Guava", "Apple"],
     },
     {
         id: 'q2430',
         difficulty: 'medium',
         category: 'food',
-        prompt: 'Which Indian state produces the most apples?',
+        prompt: 'Which part of India grows the most apples?',
         correctPool: ['Jammu and Kashmir'],
-        wrongPool: ['Himachal Pradesh', 'Uttarakhand', 'Arunachal Pradesh', 'Punjab'],
+        wrongPool: ["Himachal Pradesh", "Uttarakhand", "Arunachal Pradesh", "Punjab", "Kerala"],
     },
     {
         id: 'q2431',
@@ -1420,7 +1220,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is yellow, curved and peeled before eating?',
         correctPool: ['Banana'],
-        wrongPool: ['Mango', 'Pear', 'Papaya', 'Lemon'],
+        wrongPool: ["Mango", "Pear", "Papaya", "Lemon", "Cucumber"],
     },
     {
         id: 'q2432',
@@ -1428,7 +1228,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Indian flatbread is made from whole wheat flour and cooked on a tawa?',
         correctPool: ['Chapati'],
-        wrongPool: ['Naan', 'Bhatura', 'Kulcha', 'Puri'],
+        wrongPool: ["Naan", "Bhatura", "Kulcha", "Puri", "Croissant"],
     },
     {
         id: 'q2433',
@@ -1436,7 +1236,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which fruit is the main ingredient of apple pie?',
         correctPool: ['Apple'],
-        wrongPool: ['Pear', 'Peach', 'Plum', 'Cherry'],
+        wrongPool: ["Pear", "Peach", "Plum", "Cherry", "Mango"],
     },
     {
         id: 'q2434',
@@ -1444,7 +1244,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet treat is frozen and served in a cone?',
         correctPool: ['Ice cream'],
-        wrongPool: ['Pudding', 'Custard', 'Jelly', 'Cake'],
+        wrongPool: ["Pudding", "Custard", "Jelly", "Cake", "Soup"],
     },
     {
         id: 'q2435',
@@ -1452,7 +1252,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which orange vegetable do rabbits love to eat?',
         correctPool: ['Carrot'],
-        wrongPool: ['Pumpkin', 'Sweet potato', 'Radish', 'Tomato'],
+        wrongPool: ["Pumpkin", "Sweet potato", "Radish", "Tomato", "Cabbage"],
     },
     {
         id: 'q2436',
@@ -1460,7 +1260,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which hot beverage is made from roasted beans?',
         correctPool: ['Coffee'],
-        wrongPool: ['Tea', 'Cocoa', 'Chai', 'Milk'],
+        wrongPool: ["Tea", "Cocoa", "Chai", "Milk", "Lemonade"],
     },
     {
         id: 'q2437',
@@ -1468,7 +1268,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which sweet is Bengal famous for, made of date palm jaggery and milk?',
         correctPool: ['Nolen gurer rasgulla'],
-        wrongPool: ['Mysore pak', 'Jalebi', 'Kaju katli', 'Peda'],
+        wrongPool: ["Mysore pak", "Jalebi", "Kaju katli", "Peda", "Soan papdi"],
     },
     {
         id: 'q2438',
@@ -1476,7 +1276,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dish is a Maharashtrian thali\'s sweet stuffed flatbread filled with jaggery and gram dal?',
         correctPool: ['Puran poli'],
-        wrongPool: ['Thalipeeth', 'Shrikhand', 'Modak', 'Basundi'],
+        wrongPool: ["Thalipeeth", "Shrikhand", "Modak", "Basundi", "Sabudana khichdi"],
     },
     {
         id: 'q2439',
@@ -1484,7 +1284,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which Maharashtrian sweet is steamed dumpling offered to Lord Ganesha?',
         correctPool: ['Modak'],
-        wrongPool: ['Laddu', 'Peda', 'Barfi', 'Jalebi'],
+        wrongPool: ["Laddu", "Peda", "Barfi", "Jalebi", "Rasgulla"],
     },
     {
         id: 'q2440',
@@ -1492,7 +1292,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: 'Which dish consists of lentil dumplings soaked in yoghurt?',
         correctPool: ['Dahi vada'],
-        wrongPool: ['Medu vada', 'Idli', 'Pakora', 'Bonda'],
+        wrongPool: ["Medu vada", "Idli", "Pakora", "Bonda", "Samosa"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1502,7 +1302,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country is bibimbap from?",
         correctPool: ["South Korea"],
-        wrongPool: ["Japan", "China", "Vietnam", "Thailand"],
+        wrongPool: ["Japan", "China", "Vietnam", "Thailand", "India"],
     },
     {
         id: 'q4534',
@@ -1511,7 +1311,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country are pierogi dumplings from?",
         correctPool: ["Poland"],
-        wrongPool: ["Russia", "Germany", "Hungary", "Czech Republic"],
+        wrongPool: ["Russia", "Germany", "Hungary", "Czech Republic", "Spain"],
     },
     {
         id: 'q4535',
@@ -1520,7 +1320,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country is moussaka from?",
         correctPool: ["Greece"],
-        wrongPool: ["Turkey", "Italy", "Lebanon", "Spain"],
+        wrongPool: ["Turkey", "Italy", "Lebanon", "Spain", "Brazil"],
     },
     {
         id: 'q4536',
@@ -1529,7 +1329,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Greek cheese is traditionally made from sheep's milk?",
         correctPool: ["Feta"],
-        wrongPool: ["Halloumi", "Ricotta", "Manchego", "Brie"],
+        wrongPool: ["Halloumi", "Ricotta", "Manchego", "Brie", "Cheddar"],
     },
     {
         id: 'q4537',
@@ -1538,7 +1338,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which spice is called the 'queen of spices'?",
         correctPool: ["Cardamom"],
-        wrongPool: ["Saffron", "Cinnamon", "Cumin", "Clove"],
+        wrongPool: ["Saffron", "Cinnamon", "Cumin", "Clove", "Turmeric"],
     },
     {
         id: 'q4538',
@@ -1547,7 +1347,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which spice is the dried flower bud of a tree?",
         correctPool: ["Clove"],
-        wrongPool: ["Cinnamon", "Nutmeg", "Star anise", "Cumin"],
+        wrongPool: ["Cinnamon", "Nutmeg", "Star anise", "Cumin", "Ginger"],
     },
     {
         id: 'q4539',
@@ -1556,7 +1356,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which spice comes from the inner bark of a tree?",
         correctPool: ["Cinnamon"],
-        wrongPool: ["Clove", "Pepper", "Ginger", "Saffron"],
+        wrongPool: ["Clove", "Pepper", "Ginger", "Saffron", "Turmeric"],
     },
     {
         id: 'q4540',
@@ -1565,7 +1365,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which spice is a seed wrapped in a red lacy coat called mace?",
         correctPool: ["Nutmeg"],
-        wrongPool: ["Cardamom", "Clove", "Allspice", "Star anise"],
+        wrongPool: ["Cardamom", "Clove", "Allspice", "Star anise", "Black pepper"],
     },
     {
         id: 'q4541',
@@ -1574,7 +1374,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is ghee?",
         correctPool: ["Clarified butter"],
-        wrongPool: ["Thickened milk", "Fresh cream", "Buttermilk", "Cottage cheese"],
+        wrongPool: ["Thickened milk", "Fresh cream", "Buttermilk", "Cottage cheese", "Sugar syrup"],
     },
     {
         id: 'q4542',
@@ -1583,7 +1383,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is the main ingredient of sarson ka saag?",
         correctPool: ["Mustard greens"],
-        wrongPool: ["Spinach", "Fenugreek leaves", "Amaranth", "Cabbage"],
+        wrongPool: ["Spinach", "Fenugreek leaves", "Amaranth", "Cabbage", "Lettuce"],
     },
     {
         id: 'q4543',
@@ -1592,7 +1392,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Pitha and masor tenga are dishes from which state?",
         correctPool: ["Assam"],
-        wrongPool: ["Odisha", "West Bengal", "Manipur", "Tripura"],
+        wrongPool: ["Odisha", "West Bengal", "Manipur", "Tripura", "Punjab"],
     },
     {
         id: 'q4544',
@@ -1601,7 +1401,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which city is famous for galouti and kakori kebabs?",
         correctPool: ["Lucknow"],
-        wrongPool: ["Hyderabad", "Delhi", "Bhopal", "Rampur"],
+        wrongPool: ["Hyderabad", "Delhi", "Bhopal", "Rampur", "Chennai"],
     },
     {
         id: 'q4545',
@@ -1610,7 +1410,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Bengali sweet is yoghurt set in clay pots?",
         correctPool: ["Mishti doi"],
-        wrongPool: ["Sandesh", "Rasmalai", "Shrikhand", "Chhena poda"],
+        wrongPool: ["Sandesh", "Rasmalai", "Shrikhand", "Chhena poda", "Kulfi"],
     },
     {
         id: 'q4546',
@@ -1619,7 +1419,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Rajasthani sweet is a honeycomb-like disc soaked in syrup, eaten at Teej?",
         correctPool: ["Ghevar"],
-        wrongPool: ["Malpua", "Balushahi", "Imarti", "Mohanthal"],
+        wrongPool: ["Malpua", "Balushahi", "Imarti", "Mohanthal", "Rasgulla"],
     },
     {
         id: 'q4547',
@@ -1628,7 +1428,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Bebinca, a layered dessert, comes from which state?",
         correctPool: ["Goa"],
-        wrongPool: ["Kerala", "Karnataka", "Maharashtra", "Puducherry"],
+        wrongPool: ["Kerala", "Karnataka", "Maharashtra", "Puducherry", "Punjab"],
     },
     {
         id: 'q4548',
@@ -1637,7 +1437,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Aam panna is made from which fruit?",
         correctPool: ["Raw mango"],
-        wrongPool: ["Tamarind", "Lime", "Gooseberry", "Raw papaya"],
+        wrongPool: ["Tamarind", "Lime", "Gooseberry", "Raw papaya", "Watermelon"],
     },
     {
         id: 'q4549',
@@ -1646,7 +1446,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Sabudana (tapioca pearls) is made from which plant?",
         correctPool: ["Cassava"],
-        wrongPool: ["Potato", "Rice", "Wheat", "Arrowroot"],
+        wrongPool: ["Potato", "Rice", "Wheat", "Arrowroot", "Sugarcane"],
     },
     {
         id: 'q4550',
@@ -1655,7 +1455,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What grain is ragi mudde made from?",
         correctPool: ["Finger millet"],
-        wrongPool: ["Pearl millet", "Sorghum", "Barley", "Maize"],
+        wrongPool: ["Pearl millet", "Sorghum", "Barley", "Maize", "Rice"],
     },
     {
         id: 'q4551',
@@ -1664,7 +1464,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which lacy-edged Kerala pancake is made from fermented rice batter?",
         correctPool: ["Appam"],
-        wrongPool: ["Dosa", "Uttapam", "Puttu", "Neer dosa"],
+        wrongPool: ["Dosa", "Uttapam", "Puttu", "Neer dosa", "Paratha"],
     },
     {
         id: 'q4552',
@@ -1673,7 +1473,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is the Japanese name for raw fish served without rice?",
         correctPool: ["Sashimi"],
-        wrongPool: ["Sushi", "Tempura", "Teriyaki", "Ramen"],
+        wrongPool: ["Sushi", "Tempura", "Teriyaki", "Ramen", "Udon"],
     },
     {
         id: 'q4553',
@@ -1682,7 +1482,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What are small Italian dumplings made from potato and flour called?",
         correctPool: ["Gnocchi"],
-        wrongPool: ["Ravioli", "Tortellini", "Orzo", "Risotto"],
+        wrongPool: ["Ravioli", "Tortellini", "Orzo", "Risotto", "Lasagne"],
     },
     {
         id: 'q4554',
@@ -1691,7 +1491,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is cooking food sealed in a bag in a warm water bath called?",
         correctPool: ["Sous vide"],
-        wrongPool: ["Flambé", "Confit", "Braising", "En papillote"],
+        wrongPool: ["Flambé", "Confit", "Braising", "En papillote", "Deep frying"],
     },
     {
         id: 'q4555',
@@ -1700,7 +1500,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What does 'al dente' mean for cooked pasta?",
         correctPool: ["Firm to the bite"],
-        wrongPool: ["Very soft", "Cooked in butter", "With extra cheese", "Served cold"],
+        wrongPool: ["Very soft", "Cooked in butter", "With extra cheese", "Served cold", "With tomato sauce"],
     },
     {
         id: 'q4556',
@@ -1709,7 +1509,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which chemical gives chillies their heat?",
         correctPool: ["Capsaicin"],
-        wrongPool: ["Piperine", "Curcumin", "Menthol", "Allicin"],
+        wrongPool: ["Piperine", "Curcumin", "Menthol", "Allicin", "Caffeine"],
     },
     {
         id: 'q4557',
@@ -1718,7 +1518,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which scale measures how hot chilli peppers are?",
         correctPool: ["Scoville scale"],
-        wrongPool: ["Richter scale", "Brix scale", "Mohs scale", "Kelvin scale"],
+        wrongPool: ["Richter scale", "Brix scale", "Mohs scale", "Kelvin scale", "Beaufort scale"],
     },
     {
         id: 'q4558',
@@ -1727,7 +1527,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country grows the most mangoes?",
         correctPool: ["India"],
-        wrongPool: ["Brazil", "Mexico", "Thailand", "Pakistan"],
+        wrongPool: ["Brazil", "Mexico", "Thailand", "Pakistan", "China"],
     },
     {
         id: 'q4559',
@@ -1736,7 +1536,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country grows the most cocoa beans?",
         correctPool: ["Côte d'Ivoire"],
-        wrongPool: ["Ghana", "Brazil", "Indonesia", "Ecuador"],
+        wrongPool: ["Ghana", "Brazil", "Indonesia", "Ecuador", "Nigeria"],
     },
     {
         id: 'q4560',
@@ -1745,7 +1545,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which country produces the most tea?",
         correctPool: ["China"],
-        wrongPool: ["India", "Sri Lanka", "Kenya", "Japan"],
+        wrongPool: ["India", "Sri Lanka", "Kenya", "Japan", "Brazil"],
     },
     {
         id: 'q4561',
@@ -1754,7 +1554,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Mexican drink is made from the agave plant?",
         correctPool: ["Tequila"],
-        wrongPool: ["Rum", "Sake", "Vodka", "Pisco"],
+        wrongPool: ["Rum", "Sake", "Vodka", "Pisco", "Whisky"],
     },
     {
         id: 'q4562',
@@ -1763,7 +1563,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is the Japanese art of carving fruit and vegetables called?",
         correctPool: ["Mukimono"],
-        wrongPool: ["Ikebana", "Origami", "Bonsai", "Kintsugi"],
+        wrongPool: ["Ikebana", "Origami", "Bonsai", "Kintsugi", "Calligraphy"],
     },
     {
         id: 'q4563',
@@ -1772,7 +1572,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Hyderabadi dish is a slow-cooked meat and wheat porridge eaten at Ramadan?",
         correctPool: ["Haleem"],
-        wrongPool: ["Nihari", "Paya", "Korma", "Pathar ka gosht"],
+        wrongPool: ["Nihari", "Paya", "Korma", "Pathar ka gosht", "Biryani"],
     },
     {
         id: 'q4564',
@@ -1781,7 +1581,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is the Bengali mustard-fish dish 'shorshe ilish' made with?",
         correctPool: ["Hilsa"],
-        wrongPool: ["Rohu", "Pomfret", "Prawn", "Catla"],
+        wrongPool: ["Rohu", "Pomfret", "Prawn", "Catla", "Tuna"],
     },
     {
         id: 'q4599',
@@ -1790,7 +1590,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is kokum, used in Konkan and Goan cooking?",
         correctPool: ["A sour fruit"],
-        wrongPool: ["A rice cake", "A fish sauce", "A sweet syrup", "A type of chilli"],
+        wrongPool: ["A rice cake", "A fish sauce", "A sweet syrup", "A type of chilli", "A leafy vegetable"],
     },
     {
         id: 'q4600',
@@ -1799,7 +1599,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is hing (asafoetida) made from?",
         correctPool: ["Dried resin from a plant's root"],
-        wrongPool: ["Ground seeds", "Dried flower buds", "Tree bark", "A sea salt"],
+        wrongPool: ["Ground seeds", "Dried flower buds", "Tree bark", "A sea salt", "Ground tree bark"],
     },
     {
         id: 'q4601',
@@ -1808,7 +1608,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which leaf is used to wrap paan?",
         correctPool: ["Betel leaf"],
-        wrongPool: ["Banana leaf", "Curry leaf", "Bay leaf", "Mint leaf"],
+        wrongPool: ["Banana leaf", "Curry leaf", "Bay leaf", "Mint leaf", "Lotus leaf"],
     },
     {
         id: 'q4602',
@@ -1817,7 +1617,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What does 'umami' describe?",
         correctPool: ["A savoury taste"],
-        wrongPool: ["A sour taste", "A cooking pot", "A spice mix", "A sweet dessert"],
+        wrongPool: ["A sour taste", "A cooking pot", "A spice mix", "A sweet dessert", "A bitter drink"],
     },
     {
         id: 'q4603',
@@ -1826,7 +1626,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which costly fungus is traditionally sniffed out by pigs and dogs?",
         correctPool: ["Truffle"],
-        wrongPool: ["Morel", "Shiitake", "Chanterelle", "Porcini"],
+        wrongPool: ["Morel", "Shiitake", "Chanterelle", "Porcini", "Button mushroom"],
     },
     {
         id: 'q4604',
@@ -1835,7 +1635,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "What is caviar?",
         correctPool: ["Salted fish eggs"],
-        wrongPool: ["Pickled olives", "Snail meat", "Seaweed paste", "Duck liver"],
+        wrongPool: ["Pickled olives", "Snail meat", "Seaweed paste", "Duck liver", "Black beans"],
     },
     {
         id: 'q4605',
@@ -1844,7 +1644,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which Italian dessert's name means 'pick me up'?",
         correctPool: ["Tiramisu"],
-        wrongPool: ["Panna cotta", "Cannoli", "Gelato", "Zabaglione"],
+        wrongPool: ["Panna cotta", "Cannoli", "Gelato", "Zabaglione", "Cassata"],
     },
     {
         id: 'q4606',
@@ -1853,7 +1653,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Which French pastry's name means 'lightning'?",
         correctPool: ["Éclair"],
-        wrongPool: ["Croissant", "Macaron", "Profiterole", "Madeleine"],
+        wrongPool: ["Croissant", "Macaron", "Profiterole", "Madeleine", "Crêpe"],
     },
     {
         id: 'q4607',
@@ -1862,7 +1662,7 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "The croissant is named after which shape?",
         correctPool: ["Crescent"],
-        wrongPool: ["Horn", "Star", "Shell", "Ring"],
+        wrongPool: ["Horn", "Star", "Shell", "Ring", "Square"],
     },
     {
         id: 'q4608',
@@ -1871,6 +1671,6 @@ export const foodQuestions: QuizQuestion[] = [
         category: 'food',
         prompt: "Poha is made from which food?",
         correctPool: ["Flattened rice"],
-        wrongPool: ["Semolina", "Puffed wheat", "Corn flakes", "Ground lentils"],
+        wrongPool: ["Semolina", "Puffed wheat", "Corn flakes", "Ground lentils", "Rolled oats"],
     },
 ];

@@ -28,6 +28,7 @@ export type Wallet = {
     equipped: Partial<Record<ItemKind, string>>; // skin per kind
     pledges?: Record<string, Pledge>; // 👥 shares held for group buys, by buy id
     lastRefund?: { amount: number; item: string; at: number }; // 👥 a group buy that didn't happen (for the toast)
+    movedInAt?: number;          // 🏷️ when another phone's wallet last moved in (server only)
 };
 
 export const emptyWallet = (): Wallet => ({ coins: 0, earned: 0, seen: [], owned: [], equipped: {} });

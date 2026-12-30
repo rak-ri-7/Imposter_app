@@ -50,6 +50,28 @@ const putWallet = (tx: Tx, uid: string, exists: boolean, wallet: Wallet, now: nu
 };
 const sameLooks = (a: unknown, b: unknown) => JSON.stringify(a ?? {}) === JSON.stringify(b ?? {});
 
+// ── Is this result worth coins? ─────────────────────────────────────────
+// Phones write a game's result to the group, so the server checks it looks
+// like a real game before paying: you're in the group, at least two
+// players still in the group are listed (you among them), and it's recent.
+// Anyone listed who has since left is simply skipped, not a reason to refuse.
+export const RESULT_FRESH_MS = 30 * 60 * 1000;
+export const MIN_RESULT_PLAYERS = 2;
+export const resultPays = (g: Group, res: GameResult | null | undefined, uid: string, now: number): boolean => {
+    if (!res || !Array.isArray(res.rows) || typeof res.at !== 'number') return false;
+    const members = new Set(memberIds(g));
+    if (!members.has(uid)) return false;
+    const listed = new Set(res.rows.map((r) => r?.id).filter((id): id is string => typeof id === 'string' && members.has(id)));
+    if (!listed.has(uid) || listed.size < MIN_RESULT_PLAYERS) return false;
+    return Math.abs(now - res.at) <= RESULT_FRESH_MS;
+};
+
+// ── Moving a wallet between phones ──────────────────────────────────────
+// At most one wallet moves into a phone every 30 days, and a wallet that
+// just moved in can't move on again for 30 days. Changing phones still
+// works; funnelling many accounts' coins into one doesn't.
+export const MOVE_GAP_MS = 30 * 24 * 60 * 60 * 1000;
+
 // ── After a game, and whenever the group should show my looks ─────────
 // Pays the group's last result once (the daily cap applies), and tells the
 // group what I have on.
@@ -61,7 +83,7 @@ export const syncMe = (db: Db, uid: string, gid: unknown) =>
         const now = db.now();
         let w = walletOf(p?.wallet as Wallet | undefined);
         let coins = 0;
-        if (g!.lastResult) {
+        if (g!.lastResult && resultPays(g!, g!.lastResult, uid, now)) {
             const c = applyCoins(w, g!.lastResult, uid);
             if (c) {
                 w = c.wallet;
@@ -182,10 +204,15 @@ export const claimTagWallet = (db: Db, uid: string, tagId: unknown) =>
         const ow = walletOf(old?.wallet as Wallet | undefined);
         if (!old || (ow.coins === 0 && ow.owned.length === 0 && ow.earned === 0)) return { moved: 0 };
         const now = db.now();
+        const mw = walletOf(mine?.wallet as Wallet | undefined);
+        const days = (at: number) => Math.ceil((at + MOVE_GAP_MS - now) / (24 * 60 * 60 * 1000));
+        if (mw.movedInAt && now - mw.movedInAt < MOVE_GAP_MS) no(`Coins already moved to this phone recently. Try again in ${days(mw.movedInAt)} days.`);
+        if (ow.movedInAt && now - ow.movedInAt < MOVE_GAP_MS) no(`Those coins only just moved to that phone. Try again in ${days(ow.movedInAt)} days.`);
         // Shares the old phone has held stay with it (they're settled there).
         const moving = { ...ow, pledges: {} };
         const merged = mergeWallets(moving, mine?.wallet as Wallet | undefined);
-        merged.pledges = { ...walletOf(mine?.wallet as Wallet | undefined).pledges };
+        merged.pledges = { ...mw.pledges };
+        merged.movedInAt = now;
         putWallet(tx, uid, !!mine, merged, now);
         tx.update(prof(prev as string), { wallet: { ...emptyWallet(), pledges: ow.pledges ?? {} }, updatedAt: now });
         return { moved: ow.coins };

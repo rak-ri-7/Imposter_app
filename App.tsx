@@ -21,6 +21,7 @@ import CotFlowScreen from "./src/games/court-of-thieves/CotFlowScreen";
 import LiveTestScreen from "./src/games/cot-live/LiveTestScreen";
 import MtfFlowScreen from "./src/games/match-the-following/MtfFlowScreen";
 import RrfFlowScreen from "./src/games/roof-race/RrfFlowScreen";
+import MlFlowScreen from "./src/games/money-laundromat/MlFlowScreen";
 import TimerPassScreen from "./src/games/stop-the-timer/TimerPassScreen";
 import MtfPassScreen from "./src/games/match-the-following/MtfPassScreen";
 import QuizPassScreen from "./src/games/quiz-board/QuizPassScreen";
@@ -57,6 +58,7 @@ export type RootStackParamList = {
   CotLive: { groupId: string; playerId: string; name: string };
   MtfFlow: { groupId: string; playerId: string };
   RrfFlow: { groupId: string; playerId: string };
+  MlFlow: { groupId: string; playerId: string };
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -144,6 +146,7 @@ export default function App() {
           <Stack.Screen name="CotLive" component={LiveTestScreen as any} options={{ gestureEnabled: false }} />
           <Stack.Screen name="MtfFlow" component={MtfFlowScreen} />
           <Stack.Screen name="RrfFlow" component={RrfFlowScreen} />
+          <Stack.Screen name="MlFlow" component={MlFlowScreen} />
           {/* Pass-the-phone games: no swipe-back on iOS (one stray swipe would
               lose the game). They leave through their own End game buttons. */}
           <Stack.Screen name="TimerPass" component={TimerPassScreen} options={{ gestureEnabled: false }} />

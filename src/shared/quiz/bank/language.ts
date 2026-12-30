@@ -24,7 +24,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which of these words [IS_OR_IS_NOT] correctly used in the sentence: "I have ____ friends than before"?',
         correctPool: ['fewer', 'more', 'far fewer', 'a few more'],
-        wrongPool: ['less', 'fewest', 'least', 'lesser'],
+        wrongPool: ["less", "fewest", "least", "lesser", "lessest"],
     },
     {
         id: 'q59',
@@ -40,7 +40,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Same as 'huge'?",
         correctPool: ['Enormous', 'Massive', 'Gigantic', 'Colossal'],
-        wrongPool: ['Tiny', 'Small', 'Petite', 'Minuscule'],
+        wrongPool: ["Tiny", "Small", "Petite", "Minuscule", "Fragile"],
     },
     {
         id: 'q65',
@@ -48,7 +48,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Opposite of 'generous'?",
         correctPool: ['Stingy', 'Miserly', 'Selfish', 'Greedy', 'Tight-fisted'],
-        wrongPool: ['Kind', 'Giving', 'Charitable', 'Big-hearted'],
+        wrongPool: ["Kind", "Giving", "Charitable", "Big-hearted", "Thoughtful"],
     },
     {
         id: 'q66',
@@ -56,7 +56,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Same as 'happy'?",
         correctPool: ['Joyful', 'Cheerful', 'Elated', 'Glad'],
-        wrongPool: ['Sad', 'Gloomy', 'Miserable', 'Upset'],
+        wrongPool: ["Sad", "Gloomy", "Miserable", "Upset", "Anxious"],
     },
     {
         id: 'q67',
@@ -64,7 +64,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Opposite of 'ancient'?",
         correctPool: ['Modern', 'New', 'Contemporary'],
-        wrongPool: ['Old', 'Antique', 'Historic', 'Vintage'],
+        wrongPool: ["Old", "Antique", "Historic", "Vintage", "Ageless"],
     },
     {
         id: 'q68',
@@ -72,7 +72,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Same as 'exhausted'?",
         correctPool: ['Tired', 'Drained', 'Worn out', 'Weary'],
-        wrongPool: ['Energetic', 'Lively', 'Fresh', 'Rested'],
+        wrongPool: ["Energetic", "Lively", "Fresh", "Rested", "Alert"],
     },
     {
         id: 'q69',
@@ -80,7 +80,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Opposite of 'transparent'?",
         correctPool: ['Opaque', 'Cloudy', 'Murky'],
-        wrongPool: ['Clear', 'See-through', 'Glassy', 'Crystal-clear'],
+        wrongPool: ["Clear", "See-through", "Glassy", "Crystal-clear", "Bright"],
     },
     {
         id: 'q70',
@@ -88,7 +88,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Same as 'stubborn'?",
         correctPool: ['Headstrong', 'Obstinate', 'Inflexible'],
-        wrongPool: ['Flexible', 'Easygoing', 'Agreeable', 'Open-minded'],
+        wrongPool: ["Flexible", "Easygoing", "Agreeable", "Open-minded", "Obedient"],
     },
     {
         // was a duplicate of q65
@@ -97,7 +97,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Opposite of 'humble'?",
         correctPool: ['Arrogant', 'Boastful', 'Conceited', 'Vain'],
-        wrongPool: ['Modest', 'Meek', 'Unassuming', 'Down-to-earth'],
+        wrongPool: ["Modest", "Meek", "Unassuming", "Down-to-earth", "Humble"],
     },
     {
         id: 'q124',
@@ -105,7 +105,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which of these [IS_OR_IS_NOT] a real word?',
         correctPool: ['Discombobulated', 'Kerfuffle', 'Nincompoop', 'Flabbergasted'],
-        wrongPool: ['Blorptastic', 'Fizzwiggle', 'Snurfle', 'Wobblesnoot'],
+        wrongPool: ["Blorptastic", "Fizzwiggle", "Snurfle", "Wobblesnoot", "Glumbersnatch"],
     },
     {
         id: 'q127',
@@ -113,7 +113,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which of these [IS_OR_IS_NOT] a real English idiom?',
         correctPool: ['Break the ice', 'Spill the beans', 'Under the weather', 'Piece of cake'],
-        wrongPool: ['Paint the ceiling', 'Bite the lamp', 'Swallow the clock', 'Fold the river'],
+        wrongPool: ["Paint the ceiling", "Bite the lamp", "Swallow the clock", "Fold the river", "Juggle the moon"],
     },
     {
         id: 'q128',
@@ -126,11 +126,7 @@ export const languageQuestions: QuizQuestion[] = [
             'How much wood would a woodchuck chuck',
             'Red lorry, yellow lorry',
         ],
-        wrongPool: [
-            'Tommy types tiny telephones today',
-            'Gary grabs green glowing grapes',
-            'Penny packs purple pencils in pockets',
-        ],
+        wrongPool: ["Tommy types tiny telephones today", "Gary grabs green glowing grapes", "Penny packs purple pencils in pockets", "Clever cats carry cardboard carefully", "Brave bears bake bread before breakfast"],
     },
     {
         id: 'q239',
@@ -139,7 +135,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'sesquipedalian\' describe?',
         correctPool: ['Using very long words'],
-        wrongPool: ['Lasting 150 years', 'Having many feet', 'Speaking many languages', 'A fear of long words'],
+        wrongPool: ["Lasting 150 years", "Having many feet", "Speaking many languages", "A fear of long words", "Moving very slowly"],
     },
     {
         id: 'q240',
@@ -148,7 +144,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'The word \'juggernaut\' comes from which language?',
         correctPool: ['Sanskrit'],
-        wrongPool: ['Latin', 'Arabic', 'Persian', 'Greek'],
+        wrongPool: ["Latin", "Arabic", "Persian", "Greek", "Portuguese"],
     },
     {
         id: 'q241',
@@ -157,7 +153,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'The word \'robot\' was popularised by a 1920 play written in which language?',
         correctPool: ['Czech'],
-        wrongPool: ['German', 'Russian', 'Polish', 'Hungarian'],
+        wrongPool: ["German", "Russian", "Polish", "Hungarian", "Slovak"],
     },
     {
         id: 'q242',
@@ -166,7 +162,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a \'spoonerism\'?',
         correctPool: ['Swapping the first sounds of two words'],
-        wrongPool: ['A word that sounds like its meaning', 'A deliberately mixed metaphor', 'A word formed from initials', 'A self-contradicting phrase'],
+        wrongPool: ["A word that sounds like its meaning", "A deliberately mixed metaphor", "A word formed from initials", "A self-contradicting phrase", "A word borrowed from Spanish"],
     },
     {
         id: 'q243',
@@ -175,7 +171,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Schadenfreude\' mean?',
         correctPool: ['Pleasure at someone else\'s misfortune'],
-        wrongPool: ['Fear of happiness', 'Longing for a place you\'ve never been', 'Joy in being alone', 'Shame at your own success'],
+        wrongPool: ["Fear of happiness", "Longing for a place you've never been", "Joy in being alone", "Shame at your own success", "Sadness at the end of a holiday"],
     },
     {
         id: 'q244',
@@ -193,15 +189,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'The English word \'shampoo\' comes from which language?',
         correctPool: ['Hindi'],
-        wrongPool: ['Arabic', 'French', 'Persian', 'Portuguese'],
-    },
-    {
-        id: 'q246',
-        difficulty: 'medium',
-        category: 'language',
-        prompt: 'A word that reads the same backwards is a?',
-        correctPool: ['Palindrome'],
-        wrongPool: ['Anagram', 'Homophone', 'Oxymoron', 'Spoonerism'],
+        wrongPool: ["Arabic", "French", "Persian", "Portuguese", "Tamil"],
     },
     {
         id: 'q247',
@@ -209,7 +197,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: '\'Jumbo shrimp\' is an example of which figure of speech?',
         correctPool: ['Oxymoron'],
-        wrongPool: ['Onomatopoeia', 'Hyperbole', 'Alliteration', 'Metonymy'],
+        wrongPool: ["Onomatopoeia", "Hyperbole", "Alliteration", "Metonymy", "Simile"],
     },
     {
         id: 'q248',
@@ -225,7 +213,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the \'&\' symbol called?',
         correctPool: ['Ampersand'],
-        wrongPool: ['Asterisk', 'Octothorpe', 'Tilde', 'Caret'],
+        wrongPool: ["Asterisk", "Octothorpe", "Tilde", "Caret", "Pilcrow"],
     },
     {
         id: 'q251',
@@ -233,7 +221,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'A word like NASA, made from initials and said as a word, is a?',
         correctPool: ['Acronym'],
-        wrongPool: ['Initialism', 'Portmanteau', 'Eponym', 'Homonym'],
+        wrongPool: ["Initialism", "Portmanteau", "Eponym", "Homonym", "Abbreviation"],
     },
     {
         id: 'q252',
@@ -241,7 +229,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: '\'Brunch\' (breakfast + lunch) is an example of a?',
         correctPool: ['Portmanteau'],
-        wrongPool: ['Acronym', 'Palindrome', 'Oxymoron', 'Eponym'],
+        wrongPool: ["Acronym", "Palindrome", "Oxymoron", "Eponym", "Homophone"],
     },
     {
         id: 'q253',
@@ -249,7 +237,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a \'bibliophile\'?',
         correctPool: ['A lover of books'],
-        wrongPool: ['A person who studies the Bible', 'A seller of rare books', 'A person who fears books', 'A person who writes books'],
+        wrongPool: ["A person who studies the Bible", "A seller of rare books", "A person who fears books", "A person who writes books", "A person who repairs books"],
     },
     {
         id: 'q456',
@@ -281,23 +269,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language has the most native speakers in the world?',
         correctPool: ['Mandarin Chinese'],
-        wrongPool: ['English', 'Spanish', 'Hindi', 'Arabic'],
-    },
-    {
-        id: 'q1377',
-        difficulty: 'medium',
-        category: 'language',
-        prompt: 'What is the official language of Brazil?',
-        correctPool: ['Portuguese'],
-        wrongPool: ['Spanish', 'French', 'English', 'Italian'],
-    },
-    {
-        id: 'q1378',
-        difficulty: 'medium',
-        category: 'language',
-        prompt: 'What is the official language of Egypt?',
-        correctPool: ['Arabic'],
-        wrongPool: ['Coptic', 'French', 'English', 'Turkish'],
+        wrongPool: ["English", "Spanish", "Hindi", "Arabic", "Bengali"],
     },
     {
         id: 'q1379',
@@ -305,7 +277,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the official language of Austria?',
         correctPool: ['German'],
-        wrongPool: ['Hungarian', 'Czech', 'Italian', 'Slovene'],
+        wrongPool: ["Hungarian", "Czech", "Italian", "Slovene", "Polish"],
     },
     {
         id: 'q1380',
@@ -313,7 +285,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which script is used to write Russian?',
         correctPool: ['Cyrillic'],
-        wrongPool: ['Latin', 'Greek', 'Arabic', 'Devanagari'],
+        wrongPool: ["Latin", "Greek", "Arabic", "Devanagari", "Armenian"],
     },
     {
         id: 'q1381',
@@ -321,7 +293,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which script is used to write Hindi?',
         correctPool: ['Devanagari'],
-        wrongPool: ['Gurmukhi', 'Bengali', 'Tamil', 'Cyrillic'],
+        wrongPool: ["Gurmukhi", "Bengali", "Tamil", "Cyrillic", "Arabic"],
     },
     {
         id: 'q1382',
@@ -329,7 +301,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which script is used to write Punjabi in India?',
         correctPool: ['Gurmukhi'],
-        wrongPool: ['Devanagari', 'Bengali', 'Tamil', 'Telugu'],
+        wrongPool: ["Devanagari", "Bengali", "Tamil", "Telugu", "Gujarati"],
     },
     {
         id: 'q1383',
@@ -337,7 +309,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language family does Tamil belong to?',
         correctPool: ['Dravidian'],
-        wrongPool: ['Indo-European', 'Sino-Tibetan', 'Austroasiatic', 'Semitic'],
+        wrongPool: ["Indo-European", "Sino-Tibetan", "Austroasiatic", "Semitic", "Uralic"],
     },
     {
         id: 'q1384',
@@ -345,7 +317,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language family does Hindi belong to?',
         correctPool: ['Indo-European'],
-        wrongPool: ['Dravidian', 'Sino-Tibetan', 'Austroasiatic', 'Semitic'],
+        wrongPool: ["Dravidian", "Sino-Tibetan", "Austroasiatic", "Semitic", "Turkic"],
     },
     {
         id: 'q1385',
@@ -353,7 +325,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is Malayalam most closely related to?',
         correctPool: ['Tamil'],
-        wrongPool: ['Hindi', 'Bengali', 'Marathi', 'Gujarati'],
+        wrongPool: ["Hindi", "Bengali", "Marathi", "Gujarati", "Odia"],
     },
     {
         id: 'q1386',
@@ -361,15 +333,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word that sounds the same as another word but has a different meaning and spelling called?',
         correctPool: ['Homophone'],
-        wrongPool: ['Synonym', 'Antonym', 'Acronym', 'Palindrome'],
-    },
-    {
-        id: 'q1387',
-        difficulty: 'medium',
-        category: 'language',
-        prompt: 'What is a word that reads the same backwards as forwards called?',
-        correctPool: ['Palindrome'],
-        wrongPool: ['Anagram', 'Acronym', 'Homophone', 'Oxymoron'],
+        wrongPool: ["Synonym", "Antonym", "Acronym", "Palindrome", "Heteronym"],
     },
     {
         id: 'q1388',
@@ -377,7 +341,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What figure of speech gives human traits to non-human things?',
         correctPool: ['Personification'],
-        wrongPool: ['Metaphor', 'Simile', 'Hyperbole', 'Alliteration'],
+        wrongPool: ["Metaphor", "Simile", "Hyperbole", "Alliteration", "Onomatopoeia"],
     },
     {
         id: 'q1389',
@@ -385,7 +349,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: '"Deafening silence" is an example of which figure of speech?',
         correctPool: ['Oxymoron'],
-        wrongPool: ['Metaphor', 'Simile', 'Idiom', 'Pun'],
+        wrongPool: ["Metaphor", "Simile", "Idiom", "Pun", "Hyperbole"],
     },
     {
         id: 'q1390',
@@ -393,7 +357,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: '"As brave as a lion" is an example of which figure of speech?',
         correctPool: ['Simile'],
-        wrongPool: ['Metaphor', 'Hyperbole', 'Irony', 'Personification'],
+        wrongPool: ["Metaphor", "Hyperbole", "Irony", "Personification", "Oxymoron"],
     },
     {
         id: 'q1391',
@@ -401,7 +365,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: '"Break the ice" is an example of what?',
         correctPool: ['Idiom'],
-        wrongPool: ['Proverb', 'Pun', 'Simile', 'Metaphor'],
+        wrongPool: ["Proverb", "Pun", "Simile", "Metaphor", "Hyperbole"],
     },
     {
         id: 'q1394',
@@ -409,7 +373,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of "swim"?',
         correctPool: ['Swam'],
-        wrongPool: ['Swum', 'Swimmed', 'Swimmen', 'Swame'],
+        wrongPool: ["Swum", "Swimmed", "Swimmen", "Swame", "Swimed"],
     },
     {
         id: 'q1395',
@@ -417,7 +381,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word means a fear of heights?',
         correctPool: ['Acrophobia'],
-        wrongPool: ['Claustrophobia', 'Agoraphobia', 'Arachnophobia', 'Xenophobia'],
+        wrongPool: ["Claustrophobia", "Agoraphobia", "Arachnophobia", "Xenophobia", "Hydrophobia"],
     },
     {
         id: 'q1396',
@@ -425,7 +389,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word means a fear of enclosed spaces?',
         correctPool: ['Claustrophobia'],
-        wrongPool: ['Acrophobia', 'Agoraphobia', 'Hydrophobia', 'Nyctophobia'],
+        wrongPool: ["Acrophobia", "Agoraphobia", "Hydrophobia", "Nyctophobia", "Arachnophobia"],
     },
     {
         id: 'q1397',
@@ -433,7 +397,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word means a fear of open or crowded spaces?',
         correctPool: ['Agoraphobia'],
-        wrongPool: ['Claustrophobia', 'Acrophobia', 'Xenophobia', 'Trypanophobia'],
+        wrongPool: ["Claustrophobia", "Acrophobia", "Xenophobia", "Trypanophobia", "Nyctophobia"],
     },
     {
         id: 'q1398',
@@ -441,7 +405,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the study of word origins called?',
         correctPool: ['Etymology'],
-        wrongPool: ['Entomology', 'Epistemology', 'Ethology', 'Phonology'],
+        wrongPool: ["Entomology", "Epistemology", "Ethology", "Phonology", "Etiology"],
     },
     {
         id: 'q1399',
@@ -450,7 +414,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the study of speech sounds called?',
         correctPool: ['Phonetics'],
-        wrongPool: ['Etymology', 'Semantics', 'Syntax', 'Morphology'],
+        wrongPool: ["Etymology", "Semantics", "Syntax", "Morphology", "Pragmatics"],
     },
     {
         id: 'q1400',
@@ -459,7 +423,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which English word, meaning a single-storey house, comes from the Hindi word for "of Bengal"?',
         correctPool: ['Bungalow'],
-        wrongPool: ['Pyjamas', 'Shampoo', 'Jungle', 'Cot'],
+        wrongPool: ["Pyjamas", "Shampoo", "Jungle", "Cot", "Thug"],
     },
     {
         id: 'q1402',
@@ -468,7 +432,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language gave English the word "kindergarten"?',
         correctPool: ['German'],
-        wrongPool: ['Dutch', 'Danish', 'Swedish', 'Yiddish'],
+        wrongPool: ["Dutch", "Danish", "Swedish", "Yiddish", "Norwegian"],
     },
     {
         id: 'q1403',
@@ -477,7 +441,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language gave English the word "algebra"?',
         correctPool: ['Arabic'],
-        wrongPool: ['Greek', 'Latin', 'Persian', 'Sanskrit'],
+        wrongPool: ["Greek", "Latin", "Persian", "Sanskrit", "Hebrew"],
     },
     {
         id: 'q1404',
@@ -485,7 +449,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language gave English the word "tsunami"?',
         correctPool: ['Japanese'],
-        wrongPool: ['Chinese', 'Korean', 'Hawaiian', 'Malay'],
+        wrongPool: ["Chinese", "Korean", "Hawaiian", "Malay", "Thai"],
     },
     {
         id: 'q1881',
@@ -493,7 +457,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'child\'?',
         correctPool: ['Children'],
-        wrongPool: ['Childs', 'Childes', 'Childrens', 'Childer'],
+        wrongPool: ["Childs", "Childes", "Childrens", "Childer", "Childies"],
     },
     {
         id: 'q1882',
@@ -501,7 +465,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of \'go\'?',
         correctPool: ['Went'],
-        wrongPool: ['Goed', 'Gone', 'Going', 'Wented'],
+        wrongPool: ["Goed", "Gone", "Going", "Wented", "Goned"],
     },
     {
         id: 'q1883',
@@ -509,23 +473,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'mouse\' (the animal)?',
         correctPool: ['Mice'],
-        wrongPool: ['Mouses', 'Mousen', 'Meese', 'Mices'],
-    },
-    {
-        id: 'q1884',
-        difficulty: 'easy',
-        category: 'language',
-        prompt: 'How many letters are in the English alphabet?',
-        correctPool: ['26', 'Twenty-six'],
-        wrongPool: ['24', '25', '27', '28'],
-    },
-    {
-        id: 'q1885',
-        difficulty: 'easy',
-        category: 'language',
-        prompt: 'What do we call a word that means the opposite of another word?',
-        correctPool: ['Antonym'],
-        wrongPool: ['Synonym', 'Homonym', 'Acronym', 'Pronoun'],
+        wrongPool: ["Mouses", "Mousen", "Meese", "Mices", "Mousies"],
     },
     {
         id: 'q1886',
@@ -533,7 +481,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What do we call a word that means the same as another word?',
         correctPool: ['Synonym'],
-        wrongPool: ['Antonym', 'Homophone', 'Adjective', 'Prefix'],
+        wrongPool: ["Antonym", "Homophone", "Adjective", "Prefix", "Acronym"],
     },
     {
         id: 'q1887',
@@ -541,7 +489,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'tooth\'?',
         correctPool: ['Teeth'],
-        wrongPool: ['Tooths', 'Teeths', 'Toothes', 'Teethes'],
+        wrongPool: ["Tooths", "Teeths", "Toothes", "Teethes", "Toothen"],
     },
     {
         id: 'q1888',
@@ -549,7 +497,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of \'eat\'?',
         correctPool: ['Ate'],
-        wrongPool: ['Eated', 'Eaten', 'Eating', 'Ated'],
+        wrongPool: ["Eated", "Eaten", "Eating", "Ated", "Eat"],
     },
     {
         id: 'q1889',
@@ -557,7 +505,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Same as \'begin\'?',
         correctPool: ['Start', 'Commence'],
-        wrongPool: ['End', 'Finish', 'Stop', 'Halt'],
+        wrongPool: ["End", "Finish", "Stop", "Halt", "Delay"],
     },
     {
         id: 'q2922',
@@ -565,7 +513,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the opposite of hot?',
         correctPool: ['Cold'],
-        wrongPool: ['Warm', 'Boiling', 'Spicy', 'Dry'],
+        wrongPool: ["Warm", "Boiling", "Spicy", "Dry", "Mild"],
     },
     {
         id: 'q2923',
@@ -573,7 +521,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the opposite of big?',
         correctPool: ['Small'],
-        wrongPool: ['Tall', 'Huge', 'Wide', 'Heavy'],
+        wrongPool: ["Tall", "Huge", "Wide", "Heavy", "Broad"],
     },
     {
         id: 'q2924',
@@ -581,7 +529,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the opposite of happy?',
         correctPool: ['Sad'],
-        wrongPool: ['Angry', 'Excited', 'Tired', 'Calm'],
+        wrongPool: ["Angry", "Excited", "Tired", "Calm", "Bored"],
     },
     {
         id: 'q2925',
@@ -589,7 +537,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the opposite of fast?',
         correctPool: ['Slow'],
-        wrongPool: ['Quick', 'Rapid', 'Swift', 'Brisk'],
+        wrongPool: ["Quick", "Rapid", "Swift", "Brisk", "Speedy"],
     },
     {
         id: 'q2926',
@@ -597,7 +545,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the opposite of up?',
         correctPool: ['Down'],
-        wrongPool: ['Above', 'Over', 'Left', 'Under'],
+        wrongPool: ["Above", "Over", "Left", "Under", "Right"],
     },
     {
         id: 'q2927',
@@ -605,7 +553,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'foot\'?',
         correctPool: ['Feet'],
-        wrongPool: ['Foots', 'Feets', 'Footes'],
+        wrongPool: ["Foots", "Feets", "Footes", "Footies", "Foot"],
     },
     {
         id: 'q2928',
@@ -613,7 +561,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'man\'?',
         correctPool: ['Men'],
-        wrongPool: ['Mans', 'Manes', 'Mens'],
+        wrongPool: ["Mans", "Manes", "Mens", "Mannen", "Menes"],
     },
     {
         id: 'q2929',
@@ -621,7 +569,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of \'run\'?',
         correctPool: ['Ran'],
-        wrongPool: ['Runned', 'Run', 'Running'],
+        wrongPool: ["Runned", "Run", "Running", "Rans", "Runs"],
     },
     {
         id: 'q2930',
@@ -629,7 +577,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of \'see\'?',
         correctPool: ['Saw'],
-        wrongPool: ['Seed', 'Seen', 'Seeing'],
+        wrongPool: ["Seed", "Seen", "Seeing", "Seened", "Sawed"],
     },
     {
         id: 'q2931',
@@ -637,7 +585,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past tense of \'write\'?',
         correctPool: ['Wrote'],
-        wrongPool: ['Writed', 'Written', 'Writing'],
+        wrongPool: ["Writed", "Written", "Writing", "Wrot", "Writes"],
     },
     {
         id: 'q2932',
@@ -645,7 +593,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'big\'?',
         correctPool: ['Large'],
-        wrongPool: ['Tiny', 'Little', 'Short'],
+        wrongPool: ["Tiny", "Little", "Short", "Narrow", "Small"],
     },
     {
         id: 'q2933',
@@ -653,7 +601,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'happy\'?',
         correctPool: ['Joyful'],
-        wrongPool: ['Gloomy', 'Sad', 'Angry'],
+        wrongPool: ["Gloomy", "Sad", "Angry", "Bored", "Tearful"],
     },
     {
         id: 'q2934',
@@ -661,7 +609,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'fast\'?',
         correctPool: ['Quick'],
-        wrongPool: ['Slow', 'Lazy', 'Late'],
+        wrongPool: ["Slow", "Lazy", "Late", "Sluggish", "Steady"],
     },
     {
         id: 'q2935',
@@ -669,7 +617,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which letter is a vowel?',
         correctPool: ['E'],
-        wrongPool: ['B', 'T', 'M', 'R'],
+        wrongPool: ["B", "T", "M", "R", "K"],
     },
     {
         id: 'q2936',
@@ -677,7 +625,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'How many vowels are there in the English alphabet?',
         correctPool: ['Five'],
-        wrongPool: ['Four', 'Six', 'Seven', 'Three'],
+        wrongPool: ["Four", "Six", "Seven", "Three", "Ten"],
     },
     {
         id: 'q2937',
@@ -685,7 +633,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'How many letters are there in the English alphabet?',
         correctPool: ['26'],
-        wrongPool: ['24', '25', '27', '28'],
+        wrongPool: ["24", "25", "27", "28", "30"],
     },
     {
         id: 'q2938',
@@ -693,7 +641,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What do we call a word that describes a noun?',
         correctPool: ['Adjective'],
-        wrongPool: ['Verb', 'Adverb', 'Pronoun', 'Conjunction'],
+        wrongPool: ["Verb", "Adverb", "Pronoun", "Conjunction", "Noun"],
     },
     {
         id: 'q2939',
@@ -701,7 +649,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What do we call a word that names an action?',
         correctPool: ['Verb'],
-        wrongPool: ['Noun', 'Adjective', 'Pronoun', 'Preposition'],
+        wrongPool: ["Noun", "Adjective", "Pronoun", "Preposition", "Article"],
     },
     {
         id: 'q2940',
@@ -709,7 +657,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What do we call a word that names a person, place or thing?',
         correctPool: ['Noun'],
-        wrongPool: ['Verb', 'Adverb', 'Adjective', 'Conjunction'],
+        wrongPool: ["Verb", "Adverb", "Adjective", "Conjunction", "Preposition"],
     },
     {
         id: 'q2941',
@@ -717,7 +665,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What do we call a word that replaces a noun, such as he or she?',
         correctPool: ['Pronoun'],
-        wrongPool: ['Verb', 'Adjective', 'Preposition', 'Adverb'],
+        wrongPool: ["Verb", "Adjective", "Preposition", "Adverb", "Conjunction"],
     },
     {
         id: 'q2942',
@@ -725,7 +673,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What punctuation mark ends a question?',
         correctPool: ['Question mark'],
-        wrongPool: ['Full stop', 'Comma', 'Exclamation mark'],
+        wrongPool: ["Full stop", "Comma", "Exclamation mark", "Semicolon", "Apostrophe"],
     },
     {
         id: 'q2943',
@@ -733,15 +681,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What punctuation mark ends a normal statement?',
         correctPool: ['Full stop'],
-        wrongPool: ['Comma', 'Colon', 'Question mark', 'Hyphen'],
-    },
-    {
-        id: 'q2944',
-        difficulty: 'easy',
-        category: 'language',
-        prompt: 'Which language is spoken in Brazil?',
-        correctPool: ['Portuguese'],
-        wrongPool: ['Spanish', 'French', 'English', 'Italian'],
+        wrongPool: ["Comma", "Colon", "Question mark", "Hyphen", "Exclamation mark"],
     },
     {
         id: 'q2945',
@@ -749,7 +689,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in Mexico?',
         correctPool: ['Spanish'],
-        wrongPool: ['Portuguese', 'French', 'English', 'Italian'],
+        wrongPool: ["Portuguese", "French", "English", "Italian", "Catalan"],
     },
     {
         id: 'q2946',
@@ -757,7 +697,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in Japan?',
         correctPool: ['Japanese'],
-        wrongPool: ['Chinese', 'Korean', 'Thai', 'Vietnamese'],
+        wrongPool: ["Chinese", "Korean", "Thai", "Vietnamese", "Mongolian"],
     },
     {
         id: 'q2947',
@@ -765,7 +705,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in Germany?',
         correctPool: ['German'],
-        wrongPool: ['Dutch', 'Swedish', 'Polish', 'Danish'],
+        wrongPool: ["Dutch", "Swedish", "Polish", "Danish", "Norwegian"],
     },
     {
         id: 'q2948',
@@ -773,7 +713,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in France?',
         correctPool: ['French'],
-        wrongPool: ['Italian', 'Spanish', 'Portuguese', 'German'],
+        wrongPool: ["Italian", "Spanish", "Portuguese", "German", "Dutch"],
     },
     {
         id: 'q2949',
@@ -781,7 +721,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in Russia?',
         correctPool: ['Russian'],
-        wrongPool: ['Ukrainian', 'Polish', 'Czech', 'Bulgarian'],
+        wrongPool: ["Ukrainian", "Polish", "Czech", "Bulgarian", "Belarusian"],
     },
     {
         id: 'q2950',
@@ -789,7 +729,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is spoken in Egypt officially?',
         correctPool: ['Arabic'],
-        wrongPool: ['Persian', 'Turkish', 'Hebrew', 'Urdu'],
+        wrongPool: ["Persian", "Turkish", "Hebrew", "Urdu", "Greek"],
     },
     {
         id: 'q2951',
@@ -797,7 +737,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'In which language is \'Namaste\' a greeting?',
         correctPool: ['Hindi'],
-        wrongPool: ['Urdu', 'Arabic', 'Persian', 'Marathi'],
+        wrongPool: ["Urdu", "Arabic", "Persian", "Marathi", "Tamil"],
     },
     {
         id: 'q2952',
@@ -805,7 +745,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Merci\' mean in French?',
         correctPool: ['Thank you'],
-        wrongPool: ['Please', 'Sorry', 'Hello'],
+        wrongPool: ["Please", "Sorry", "Hello", "Goodbye", "Excuse me"],
     },
     {
         id: 'q2953',
@@ -813,7 +753,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Gracias\' mean in Spanish?',
         correctPool: ['Thank you'],
-        wrongPool: ['Please', 'Sorry', 'Hello'],
+        wrongPool: ["Please", "Sorry", "Hello", "Goodbye", "Excuse me"],
     },
     {
         id: 'q2954',
@@ -821,7 +761,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Bonjour\' mean in French?',
         correctPool: ['Hello'],
-        wrongPool: ['Goodbye', 'Thank you', 'Please'],
+        wrongPool: ["Goodbye", "Thank you", "Please", "Sorry", "Good night"],
     },
     {
         id: 'q2955',
@@ -829,7 +769,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Hola\' mean in Spanish?',
         correctPool: ['Hello'],
-        wrongPool: ['Goodbye', 'Thank you', 'Please'],
+        wrongPool: ["Goodbye", "Thank you", "Please", "Sorry", "Good night"],
     },
     {
         id: 'q2956',
@@ -837,7 +777,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Arigato\' mean in Japanese?',
         correctPool: ['Thank you'],
-        wrongPool: ['Hello', 'Goodbye', 'Sorry'],
+        wrongPool: ["Hello", "Goodbye", "Sorry", "Please", "Good night"],
     },
     {
         id: 'q2957',
@@ -845,7 +785,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Danke\' mean in German?',
         correctPool: ['Thank you'],
-        wrongPool: ['Hello', 'Goodbye', 'Please'],
+        wrongPool: ["Hello", "Goodbye", "Please", "Sorry", "Good night"],
     },
     {
         id: 'q2958',
@@ -853,7 +793,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Ciao\' mean in Italian?',
         correctPool: ['Hello or goodbye'],
-        wrongPool: ['Thank you', 'Please', 'Sorry'],
+        wrongPool: ["Thank you", "Please", "Sorry", "Good night", "Excuse me"],
     },
     {
         id: 'q2959',
@@ -861,7 +801,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the Hindi word for water?',
         correctPool: ['Paani'],
-        wrongPool: ['Doodh', 'Chai', 'Roti'],
+        wrongPool: ["Doodh", "Chai", "Roti", "Ghar", "Chawal"],
     },
     {
         id: 'q2960',
@@ -869,7 +809,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the Hindi word for mother?',
         correctPool: ['Maa'],
-        wrongPool: ['Pita', 'Bhai', 'Behen'],
+        wrongPool: ["Pita", "Bhai", "Behen", "Dost", "Beta"],
     },
     {
         id: 'q2961',
@@ -877,7 +817,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'cactus\'?',
         correctPool: ['Cacti'],
-        wrongPool: ['Cactuses only', 'Cactis', 'Cactuss'],
+        wrongPool: ["Cactuses only", "Cactis", "Cactuss", "Cactae", "Cactie"],
     },
     {
         id: 'q2963',
@@ -885,7 +825,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'phenomenon\'?',
         correctPool: ['Phenomena'],
-        wrongPool: ['Phenomenons', 'Phenomenas', 'Phenomenae'],
+        wrongPool: ["Phenomenons", "Phenomenas", "Phenomenae", "Phenomenum", "Phenomenes"],
     },
     {
         id: 'q2964',
@@ -893,7 +833,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'criterion\'?',
         correctPool: ['Criteria'],
-        wrongPool: ['Criterions', 'Criterias', 'Criterium'],
+        wrongPool: ["Criterions", "Criterias", "Criterium", "Criteriums", "Criterae"],
     },
     {
         id: 'q2966',
@@ -901,7 +841,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'analysis\'?',
         correctPool: ['Analyses'],
-        wrongPool: ['Analysises', 'Analysis\'s', 'Analysi'],
+        wrongPool: ["Analysises", "Analysis's", "Analysi", "Analysae", "Analyse"],
     },
     {
         id: 'q2967',
@@ -909,7 +849,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'goose\'?',
         correctPool: ['Geese'],
-        wrongPool: ['Gooses', 'Geeses', 'Goosen'],
+        wrongPool: ["Gooses", "Geeses", "Goosen", "Geeseses", "Goosies"],
     },
     {
         id: 'q2968',
@@ -917,7 +857,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the plural of \'sheep\'?',
         correctPool: ['Sheep'],
-        wrongPool: ['Sheeps', 'Sheepen', 'Sheepes'],
+        wrongPool: ["Sheeps", "Sheepen", "Sheepes", "Sheepies", "Sheepz"],
     },
     {
         id: 'q2969',
@@ -925,7 +865,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past participle of \'break\'?',
         correctPool: ['Broken'],
-        wrongPool: ['Broke', 'Breaked', 'Breaking'],
+        wrongPool: ["Broke", "Breaked", "Breaking", "Brake", "Breakt"],
     },
     {
         id: 'q2970',
@@ -933,7 +873,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past participle of \'speak\'?',
         correctPool: ['Spoken'],
-        wrongPool: ['Spoke', 'Speaked', 'Speaking'],
+        wrongPool: ["Spoke", "Speaked", "Speaking", "Spoked", "Speaken"],
     },
     {
         id: 'q2971',
@@ -941,7 +881,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past participle of \'take\'?',
         correctPool: ['Taken'],
-        wrongPool: ['Took', 'Taked', 'Taking'],
+        wrongPool: ["Took", "Taked", "Taking", "Tooked", "Tookened"],
     },
     {
         id: 'q2972',
@@ -949,7 +889,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the past participle of \'drive\'?',
         correctPool: ['Driven'],
-        wrongPool: ['Drove', 'Drived', 'Driving'],
+        wrongPool: ["Drove", "Drived", "Driving", "Drivened", "Droven"],
     },
     {
         id: 'q2973',
@@ -957,7 +897,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'knight\'?',
         correctPool: ['Night'],
-        wrongPool: ['Knit', 'Nit', 'Kite'],
+        wrongPool: ["Knit", "Nit", "Kite", "Knot", "Note"],
     },
     {
         id: 'q2974',
@@ -965,7 +905,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'flour\'?',
         correctPool: ['Flower'],
-        wrongPool: ['Floor', 'Flow', 'Floral'],
+        wrongPool: ["Floor", "Flow", "Floral", "Flourish", "Fleur"],
     },
     {
         id: 'q2975',
@@ -973,7 +913,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'principal\'?',
         correctPool: ['Principle'],
-        wrongPool: ['Principe', 'Principal\'s', 'Princeple'],
+        wrongPool: ["Principe", "Principal's", "Princeple", "Principled", "Princely"],
     },
     {
         id: 'q2976',
@@ -981,7 +921,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'bare\'?',
         correctPool: ['Bear'],
-        wrongPool: ['Beer', 'Bar', 'Bore'],
+        wrongPool: ["Beer", "Bar", "Bore", "Barren", "Beard"],
     },
     {
         id: 'q2977',
@@ -989,7 +929,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'sea\'?',
         correctPool: ['See'],
-        wrongPool: ['Say', 'Sew', 'Saw'],
+        wrongPool: ["Say", "Sew", "Saw", "Sigh", "Seed"],
     },
     {
         id: 'q2978',
@@ -997,7 +937,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a homophone of \'weather\'?',
         correctPool: ['Whether'],
-        wrongPool: ['Wether', 'Weeder', 'Wither'],
+        wrongPool: ["Wether", "Weeder", "Wither", "Leather", "Weathered"],
     },
     {
         id: 'q2979',
@@ -1005,7 +945,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'abundant\'?',
         correctPool: ['Plentiful'],
-        wrongPool: ['Scarce', 'Rare', 'Meagre'],
+        wrongPool: ["Scarce", "Rare", "Meagre", "Empty", "Lacking"],
     },
     {
         id: 'q2980',
@@ -1013,7 +953,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'brave\'?',
         correctPool: ['Courageous'],
-        wrongPool: ['Timid', 'Cowardly', 'Fearful'],
+        wrongPool: ["Timid", "Cowardly", "Fearful", "Nervous", "Shy"],
     },
     {
         id: 'q2981',
@@ -1021,7 +961,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is a synonym of \'ancient\'?',
         correctPool: ['Old'],
-        wrongPool: ['Modern', 'Recent', 'New'],
+        wrongPool: ["Modern", "Recent", "New", "Fresh", "Youthful"],
     },
     {
         id: 'q2982',
@@ -1029,7 +969,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is an antonym of \'generous\'?',
         correctPool: ['Stingy'],
-        wrongPool: ['Kind', 'Giving', 'Charitable'],
+        wrongPool: ["Kind", "Giving", "Charitable", "Helpful", "Bountiful"],
     },
     {
         id: 'q2983',
@@ -1037,7 +977,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is an antonym of \'ancient\'?',
         correctPool: ['Modern'],
-        wrongPool: ['Old', 'Antique', 'Archaic'],
+        wrongPool: ["Old", "Antique", "Archaic", "Aged", "Historic"],
     },
     {
         id: 'q2984',
@@ -1045,7 +985,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is an antonym of \'victory\'?',
         correctPool: ['Defeat'],
-        wrongPool: ['Triumph', 'Win', 'Success'],
+        wrongPool: ["Triumph", "Win", "Success", "Conquest", "Glory"],
     },
     {
         id: 'q2985',
@@ -1053,7 +993,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is an antonym of \'expand\'?',
         correctPool: ['Contract'],
-        wrongPool: ['Grow', 'Stretch', 'Extend'],
+        wrongPool: ["Grow", "Stretch", "Extend", "Widen", "Inflate"],
     },
     {
         id: 'q2986',
@@ -1061,7 +1001,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which word is an antonym of \'transparent\'?',
         correctPool: ['Opaque'],
-        wrongPool: ['Clear', 'Sheer', 'Glassy'],
+        wrongPool: ["Clear", "Sheer", "Glassy", "See-through", "Crystal-clear"],
     },
     {
         id: 'q2987',
@@ -1069,7 +1009,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word that is spelled the same forwards and backwards called?',
         correctPool: ['Palindrome'],
-        wrongPool: ['Anagram', 'Acronym', 'Synonym'],
+        wrongPool: ["Anagram", "Acronym", "Synonym", "Homophone", "Portmanteau"],
     },
     {
         id: 'q2988',
@@ -1077,7 +1017,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word formed from the first letters of other words called?',
         correctPool: ['Acronym'],
-        wrongPool: ['Palindrome', 'Homonym', 'Anagram'],
+        wrongPool: ["Palindrome", "Homonym", "Anagram", "Eponym", "Portmanteau"],
     },
     {
         id: 'q2989',
@@ -1085,7 +1025,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a rearrangement of letters to form another word called?',
         correctPool: ['Anagram'],
-        wrongPool: ['Palindrome', 'Acronym', 'Homophone'],
+        wrongPool: ["Palindrome", "Acronym", "Homophone", "Synonym", "Oxymoron"],
     },
     {
         id: 'q2990',
@@ -1093,7 +1033,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a figure of speech comparing using like or as?',
         correctPool: ['Simile'],
-        wrongPool: ['Metaphor', 'Hyperbole', 'Alliteration'],
+        wrongPool: ["Metaphor", "Hyperbole", "Alliteration", "Irony", "Personification"],
     },
     {
         id: 'q2991',
@@ -1101,7 +1041,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a figure of speech that says one thing is another?',
         correctPool: ['Metaphor'],
-        wrongPool: ['Simile', 'Idiom', 'Pun'],
+        wrongPool: ["Simile", "Idiom", "Pun", "Hyperbole", "Alliteration"],
     },
     {
         id: 'q2992',
@@ -1109,7 +1049,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a deliberate exaggeration called?',
         correctPool: ['Hyperbole'],
-        wrongPool: ['Irony', 'Simile', 'Metaphor'],
+        wrongPool: ["Irony", "Simile", "Metaphor", "Euphemism", "Oxymoron"],
     },
     {
         id: 'q2993',
@@ -1117,7 +1057,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the repetition of the same starting consonant sounds called?',
         correctPool: ['Alliteration'],
-        wrongPool: ['Assonance', 'Onomatopoeia', 'Rhyme'],
+        wrongPool: ["Assonance", "Onomatopoeia", "Rhyme", "Hyperbole", "Simile"],
     },
     {
         id: 'q2994',
@@ -1125,7 +1065,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word that imitates a sound, like buzz?',
         correctPool: ['Onomatopoeia'],
-        wrongPool: ['Alliteration', 'Simile', 'Metonymy'],
+        wrongPool: ["Alliteration", "Simile", "Metonymy", "Hyperbole", "Personification"],
     },
     {
         id: 'q2995',
@@ -1133,7 +1073,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the term for a word with the opposite meaning of another?',
         correctPool: ['Antonym'],
-        wrongPool: ['Synonym', 'Homonym', 'Acronym'],
+        wrongPool: ["Synonym", "Homonym", "Acronym", "Eponym", "Palindrome"],
     },
     {
         id: 'q2996',
@@ -1141,7 +1081,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the official language of Brazil?',
         correctPool: ['Portuguese'],
-        wrongPool: ['Spanish', 'French', 'English'],
+        wrongPool: ["Spanish", "French", "English", "Italian", "Dutch"],
     },
     {
         id: 'q2997',
@@ -1149,7 +1089,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is official in Iran?',
         correctPool: ['Persian (Farsi)'],
-        wrongPool: ['Arabic', 'Turkish', 'Urdu'],
+        wrongPool: ["Arabic", "Turkish", "Urdu", "Kurdish", "Pashto"],
     },
     {
         id: 'q2998',
@@ -1157,7 +1097,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the oldest classical language of India with texts like the Vedas?',
         correctPool: ['Sanskrit'],
-        wrongPool: ['Tamil', 'Pali', 'Prakrit'],
+        wrongPool: ["Tamil", "Pali", "Prakrit", "Kannada", "Telugu"],
     },
     {
         id: 'q2999',
@@ -1165,7 +1105,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which Indian language has the highest number of native speakers after Hindi?',
         correctPool: ['Bengali'],
-        wrongPool: ['Telugu', 'Marathi', 'Tamil'],
+        wrongPool: ["Telugu", "Marathi", "Tamil", "Gujarati", "Urdu"],
     },
     {
         id: 'q3000',
@@ -1173,7 +1113,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'How many languages are listed in the Eighth Schedule of the Indian Constitution?',
         correctPool: ['22'],
-        wrongPool: ['18', '20', '24'],
+        wrongPool: ["18", "20", "24", "15", "26"],
     },
     {
         id: 'q3001',
@@ -1181,7 +1121,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which Indian language is the official language of Kerala?',
         correctPool: ['Malayalam'],
-        wrongPool: ['Tamil', 'Kannada', 'Telugu'],
+        wrongPool: ["Tamil", "Kannada", "Telugu", "Konkani", "Tulu"],
     },
     {
         id: 'q3002',
@@ -1189,7 +1129,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which Indian language is the official language of Karnataka?',
         correctPool: ['Kannada'],
-        wrongPool: ['Tamil', 'Telugu', 'Malayalam'],
+        wrongPool: ["Tamil", "Telugu", "Malayalam", "Konkani", "Tulu"],
     },
     {
         id: 'q3003',
@@ -1197,7 +1137,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which Indian language is the official language of Odisha?',
         correctPool: ['Odia'],
-        wrongPool: ['Bengali', 'Hindi', 'Assamese'],
+        wrongPool: ["Bengali", "Hindi", "Assamese", "Telugu", "Santali"],
     },
     {
         id: 'q3004',
@@ -1205,7 +1145,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which Indian language is the official language of Assam?',
         correctPool: ['Assamese'],
-        wrongPool: ['Bengali', 'Bodo', 'Manipuri'],
+        wrongPool: ["Bengali", "Bodo", "Manipuri", "Nepali", "Khasi"],
     },
     {
         id: 'q3005',
@@ -1213,7 +1153,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Namaste\' literally mean?',
         correctPool: ['I bow to you'],
-        wrongPool: ['Good morning', 'Thank you', 'Come here'],
+        wrongPool: ["Good morning", "Thank you", "Come here", "Welcome", "Peace be with you"],
     },
     {
         id: 'q3006',
@@ -1221,7 +1161,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Sayonara\' mean in Japanese?',
         correctPool: ['Goodbye'],
-        wrongPool: ['Hello', 'Thank you', 'Please'],
+        wrongPool: ["Hello", "Thank you", "Please", "Good morning", "Sorry"],
     },
     {
         id: 'q3007',
@@ -1229,7 +1169,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Auf Wiedersehen\' mean in German?',
         correctPool: ['Goodbye'],
-        wrongPool: ['Hello', 'Thank you', 'Please'],
+        wrongPool: ["Hello", "Thank you", "Please", "Good night", "Sorry"],
     },
     {
         id: 'q3008',
@@ -1237,7 +1177,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Buongiorno\' mean in Italian?',
         correctPool: ['Good morning'],
-        wrongPool: ['Good night', 'Goodbye', 'Thank you'],
+        wrongPool: ["Good night", "Goodbye", "Thank you", "Good evening", "Please"],
     },
     {
         id: 'q3009',
@@ -1245,7 +1185,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Por favor\' mean in Spanish?',
         correctPool: ['Please'],
-        wrongPool: ['Thank you', 'Sorry', 'Goodbye'],
+        wrongPool: ["Thank you", "Sorry", "Goodbye", "Excuse me", "Hello"],
     },
     {
         id: 'q3010',
@@ -1253,7 +1193,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Shukran\' mean in Arabic?',
         correctPool: ['Thank you'],
-        wrongPool: ['Hello', 'Goodbye', 'Please'],
+        wrongPool: ["Hello", "Goodbye", "Please", "Sorry", "Good night"],
     },
     {
         id: 'q3011',
@@ -1261,7 +1201,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What does \'Xie xie\' mean in Mandarin?',
         correctPool: ['Thank you'],
-        wrongPool: ['Hello', 'Goodbye', 'Please'],
+        wrongPool: ["Hello", "Goodbye", "Please", "Sorry", "Good night"],
     },
     {
         id: 'q3012',
@@ -1270,7 +1210,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the longest word in the English language that appears in major dictionaries, named after a lung disease?',
         correctPool: ['Pneumonoultramicroscopicsilicovolcanoconiosis'],
-        wrongPool: ['Supercalifragilisticexpialidocious', 'Antidisestablishmentarianism', 'Floccinaucinihilipilification'],
+        wrongPool: ["Supercalifragilisticexpialidocious", "Antidisestablishmentarianism", "Floccinaucinihilipilification", "Honorificabilitudinitatibus", "Pseudopseudohypoparathyroidism"],
     },
     {
         id: 'q3013',
@@ -1279,7 +1219,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the term for a word that is its own opposite, such as \'cleave\'?',
         correctPool: ['Contronym'],
-        wrongPool: ['Homonym', 'Antonym', 'Retronym'],
+        wrongPool: ["Homonym", "Antonym", "Retronym", "Synonym", "Palindrome"],
     },
     {
         id: 'q3014',
@@ -1287,7 +1227,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the term for a word borrowed whole from another language?',
         correctPool: ['Loanword'],
-        wrongPool: ['Neologism', 'Eponym', 'Toponym'],
+        wrongPool: ["Neologism", "Eponym", "Toponym", "Retronym", "Portmanteau"],
     },
     {
         id: 'q3015',
@@ -1296,7 +1236,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word derived from the name of a person called?',
         correctPool: ['Eponym'],
-        wrongPool: ['Toponym', 'Acronym', 'Homonym'],
+        wrongPool: ["Toponym", "Acronym", "Homonym", "Pseudonym", "Antonym"],
     },
     {
         id: 'q3016',
@@ -1305,7 +1245,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a word derived from a place name called?',
         correctPool: ['Toponym'],
-        wrongPool: ['Eponym', 'Etymon', 'Pseudonym'],
+        wrongPool: ["Eponym", "Etymon", "Pseudonym", "Homonym", "Synonym"],
     },
     {
         id: 'q3017',
@@ -1314,7 +1254,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the study of sentence structure called?',
         correctPool: ['Syntax'],
-        wrongPool: ['Semantics', 'Phonology', 'Morphology'],
+        wrongPool: ["Semantics", "Phonology", "Morphology", "Etymology", "Phonetics"],
     },
     {
         id: 'q3018',
@@ -1323,7 +1263,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the study of meaning in language called?',
         correctPool: ['Semantics'],
-        wrongPool: ['Syntax', 'Phonetics', 'Morphology'],
+        wrongPool: ["Syntax", "Phonetics", "Morphology", "Phonology", "Etymology"],
     },
     {
         id: 'q3019',
@@ -1332,7 +1272,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the study of the structure of words called?',
         correctPool: ['Morphology'],
-        wrongPool: ['Syntax', 'Phonology', 'Etymology'],
+        wrongPool: ["Syntax", "Phonology", "Etymology", "Semantics", "Phonetics"],
     },
     {
         id: 'q3021',
@@ -1341,7 +1281,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the term for a mild word replacing an unpleasant one?',
         correctPool: ['Euphemism'],
-        wrongPool: ['Oxymoron', 'Paradox', 'Irony'],
+        wrongPool: ["Oxymoron", "Paradox", "Irony", "Hyperbole", "Pun"],
     },
     {
         id: 'q3023',
@@ -1350,7 +1290,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is a figure of speech where a part represents the whole?',
         correctPool: ['Synecdoche'],
-        wrongPool: ['Metonymy', 'Simile', 'Hyperbole'],
+        wrongPool: ["Metonymy", "Simile", "Hyperbole", "Personification", "Irony"],
     },
     {
         id: 'q3026',
@@ -1358,7 +1298,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the Greek letter equivalent to \'A\'?',
         correctPool: ['Alpha'],
-        wrongPool: ['Beta', 'Gamma', 'Delta'],
+        wrongPool: ["Beta", "Gamma", "Delta", "Epsilon", "Omega"],
     },
     {
         id: 'q3027',
@@ -1366,7 +1306,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'What is the last letter of the Greek alphabet?',
         correctPool: ['Omega'],
-        wrongPool: ['Alpha', 'Psi', 'Zeta'],
+        wrongPool: ["Alpha", "Psi", "Zeta", "Beta", "Tau"],
     },
     {
         id: 'q3028',
@@ -1375,7 +1315,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language family does Hungarian belong to?',
         correctPool: ['Uralic'],
-        wrongPool: ['Indo-European', 'Turkic', 'Semitic'],
+        wrongPool: ["Indo-European", "Turkic", "Semitic", "Slavic", "Sino-Tibetan"],
     },
     {
         id: 'q3029',
@@ -1384,7 +1324,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language family does Arabic belong to?',
         correctPool: ['Afroasiatic (Semitic)'],
-        wrongPool: ['Indo-European', 'Dravidian', 'Uralic'],
+        wrongPool: ["Indo-European", "Dravidian", "Uralic", "Turkic", "Sino-Tibetan"],
     },
     {
         id: 'q3030',
@@ -1393,7 +1333,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the closest living relative of English by some measures?',
         correctPool: ['Frisian'],
-        wrongPool: ['Dutch', 'German', 'Danish'],
+        wrongPool: ["Dutch", "German", "Danish", "Swedish", "French"],
     },
     {
         id: 'q3032',
@@ -1401,7 +1341,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the official language of Indonesia?',
         correctPool: ['Indonesian'],
-        wrongPool: ['Malay', 'Javanese', 'Dutch'],
+        wrongPool: ["Malay", "Javanese", "Dutch", "Tagalog", "Thai"],
     },
     {
         id: 'q3033',
@@ -1409,7 +1349,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is written right-to-left?',
         correctPool: ['Hebrew'],
-        wrongPool: ['Greek', 'Russian', 'Thai'],
+        wrongPool: ["Greek", "Russian", "Thai", "Hindi", "Japanese"],
     },
     {
         id: 'q3035',
@@ -1417,7 +1357,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the origin of the word \'yoga\' and \'karma\'?',
         correctPool: ['Sanskrit'],
-        wrongPool: ['Hindi', 'Pali', 'Tamil'],
+        wrongPool: ["Hindi", "Pali", "Tamil", "Persian", "Bengali"],
     },
     {
         id: 'q3040',
@@ -1425,7 +1365,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the origin of the word \'ballet\'?',
         correctPool: ['French'],
-        wrongPool: ['Italian', 'Russian', 'German'],
+        wrongPool: ["Italian", "Russian", "German", "Spanish", "Latin"],
     },
     {
         id: 'q3041',
@@ -1433,7 +1373,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the origin of the word \'karaoke\'?',
         correctPool: ['Japanese'],
-        wrongPool: ['Korean', 'Chinese', 'Thai'],
+        wrongPool: ["Korean", "Chinese", "Thai", "Mongolian", "Vietnamese"],
     },
     {
         id: 'q3042',
@@ -1442,7 +1382,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Which language is the origin of the word \'safari\'?',
         correctPool: ['Swahili'],
-        wrongPool: ['Arabic', 'Zulu', 'Afrikaans'],
+        wrongPool: ["Arabic", "Zulu", "Afrikaans", "Hindi", "Portuguese"],
     },
     {
         id: 'q3045',
@@ -1451,7 +1391,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Who compiled the first major English dictionary in 1755?',
         correctPool: ['Samuel Johnson'],
-        wrongPool: ['Noah Webster', 'James Murray', 'William Shakespeare'],
+        wrongPool: ["Noah Webster", "James Murray", "William Shakespeare", "Geoffrey Chaucer", "John Milton"],
     },
     {
         id: 'q3046',
@@ -1460,7 +1400,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: 'Who compiled An American Dictionary of the English Language in 1828?',
         correctPool: ['Noah Webster'],
-        wrongPool: ['Samuel Johnson', 'James Murray', 'Mark Twain'],
+        wrongPool: ["Samuel Johnson", "James Murray", "Mark Twain", "Benjamin Franklin", "Daniel Webster"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1470,7 +1410,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'ubiquitous' mean?",
         correctPool: ["Found everywhere"],
-        wrongPool: ["Extremely rare", "Very old", "Easily broken", "Deeply secret"],
+        wrongPool: ["Extremely rare", "Very old", "Easily broken", "Deeply secret", "Very loud"],
     },
     {
         id: 'q4081',
@@ -1479,7 +1419,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'ephemeral' mean?",
         correctPool: ["Lasting a very short time"],
-        wrongPool: ["Lasting forever", "Heavenly", "Hard to see", "Widely known"],
+        wrongPool: ["Lasting forever", "Heavenly", "Hard to see", "Widely known", "Full of air"],
     },
     {
         id: 'q4082',
@@ -1488,7 +1428,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Repeating the first consonant sound, as in 'Peter Piper picked', is called what?",
         correctPool: ["Alliteration"],
-        wrongPool: ["Assonance", "Onomatopoeia", "Rhyme", "Anaphora"],
+        wrongPool: ["Assonance", "Onomatopoeia", "Rhyme", "Anaphora", "Metaphor"],
     },
     {
         id: 'q4083',
@@ -1497,7 +1437,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Words like 'buzz', 'sizzle' and 'thud' are examples of what?",
         correctPool: ["Onomatopoeia"],
-        wrongPool: ["Alliteration", "Hyperbole", "Metonymy", "Litotes"],
+        wrongPool: ["Alliteration", "Hyperbole", "Metonymy", "Litotes", "Simile"],
     },
     {
         id: 'q4084',
@@ -1506,7 +1446,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "\"I've told you a million times\" is an example of which figure of speech?",
         correctPool: ["Hyperbole"],
-        wrongPool: ["Simile", "Oxymoron", "Irony", "Euphemism"],
+        wrongPool: ["Simile", "Oxymoron", "Irony", "Euphemism", "Metaphor"],
     },
     {
         id: 'q4085',
@@ -1515,7 +1455,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which English word comes from Malay?",
         correctPool: ["Amok"],
-        wrongPool: ["Pyjamas", "Jungle", "Bazaar", "Tycoon"],
+        wrongPool: ["Pyjamas", "Jungle", "Bazaar", "Tycoon", "Shampoo"],
     },
     {
         id: 'q4086',
@@ -1524,7 +1464,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The English word 'jungle' comes from which language?",
         correctPool: ["Hindi"],
-        wrongPool: ["Portuguese", "Malay", "Swahili", "Tamil"],
+        wrongPool: ["Portuguese", "Malay", "Swahili", "Tamil", "Hausa"],
     },
     {
         id: 'q4087',
@@ -1533,7 +1473,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The word 'catamaran' comes from which Indian language?",
         correctPool: ["Tamil"],
-        wrongPool: ["Malayalam", "Telugu", "Hindi", "Bengali"],
+        wrongPool: ["Malayalam", "Telugu", "Hindi", "Bengali", "Kannada"],
     },
     {
         id: 'q4088',
@@ -1542,7 +1482,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The word 'tycoon' comes from which language?",
         correctPool: ["Japanese"],
-        wrongPool: ["Chinese", "Korean", "Thai", "Mongolian"],
+        wrongPool: ["Chinese", "Korean", "Thai", "Mongolian", "Vietnamese"],
     },
     {
         id: 'q4089',
@@ -1551,7 +1491,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The English word 'boss' comes from which language?",
         correctPool: ["Dutch"],
-        wrongPool: ["German", "French", "Danish", "Norwegian"],
+        wrongPool: ["German", "French", "Danish", "Norwegian", "Spanish"],
     },
     {
         id: 'q4090',
@@ -1560,7 +1500,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The English word 'cookie' comes from which language?",
         correctPool: ["Dutch"],
-        wrongPool: ["German", "Swedish", "French", "Danish"],
+        wrongPool: ["German", "Swedish", "French", "Danish", "Italian"],
     },
     {
         id: 'q4091',
@@ -1569,7 +1509,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Latin phrase 'carpe diem' mean?",
         correctPool: ["Seize the day"],
-        wrongPool: ["Live and let live", "Know thyself", "Day of judgement", "Peace be with you"],
+        wrongPool: ["Live and let live", "Know thyself", "Day of judgement", "Peace be with you", "Love conquers all"],
     },
     {
         id: 'q4092',
@@ -1578,7 +1518,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'e.g.' stand for?",
         correctPool: ["Exempli gratia"],
-        wrongPool: ["Et genus", "Ex gratia", "Ergo gratia", "Est generalis"],
+        wrongPool: ["Et genus", "Ex gratia", "Ergo gratia", "Est generalis", "Exampla generalis"],
     },
     {
         id: 'q4093',
@@ -1587,7 +1527,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which country has the most languages spoken, over 800?",
         correctPool: ["Papua New Guinea"],
-        wrongPool: ["India", "Indonesia", "Nigeria", "Brazil"],
+        wrongPool: ["India", "Indonesia", "Nigeria", "Brazil", "China"],
     },
     {
         id: 'q4094',
@@ -1596,7 +1536,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which language was the first to be declared a classical language of India, in 2004?",
         correctPool: ["Tamil"],
-        wrongPool: ["Sanskrit", "Kannada", "Telugu", "Malayalam"],
+        wrongPool: ["Sanskrit", "Kannada", "Telugu", "Malayalam", "Odia"],
     },
     {
         id: 'q4095',
@@ -1605,7 +1545,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is a speech an actor makes alone on stage, voicing their thoughts, called?",
         correctPool: ["Soliloquy"],
-        wrongPool: ["Prologue", "Epilogue", "Dialogue", "Chorus"],
+        wrongPool: ["Prologue", "Epilogue", "Dialogue", "Chorus", "Interlude"],
     },
     {
         id: 'q4096',
@@ -1614,7 +1554,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is a word blended from two others, like 'brunch' or 'smog', called?",
         correctPool: ["Portmanteau"],
-        wrongPool: ["Palindrome", "Anagram", "Acronym", "Oxymoron"],
+        wrongPool: ["Palindrome", "Anagram", "Acronym", "Oxymoron", "Eponym"],
     },
     {
         id: 'q4097',
@@ -1623,7 +1563,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Latin phrase 'per se' mean?",
         correctPool: ["In itself"],
-        wrongPool: ["For each person", "Through hardship", "Before that", "By chance"],
+        wrongPool: ["For each person", "Through hardship", "Before that", "By chance", "As a rule"],
     },
     {
         id: 'q4098',
@@ -1632,7 +1572,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is the dot over a lowercase 'i' or 'j' called?",
         correctPool: ["Tittle"],
-        wrongPool: ["Jot", "Pip", "Umlaut", "Macron"],
+        wrongPool: ["Jot", "Pip", "Umlaut", "Macron", "Cedilla"],
     },
     {
         id: 'q4099',
@@ -1641,7 +1581,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Words spelled the same but pronounced differently, like 'lead' (metal) and 'lead' (guide), are called?",
         correctPool: ["Heteronyms"],
-        wrongPool: ["Homophones", "Synonyms", "Antonyms", "Eponyms"],
+        wrongPool: ["Homophones", "Synonyms", "Antonyms", "Eponyms", "Palindromes"],
     },
     {
         id: 'q4100',
@@ -1650,7 +1590,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'defenestration' mean?",
         correctPool: ["Throwing someone out of a window"],
-        wrongPool: ["Removing a fence", "Cutting down a forest", "Disarming an enemy", "Draining a lake"],
+        wrongPool: ["Removing a fence", "Cutting down a forest", "Disarming an enemy", "Draining a lake", "Opening a window"],
     },
     {
         id: 'q4101',
@@ -1659,7 +1599,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the word 'petrichor' describe?",
         correctPool: ["The smell of earth after rain"],
-        wrongPool: ["Fear of rocks", "Petrol fumes", "A stone carving", "Morning mist"],
+        wrongPool: ["Fear of rocks", "Petrol fumes", "A stone carving", "Morning mist", "The sound of thunder"],
     },
     {
         id: 'q4102',
@@ -1668,7 +1608,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The mark over the 'e' in 'café' is called what?",
         correctPool: ["Acute accent"],
-        wrongPool: ["Grave accent", "Circumflex", "Umlaut", "Cedilla"],
+        wrongPool: ["Grave accent", "Circumflex", "Umlaut", "Cedilla", "Tilde"],
     },
     {
         id: 'q4103',
@@ -1677,7 +1617,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is another name for the hash symbol '#'?",
         correctPool: ["Octothorpe"],
-        wrongPool: ["Ampersand", "Asterisk", "Pilcrow", "Caret"],
+        wrongPool: ["Ampersand", "Asterisk", "Pilcrow", "Caret", "Tilde"],
     },
     {
         id: 'q4104',
@@ -1686,7 +1626,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is the paragraph symbol '¶' called?",
         correctPool: ["Pilcrow"],
-        wrongPool: ["Octothorpe", "Dagger", "Section sign", "Interrobang"],
+        wrongPool: ["Octothorpe", "Dagger", "Section sign", "Interrobang", "Asterisk"],
     },
     {
         id: 'q4105',
@@ -1695,7 +1635,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is a 'sobriquet'?",
         correctPool: ["A nickname"],
-        wrongPool: ["A small sword", "A wine glass", "A short poem", "A flower bud"],
+        wrongPool: ["A small sword", "A wine glass", "A short poem", "A flower bud", "A soft cheese"],
     },
     {
         id: 'q4106',
@@ -1704,7 +1644,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'obsequious' mean?",
         correctPool: ["Too eager to please"],
-        wrongPool: ["Hard to see", "Stubborn", "Very old-fashioned", "Openly rude"],
+        wrongPool: ["Hard to see", "Stubborn", "Very old-fashioned", "Openly rude", "Very obvious"],
     },
     {
         id: 'q4107',
@@ -1713,7 +1653,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'pusillanimous' mean?",
         correctPool: ["Lacking courage"],
-        wrongPool: ["Very small", "Full of energy", "Extremely generous", "Easily angered"],
+        wrongPool: ["Very small", "Full of energy", "Extremely generous", "Easily angered", "Extremely loud"],
     },
     {
         id: 'q4108',
@@ -1722,7 +1662,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'perfidious' mean?",
         correctPool: ["Deceitful and untrustworthy"],
-        wrongPool: ["Perfectly made", "Very loyal", "Extremely shy", "Highly skilled"],
+        wrongPool: ["Perfectly made", "Very loyal", "Extremely shy", "Highly skilled", "Very perfumed"],
     },
     {
         id: 'q4109',
@@ -1731,7 +1671,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is 'litotes'?",
         correctPool: ["Understatement using a negative, like 'not bad'"],
-        wrongPool: ["A very long sentence", "A rhyming couplet", "Repeating a word for effect", "A comparison using 'like'"],
+        wrongPool: ["A very long sentence", "A rhyming couplet", "Repeating a word for effect", "A comparison using 'like'", "A word that sounds like its meaning"],
     },
     {
         id: 'q4110',
@@ -1740,7 +1680,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is a 'malapropism'?",
         correctPool: ["Wrongly using a similar-sounding word"],
-        wrongPool: ["A spelling mistake", "An insult in disguise", "A word with two meanings", "A made-up word"],
+        wrongPool: ["A spelling mistake", "An insult in disguise", "A word with two meanings", "A made-up word", "A grammar rule"],
     },
     {
         id: 'q4111',
@@ -1749,7 +1689,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "\"I came, I saw, I conquered\" leaves out 'and'. What is this device called?",
         correctPool: ["Asyndeton"],
-        wrongPool: ["Polysyndeton", "Chiasmus", "Zeugma", "Ellipsis"],
+        wrongPool: ["Polysyndeton", "Chiasmus", "Zeugma", "Ellipsis", "Anaphora"],
     },
     {
         id: 'q4112',
@@ -1758,7 +1698,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which ironically long word means the fear of long words?",
         correctPool: ["Hippopotomonstrosesquippedaliophobia"],
-        wrongPool: ["Sesquipedalophobia", "Logophobia", "Verbophobia", "Glossophobia"],
+        wrongPool: ["Sesquipedalophobia", "Logophobia", "Verbophobia", "Glossophobia", "Hellenophobia"],
     },
     {
         id: 'q4113',
@@ -1767,7 +1707,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which language is Basque related to?",
         correctPool: ["None: it is a language isolate"],
-        wrongPool: ["Spanish", "French", "Latin", "Finnish"],
+        wrongPool: ["Spanish", "French", "Latin", "Finnish", "German"],
     },
     {
         id: 'q4114',
@@ -1776,7 +1716,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "The word 'algorithm' comes from the name of which Persian mathematician?",
         correctPool: ["Al-Khwarizmi"],
-        wrongPool: ["Omar Khayyam", "Ibn Sina", "Al-Biruni", "Al-Kindi"],
+        wrongPool: ["Omar Khayyam", "Ibn Sina", "Al-Biruni", "Al-Kindi", "Al-Farabi"],
     },
     {
         id: 'q4115',
@@ -1785,7 +1725,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'quixotic' mean?",
         correctPool: ["Idealistic but unrealistic"],
-        wrongPool: ["Very quick", "Strangely quiet", "Easily fooled", "Deeply religious"],
+        wrongPool: ["Very quick", "Strangely quiet", "Easily fooled", "Deeply religious", "Very angry"],
     },
     {
         id: 'q4116',
@@ -1794,7 +1734,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which writer is credited with first recording words like 'eyeball', 'swagger' and 'bedroom'?",
         correctPool: ["William Shakespeare"],
-        wrongPool: ["Geoffrey Chaucer", "John Milton", "Charles Dickens", "Samuel Johnson"],
+        wrongPool: ["Geoffrey Chaucer", "John Milton", "Charles Dickens", "Samuel Johnson", "Jonathan Swift"],
     },
     {
         id: 'q4195',
@@ -1803,7 +1743,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which language is widely spoken across East Africa, in Kenya and Tanzania?",
         correctPool: ["Swahili"],
-        wrongPool: ["Amharic", "Zulu", "Hausa", "Yoruba"],
+        wrongPool: ["Amharic", "Zulu", "Hausa", "Yoruba", "Somali"],
     },
     {
         id: 'q4196',
@@ -1812,7 +1752,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What is the official language of Iran?",
         correctPool: ["Persian"],
-        wrongPool: ["Arabic", "Turkish", "Urdu", "Kurdish"],
+        wrongPool: ["Arabic", "Turkish", "Urdu", "Kurdish", "Pashto"],
     },
     {
         id: 'q4197',
@@ -1821,7 +1761,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Konkani is the official language of which Indian state?",
         correctPool: ["Goa"],
-        wrongPool: ["Kerala", "Karnataka", "Maharashtra", "Gujarat"],
+        wrongPool: ["Kerala", "Karnataka", "Maharashtra", "Gujarat", "Tamil Nadu"],
     },
     {
         id: 'q4198',
@@ -1830,7 +1770,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which script is Urdu written in?",
         correctPool: ["Perso-Arabic (Nastaliq)"],
-        wrongPool: ["Devanagari", "Gurmukhi", "Roman", "Brahmi"],
+        wrongPool: ["Devanagari", "Gurmukhi", "Roman", "Brahmi", "Bengali"],
     },
     {
         id: 'q4199',
@@ -1839,7 +1779,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Mizo is the main language of which Indian state?",
         correctPool: ["Mizoram"],
-        wrongPool: ["Manipur", "Nagaland", "Meghalaya", "Tripura"],
+        wrongPool: ["Manipur", "Nagaland", "Meghalaya", "Tripura", "Assam"],
     },
     {
         id: 'q4200',
@@ -1848,7 +1788,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Latin phrase 'bona fide' mean?",
         correctPool: ["In good faith"],
-        wrongPool: ["Good food", "Well done", "By force", "For free"],
+        wrongPool: ["Good food", "Well done", "By force", "For free", "Bad faith"],
     },
     {
         id: 'q4201',
@@ -1857,7 +1797,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Latin phrase 'ad hoc' mean?",
         correctPool: ["For this particular purpose"],
-        wrongPool: ["For all time", "Towards the end", "At home", "By the book"],
+        wrongPool: ["For all time", "Towards the end", "At home", "By the book", "After the event"],
     },
     {
         id: 'q4202',
@@ -1866,7 +1806,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "Which Indian language is written in the Ol Chiki script?",
         correctPool: ["Santali"],
-        wrongPool: ["Bodo", "Mundari", "Gondi", "Khasi"],
+        wrongPool: ["Bodo", "Mundari", "Gondi", "Khasi", "Kurukh"],
     },
     {
         id: 'q4203',
@@ -1875,7 +1815,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'déjà vu' literally mean in French?",
         correctPool: ["Already seen"],
-        wrongPool: ["Never seen", "Seen twice", "Seen in a dream", "Just seen"],
+        wrongPool: ["Never seen", "Seen twice", "Seen in a dream", "Just seen", "Never forget"],
     },
     {
         id: 'q4204',
@@ -1884,7 +1824,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does 'faux pas' literally mean in French?",
         correctPool: ["False step"],
-        wrongPool: ["Bad taste", "Wrong word", "Fake friend", "Broken rule"],
+        wrongPool: ["Bad taste", "Wrong word", "Fake friend", "Broken rule", "False pass"],
     },
     {
         id: 'q4205',
@@ -1893,7 +1833,7 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Japanese word 'tsunami' literally mean?",
         correctPool: ["Harbour wave"],
-        wrongPool: ["Big wave", "Sea storm", "Deep water", "Shaking earth"],
+        wrongPool: ["Big wave", "Sea storm", "Deep water", "Shaking earth", "Ocean wind"],
     },
     {
         id: 'q4206',
@@ -1902,6 +1842,6 @@ export const languageQuestions: QuizQuestion[] = [
         category: 'language',
         prompt: "What does the Sanskrit word 'yoga' literally mean?",
         correctPool: ["To join or unite"],
-        wrongPool: ["To stretch", "To breathe", "To be calm", "To bow"],
+        wrongPool: ["To stretch", "To breathe", "To be calm", "To bow", "To meditate"],
     },
 ];

@@ -2,6 +2,7 @@ import { doc, updateDoc, deleteField, getDoc, runTransaction } from 'firebase/fi
 import { db } from '../../../../shared/firebase/config';
 import { Group, BombGameState, ActiveQuiz } from '../../../../shared/types';
 import { getRandomQuestion, generateSingleCorrectInstance, TIMER_QUIZ } from '../../data/quizQuestions';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 const HOT_SEAT_LOCK_DURATIONS_MS = [3000, 5000, 8000]; // indexed by wrongCount - 1
 const HOT_SEAT_HIDDEN_TIMER_MIN = 25; // reuses the same hidden-timer feel as FFF duel
@@ -30,7 +31,7 @@ const buildFreshQuestion = (
     const make = (question: { id: string }, instance: ActiveQuiz['question']) => ({
         activeQuiz: {
             question: instance,
-            startedAt: Date.now(),
+            startedAt: getServerNow(),
             durationMs: 0, // unused by this mode — no per-question timeout, only the hidden overall risk clock
             answers: {},
             resolved: false,
@@ -73,7 +74,7 @@ export const startHotSeatDuel = async (group: Group): Promise<void> => {
 
     await updateDoc(groupRef, {
         'gameState.phase': 'duel',
-        'gameState.duelFffTimerStartedAt': Date.now(),
+        'gameState.duelFffTimerStartedAt': getServerNow(),
         'gameState.duelFffTimerDuration': getRandomHiddenDuration(),
         'gameState.activeQuiz': activeQuiz,
         'gameState.usedQuizQuestions': [
@@ -107,7 +108,7 @@ export const submitHotSeatAnswer = async (
 
             if (!activeQuiz || activeQuiz.mode !== 'hot-seat') return;
             if (gameState.currentHolderId !== playerId) return; // not your turn
-            if (gameState.hotSeatLockedUntil && Date.now() < gameState.hotSeatLockedUntil) return;
+            if (gameState.hotSeatLockedUntil && getServerNow() < gameState.hotSeatLockedUntil) return;
             if (gameState.duelFffHolderCanPass) return; // already answered correctly, waiting to pass
             const eliminated = activeQuiz.hotSeatEliminatedOptions ?? [];
             if (eliminated.includes(optionIndex)) return; // stale tap on an already-eliminated option
@@ -130,7 +131,7 @@ export const submitHotSeatAnswer = async (
 
             transaction.update(groupRef, {
                 'gameState.hotSeatWrongCount': newWrongCount,
-                'gameState.hotSeatLockedUntil': Date.now() + lockMs,
+                'gameState.hotSeatLockedUntil': getServerNow() + lockMs,
                 'gameState.activeQuiz.hotSeatEliminatedOptions': [...eliminated, optionIndex],
             });
             result = { outcome: 'wrong', lockMs };
@@ -152,7 +153,7 @@ export const continueHotSeatDuel = async (groupId: string): Promise<void> => {
     const gameState = freshSnap.data().gameState as BombGameState;
 
     if (!gameState.hotSeatLockedUntil) return;
-    if (Date.now() < gameState.hotSeatLockedUntil) return;
+    if (getServerNow() < gameState.hotSeatLockedUntil) return;
 
     await updateDoc(groupRef, {
         'gameState.hotSeatLockedUntil': deleteField(),
@@ -179,7 +180,7 @@ export const hotSeatManualPass = async (
     const passEvent = {
         from: holderId,
         to: opponentId,
-        timestamp: Date.now(),
+        timestamp: getServerNow(),
         instruction: '(Hot Seat)',
     };
 

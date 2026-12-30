@@ -16,23 +16,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: '[NOT_A] bird?',
         correctPool: ['Eagle', 'Sparrow', 'Ostrich', 'Penguin', 'Peacock'],
-        wrongPool: ['Bat', 'Butterfly', 'Dragonfly', 'Flying squirrel'],
-    },
-    {
-        id: 'q98',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'A baby dog is called a?',
-        correctPool: ['Puppy'],
-        wrongPool: ['Kitten', 'Cub', 'Calf', 'Foal'],
-    },
-    {
-        id: 'q99',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'A baby kangaroo is called a?',
-        correctPool: ['Joey'],
-        wrongPool: ['Puppy', 'Cub', 'Calf', 'Kitten', 'Chick'],
+        wrongPool: ["Bat", "Butterfly", "Dragonfly", "Flying squirrel", "Pterodactyl"],
     },
     {
         id: 'q100',
@@ -40,7 +24,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: '[NOT_A] reptile?',
         correctPool: ['Snake', 'Lizard', 'Crocodile', 'Turtle', 'Chameleon'],
-        wrongPool: ['Frog', 'Salamander', 'Newt', 'Toad'],
+        wrongPool: ["Frog", "Salamander", "Newt", "Toad", "Axolotl"],
     },
     {
         id: 'q101',
@@ -57,7 +41,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of crows called?',
         correctPool: ['A murder'],
-        wrongPool: ['A parliament', 'A pride', 'A gaggle', 'A pod'],
+        wrongPool: ["A parliament", "A pride", "A gaggle", "A pod", "A herd"],
     },
     {
         id: 'q283',
@@ -66,7 +50,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'How many hearts does an octopus have?',
         correctPool: ['3'],
-        wrongPool: ['1', '2', '4', '8'],
+        wrongPool: ["1", "2", "4", "8", "6"],
     },
     {
         id: 'q284',
@@ -83,7 +67,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby swan called?',
         correctPool: ['A cygnet'],
-        wrongPool: ['A gosling', 'A cria', 'An eyas', 'A squab'],
+        wrongPool: ["A gosling", "A cria", "An eyas", "A squab", "A fawn"],
     },
     {
         id: 'q286',
@@ -99,7 +83,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest living species of lizard?',
         correctPool: ['Komodo dragon'],
-        wrongPool: ['Green iguana', 'Gila monster', 'Nile monitor', 'Frilled lizard'],
+        wrongPool: ["Green iguana", "Gila monster", "Nile monitor", "Frilled lizard", "Thorny devil"],
     },
     {
         id: 'q289',
@@ -107,15 +91,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird lays the largest egg of any living bird?',
         correctPool: ['Ostrich'],
-        wrongPool: ['Emu', 'Albatross', 'Cassowary', 'Condor'],
-    },
-    {
-        id: 'q290',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which is the only mammal capable of true flight?',
-        correctPool: ['Bat'],
-        wrongPool: ['Flying squirrel', 'Sugar glider', 'Colugo', 'Flying fish'],
+        wrongPool: ["Emu", "Albatross", "Cassowary", "Condor", "Penguin"],
     },
     {
         id: 'q411',
@@ -123,7 +99,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby cat called?',
         correctPool: ['A kitten'],
-        wrongPool: ['A puppy', 'A cub', 'A calf', 'A foal'],
+        wrongPool: ["A puppy", "A cub", "A calf", "A foal", "A kid"],
     },
     {
         id: 'q412',
@@ -131,15 +107,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the national animal of India?',
         correctPool: ['The Bengal tiger'],
-        wrongPool: ['The lion', 'The elephant', 'The peacock', 'The leopard'],
-    },
-    {
-        id: 'q413',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'A group of lions is called a?',
-        correctPool: ['Pride'],
-        wrongPool: ['Herd', 'Pack', 'Pod', 'Colony'],
+        wrongPool: ["The lion", "The elephant", "The peacock", "The leopard", "The Indian rhino"],
     },
     {
         id: 'q414',
@@ -147,7 +115,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which of these mammals lays eggs?',
         correctPool: ['Platypus', 'Echidna'],
-        wrongPool: ['Kangaroo', 'Pangolin', 'Armadillo', 'Hedgehog'],
+        wrongPool: ["Kangaroo", "Pangolin", "Armadillo", "Hedgehog", "Wombat"],
     },
     {
         id: 'q415',
@@ -155,15 +123,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the largest living species of shark?',
         correctPool: ['Whale shark'],
-        wrongPool: ['Great white shark', 'Megalodon', 'Basking shark', 'Tiger shark'],
-    },
-    {
-        id: 'q416',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which is the fastest bird in a dive?',
-        correctPool: ['Peregrine falcon'],
-        wrongPool: ['Golden eagle', 'Swift', 'Albatross', 'Hummingbird'],
+        wrongPool: ["Great white shark", "Megalodon", "Basking shark", "Tiger shark", "Hammerhead shark"],
     },
     {
         id: 'q417',
@@ -171,7 +131,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Animals that are active at night are called?',
         correctPool: ['Nocturnal'],
-        wrongPool: ['Diurnal', 'Crepuscular', 'Arboreal', 'Aquatic'],
+        wrongPool: ["Diurnal", "Crepuscular", "Arboreal", "Aquatic", "Migratory"],
     },
     {
         id: 'q418',
@@ -179,7 +139,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal can lock its legs to sleep standing up?',
         correctPool: ['Horse'],
-        wrongPool: ['Cow', 'Dog', 'Camel', 'Pig'],
+        wrongPool: ["Cow", "Dog", "Camel", "Pig", "Sheep"],
     },
     {
         id: 'q419',
@@ -187,7 +147,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the only bird that can fly backwards?',
         correctPool: ['Hummingbird'],
-        wrongPool: ['Kingfisher', 'Swift', 'Sparrow', 'Bee-eater'],
+        wrongPool: ["Kingfisher", "Swift", "Sparrow", "Bee-eater", "Pigeon"],
     },
     {
         id: 'q420',
@@ -196,7 +156,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'How many chambers does a cow\'s stomach have?',
         correctPool: ['4'],
-        wrongPool: ['1', '2', '3', '6'],
+        wrongPool: ["1", "2", "3", "6", "5"],
     },
     {
         id: 'q421',
@@ -205,7 +165,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has fingerprints almost identical to a human\'s?',
         correctPool: ['Koala'],
-        wrongPool: ['Chimpanzee', 'Gorilla', 'Orangutan', 'Raccoon'],
+        wrongPool: ["Chimpanzee", "Gorilla", "Orangutan", "Raccoon", "Lemur"],
     },
     {
         id: 'q422',
@@ -214,7 +174,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird has the largest wingspan of any living bird?',
         correctPool: ['Wandering albatross'],
-        wrongPool: ['Andean condor', 'Ostrich', 'Bald eagle', 'Marabou stork'],
+        wrongPool: ["Andean condor", "Ostrich", "Bald eagle", "Marabou stork", "Pelican"],
     },
     {
         id: 'q423',
@@ -223,7 +183,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which of these does a starfish NOT have?',
         correctPool: ['A brain'],
-        wrongPool: ['Tube feet', 'A mouth', 'Eyespots', 'Arms'],
+        wrongPool: ["Tube feet", "A mouth", "Eyespots", "Arms", "A skin"],
     },
     {
         id: 'q424',
@@ -232,7 +192,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'The axolotl, famous for regrowing limbs, is a type of?',
         correctPool: ['Salamander'],
-        wrongPool: ['Lizard', 'Fish', 'Frog', 'Eel'],
+        wrongPool: ["Lizard", "Fish", "Frog", "Eel", "Snake"],
     },
     {
         id: 'q425',
@@ -241,7 +201,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has blue blood?',
         correctPool: ['Octopus', 'Horseshoe crab'],
-        wrongPool: ['Shark', 'Dolphin', 'Frog', 'Penguin'],
+        wrongPool: ["Shark", "Dolphin", "Frog", "Penguin", "Whale"],
     },
     {
         id: 'q451',
@@ -289,7 +249,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of lions called?',
         correctPool: ['Pride'],
-        wrongPool: ['Pack', 'Herd', 'Troop', 'Colony'],
+        wrongPool: ["Pack", "Herd", "Troop", "Colony", "Flock"],
     },
     {
         id: 'q1089',
@@ -297,7 +257,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of owls called?',
         correctPool: ['Parliament'],
-        wrongPool: ['Murder', 'Pride', 'Troop', 'Herd'],
+        wrongPool: ["Murder", "Pride", "Troop", "Herd", "Pack"],
     },
     {
         id: 'q1090',
@@ -305,31 +265,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest species of big cat?',
         correctPool: ['Tiger'],
-        wrongPool: ['Lion', 'Jaguar', 'Leopard', 'Cheetah'],
-    },
-    {
-        id: 'q1091',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which is the fastest land animal?',
-        correctPool: ['Cheetah'],
-        wrongPool: ['Lion', 'Pronghorn', 'Greyhound', 'Leopard'],
-    },
-    {
-        id: 'q1092',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which bird can fly backwards?',
-        correctPool: ['Hummingbird'],
-        wrongPool: ['Sparrow', 'Eagle', 'Swallow', 'Pigeon'],
-    },
-    {
-        id: 'q1093',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'What is the largest species of penguin?',
-        correctPool: ['Emperor penguin'],
-        wrongPool: ['King penguin', 'Adelie penguin', 'Gentoo penguin', 'Macaroni penguin'],
+        wrongPool: ["Lion", "Jaguar", "Leopard", "Cheetah", "Puma"],
     },
     {
         id: 'q1094',
@@ -337,15 +273,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has the longest neck?',
         correctPool: ['Giraffe'],
-        wrongPool: ['Ostrich', 'Llama', 'Camel', 'Swan'],
-    },
-    {
-        id: 'q1095',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'What is a baby kangaroo called?',
-        correctPool: ['Joey'],
-        wrongPool: ['Cub', 'Kit', 'Pup', 'Calf'],
+        wrongPool: ["Ostrich", "Llama", "Camel", "Swan", "Horse"],
     },
     {
         id: 'q1096',
@@ -353,7 +281,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby goat called?',
         correctPool: ['Kid'],
-        wrongPool: ['Lamb', 'Calf', 'Fawn', 'Foal'],
+        wrongPool: ["Lamb", "Calf", "Fawn", "Foal", "Cub"],
     },
     {
         id: 'q1097',
@@ -362,7 +290,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of jellyfish called?',
         correctPool: ['Smack'],
-        wrongPool: ['Pod', 'Bloom of owls', 'Pride', 'Troop'],
+        wrongPool: ["Pod", "Bloom of owls", "Pride", "Troop", "Gaggle"],
     },
     {
         id: 'q1098',
@@ -371,7 +299,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of flamingos called?',
         correctPool: ['Flamboyance'],
-        wrongPool: ['Parliament', 'Murder', 'Skulk', 'Colony of crows'],
+        wrongPool: ["Parliament", "Murder", "Skulk", "Colony of crows", "Pride"],
     },
     {
         id: 'q1099',
@@ -379,15 +307,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known as the ship of the desert?',
         correctPool: ['Camel'],
-        wrongPool: ['Horse', 'Donkey', 'Ostrich', 'Llama'],
-    },
-    {
-        id: 'q1100',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which mammal lays eggs?',
-        correctPool: ['Platypus', 'Echidna'],
-        wrongPool: ['Kangaroo', 'Koala', 'Wombat', 'Armadillo'],
+        wrongPool: ["Horse", "Donkey", "Ostrich", "Llama", "Elephant"],
     },
     {
         id: 'q1101',
@@ -395,7 +315,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest living reptile?',
         correctPool: ['Saltwater crocodile'],
-        wrongPool: ['Komodo dragon', 'Green anaconda', 'Black caiman', 'Leatherback turtle'],
+        wrongPool: ["Komodo dragon", "Green anaconda", "Black caiman", "Leatherback turtle", "Galápagos tortoise"],
     },
     {
         id: 'q1102',
@@ -404,7 +324,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the heaviest snake?',
         correctPool: ['Green anaconda'],
-        wrongPool: ['Reticulated python', 'King cobra', 'Black mamba', 'Burmese python'],
+        wrongPool: ["Reticulated python", "King cobra", "Black mamba", "Burmese python", "Boa constrictor"],
     },
     {
         id: 'q1103',
@@ -413,15 +333,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the longest snake in the world?',
         correctPool: ['Reticulated python'],
-        wrongPool: ['Green anaconda', 'King cobra', 'Black mamba', 'Rock python'],
-    },
-    {
-        id: 'q1104',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'Which bird lays the largest egg?',
-        correctPool: ['Ostrich'],
-        wrongPool: ['Emu', 'Albatross', 'Cassowary', 'Eagle'],
+        wrongPool: ["Green anaconda", "King cobra", "Black mamba", "Rock python", "Grass snake"],
     },
     {
         id: 'q1105',
@@ -430,15 +342,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bear species is the largest land carnivore?',
         correctPool: ['Polar bear'],
-        wrongPool: ['Brown bear', 'Grizzly bear', 'Sloth bear', 'Black bear'],
-    },
-    {
-        id: 'q1106',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which marine mammal is called the unicorn of the sea?',
-        correctPool: ['Narwhal'],
-        wrongPool: ['Beluga', 'Dugong', 'Manatee', 'Walrus'],
+        wrongPool: ["Brown bear", "Grizzly bear", "Sloth bear", "Black bear", "Panda"],
     },
     {
         id: 'q1107',
@@ -446,7 +350,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What do koalas mainly eat?',
         correctPool: ['Eucalyptus leaves'],
-        wrongPool: ['Bamboo', 'Acacia leaves', 'Grass', 'Fruit'],
+        wrongPool: ["Bamboo", "Acacia leaves", "Grass", "Fruit", "Insects"],
     },
     {
         id: 'q1108',
@@ -454,7 +358,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What do giant pandas mainly eat?',
         correctPool: ['Bamboo'],
-        wrongPool: ['Eucalyptus leaves', 'Grass', 'Fish', 'Berries'],
+        wrongPool: ["Eucalyptus leaves", "Grass", "Fish", "Berries", "Rice"],
     },
     {
         id: 'q1109',
@@ -462,7 +366,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the national animal of Australia (on the coat of arms, with the emu)?',
         correctPool: ['Kangaroo'],
-        wrongPool: ['Koala', 'Platypus', 'Wombat', 'Dingo'],
+        wrongPool: ["Koala", "Platypus", "Wombat", "Dingo", "Tasmanian devil"],
     },
     {
         id: 'q1110',
@@ -470,7 +374,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the largest rodent in the world?',
         correctPool: ['Capybara'],
-        wrongPool: ['Beaver', 'Porcupine', 'Coypu', 'Muskrat'],
+        wrongPool: ["Beaver", "Porcupine", "Coypu", "Muskrat", "Rabbit"],
     },
     {
         id: 'q1111',
@@ -479,7 +383,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which sea creature has the longest lifespan of vertebrates, over 250 years?',
         correctPool: ['Greenland shark'],
-        wrongPool: ['Blue whale', 'Giant squid', 'Sea turtle', 'Orca'],
+        wrongPool: ["Blue whale", "Giant squid", "Sea turtle", "Orca", "Great white shark"],
     },
     {
         id: 'q1112',
@@ -487,24 +391,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What type of animal is a Komodo dragon?',
         correctPool: ['Lizard'],
-        wrongPool: ['Snake', 'Crocodile', 'Turtle', 'Salamander'],
-    },
-    {
-        id: 'q1113',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'What is the largest species of shark?',
-        correctPool: ['Whale shark'],
-        wrongPool: ['Great white shark', 'Hammerhead shark', 'Tiger shark', 'Megamouth shark'],
-    },
-    {
-        id: 'q1114',
-        difficulty: 'hard',
-        level: 5,
-        category: 'animals',
-        prompt: 'Which is the largest species of deer?',
-        correctPool: ['Moose'],
-        wrongPool: ['Elk', 'Red deer', 'Reindeer', 'White-tailed deer'],
+        wrongPool: ["Snake", "Crocodile", "Turtle", "Salamander", "Frog"],
     },
     {
         id: 'q1651',
@@ -512,7 +399,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal says "moo"?',
         correctPool: ['Cow'],
-        wrongPool: ['Pig', 'Sheep', 'Horse', 'Duck'],
+        wrongPool: ["Pig", "Sheep", "Horse", "Duck", "Cat"],
     },
     {
         id: 'q1652',
@@ -520,7 +407,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known as the king of the jungle?',
         correctPool: ['Lion'],
-        wrongPool: ['Tiger', 'Elephant', 'Bear', 'Wolf'],
+        wrongPool: ["Tiger", "Elephant", "Bear", "Wolf", "Monkey"],
     },
     {
         id: 'q1653',
@@ -528,7 +415,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest land animal?',
         correctPool: ['African elephant'],
-        wrongPool: ['Giraffe', 'Rhinoceros', 'Hippopotamus', 'Polar bear'],
+        wrongPool: ["Giraffe", "Rhinoceros", "Hippopotamus", "Polar bear", "Moose"],
     },
     {
         id: 'q1654',
@@ -536,15 +423,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What do bees make?',
         correctPool: ['Honey'],
-        wrongPool: ['Milk', 'Silk', 'Wax paper', 'Butter'],
-    },
-    {
-        id: 'q1655',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'Which bird cannot fly and lives in Antarctica?',
-        correctPool: ['Penguin'],
-        wrongPool: ['Eagle', 'Parrot', 'Owl', 'Crow'],
+        wrongPool: ["Milk", "Silk", "Wax paper", "Butter", "Cheese"],
     },
     {
         id: 'q1656',
@@ -552,7 +431,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'How many legs does a spider have?',
         correctPool: ['Eight'],
-        wrongPool: ['Six', 'Four', 'Ten', 'Twelve'],
+        wrongPool: ["Six", "Four", "Ten", "Twelve", "Two"],
     },
     {
         id: 'q1657',
@@ -560,7 +439,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the tallest in the world?',
         correctPool: ['Giraffe'],
-        wrongPool: ['Elephant', 'Camel', 'Ostrich', 'Horse'],
+        wrongPool: ["Elephant", "Camel", "Ostrich", "Horse", "Kangaroo"],
     },
     {
         id: 'q1658',
@@ -568,7 +447,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby dog called?',
         correctPool: ['Puppy'],
-        wrongPool: ['Kitten', 'Cub', 'Calf', 'Foal'],
+        wrongPool: ["Kitten", "Cub", "Calf", "Foal", "Lamb"],
     },
     {
         id: 'q1816',
@@ -576,7 +455,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which lizard is famous for changing its skin colour to blend in?',
         correctPool: ['Chameleon'],
-        wrongPool: ['Gecko', 'Iguana', 'Komodo dragon', 'Skink'],
+        wrongPool: ["Gecko", "Iguana", "Komodo dragon", "Skink", "Tortoise"],
     },
     {
         id: 'q1817',
@@ -584,15 +463,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby cow called?',
         correctPool: ['Calf'],
-        wrongPool: ['Foal', 'Kid', 'Lamb', 'Cub'],
-    },
-    {
-        id: 'q1818',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'Which African animal has black and white stripes?',
-        correctPool: ['Zebra'],
-        wrongPool: ['Panda', 'Tiger', 'Skunk', 'Okapi'],
+        wrongPool: ["Foal", "Kid", "Lamb", "Cub", "Puppy"],
     },
     {
         id: 'q1819',
@@ -600,7 +471,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is a symbol of peace?',
         correctPool: ['Dove'],
-        wrongPool: ['Eagle', 'Parrot', 'Crow', 'Swan'],
+        wrongPool: ["Eagle", "Parrot", "Crow", "Swan", "Vulture"],
     },
     {
         id: 'q1820',
@@ -608,7 +479,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'How many legs does an insect have?',
         correctPool: ['Six'],
-        wrongPool: ['Four', 'Eight', 'Ten', 'Twelve'],
+        wrongPool: ["Four", "Eight", "Ten", "Twelve", "Two"],
     },
     {
         id: 'q2001',
@@ -616,7 +487,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is famous for not being able to fly and living in Antarctica?',
         correctPool: ['Penguin'],
-        wrongPool: ['Eagle', 'Parrot', 'Owl', 'Crow'],
+        wrongPool: ["Eagle", "Parrot", "Owl", "Crow", "Sparrow"],
     },
     {
         id: 'q2002',
@@ -624,7 +495,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has a long trunk?',
         correctPool: ['Elephant'],
-        wrongPool: ['Giraffe', 'Rhino', 'Camel', 'Hippo'],
+        wrongPool: ["Giraffe", "Rhino", "Camel", "Hippo", "Lion"],
     },
     {
         id: 'q2003',
@@ -632,7 +503,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What sound does a cow make?',
         correctPool: ['Moo'],
-        wrongPool: ['Baa', 'Oink', 'Neigh', 'Quack'],
+        wrongPool: ["Baa", "Oink", "Neigh", "Quack", "Woof"],
     },
     {
         id: 'q2004',
@@ -640,7 +511,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known for its black and white stripes?',
         correctPool: ['Zebra'],
-        wrongPool: ['Tiger', 'Panda', 'Skunk', 'Okapi'],
+        wrongPool: ["Tiger", "Panda", "Skunk", "Okapi", "Leopard"],
     },
     {
         id: 'q2005',
@@ -648,7 +519,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which sea creature has eight arms?',
         correctPool: ['Octopus'],
-        wrongPool: ['Starfish', 'Jellyfish', 'Crab', 'Squid'],
+        wrongPool: ["Starfish", "Jellyfish", "Crab", "Squid", "Lobster"],
     },
     {
         id: 'q2006',
@@ -656,7 +527,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal produces honey?',
         correctPool: ['Bee'],
-        wrongPool: ['Wasp', 'Ant', 'Butterfly', 'Beetle'],
+        wrongPool: ["Wasp", "Ant", "Butterfly", "Beetle", "Mosquito"],
     },
     {
         id: 'q2007',
@@ -664,15 +535,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known for carrying its home on its back?',
         correctPool: ['Snail'],
-        wrongPool: ['Crab', 'Rabbit', 'Frog', 'Bat'],
-    },
-    {
-        id: 'q2008',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'What do pandas mainly eat?',
-        correctPool: ['Bamboo'],
-        wrongPool: ['Grass', 'Fish', 'Berries', 'Honey'],
+        wrongPool: ["Crab", "Rabbit", "Frog", "Bat", "Worm"],
     },
     {
         id: 'q2009',
@@ -680,7 +543,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the fastest on land?',
         correctPool: ['Cheetah'],
-        wrongPool: ['Lion', 'Horse', 'Leopard', 'Greyhound'],
+        wrongPool: ["Lion", "Horse", "Leopard", "Greyhound", "Elephant"],
     },
     {
         id: 'q2010',
@@ -688,7 +551,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal hops and carries its baby in a pouch?',
         correctPool: ['Kangaroo'],
-        wrongPool: ['Koala', 'Wombat', 'Rabbit', 'Squirrel'],
+        wrongPool: ["Koala", "Wombat", "Rabbit", "Squirrel", "Monkey"],
     },
     {
         id: 'q2011',
@@ -696,7 +559,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which mammal can fly?',
         correctPool: ['Bat'],
-        wrongPool: ['Eagle', 'Flying squirrel', 'Owl', 'Butterfly'],
+        wrongPool: ["Eagle", "Flying squirrel", "Owl", "Butterfly", "Penguin"],
     },
     {
         id: 'q2012',
@@ -704,7 +567,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby frog called?',
         correctPool: ['Tadpole'],
-        wrongPool: ['Larva', 'Pup', 'Fry', 'Joey'],
+        wrongPool: ["Larva", "Pup", "Fry", "Joey", "Calf"],
     },
     {
         id: 'q2013',
@@ -712,7 +575,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is known for its colourful tail feathers fanned in display?',
         correctPool: ['Peacock'],
-        wrongPool: ['Sparrow', 'Crow', 'Pigeon', 'Hen'],
+        wrongPool: ["Sparrow", "Crow", "Pigeon", "Hen", "Duck"],
     },
     {
         id: 'q2014',
@@ -720,15 +583,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the national animal of India?',
         correctPool: ['Bengal tiger'],
-        wrongPool: ['Lion', 'Elephant', 'Leopard', 'Rhino'],
-    },
-    {
-        id: 'q2015',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'Which animal lays eggs?',
-        correctPool: ['Hen'],
-        wrongPool: ['Cow', 'Dog', 'Goat', 'Horse'],
+        wrongPool: ["Lion", "Elephant", "Leopard", "Rhino", "Camel"],
     },
     {
         id: 'q2016',
@@ -736,7 +591,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest animal in the world?',
         correctPool: ['Blue whale'],
-        wrongPool: ['Elephant', 'Shark', 'Giraffe', 'Squid'],
+        wrongPool: ["Elephant", "Shark", "Giraffe", "Squid", "Hippo"],
     },
     {
         id: 'q2017',
@@ -744,7 +599,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby sheep called?',
         correctPool: ['Lamb'],
-        wrongPool: ['Calf', 'Foal', 'Kid', 'Cub'],
+        wrongPool: ["Calf", "Foal", "Kid", "Cub", "Puppy"],
     },
     {
         id: 'q2018',
@@ -752,7 +607,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which insect turns into a butterfly?',
         correctPool: ['Caterpillar'],
-        wrongPool: ['Ant', 'Grub', 'Beetle', 'Maggot'],
+        wrongPool: ["Ant", "Grub", "Beetle", "Maggot", "Worm"],
     },
     {
         id: 'q2019',
@@ -760,7 +615,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal says Quack?',
         correctPool: ['Duck'],
-        wrongPool: ['Hen', 'Goose', 'Crow', 'Pigeon'],
+        wrongPool: ["Hen", "Goose", "Crow", "Pigeon", "Owl"],
     },
     {
         id: 'q2020',
@@ -768,7 +623,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal changes colour to blend in with its surroundings?',
         correctPool: ['Chameleon'],
-        wrongPool: ['Frog', 'Gecko', 'Lizard', 'Toad'],
+        wrongPool: ["Frog", "Gecko", "Lizard", "Toad", "Snail"],
     },
     {
         id: 'q2021',
@@ -776,15 +631,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known for its very long neck and spotted coat?',
         correctPool: ['Giraffe'],
-        wrongPool: ['Camel', 'Zebra', 'Deer', 'Llama'],
-    },
-    {
-        id: 'q2022',
-        difficulty: 'easy',
-        category: 'animals',
-        prompt: 'Which animal builds dams on rivers?',
-        correctPool: ['Beaver'],
-        wrongPool: ['Otter', 'Muskrat', 'Mole', 'Rat'],
+        wrongPool: ["Camel", "Zebra", "Deer", "Llama", "Kangaroo"],
     },
     {
         id: 'q2023',
@@ -792,7 +639,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has the nickname Man\'s best friend?',
         correctPool: ['Dog'],
-        wrongPool: ['Cat', 'Horse', 'Parrot', 'Monkey'],
+        wrongPool: ["Cat", "Horse", "Parrot", "Monkey", "Goldfish"],
     },
     {
         id: 'q2024',
@@ -800,7 +647,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has a hump on its back and lives in deserts?',
         correctPool: ['Camel'],
-        wrongPool: ['Horse', 'Bull', 'Mule', 'Bear'],
+        wrongPool: ["Horse", "Bull", "Mule", "Bear", "Zebra"],
     },
     {
         id: 'q2025',
@@ -808,7 +655,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which large cat has spots and climbs trees?',
         correctPool: ['Leopard'],
-        wrongPool: ['Lion', 'Tiger', 'Puma', 'Lynx'],
+        wrongPool: ["Lion", "Tiger", "Puma", "Lynx", "Cheetah"],
     },
     {
         id: 'q2026',
@@ -816,7 +663,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What do we call a baby horse?',
         correctPool: ['Foal'],
-        wrongPool: ['Calf', 'Colt', 'Lamb', 'Kid'],
+        wrongPool: ["Calf", "Colt", "Lamb", "Kid", "Cub"],
     },
     {
         id: 'q2027',
@@ -824,7 +671,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which sea animal is known for its intelligence and clicking sounds?',
         correctPool: ['Dolphin'],
-        wrongPool: ['Shark', 'Seal', 'Tuna', 'Walrus'],
+        wrongPool: ["Shark", "Seal", "Tuna", "Walrus", "Octopus"],
     },
     {
         id: 'q2028',
@@ -832,7 +679,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal hibernates in winter and loves honey?',
         correctPool: ['Bear'],
-        wrongPool: ['Lion', 'Wolf', 'Fox', 'Deer'],
+        wrongPool: ["Lion", "Wolf", "Fox", "Deer", "Elephant"],
     },
     {
         id: 'q2029',
@@ -840,23 +687,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has the longest pregnancy of any land mammal?',
         correctPool: ['African elephant'],
-        wrongPool: ['Giraffe', 'Rhino', 'Whale', 'Horse'],
-    },
-    {
-        id: 'q2030',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'What is the largest species of big cat?',
-        correctPool: ['Tiger'],
-        wrongPool: ['Lion', 'Jaguar', 'Leopard', 'Cheetah'],
-    },
-    {
-        id: 'q2031',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which animal is the only one that cannot jump?',
-        correctPool: ['Elephant'],
-        wrongPool: ['Hippo', 'Rhino', 'Sloth', 'Giraffe'],
+        wrongPool: ["Giraffe", "Rhino", "Whale", "Horse", "Cow"],
     },
     {
         id: 'q2032',
@@ -864,7 +695,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the largest living bird?',
         correctPool: ['Ostrich'],
-        wrongPool: ['Emu', 'Albatross', 'Condor', 'Cassowary'],
+        wrongPool: ["Emu", "Albatross", "Condor", "Cassowary", "Penguin"],
     },
     {
         id: 'q2033',
@@ -872,7 +703,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is Australia\'s national bird?',
         correctPool: ['Emu'],
-        wrongPool: ['Kookaburra', 'Kiwi', 'Cassowary', 'Lyrebird'],
+        wrongPool: ["Kookaburra", "Kiwi", "Cassowary", "Lyrebird", "Ostrich"],
     },
     {
         id: 'q2034',
@@ -880,7 +711,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What do you call a baby kangaroo?',
         correctPool: ['Joey'],
-        wrongPool: ['Cub', 'Pup', 'Kit', 'Calf'],
+        wrongPool: ["Cub", "Pup", "Kit", "Calf", "Lamb"],
     },
     {
         id: 'q2035',
@@ -888,7 +719,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has the highest blood pressure?',
         correctPool: ['Giraffe'],
-        wrongPool: ['Elephant', 'Blue whale', 'Horse', 'Camel'],
+        wrongPool: ["Elephant", "Blue whale", "Horse", "Camel", "Dog"],
     },
     {
         id: 'q2036',
@@ -896,15 +727,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which marine mammal has a long tusk and is called the unicorn of the sea?',
         correctPool: ['Narwhal'],
-        wrongPool: ['Walrus', 'Beluga', 'Dugong', 'Orca'],
-    },
-    {
-        id: 'q2037',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which animal\'s fingerprints are almost identical to humans\'?',
-        correctPool: ['Koala'],
-        wrongPool: ['Chimpanzee', 'Gorilla', 'Orangutan', 'Monkey'],
+        wrongPool: ["Walrus", "Beluga", "Dugong", "Orca", "Seal"],
     },
     {
         id: 'q2038',
@@ -912,7 +735,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which snake is the longest venomous snake in the world?',
         correctPool: ['King cobra'],
-        wrongPool: ['Black mamba', 'Taipan', 'Viper', 'Krait'],
+        wrongPool: ["Black mamba", "Taipan", "Viper", "Krait", "Rattlesnake"],
     },
     {
         id: 'q2039',
@@ -920,7 +743,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of fish called?',
         correctPool: ['School'],
-        wrongPool: ['Pod', 'Herd', 'Flock', 'Pack'],
+        wrongPool: ["Pod", "Herd", "Flock", "Pack", "Pride"],
     },
     {
         id: 'q2040',
@@ -928,7 +751,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known to have the thickest fur of any animal?',
         correctPool: ['Sea otter'],
-        wrongPool: ['Polar bear', 'Arctic fox', 'Yak', 'Musk ox'],
+        wrongPool: ["Polar bear", "Arctic fox", "Yak", "Musk ox", "Sheep"],
     },
     {
         id: 'q2041',
@@ -936,7 +759,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is called the Gentle Giant of the sea and is the largest fish?',
         correctPool: ['Whale shark'],
-        wrongPool: ['Great white shark', 'Manta ray', 'Tuna', 'Swordfish'],
+        wrongPool: ["Great white shark", "Manta ray", "Tuna", "Swordfish", "Blue whale"],
     },
     {
         id: 'q2042',
@@ -944,7 +767,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the Indian rhino also known as?',
         correctPool: ['One-horned rhinoceros'],
-        wrongPool: ['Black rhino', 'White rhino', 'Sumatran rhino', 'Javan rhino'],
+        wrongPool: ["Black rhino", "White rhino", "Sumatran rhino", "Javan rhino", "Woolly rhino"],
     },
     {
         id: 'q2043',
@@ -952,7 +775,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the largest member of the deer family?',
         correctPool: ['Moose'],
-        wrongPool: ['Elk', 'Reindeer', 'Sambar', 'Red deer'],
+        wrongPool: ["Elk", "Reindeer", "Sambar", "Red deer", "Chital"],
     },
     {
         id: 'q2045',
@@ -960,7 +783,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is known to mimic human speech most famously?',
         correctPool: ['Parrot'],
-        wrongPool: ['Crow', 'Mynah', 'Sparrow', 'Owl'],
+        wrongPool: ["Crow", "Mynah", "Sparrow", "Owl", "Pigeon"],
     },
     {
         id: 'q2046',
@@ -968,7 +791,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which of these is a marsupial?',
         correctPool: ['Koala'],
-        wrongPool: ['Rabbit', 'Lemur', 'Raccoon', 'Sloth'],
+        wrongPool: ["Rabbit", "Lemur", "Raccoon", "Sloth", "Squirrel"],
     },
     {
         id: 'q2047',
@@ -976,7 +799,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal\'s young is called a cygnet?',
         correctPool: ['Swan'],
-        wrongPool: ['Duck', 'Goose', 'Eagle', 'Heron'],
+        wrongPool: ["Duck", "Goose", "Eagle", "Heron", "Owl"],
     },
     {
         id: 'q2048',
@@ -984,7 +807,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'How many stomachs does a cow have?',
         correctPool: ['Four chambers'],
-        wrongPool: ['One', 'Two', 'Three', 'Six'],
+        wrongPool: ["One", "Two", "Three", "Six", "Ten"],
     },
     {
         id: 'q2049',
@@ -992,7 +815,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby elephant called?',
         correctPool: ['Calf'],
-        wrongPool: ['Cub', 'Pup', 'Joey', 'Kit'],
+        wrongPool: ["Cub", "Pup", "Joey", "Kit", "Foal"],
     },
     {
         id: 'q2050',
@@ -1000,7 +823,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which fish can swim backwards and has no scales?',
         correctPool: ['Eel'],
-        wrongPool: ['Tuna', 'Salmon', 'Carp', 'Trout'],
+        wrongPool: ["Tuna", "Salmon", "Carp", "Trout", "Goldfish"],
     },
     {
         id: 'q2051',
@@ -1008,7 +831,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the largest primate?',
         correctPool: ['Gorilla'],
-        wrongPool: ['Orangutan', 'Chimpanzee', 'Baboon', 'Bonobo'],
+        wrongPool: ["Orangutan", "Chimpanzee", "Baboon", "Bonobo", "Gibbon"],
     },
     {
         id: 'q2052',
@@ -1016,7 +839,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which big cat is found in the Gir Forest of Gujarat?',
         correctPool: ['Asiatic lion'],
-        wrongPool: ['Tiger', 'Leopard', 'Snow leopard', 'Cheetah'],
+        wrongPool: ["Tiger", "Leopard", "Snow leopard", "Cheetah", "Jaguar"],
     },
     {
         id: 'q2053',
@@ -1024,7 +847,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which Indian animal is called the Ghost of the Mountains?',
         correctPool: ['Snow leopard'],
-        wrongPool: ['Tiger', 'Clouded leopard', 'Red panda', 'Lynx'],
+        wrongPool: ["Tiger", "Clouded leopard", "Red panda", "Lynx", "Asiatic lion"],
     },
     {
         id: 'q2054',
@@ -1032,7 +855,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'The Sundarbans are famous for which big cat?',
         correctPool: ['Bengal tiger'],
-        wrongPool: ['Lion', 'Snow leopard', 'Jaguar', 'Puma'],
+        wrongPool: ["Lion", "Snow leopard", "Jaguar", "Puma", "Cheetah"],
     },
     {
         id: 'q2055',
@@ -1040,7 +863,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has a prehensile tail and carries its babies on its back, found in South America?',
         correctPool: ['Opossum'],
-        wrongPool: ['Rat', 'Squirrel', 'Mongoose', 'Raccoon'],
+        wrongPool: ["Rat", "Squirrel", "Mongoose", "Raccoon", "Hedgehog"],
     },
     {
         id: 'q2056',
@@ -1048,7 +871,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the only mammal capable of true sustained flight?',
         correctPool: ['Bat'],
-        wrongPool: ['Flying squirrel', 'Sugar glider', 'Colugo', 'Flying lemur'],
+        wrongPool: ["Flying squirrel", "Sugar glider", "Colugo", "Flying lemur", "Ostrich"],
     },
     {
         id: 'q2059',
@@ -1057,7 +880,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the collective noun for a group of ravens?',
         correctPool: ['Unkindness'],
-        wrongPool: ['Murder', 'Parliament', 'Conspiracy', 'Charm'],
+        wrongPool: ["Murder", "Parliament", "Conspiracy", "Charm", "Pride"],
     },
     {
         id: 'q2060',
@@ -1066,7 +889,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has rectangular pupils?',
         correctPool: ['Goat'],
-        wrongPool: ['Cat', 'Owl', 'Horse', 'Snake'],
+        wrongPool: ["Cat", "Owl", "Horse", "Snake", "Dog"],
     },
     {
         id: 'q2061',
@@ -1075,7 +898,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has the largest eyes of any animal on Earth?',
         correctPool: ['Colossal squid'],
-        wrongPool: ['Giant squid', 'Whale shark', 'Ostrich', 'Owl'],
+        wrongPool: ["Giant squid", "Whale shark", "Ostrich", "Owl", "Elephant"],
     },
     {
         id: 'q2062',
@@ -1084,7 +907,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the only venomous primate?',
         correctPool: ['Slow loris'],
-        wrongPool: ['Tarsier', 'Aye-aye', 'Lemur', 'Galago'],
+        wrongPool: ["Tarsier", "Aye-aye", "Lemur", "Galago", "Gorilla"],
     },
     {
         id: 'q2063',
@@ -1092,7 +915,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has three heart chambers and breathes through its skin as well as lungs?',
         correctPool: ['Frog'],
-        wrongPool: ['Lizard', 'Snake', 'Crocodile', 'Turtle'],
+        wrongPool: ["Lizard", "Snake", "Crocodile", "Turtle", "Fish"],
     },
     {
         id: 'q2064',
@@ -1100,7 +923,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which species of penguin is the tallest?',
         correctPool: ['Emperor penguin'],
-        wrongPool: ['King penguin', 'Adelie', 'Gentoo', 'Chinstrap'],
+        wrongPool: ["King penguin", "Adelie", "Gentoo", "Chinstrap", "Little penguin"],
     },
     {
         id: 'q2065',
@@ -1109,7 +932,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the only one known to be able to survive the vacuum of space in a dormant state?',
         correctPool: ['Tardigrade'],
-        wrongPool: ['Cockroach', 'Scorpion', 'Ant', 'Flea'],
+        wrongPool: ["Cockroach", "Scorpion", "Ant", "Flea", "Housefly"],
     },
     {
         id: 'q2066',
@@ -1117,7 +940,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which Indian bird is the state bird of several states and is the national bird?',
         correctPool: ['Indian peafowl'],
-        wrongPool: ['Sarus crane', 'Great hornbill', 'Kingfisher', 'Koel'],
+        wrongPool: ["Sarus crane", "Great hornbill", "Kingfisher", "Koel", "Indian roller"],
     },
     {
         id: 'q2067',
@@ -1126,7 +949,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the tallest flying bird, native to India and Southeast Asia?',
         correctPool: ['Sarus crane'],
-        wrongPool: ['Great Indian bustard', 'Painted stork', 'Flamingo', 'Heron'],
+        wrongPool: ["Great Indian bustard", "Painted stork", "Flamingo", "Heron", "Peacock"],
     },
     {
         id: 'q2068',
@@ -1135,7 +958,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which Indian animal is the state animal of Karnataka?',
         correctPool: ['Indian elephant'],
-        wrongPool: ['Tiger', 'Lion', 'Deer', 'Leopard'],
+        wrongPool: ["Tiger", "Lion", "Deer", "Leopard", "Asiatic lion"],
     },
     {
         id: 'q2069',
@@ -1143,7 +966,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the scientific name for the animal group that includes frogs and salamanders?',
         correctPool: ['Amphibians'],
-        wrongPool: ['Reptiles', 'Cephalopods', 'Crustaceans', 'Arachnids'],
+        wrongPool: ["Reptiles", "Cephalopods", "Crustaceans", "Arachnids", "Mammals"],
     },
     {
         id: 'q2070',
@@ -1152,7 +975,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which mammals produce milk but also lay eggs, called monotremes, besides the platypus?',
         correctPool: ['Echidna'],
-        wrongPool: ['Opossum', 'Aardvark', 'Pangolin', 'Armadillo'],
+        wrongPool: ["Opossum", "Aardvark", "Pangolin", "Armadillo", "Kangaroo"],
     },
     {
         id: 'q2071',
@@ -1161,15 +984,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the only animal with scales that is a mammal and found in India?',
         correctPool: ['Pangolin'],
-        wrongPool: ['Armadillo', 'Porcupine', 'Hedgehog', 'Anteater'],
-    },
-    {
-        id: 'q2072',
-        difficulty: 'medium',
-        category: 'animals',
-        prompt: 'Which reptile is the largest living lizard?',
-        correctPool: ['Komodo dragon'],
-        wrongPool: ['Perentie', 'Nile monitor', 'Iguana', 'Gila monster'],
+        wrongPool: ["Armadillo", "Porcupine", "Hedgehog", "Anteater", "Otter"],
     },
     {
         id: 'q2073',
@@ -1177,7 +992,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal can rotate its head up to about 270 degrees?',
         correctPool: ['Owl'],
-        wrongPool: ['Chameleon', 'Hawk', 'Parrot', 'Cat'],
+        wrongPool: ["Chameleon", "Hawk", "Parrot", "Cat", "Dog"],
     },
     {
         id: 'q2074',
@@ -1185,7 +1000,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which fish is known to change sex and live in anemones, as in Finding Nemo?',
         correctPool: ['Clownfish'],
-        wrongPool: ['Angelfish', 'Pufferfish', 'Seahorse', 'Tang'],
+        wrongPool: ["Angelfish", "Pufferfish", "Seahorse", "Tang", "Goldfish"],
     },
     {
         id: 'q2076',
@@ -1193,7 +1008,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which Indian crocodilian has a distinctive long narrow snout?',
         correctPool: ['Gharial'],
-        wrongPool: ['Mugger', 'Saltwater crocodile', 'Caiman', 'Alligator'],
+        wrongPool: ["Mugger", "Saltwater crocodile", "Caiman", "Alligator", "Monitor lizard"],
     },
     {
         id: 'q2077',
@@ -1202,7 +1017,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'The Great Indian bustard is critically endangered in which state mostly?',
         correctPool: ['Rajasthan'],
-        wrongPool: ['Kerala', 'Assam', 'Odisha', 'Goa'],
+        wrongPool: ["Kerala", "Assam", "Odisha", "Goa", "Punjab"],
     },
     {
         id: 'q2078',
@@ -1210,7 +1025,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal in India is also called the Indian unicorn?',
         correctPool: ['Indian rhino'],
-        wrongPool: ['Nilgai', 'Blackbuck', 'Chinkara', 'Chital'],
+        wrongPool: ["Nilgai", "Blackbuck", "Chinkara", "Chital", "Indian elephant"],
     },
     {
         id: 'q2079',
@@ -1218,7 +1033,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the fastest bird in a dive, reaching over 300 km/h?',
         correctPool: ['Peregrine falcon'],
-        wrongPool: ['Golden eagle', 'Swift', 'Hummingbird', 'Osprey'],
+        wrongPool: ["Golden eagle", "Swift", "Hummingbird", "Osprey", "Ostrich"],
     },
     {
         id: 'q2080',
@@ -1227,7 +1042,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a young eel called?',
         correctPool: ['Elver'],
-        wrongPool: ['Fry', 'Smolt', 'Larva', 'Fingerling'],
+        wrongPool: ["Fry", "Smolt", "Larva", "Fingerling", "Tadpole"],
     },
     {
         id: 'q2082',
@@ -1235,7 +1050,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal sleeps up to about 20 hours a day and is native to Australia and eats eucalyptus?',
         correctPool: ['Koala'],
-        wrongPool: ['Kangaroo', 'Wombat', 'Quokka', 'Sugar glider'],
+        wrongPool: ["Kangaroo", "Wombat", "Quokka", "Sugar glider", "Platypus"],
     },
     {
         id: 'q2083',
@@ -1243,7 +1058,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the name of the scale used for classifying animals, such as Kingdom Phylum Class?',
         correctPool: ['Taxonomy'],
-        wrongPool: ['Ecology', 'Genetics', 'Phylogeny', 'Zoology'],
+        wrongPool: ["Ecology", "Genetics", "Phylogeny", "Zoology", "Geology"],
     },
     {
         id: 'q2084',
@@ -1252,7 +1067,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which big cat is the only one that does not roar?',
         correctPool: ['Cheetah'],
-        wrongPool: ['Lion', 'Tiger', 'Leopard', 'Jaguar'],
+        wrongPool: ["Lion", "Tiger", "Leopard", "Jaguar", "Snow leopard"],
     },
     {
         id: 'q2085',
@@ -1260,7 +1075,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal gives us wool?',
         correctPool: ['Sheep'],
-        wrongPool: ['Cow', 'Goat', 'Pig', 'Horse'],
+        wrongPool: ["Cow", "Goat", "Pig", "Horse", "Hen"],
     },
     {
         id: 'q2086',
@@ -1268,7 +1083,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the home of a bee colony called?',
         correctPool: ['Hive'],
-        wrongPool: ['Nest', 'Den', 'Burrow', 'Web'],
+        wrongPool: ["Nest", "Den", "Burrow", "Web", "Shell"],
     },
     {
         id: 'q2087',
@@ -1276,7 +1091,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal makes webs to catch insects?',
         correctPool: ['Spider'],
-        wrongPool: ['Ant', 'Bee', 'Beetle', 'Wasp'],
+        wrongPool: ["Ant", "Bee", "Beetle", "Wasp", "Butterfly"],
     },
     {
         id: 'q2088',
@@ -1284,7 +1099,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a baby duck called?',
         correctPool: ['Duckling'],
-        wrongPool: ['Gosling', 'Cygnet', 'Chick', 'Piglet'],
+        wrongPool: ["Gosling", "Cygnet", "Chick", "Piglet", "Kitten"],
     },
     {
         id: 'q2089',
@@ -1292,7 +1107,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is known to be very slow and carries a shell?',
         correctPool: ['Tortoise'],
-        wrongPool: ['Rabbit', 'Frog', 'Hedgehog', 'Lizard'],
+        wrongPool: ["Rabbit", "Frog", "Hedgehog", "Lizard", "Cheetah"],
     },
     {
         id: 'q2090',
@@ -1300,7 +1115,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal has a mane and roars?',
         correctPool: ['Lion'],
-        wrongPool: ['Tiger', 'Wolf', 'Bear', 'Horse'],
+        wrongPool: ["Tiger", "Wolf", "Bear", "Horse", "Cheetah"],
     },
     {
         id: 'q2091',
@@ -1308,7 +1123,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What does a caterpillar eventually become?',
         correctPool: ['Butterfly'],
-        wrongPool: ['Beetle', 'Dragonfly', 'Bee', 'Ant'],
+        wrongPool: ["Beetle", "Dragonfly", "Bee", "Ant", "Spider"],
     },
     {
         id: 'q2092',
@@ -1316,7 +1131,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which farm animal gives us eggs and says cluck?',
         correctPool: ['Hen'],
-        wrongPool: ['Duck', 'Goose', 'Turkey', 'Pigeon'],
+        wrongPool: ["Duck", "Goose", "Turkey", "Pigeon", "Parrot"],
     },
     {
         id: 'q2093',
@@ -1324,7 +1139,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the biggest in the cat family?',
         correctPool: ['Tiger'],
-        wrongPool: ['Lion', 'Cheetah', 'Puma', 'Lynx'],
+        wrongPool: ["Lion", "Cheetah", "Puma", "Lynx", "Jaguar"],
     },
     {
         id: 'q2094',
@@ -1332,7 +1147,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which tiny insect lives in colonies and marches in lines?',
         correctPool: ['Ant'],
-        wrongPool: ['Fly', 'Mosquito', 'Moth', 'Grasshopper'],
+        wrongPool: ["Fly", "Mosquito", "Moth", "Grasshopper", "Butterfly"],
     },
     {
         id: 'q2095',
@@ -1340,7 +1155,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which water animal has pincers and walks sideways?',
         correctPool: ['Crab'],
-        wrongPool: ['Lobster', 'Shrimp', 'Fish', 'Eel'],
+        wrongPool: ["Lobster", "Shrimp", "Fish", "Eel", "Jellyfish"],
     },
     {
         id: 'q2096',
@@ -1348,7 +1163,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which is the only continent with no native snakes on its mainland?',
         correctPool: ['Antarctica'],
-        wrongPool: ['Australia', 'Europe', 'South America', 'Africa'],
+        wrongPool: ["Australia", "Europe", "South America", "Africa", "Asia"],
     },
     {
         id: 'q2097',
@@ -1356,7 +1171,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a female fox called?',
         correctPool: ['Vixen'],
-        wrongPool: ['Doe', 'Hen', 'Queen', 'Dam'],
+        wrongPool: ["Doe", "Hen", "Queen", "Dam", "Mare"],
     },
     {
         id: 'q2098',
@@ -1364,7 +1179,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a male swan called?',
         correctPool: ['Cob'],
-        wrongPool: ['Tom', 'Drake', 'Jack', 'Buck'],
+        wrongPool: ["Tom", "Drake", "Jack", "Buck", "Bull"],
     },
     {
         id: 'q2099',
@@ -1372,7 +1187,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of wolves called?',
         correctPool: ['Pack'],
-        wrongPool: ['Pride', 'Herd', 'Flock', 'Troop'],
+        wrongPool: ["Pride", "Herd", "Flock", "Troop", "School"],
     },
     {
         id: 'q2100',
@@ -1380,7 +1195,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of elephants called?',
         correctPool: ['Herd'],
-        wrongPool: ['Pack', 'Pride', 'Troop', 'Colony'],
+        wrongPool: ["Pack", "Pride", "Troop", "Colony", "Flock"],
     },
     {
         id: 'q2101',
@@ -1388,7 +1203,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is a group of kangaroos called?',
         correctPool: ['Mob'],
-        wrongPool: ['Pack', 'Herd', 'Colony', 'Troop'],
+        wrongPool: ["Pack", "Herd", "Colony", "Troop", "Gaggle"],
     },
     {
         id: 'q2102',
@@ -1396,7 +1211,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the national animal of Scotland?',
         correctPool: ['Unicorn'],
-        wrongPool: ['Lion', 'Stag', 'Eagle', 'Wolf'],
+        wrongPool: ["Lion", "Stag", "Eagle", "Wolf", "Bear"],
     },
     {
         id: 'q2103',
@@ -1404,7 +1219,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which mammal has the longest tongue relative to its body, used to catch ants?',
         correctPool: ['Giant anteater'],
-        wrongPool: ['Giraffe', 'Chameleon', 'Aardvark', 'Okapi'],
+        wrongPool: ["Giraffe", "Chameleon", "Aardvark", "Okapi", "Cow"],
     },
     {
         id: 'q2104',
@@ -1412,7 +1227,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What are baby bats called?',
         correctPool: ['Pups'],
-        wrongPool: ['Kits', 'Cubs', 'Calves', 'Joeys'],
+        wrongPool: ["Kits", "Cubs", "Calves", "Joeys", "Foals"],
     },
     {
         id: 'q2105',
@@ -1420,7 +1235,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is a baby called a kid?',
         correctPool: ['Goat'],
-        wrongPool: ['Sheep', 'Cow', 'Pig', 'Horse'],
+        wrongPool: ["Sheep", "Cow", "Pig", "Horse", "Dog"],
     },
     {
         id: 'q2106',
@@ -1428,7 +1243,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which fish is known for its electric shock ability, though it is not a true eel?',
         correctPool: ['Electric eel'],
-        wrongPool: ['Stingray', 'Pufferfish', 'Catfish', 'Barracuda'],
+        wrongPool: ["Stingray", "Pufferfish", "Catfish", "Barracuda", "Shark"],
     },
     {
         id: 'q2107',
@@ -1436,7 +1251,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the national bird of India?',
         correctPool: ['Peacock'],
-        wrongPool: ['Sparrow', 'Parrot', 'Sarus crane', 'Crow'],
+        wrongPool: ["Sparrow", "Parrot", "Sarus crane", "Crow", "Pigeon"],
     },
     {
         id: 'q2108',
@@ -1444,7 +1259,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is a nocturnal hunter and is associated with wisdom?',
         correctPool: ['Owl'],
-        wrongPool: ['Eagle', 'Hawk', 'Vulture', 'Crow'],
+        wrongPool: ["Eagle", "Hawk", "Vulture", "Crow", "Sparrow"],
     },
     {
         id: 'q2109',
@@ -1452,7 +1267,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal can regrow its tail when it breaks off?',
         correctPool: ['Lizard'],
-        wrongPool: ['Snake', 'Frog', 'Crocodile', 'Tortoise'],
+        wrongPool: ["Snake", "Frog", "Crocodile", "Tortoise", "Turtle"],
     },
     {
         id: 'q2110',
@@ -1460,7 +1275,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal is the largest species of turtle?',
         correctPool: ['Leatherback sea turtle'],
-        wrongPool: ['Green turtle', 'Loggerhead', 'Hawksbill', 'Snapping turtle'],
+        wrongPool: ["Green turtle", "Loggerhead", "Hawksbill", "Snapping turtle", "Box turtle"],
     },
     {
         id: 'q2111',
@@ -1468,7 +1283,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which flightless bird is native to New Zealand?',
         correctPool: ['Kiwi'],
-        wrongPool: ['Emu', 'Ostrich', 'Rhea', 'Cassowary'],
+        wrongPool: ["Emu", "Ostrich", "Rhea", "Cassowary", "Penguin"],
     },
     {
         id: 'q2113',
@@ -1477,7 +1292,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which bird is known as the Indian Roller and is the state bird of Karnataka and Telangana?',
         correctPool: ['Indian roller'],
-        wrongPool: ['Koel', 'Hornbill', 'Magpie robin', 'Bulbul'],
+        wrongPool: ["Koel", "Hornbill", "Magpie robin", "Bulbul", "Peacock"],
     },
     {
         id: 'q2114',
@@ -1486,7 +1301,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'What is the heaviest flying bird?',
         correctPool: ['Kori bustard'],
-        wrongPool: ['Condor', 'Swan', 'Albatross', 'Pelican'],
+        wrongPool: ["Condor", "Swan", "Albatross", "Pelican", "Hummingbird"],
     },
     {
         id: 'q2115',
@@ -1494,7 +1309,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: 'Which animal group does a whale shark belong to?',
         correctPool: ['Fish'],
-        wrongPool: ['Mammals', 'Cetaceans', 'Reptiles', 'Cephalopods'],
+        wrongPool: ["Mammals", "Cetaceans", "Reptiles", "Cephalopods", "Amphibians"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1504,7 +1319,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a group of rhinos called?",
         correctPool: ["A crash"],
-        wrongPool: ["A herd", "A tower", "A bloat", "A gang"],
+        wrongPool: ["A herd", "A tower", "A bloat", "A gang", "A pride"],
     },
     {
         id: 'q4620',
@@ -1513,7 +1328,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a group of hyenas called?",
         correctPool: ["A cackle"],
-        wrongPool: ["A pack", "A sneer", "A troop", "A mob"],
+        wrongPool: ["A pack", "A sneer", "A troop", "A mob", "A herd"],
     },
     {
         id: 'q4621',
@@ -1522,7 +1337,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a group of porcupines called?",
         correctPool: ["A prickle"],
-        wrongPool: ["A spike", "A bristle", "A thicket", "A quill"],
+        wrongPool: ["A spike", "A bristle", "A thicket", "A quill", "A pod"],
     },
     {
         id: 'q4622',
@@ -1531,7 +1346,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a group of zebras called?",
         correctPool: ["A dazzle"],
-        wrongPool: ["A stripe", "A herd of lines", "A blur", "A parade"],
+        wrongPool: ["A stripe", "A herd of lines", "A blur", "A parade", "A flock"],
     },
     {
         id: 'q4623',
@@ -1540,7 +1355,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a male honeybee called?",
         correctPool: ["A drone"],
-        wrongPool: ["A worker", "A king", "A buzzer", "A soldier"],
+        wrongPool: ["A worker", "A king", "A buzzer", "A soldier", "A queen"],
     },
     {
         id: 'q4624',
@@ -1549,7 +1364,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a male duck called?",
         correctPool: ["A drake"],
-        wrongPool: ["A gander", "A cob", "A cock", "A tom"],
+        wrongPool: ["A gander", "A cob", "A cock", "A tom", "A buck"],
     },
     {
         id: 'q4625',
@@ -1558,7 +1373,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a baby hare called?",
         correctPool: ["A leveret"],
-        wrongPool: ["A kit", "A bunny", "A pup", "A cygnet"],
+        wrongPool: ["A kit", "A bunny", "A pup", "A cygnet", "A foal"],
     },
     {
         id: 'q4626',
@@ -1567,7 +1382,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a baby owl called?",
         correctPool: ["An owlet"],
-        wrongPool: ["A fledgling", "A chick", "A hootlet", "A cygnet"],
+        wrongPool: ["A fledgling", "A chick", "A hootlet", "A cygnet", "A gosling"],
     },
     {
         id: 'q4627',
@@ -1576,7 +1391,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a young goose called?",
         correctPool: ["A gosling"],
-        wrongPool: ["A duckling", "A cygnet", "A poult", "A squab"],
+        wrongPool: ["A duckling", "A cygnet", "A poult", "A squab", "A cub"],
     },
     {
         id: 'q4628',
@@ -1585,7 +1400,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which mammal has the longest pregnancy, nearly two years?",
         correctPool: ["Elephant"],
-        wrongPool: ["Blue whale", "Giraffe", "Rhinoceros", "Hippopotamus"],
+        wrongPool: ["Blue whale", "Giraffe", "Rhinoceros", "Hippopotamus", "Horse"],
     },
     {
         id: 'q4629',
@@ -1594,7 +1409,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Animals most active at dawn and dusk are called what?",
         correctPool: ["Crepuscular"],
-        wrongPool: ["Nocturnal", "Diurnal", "Cathemeral", "Arboreal"],
+        wrongPool: ["Nocturnal", "Diurnal", "Cathemeral", "Arboreal", "Aquatic"],
     },
     {
         id: 'q4630',
@@ -1603,7 +1418,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "How many legs does a lobster have?",
         correctPool: ["10"],
-        wrongPool: ["8", "6", "12", "14"],
+        wrongPool: ["8", "6", "12", "14", "4"],
     },
     {
         id: 'q4631',
@@ -1612,7 +1427,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "How many eyes does a honeybee have?",
         correctPool: ["5"],
-        wrongPool: ["2", "4", "6", "8"],
+        wrongPool: ["2", "4", "6", "8", "10"],
     },
     {
         id: 'q4632',
@@ -1621,7 +1436,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which insects build mounds that can be taller than a giraffe?",
         correctPool: ["Termites"],
-        wrongPool: ["Ants", "Wasps", "Beetles", "Bees"],
+        wrongPool: ["Ants", "Wasps", "Beetles", "Bees", "Spiders"],
     },
     {
         id: 'q4633',
@@ -1630,7 +1445,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is the silk-spinning organ of a spider called?",
         correctPool: ["Spinneret"],
-        wrongPool: ["Pedipalp", "Chelicera", "Book lung", "Thorax"],
+        wrongPool: ["Pedipalp", "Chelicera", "Book lung", "Thorax", "Antenna"],
     },
     {
         id: 'q4634',
@@ -1639,7 +1454,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which Indian bird weaves hanging nests from grass strips?",
         correctPool: ["Baya weaver"],
-        wrongPool: ["Tailorbird", "Sunbird", "Magpie robin", "Bulbul"],
+        wrongPool: ["Tailorbird", "Sunbird", "Magpie robin", "Bulbul", "House crow"],
     },
     {
         id: 'q4635',
@@ -1648,7 +1463,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which Indian bird lays its eggs in crows' nests?",
         correctPool: ["Asian koel"],
-        wrongPool: ["Indian roller", "Myna", "Hoopoe", "Drongo"],
+        wrongPool: ["Indian roller", "Myna", "Hoopoe", "Drongo", "Sarus crane"],
     },
     {
         id: 'q4636',
@@ -1657,7 +1472,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which animal is protected in the Little Rann of Kutch sanctuary?",
         correctPool: ["Indian wild ass"],
-        wrongPool: ["Asiatic lion", "Blackbuck", "Great Indian bustard", "Chinkara"],
+        wrongPool: ["Asiatic lion", "Blackbuck", "Great Indian bustard", "Chinkara", "One-horned rhino"],
     },
     {
         id: 'q4637',
@@ -1666,7 +1481,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which deer lives only in Manipur's floating Keibul Lamjao park?",
         correctPool: ["Sangai"],
-        wrongPool: ["Barasingha", "Hangul", "Chital", "Sambar"],
+        wrongPool: ["Barasingha", "Hangul", "Chital", "Sambar", "Musk deer"],
     },
     {
         id: 'q4638',
@@ -1675,7 +1490,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which semi-wild bovine is the state animal of Arunachal Pradesh and Nagaland?",
         correctPool: ["Mithun"],
-        wrongPool: ["Yak", "Gaur", "Wild water buffalo", "Takin"],
+        wrongPool: ["Yak", "Gaur", "Wild water buffalo", "Takin", "Bison"],
     },
     {
         id: 'q4639',
@@ -1684,7 +1499,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which big cat was brought back to India in 2022, at Kuno National Park?",
         correctPool: ["Cheetah"],
-        wrongPool: ["Leopard", "Clouded leopard", "Snow leopard", "Caracal"],
+        wrongPool: ["Leopard", "Clouded leopard", "Snow leopard", "Caracal", "Asiatic lion"],
     },
     {
         id: 'q4640',
@@ -1693,7 +1508,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Kuno National Park, home of India's cheetahs, is in which state?",
         correctPool: ["Madhya Pradesh"],
-        wrongPool: ["Rajasthan", "Gujarat", "Maharashtra", "Chhattisgarh"],
+        wrongPool: ["Rajasthan", "Gujarat", "Maharashtra", "Chhattisgarh", "Karnataka"],
     },
     {
         id: 'q4641',
@@ -1702,7 +1517,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which is the smallest bird in the world?",
         correctPool: ["Bee hummingbird"],
-        wrongPool: ["Goldcrest", "Sunbird", "Wren", "Tailorbird"],
+        wrongPool: ["Goldcrest", "Sunbird", "Wren", "Tailorbird", "House sparrow"],
     },
     {
         id: 'q4642',
@@ -1711,7 +1526,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which is the largest frog in the world?",
         correctPool: ["Goliath frog"],
-        wrongPool: ["Bullfrog", "Cane toad", "Purple frog", "Horned frog"],
+        wrongPool: ["Bullfrog", "Cane toad", "Purple frog", "Horned frog", "Tree frog"],
     },
     {
         id: 'q4643',
@@ -1720,7 +1535,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which snake has the most toxic venom of any land snake?",
         correctPool: ["Inland taipan"],
-        wrongPool: ["King cobra", "Black mamba", "Russell's viper", "Common krait"],
+        wrongPool: ["King cobra", "Black mamba", "Russell's viper", "Common krait", "Rat snake"],
     },
     {
         id: 'q4644',
@@ -1729,7 +1544,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which fish puffs itself up like a balloon when threatened?",
         correctPool: ["Pufferfish"],
-        wrongPool: ["Swordfish", "Clownfish", "Angelfish", "Catfish"],
+        wrongPool: ["Swordfish", "Clownfish", "Angelfish", "Catfish", "Seahorse"],
     },
     {
         id: 'q4645',
@@ -1738,7 +1553,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which is thought to be the fastest fish in the sea?",
         correctPool: ["Sailfish"],
-        wrongPool: ["Bluefin tuna", "Great white shark", "Barracuda", "Flying fish"],
+        wrongPool: ["Bluefin tuna", "Great white shark", "Barracuda", "Flying fish", "Goldfish"],
     },
     {
         id: 'q4646',
@@ -1747,7 +1562,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which noisy marsupial lives only on the island of Tasmania?",
         correctPool: ["Tasmanian devil"],
-        wrongPool: ["Koala", "Wombat", "Quokka", "Numbat"],
+        wrongPool: ["Koala", "Wombat", "Quokka", "Numbat", "Kangaroo"],
     },
     {
         id: 'q4647',
@@ -1756,7 +1571,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which great ape lives only in Borneo and Sumatra?",
         correctPool: ["Orangutan"],
-        wrongPool: ["Gorilla", "Chimpanzee", "Bonobo", "Gibbon"],
+        wrongPool: ["Gorilla", "Chimpanzee", "Bonobo", "Gibbon", "Mandrill"],
     },
     {
         id: 'q4648',
@@ -1765,7 +1580,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which bird makes the longest migration of any animal each year?",
         correctPool: ["Arctic tern"],
-        wrongPool: ["Albatross", "Bar-headed goose", "Swallow", "Siberian crane"],
+        wrongPool: ["Albatross", "Bar-headed goose", "Swallow", "Siberian crane", "Pigeon"],
     },
     {
         id: 'q4649',
@@ -1774,7 +1589,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which bird can stay in the air for months, even sleeping while flying?",
         correctPool: ["Common swift"],
-        wrongPool: ["Albatross", "Frigatebird", "Eagle", "Swallow"],
+        wrongPool: ["Albatross", "Frigatebird", "Eagle", "Swallow", "Ostrich"],
     },
     {
         id: 'q4650',
@@ -1783,7 +1598,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "Which lizard can shoot its tongue out further than its own body length?",
         correctPool: ["Chameleon"],
-        wrongPool: ["Gecko", "Iguana", "Monitor lizard", "Skink"],
+        wrongPool: ["Gecko", "Iguana", "Monitor lizard", "Skink", "Komodo dragon"],
     },
     {
         id: 'q4651',
@@ -1792,7 +1607,7 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What kind of animal is a Portuguese man o' war?",
         correctPool: ["A siphonophore, a colony of tiny animals"],
-        wrongPool: ["A jellyfish", "A fish", "A squid", "A crab"],
+        wrongPool: ["A jellyfish", "A fish", "A squid", "A crab", "A sea snail"],
     },
     {
         id: 'q4652',
@@ -1801,6 +1616,6 @@ export const animalsQuestions: QuizQuestion[] = [
         category: 'animals',
         prompt: "What is a snake's sense organ that tastes the air, in the roof of its mouth, called?",
         correctPool: ["Jacobson's organ"],
-        wrongPool: ["Pit organ", "Lateral line", "Spiracle", "Gizzard"],
+        wrongPool: ["Pit organ", "Lateral line", "Spiracle", "Gizzard", "Gill"],
     },
 ];

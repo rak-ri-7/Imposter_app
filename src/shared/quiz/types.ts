@@ -9,6 +9,7 @@ export type QuizDifficulty = 'easy' | 'medium' | 'hard';
 export type QuizCategory =
     | 'language'
     | 'logic'
+    | 'everyday'
     | 'pop-culture'
     | 'movies'
     | 'anime'
@@ -29,7 +30,8 @@ export type QuizCategory =
 
 export const QUIZ_CATEGORIES: Record<QuizCategory, { label: string; emoji: string }> = {
     language: { label: 'Language', emoji: '🔤' },
-    logic: { label: 'Logic & Riddles', emoji: '🧩' },
+    logic: { label: 'Riddles & Puzzles', emoji: '🧩' },
+    everyday: { label: 'Things Around Us', emoji: '🏠' },
     'pop-culture': { label: 'Pop Culture', emoji: '🌟' },
     movies: { label: 'Movies', emoji: '🎬' },
     anime: { label: 'Anime', emoji: '🍥' },

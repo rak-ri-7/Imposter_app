@@ -13,6 +13,7 @@ import {
   chooseFastestFingerLoser,
 } from "../../logic/timer/Fastestfinger";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 type Props = {
   group: Group;
@@ -51,7 +52,7 @@ export default function BombFastestFingerScreen({ group, playerId }: Props) {
         return;
       }
       const firstAnswerAt = Math.min(...timestamps);
-      const elapsed = (Date.now() - firstAnswerAt) / 1000;
+      const elapsed = (getServerNow() - firstAnswerAt) / 1000;
       setTimeLeft(Math.max(0, activeQuiz.durationMs / 1000 - elapsed));
     };
 
@@ -84,7 +85,7 @@ export default function BombFastestFingerScreen({ group, playerId }: Props) {
       // Someone's answered — the reset window starts counting from THAT
       // moment, not from when the question first appeared.
       const firstAnswerAt = Math.min(...answeredTimestamps);
-      const elapsedSinceFirstAnswer = Date.now() - firstAnswerAt;
+      const elapsedSinceFirstAnswer = getServerNow() - firstAnswerAt;
       if (elapsedSinceFirstAnswer >= activeQuiz.durationMs) {
         resolvingRef.current = true;
         await resolveFastestFingerQuestion(group);

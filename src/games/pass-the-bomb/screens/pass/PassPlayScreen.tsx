@@ -51,6 +51,7 @@ import { LUCKY, ticketsAllowed } from "../../logic/pass/passPerks";
 import PassLuckySheet from "./PassLuckySheet";
 import { playSound } from "../../../../shared/sounds/soundManager";
 import { padBottom, useBottomInset } from "../../../../shared/hooks/useSafeBottom";
+import { getServerNow } from "../../../../shared/firebase/time";
 
 // Set this to one of your existing "wrong answer" sound keys.
 const WRONG_SOUND = "wrong-answer";
@@ -248,10 +249,10 @@ export default function PassPlayScreen({ group, playerId }: Props) {
   // ── 🎤 Prompt cards ─────────────────────────────────────────────────
   const promptTurn = isPromptTurn(turn);
   const doneAt = turn.doneAt;
-  const [tickNow, setTickNow] = useState(Date.now());
+  const [tickNow, setTickNow] = useState(getServerNow());
   useEffect(() => {
     if (!doneAt) return;
-    const id = setInterval(() => setTickNow(Date.now()), 250);
+    const id = setInterval(() => setTickNow(getServerNow()), 250);
     return () => clearInterval(id);
   }, [doneAt]);
   // Every phone moves it on once the window's over (host first, the rest
@@ -261,7 +262,7 @@ export default function PassPlayScreen({ group, playerId }: Props) {
     const grace = group.hostId === playerId ? 0 : 1500;
     let last = 0;
     const id = setInterval(() => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now - last < 1000) return;
       if (!promptPassDue(turn, calloutLive, now - grace)) return;
       last = now;

@@ -8,7 +8,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: '[NOT_A] cricket term?',
         correctPool: ['Wicket', 'Over', 'Boundary', 'LBW', 'Googly'],
-        wrongPool: ['Touchdown', 'Slam dunk', 'Offside', 'Home run'],
+        wrongPool: ["Touchdown", "Slam dunk", "Offside", "Home run", "Checkmate"],
     },
     {
         id: 'q109',
@@ -16,7 +16,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: '[NOT_AN] Olympic sport?',
         correctPool: ['Swimming', 'Gymnastics', 'Archery', 'Fencing', 'Badminton'],
-        wrongPool: ['Darts', 'Poker', 'Bowling', 'Chess'],
+        wrongPool: ["Darts", "Poker", "Bowling", "Chess", "Snooker"],
     },
     {
         id: 'q111',
@@ -24,7 +24,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: '[NOT_A] tennis term?',
         correctPool: ['Ace', 'Deuce', 'Love', 'Rally', 'Tie-break'],
-        wrongPool: ['Wicket', 'Birdie', 'Offside', 'Touchdown'],
+        wrongPool: ["Wicket", "Birdie", "Offside", "Touchdown", "Checkmate"],
     },
     {
         id: 'q112',
@@ -32,7 +32,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: '[NOT_A] combat sport?',
         correctPool: ['Boxing', 'Wrestling', 'Judo', 'Karate', 'Taekwondo'],
-        wrongPool: ['Golf', 'Archery', 'Bowling', 'Cycling'],
+        wrongPool: ["Golf", "Archery", "Bowling", "Cycling", "Swimming"],
     },
     {
         id: 'q306',
@@ -40,7 +40,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who was the first Indian to win an individual Olympic gold medal?',
         correctPool: ['Abhinav Bindra'],
-        wrongPool: ['Neeraj Chopra', 'Milkha Singh', 'Leander Paes', 'Rajyavardhan Rathore'],
+        wrongPool: ["Neeraj Chopra", "Milkha Singh", "Leander Paes", "Rajyavardhan Rathore", "Mary Kom"],
     },
     {
         id: 'q307',
@@ -49,7 +49,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players does each team have on the field in rugby union?',
         correctPool: ['15'],
-        wrongPool: ['11', '13', '7', '12'],
+        wrongPool: ["11", "13", "7", "12", "9"],
     },
     {
         id: 'q308',
@@ -58,7 +58,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is the maximum break in snooker without a free ball?',
         correctPool: ['147'],
-        wrongPool: ['155', '140', '150', '167'],
+        wrongPool: ["155", "140", "150", "167", "180"],
     },
     {
         id: 'q309',
@@ -67,7 +67,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In golf, what is three under par on a single hole called?',
         correctPool: ['Albatross', 'Double eagle'],
-        wrongPool: ['Eagle', 'Birdie', 'Condor', 'Bogey'],
+        wrongPool: ["Eagle", "Birdie", "Condor", "Bogey", "Par"],
     },
     {
         id: 'q310',
@@ -76,15 +76,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport would you perform a \'Fosbury Flop\'?',
         correctPool: ['High jump'],
-        wrongPool: ['Pole vault', 'Diving', 'Gymnastics', 'Long jump'],
-    },
-    {
-        id: 'q311',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'The Ryder Cup is contested in which sport?',
-        correctPool: ['Golf'],
-        wrongPool: ['Tennis', 'Polo', 'Sailing', 'Cricket'],
+        wrongPool: ["Pole vault", "Diving", "Gymnastics", "Long jump", "Hurdles"],
     },
     {
         id: 'q312',
@@ -92,7 +84,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which year did India win its first Cricket World Cup?',
         correctPool: ['1983'],
-        wrongPool: ['1987', '1979', '2011', '1975'],
+        wrongPool: ["1987", "1979", "2011", "1975", "1992"],
     },
     {
         id: 'q314',
@@ -100,7 +92,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Grand Slam tennis tournament is played on clay?',
         correctPool: ['French Open'],
-        wrongPool: ['Wimbledon', 'US Open', 'Australian Open'],
+        wrongPool: ["Wimbledon", "US Open", "Australian Open", "Davis Cup", "Queen's Club Championships"],
     },
     {
         id: 'q315',
@@ -108,7 +100,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country hosted the first modern Olympics in 1896?',
         correctPool: ['Greece'],
-        wrongPool: ['France', 'United Kingdom', 'United States', 'Italy'],
+        wrongPool: ["France", "United Kingdom", "United States", "Italy", "Germany"],
     },
     {
         id: 'q316',
@@ -116,7 +108,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How long is a marathon?',
         correctPool: ['42.195 km'],
-        wrongPool: ['40 km', '45 km', '38.5 km', '50 km'],
+        wrongPool: ["40 km", "45 km", "38.5 km", "50 km", "21.1 km"],
     },
     {
         id: 'q317',
@@ -124,7 +116,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which chess piece can only move diagonally?',
         correctPool: ['Bishop'],
-        wrongPool: ['Rook', 'Knight', 'Queen', 'King'],
+        wrongPool: ["Rook", "Knight", "Queen", "King", "Pawn"],
     },
     {
         id: 'q318',
@@ -132,7 +124,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Dhyan Chand is a legend of which sport?',
         correctPool: ['Field hockey'],
-        wrongPool: ['Football', 'Cricket', 'Wrestling', 'Kabaddi'],
+        wrongPool: ["Football", "Cricket", "Wrestling", "Kabaddi", "Tennis"],
     },
     {
         id: 'q491',
@@ -172,7 +164,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players are on a cricket team on the field?',
         correctPool: ['Eleven'],
-        wrongPool: ['Nine', 'Ten', 'Twelve', 'Fifteen'],
+        wrongPool: ["Nine", "Ten", "Twelve", "Fifteen", "Seven"],
     },
     {
         id: 'q1148',
@@ -180,7 +172,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many runs are scored when the ball is hit over the boundary without bouncing in cricket?',
         correctPool: ['Six'],
-        wrongPool: ['Four', 'Five', 'Eight', 'Ten'],
+        wrongPool: ["Four", "Five", "Eight", "Ten", "Seven"],
     },
     {
         id: 'q1149',
@@ -188,7 +180,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country won the first Cricket World Cup in 1975?',
         correctPool: ['West Indies'],
-        wrongPool: ['England', 'Australia', 'India', 'Pakistan'],
+        wrongPool: ["England", "Australia", "India", "Pakistan", "New Zealand"],
     },
     {
         id: 'q1150',
@@ -196,15 +188,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country won the 1983 Cricket World Cup?',
         correctPool: ['India'],
-        wrongPool: ['West Indies', 'England', 'Australia', 'Sri Lanka'],
-    },
-    {
-        id: 'q1151',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Who is known as the God of Cricket in India?',
-        correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virat Kohli', 'MS Dhoni', 'Rahul Dravid', 'Sunil Gavaskar'],
+        wrongPool: ["West Indies", "England", "Australia", "Sri Lanka", "Pakistan"],
     },
     {
         id: 'q1152',
@@ -212,7 +196,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who was the first batter to score a double century in men\'s ODIs?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virender Sehwag', 'Rohit Sharma', 'Chris Gayle', 'Martin Guptill'],
+        wrongPool: ["Virender Sehwag", "Rohit Sharma", "Chris Gayle", "Martin Guptill", "Saeed Anwar"],
     },
     {
         id: 'q1153',
@@ -220,15 +204,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who holds the record for the most runs in Test cricket?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Ricky Ponting', 'Jacques Kallis', 'Rahul Dravid', 'Virat Kohli'],
-    },
-    {
-        id: 'q1154',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which bowler has taken the most wickets in Test cricket?',
-        correctPool: ['Muttiah Muralitharan'],
-        wrongPool: ['Shane Warne', 'Anil Kumble', 'James Anderson', 'Glenn McGrath'],
+        wrongPool: ["Ricky Ponting", "Jacques Kallis", "Rahul Dravid", "Virat Kohli", "Brian Lara"],
     },
     {
         id: 'q1155',
@@ -236,7 +212,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who captained India to the 2011 Cricket World Cup victory?',
         correctPool: ['MS Dhoni'],
-        wrongPool: ['Sourav Ganguly', 'Virat Kohli', 'Kapil Dev', 'Rahul Dravid'],
+        wrongPool: ["Sourav Ganguly", "Virat Kohli", "Kapil Dev", "Rahul Dravid", "Mohammad Azharuddin"],
     },
     {
         id: 'q1156',
@@ -244,15 +220,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who captained India to the 1983 World Cup victory?',
         correctPool: ['Kapil Dev'],
-        wrongPool: ['Sunil Gavaskar', 'Sachin Tendulkar', 'Mohinder Amarnath', 'Ravi Shastri'],
-    },
-    {
-        id: 'q1157',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'In which sport do you use a shuttlecock?',
-        correctPool: ['Badminton'],
-        wrongPool: ['Tennis', 'Squash', 'Table tennis', 'Volleyball'],
+        wrongPool: ["Sunil Gavaskar", "Sachin Tendulkar", "Mohinder Amarnath", "Ravi Shastri", "Bishan Singh Bedi"],
     },
     {
         id: 'q1158',
@@ -260,7 +228,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players are on a basketball team on the court at once?',
         correctPool: ['Five'],
-        wrongPool: ['Six', 'Seven', 'Four', 'Eleven'],
+        wrongPool: ["Six", "Seven", "Four", "Eleven", "Eight"],
     },
     {
         id: 'q1159',
@@ -268,7 +236,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players are on a volleyball team on the court at once?',
         correctPool: ['Six'],
-        wrongPool: ['Five', 'Seven', 'Eight', 'Nine'],
+        wrongPool: ["Five", "Seven", "Eight", "Nine", "Four"],
     },
     {
         id: 'q1160',
@@ -276,7 +244,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport can you score a birdie or an eagle?',
         correctPool: ['Golf'],
-        wrongPool: ['Cricket', 'Tennis', 'Rugby', 'Archery'],
+        wrongPool: ["Cricket", "Tennis", "Rugby", "Archery", "Polo"],
     },
     {
         id: 'q1161',
@@ -284,15 +252,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is Roger Federer associated with?',
         correctPool: ['Tennis'],
-        wrongPool: ['Golf', 'Squash', 'Badminton', 'Table tennis'],
-    },
-    {
-        id: 'q1162',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which Grand Slam is played on clay?',
-        correctPool: ['French Open'],
-        wrongPool: ['Wimbledon', 'US Open', 'Australian Open', 'Davis Cup'],
+        wrongPool: ["Golf", "Squash", "Badminton", "Table tennis", "Cricket"],
     },
     {
         id: 'q1163',
@@ -300,15 +260,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Grand Slam is played on grass?',
         correctPool: ['Wimbledon'],
-        wrongPool: ['French Open', 'US Open', 'Australian Open', 'ATP Finals'],
-    },
-    {
-        id: 'q1164',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Who has won the most men\'s Grand Slam singles titles (as of 2024)?',
-        correctPool: ['Novak Djokovic'],
-        wrongPool: ['Rafael Nadal', 'Roger Federer', 'Pete Sampras', 'Andy Murray'],
+        wrongPool: ["French Open", "US Open", "Australian Open", "ATP Finals", "Indian Wells"],
     },
     {
         id: 'q1165',
@@ -316,7 +268,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian shuttler won an Olympic silver medal in 2016 and bronze in 2020?',
         correctPool: ['P. V. Sindhu'],
-        wrongPool: ['Saina Nehwal', 'Jwala Gutta', 'Aparna Popat', 'Ashwini Ponnappa'],
+        wrongPool: ["Saina Nehwal", "Jwala Gutta", "Aparna Popat", "Ashwini Ponnappa", "Sania Mirza"],
     },
     {
         id: 'q1166',
@@ -324,7 +276,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian javelin thrower won gold at the Tokyo 2020 Olympics?',
         correctPool: ['Neeraj Chopra'],
-        wrongPool: ['Devendra Jhajharia', 'Rahul Dravid', 'Vijender Singh', 'Gaurav Gill'],
+        wrongPool: ["Devendra Jhajharia", "Rahul Dravid", "Vijender Singh", "Gaurav Gill", "Annu Rani"],
     },
     {
         id: 'q1167',
@@ -332,7 +284,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the fastest man in the world, with 100 m world record 9.58 seconds?',
         correctPool: ['Usain Bolt'],
-        wrongPool: ['Carl Lewis', 'Tyson Gay', 'Yohan Blake', 'Justin Gatlin'],
+        wrongPool: ["Carl Lewis", "Tyson Gay", "Yohan Blake", "Justin Gatlin", "Asafa Powell"],
     },
     {
         id: 'q1168',
@@ -340,7 +292,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country hosted the 2020 Summer Olympics (held in 2021)?',
         correctPool: ['Japan'],
-        wrongPool: ['China', 'Brazil', 'South Korea', 'Australia'],
+        wrongPool: ["China", "Brazil", "South Korea", "Australia", "France"],
     },
     {
         id: 'q1169',
@@ -348,7 +300,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which city hosted the 2016 Summer Olympics?',
         correctPool: ['Rio de Janeiro'],
-        wrongPool: ['London', 'Beijing', 'Tokyo', 'Athens'],
+        wrongPool: ["London", "Beijing", "Tokyo", "Athens", "Sydney"],
     },
     {
         id: 'q1170',
@@ -356,7 +308,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which city will host the 2028 Summer Olympics?',
         correctPool: ['Los Angeles'],
-        wrongPool: ['Paris', 'Brisbane', 'Tokyo', 'Beijing'],
+        wrongPool: ["Paris", "Brisbane", "Tokyo", "Beijing", "Madrid"],
     },
     {
         id: 'q1171',
@@ -364,7 +316,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport uses the terms scrum, try and conversion?',
         correctPool: ['Rugby'],
-        wrongPool: ['American football', 'Cricket', 'Hockey', 'Baseball'],
+        wrongPool: ["American football", "Cricket", "Hockey", "Baseball", "Basketball"],
     },
     {
         id: 'q1173',
@@ -373,7 +325,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do competitors compete for the Thomas Cup?',
         correctPool: ['Badminton'],
-        wrongPool: ['Tennis', 'Squash', 'Table tennis', 'Golf'],
+        wrongPool: ["Tennis", "Squash", "Table tennis", "Golf", "Hockey"],
     },
     {
         id: 'q1174',
@@ -382,7 +334,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport awards the Lombardi Trophy?',
         correctPool: ['American football'],
-        wrongPool: ['Baseball', 'Basketball', 'Ice hockey', 'Rugby'],
+        wrongPool: ["Baseball", "Basketball", "Ice hockey", "Rugby", "Football (soccer)"],
     },
     {
         id: 'q1175',
@@ -390,7 +342,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do you "pot" the ball?',
         correctPool: ['Snooker'],
-        wrongPool: ['Billiards only', 'Darts', 'Bowling', 'Curling'],
+        wrongPool: ["Billiards only", "Darts", "Bowling", "Curling", "Golf"],
     },
     {
         id: 'q1176',
@@ -398,7 +350,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many pins are used in ten-pin bowling?',
         correctPool: ['Ten'],
-        wrongPool: ['Eight', 'Nine', 'Twelve', 'Fifteen'],
+        wrongPool: ["Eight", "Nine", "Twelve", "Fifteen", "Seven"],
     },
     {
         id: 'q1177',
@@ -406,7 +358,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Formula One driver has won the most World Championships (tied at seven)?',
         correctPool: ['Lewis Hamilton', 'Michael Schumacher'],
-        wrongPool: ['Sebastian Vettel', 'Ayrton Senna', 'Max Verstappen', 'Alain Prost'],
+        wrongPool: ["Sebastian Vettel", "Ayrton Senna", "Max Verstappen", "Alain Prost", "Nico Rosberg"],
     },
     {
         id: 'q1178',
@@ -414,7 +366,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which MMA/boxing champion was nicknamed The Greatest?',
         correctPool: ['Muhammad Ali'],
-        wrongPool: ['Mike Tyson', 'Joe Frazier', 'George Foreman', 'Floyd Mayweather'],
+        wrongPool: ["Mike Tyson", "Joe Frazier", "George Foreman", "Floyd Mayweather", "Sugar Ray Leonard"],
     },
     {
         id: 'q1179',
@@ -423,7 +375,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian wrestler won an Olympic bronze in 2008 and silver in 2012?',
         correctPool: ['Sushil Kumar'],
-        wrongPool: ['Yogeshwar Dutt', 'Bajrang Punia', 'Ravi Dahiya', 'Sakshi Malik'],
+        wrongPool: ["Yogeshwar Dutt", "Bajrang Punia", "Ravi Dahiya", "Sakshi Malik", "Narsingh Yadav"],
     },
     {
         id: 'q1180',
@@ -431,15 +383,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian boxer won Olympic bronze in 2012 and is a six-time world champion?',
         correctPool: ['Mary Kom'],
-        wrongPool: ['Lovlina Borgohain', 'Nikhat Zareen', 'Vijender Singh', 'Sarita Devi'],
-    },
-    {
-        id: 'q1193',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'In which sport is the Davis Cup contested?',
-        correctPool: ['Tennis'],
-        wrongPool: ['Golf', 'Badminton', 'Table tennis', 'Squash'],
+        wrongPool: ["Lovlina Borgohain", "Nikhat Zareen", "Vijender Singh", "Sarita Devi", "Saweety Boora"],
     },
     {
         id: 'q1194',
@@ -447,7 +391,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country is the origin of the sport judo?',
         correctPool: ['Japan'],
-        wrongPool: ['China', 'Korea', 'Thailand', 'Brazil'],
+        wrongPool: ["China", "Korea", "Thailand", "Brazil", "India"],
     },
     {
         id: 'q1195',
@@ -455,7 +399,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport is the term "love" used for a score of zero?',
         correctPool: ['Tennis'],
-        wrongPool: ['Golf', 'Cricket', 'Hockey', 'Rugby'],
+        wrongPool: ["Golf", "Cricket", "Hockey", "Rugby", "Basketball"],
     },
     {
         id: 'q1196',
@@ -463,15 +407,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team has won the most IPL titles (tied at five, as of 2025)?',
         correctPool: ['Mumbai Indians', 'Chennai Super Kings'],
-        wrongPool: ['Kolkata Knight Riders', 'Royal Challengers Bengaluru', 'Rajasthan Royals', 'Sunrisers Hyderabad'],
-    },
-    {
-        id: 'q1774',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'How many players are in a cricket team?',
-        correctPool: ['Eleven'],
-        wrongPool: ['Nine', 'Ten', 'Twelve', 'Fifteen'],
+        wrongPool: ["Kolkata Knight Riders", "Royal Challengers Bengaluru", "Rajasthan Royals", "Sunrisers Hyderabad", "Delhi Capitals"],
     },
     {
         id: 'q1775',
@@ -479,15 +415,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do you hit a shuttlecock over a net?',
         correctPool: ['Badminton'],
-        wrongPool: ['Tennis', 'Squash', 'Golf', 'Hockey'],
-    },
-    {
-        id: 'q1776',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'How many rings are on the Olympic flag?',
-        correctPool: ['Five'],
-        wrongPool: ['Four', 'Six', 'Seven', 'Three'],
+        wrongPool: ["Tennis", "Squash", "Golf", "Hockey", "Cricket"],
     },
     {
         id: 'q1777',
@@ -495,7 +423,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do players dribble and shoot into a hoop?',
         correctPool: ['Basketball'],
-        wrongPool: ['Volleyball', 'Football', 'Rugby', 'Hockey'],
+        wrongPool: ["Volleyball", "Football", "Rugby", "Hockey", "Golf"],
     },
     {
         id: 'q1778',
@@ -503,7 +431,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is Sachin Tendulkar famous for?',
         correctPool: ['Cricket'],
-        wrongPool: ['Football', 'Hockey', 'Tennis', 'Badminton'],
+        wrongPool: ["Football", "Hockey", "Tennis", "Badminton", "Kabaddi"],
     },
     {
         id: 'q1779',
@@ -511,7 +439,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is Virat Kohli famous for?',
         correctPool: ['Cricket'],
-        wrongPool: ['Football', 'Tennis', 'Badminton', 'Hockey'],
+        wrongPool: ["Football", "Tennis", "Badminton", "Hockey", "Kabaddi"],
     },
     {
         id: 'q1780',
@@ -519,31 +447,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is played at Wimbledon?',
         correctPool: ['Tennis'],
-        wrongPool: ['Golf', 'Cricket', 'Football', 'Rugby'],
-    },
-    {
-        id: 'q1781',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Which athlete is known as the fastest man in the world?',
-        correctPool: ['Usain Bolt'],
-        wrongPool: ['Carl Lewis', 'Michael Phelps', 'Neeraj Chopra', 'Mo Farah'],
-    },
-    {
-        id: 'q1782',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Which Indian javelin thrower won Olympic gold at Tokyo 2020?',
-        correctPool: ['Neeraj Chopra'],
-        wrongPool: ['Abhinav Bindra', 'Milkha Singh', 'P. T. Usha', 'Sushil Kumar'],
-    },
-    {
-        id: 'q1783',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'In which sport do you score a try?',
-        correctPool: ['Rugby'],
-        wrongPool: ['Football', 'Hockey', 'Cricket', 'Baseball'],
+        wrongPool: ["Golf", "Cricket", "Football", "Rugby", "Boxing"],
     },
     {
         id: 'q1784',
@@ -551,7 +455,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many runs is a boundary that crosses the rope after bouncing in cricket?',
         correctPool: ['Four'],
-        wrongPool: ['Two', 'Three', 'Five', 'Six'],
+        wrongPool: ["Two", "Three", "Five", "Six", "One"],
     },
     {
         id: 'q1937',
@@ -559,15 +463,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do you score strikes and spares by knocking down pins?',
         correctPool: ['Bowling', 'Ten-pin bowling'],
-        wrongPool: ['Baseball', 'Cricket', 'Golf', 'Darts'],
-    },
-    {
-        id: 'q1938',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Which sport is the Tour de France?',
-        correctPool: ['Cycling'],
-        wrongPool: ['Running', 'Motor racing', 'Rowing', 'Skiing'],
+        wrongPool: ["Baseball", "Cricket", "Golf", "Darts", "Billiards"],
     },
     {
         id: 'q1939',
@@ -575,7 +471,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How often are the Summer Olympics held?',
         correctPool: ['Every four years'],
-        wrongPool: ['Every two years', 'Every three years', 'Every five years', 'Every year'],
+        wrongPool: ["Every two years", "Every three years", "Every five years", "Every year", "Every ten years"],
     },
     {
         id: 'q1940',
@@ -583,7 +479,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport can you hit a hole-in-one?',
         correctPool: ['Golf'],
-        wrongPool: ['Tennis', 'Cricket', 'Hockey', 'Snooker'],
+        wrongPool: ["Tennis", "Cricket", "Hockey", "Snooker", "Boxing"],
     },
     {
         id: 'q1941',
@@ -591,7 +487,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is Michael Phelps famous for?',
         correctPool: ['Swimming'],
-        wrongPool: ['Athletics', 'Cycling', 'Diving', 'Rowing'],
+        wrongPool: ["Athletics", "Cycling", "Diving", "Rowing", "Football"],
     },
     {
         id: 'q1942',
@@ -599,7 +495,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do teams use sticks to hit a puck on ice?',
         correctPool: ['Ice hockey'],
-        wrongPool: ['Curling', 'Polo', 'Lacrosse', 'Field hockey'],
+        wrongPool: ["Curling", "Polo", "Lacrosse", "Field hockey", "Basketball"],
     },
     {
         id: 'q1943',
@@ -607,7 +503,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is fought in a ring with padded gloves?',
         correctPool: ['Boxing'],
-        wrongPool: ['Wrestling', 'Fencing', 'Judo', 'Kabaddi'],
+        wrongPool: ["Wrestling", "Fencing", "Judo", "Kabaddi", "Archery"],
     },
     {
         id: 'q1944',
@@ -615,15 +511,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which city hosted the 2024 Summer Olympics?',
         correctPool: ['Paris'],
-        wrongPool: ['Tokyo', 'Los Angeles', 'London', 'Sydney'],
-    },
-    {
-        id: 'q3737',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'How many players are in a cricket team on the field?',
-        correctPool: ['Eleven'],
-        wrongPool: ['Nine', 'Ten', 'Twelve'],
+        wrongPool: ["Tokyo", "Los Angeles", "London", "Sydney", "Rome"],
     },
     {
         id: 'q3738',
@@ -631,7 +519,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many balls are in an over in cricket?',
         correctPool: ['Six'],
-        wrongPool: ['Four', 'Five', 'Eight'],
+        wrongPool: ["Four", "Five", "Eight", "Seven", "Ten"],
     },
     {
         id: 'q3739',
@@ -639,7 +527,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is the name of the bat-and-ball sport popular in India?',
         correctPool: ['Cricket'],
-        wrongPool: ['Baseball', 'Softball', 'Rounders'],
+        wrongPool: ["Baseball", "Softball", "Rounders", "Lacrosse", "Polo"],
     },
     {
         id: 'q3740',
@@ -647,7 +535,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country hosted the 2023 ICC Cricket World Cup?',
         correctPool: ['India'],
-        wrongPool: ['Australia', 'England', 'South Africa'],
+        wrongPool: ["Australia", "England", "South Africa", "Pakistan", "Sri Lanka"],
     },
     {
         id: 'q3741',
@@ -655,7 +543,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country won the 2023 ICC Cricket World Cup?',
         correctPool: ['Australia'],
-        wrongPool: ['India', 'England', 'New Zealand'],
+        wrongPool: ["India", "England", "New Zealand", "South Africa", "Pakistan"],
     },
     {
         id: 'q3742',
@@ -663,23 +551,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country won the 2011 ICC Cricket World Cup?',
         correctPool: ['India'],
-        wrongPool: ['Sri Lanka', 'Pakistan', 'Australia'],
-    },
-    {
-        id: 'q3743',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Who captained India to the 1983 World Cup win?',
-        correctPool: ['Kapil Dev'],
-        wrongPool: ['Sunil Gavaskar', 'Mohinder Amarnath', 'Sachin Tendulkar'],
-    },
-    {
-        id: 'q3744',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Who captained India to the 2011 World Cup win?',
-        correctPool: ['MS Dhoni'],
-        wrongPool: ['Virat Kohli', 'Sachin Tendulkar', 'Rahul Dravid'],
+        wrongPool: ["Sri Lanka", "Pakistan", "Australia", "England", "South Africa"],
     },
     {
         id: 'q3745',
@@ -687,7 +559,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who captained India to the 2007 T20 World Cup win?',
         correctPool: ['MS Dhoni'],
-        wrongPool: ['Virat Kohli', 'Rohit Sharma', 'Sourav Ganguly'],
+        wrongPool: ["Virat Kohli", "Rohit Sharma", "Sourav Ganguly", "Rahul Dravid", "Yuvraj Singh"],
     },
     {
         id: 'q3746',
@@ -695,7 +567,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian batsman is called the Master Blaster?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virat Kohli', 'Rahul Dravid', 'Sourav Ganguly'],
+        wrongPool: ["Virat Kohli", "Rahul Dravid", "Sourav Ganguly", "Kapil Dev", "Yuvraj Singh"],
     },
     {
         id: 'q3747',
@@ -703,7 +575,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricketer is called The Wall?',
         correctPool: ['Rahul Dravid'],
-        wrongPool: ['Sachin Tendulkar', 'VVS Laxman', 'Cheteshwar Pujara'],
+        wrongPool: ["Sachin Tendulkar", "VVS Laxman", "Cheteshwar Pujara", "Sourav Ganguly", "MS Dhoni"],
     },
     {
         id: 'q3748',
@@ -711,7 +583,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricketer is called Dada?',
         correctPool: ['Sourav Ganguly'],
-        wrongPool: ['Rahul Dravid', 'Anil Kumble', 'Virender Sehwag'],
+        wrongPool: ["Rahul Dravid", "Anil Kumble", "Virender Sehwag", "MS Dhoni", "Sachin Tendulkar"],
     },
     {
         id: 'q3749',
@@ -719,7 +591,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricketer is called Captain Cool?',
         correctPool: ['MS Dhoni'],
-        wrongPool: ['Virat Kohli', 'Rohit Sharma', 'Sourav Ganguly'],
+        wrongPool: ["Virat Kohli", "Rohit Sharma", "Sourav Ganguly", "Kapil Dev", "Rahul Dravid"],
     },
     {
         id: 'q3750',
@@ -727,7 +599,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricketer is called Hitman?',
         correctPool: ['Rohit Sharma'],
-        wrongPool: ['Virat Kohli', 'Shikhar Dhawan', 'KL Rahul'],
+        wrongPool: ["Virat Kohli", "Shikhar Dhawan", "KL Rahul", "MS Dhoni", "Hardik Pandya"],
     },
     {
         id: 'q3751',
@@ -735,23 +607,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricket league is the most popular T20 competition?',
         correctPool: ['IPL'],
-        wrongPool: ['BBL', 'CPL', 'PSL'],
-    },
-    {
-        id: 'q3752',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Which sport uses a shuttlecock?',
-        correctPool: ['Badminton'],
-        wrongPool: ['Tennis', 'Squash', 'Table tennis'],
-    },
-    {
-        id: 'q3753',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Which sport is played on ice with sticks and a puck?',
-        correctPool: ['Ice hockey'],
-        wrongPool: ['Field hockey', 'Curling', 'Bandy'],
+        wrongPool: ["BBL", "CPL", "PSL", "Ranji Trophy", "The Hundred"],
     },
     {
         id: 'q3754',
@@ -759,23 +615,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport uses a hoop and a basket?',
         correctPool: ['Basketball'],
-        wrongPool: ['Volleyball', 'Netball only', 'Handball'],
-    },
-    {
-        id: 'q3755',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'How many players are in a basketball team on court?',
-        correctPool: ['Five'],
-        wrongPool: ['Six', 'Seven', 'Eleven'],
-    },
-    {
-        id: 'q3756',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'How many players are in a volleyball team on court?',
-        correctPool: ['Six'],
-        wrongPool: ['Five', 'Seven', 'Nine'],
+        wrongPool: ["Volleyball", "Netball only", "Handball", "Golf", "Cricket"],
     },
     {
         id: 'q3757',
@@ -783,7 +623,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players are in a hockey team on field?',
         correctPool: ['Eleven'],
-        wrongPool: ['Nine', 'Ten', 'Twelve'],
+        wrongPool: ["Nine", "Ten", "Twelve", "Seven", "Fifteen"],
     },
     {
         id: 'q3758',
@@ -791,7 +631,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is called the beautiful game?',
         correctPool: ['Football'],
-        wrongPool: ['Cricket', 'Tennis', 'Basketball'],
+        wrongPool: ["Cricket", "Tennis", "Basketball", "Golf", "Hockey"],
     },
     {
         id: 'q3759',
@@ -799,7 +639,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which city hosted the 2020 Summer Olympics (held in 2021)?',
         correctPool: ['Tokyo'],
-        wrongPool: ['Beijing', 'Rio de Janeiro', 'London'],
+        wrongPool: ["Beijing", "Rio de Janeiro", "London", "Paris", "Seoul"],
     },
     {
         id: 'q3760',
@@ -807,7 +647,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which city hosted the 2008 Summer Olympics?',
         correctPool: ['Beijing'],
-        wrongPool: ['Athens', 'London', 'Sydney'],
+        wrongPool: ["Athens", "London", "Sydney", "Tokyo", "Seoul"],
     },
     {
         id: 'q3761',
@@ -815,7 +655,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What are the Olympic rings colours?',
         correctPool: ['Blue, yellow, black, green and red'],
-        wrongPool: ['Red, blue and white', 'Gold, silver and bronze', 'Green, white and orange'],
+        wrongPool: ["Red, blue and white", "Gold, silver and bronze", "Green, white and orange", "Orange, purple and brown", "Black and white only"],
     },
     {
         id: 'q3762',
@@ -823,31 +663,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many rings are in the Olympic symbol?',
         correctPool: ['Five'],
-        wrongPool: ['Four', 'Six', 'Seven'],
-    },
-    {
-        id: 'q3763',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Who won India\'s first individual Olympic gold medal in 2008 in shooting?',
-        correctPool: ['Abhinav Bindra'],
-        wrongPool: ['Rajyavardhan Rathore', 'Gagan Narang', 'Vijay Kumar'],
-    },
-    {
-        id: 'q3764',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Who won gold in javelin throw for India at Tokyo 2020?',
-        correctPool: ['Neeraj Chopra'],
-        wrongPool: ['Sumit Antil', 'Devendra Jhajharia', 'Arshad Nadeem'],
-    },
-    {
-        id: 'q3765',
-        difficulty: 'easy',
-        category: 'sport',
-        prompt: 'Who is the Indian badminton player who won Olympic medals in 2016 and 2020?',
-        correctPool: ['P. V. Sindhu'],
-        wrongPool: ['Saina Nehwal', 'Kidambi Srikanth', 'Jwala Gutta'],
+        wrongPool: ["Four", "Six", "Seven", "Three", "Ten"],
     },
     {
         id: 'q3766',
@@ -855,7 +671,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the Indian wrestler who won bronze at the 2008 Olympics?',
         correctPool: ['Sushil Kumar'],
-        wrongPool: ['Yogeshwar Dutt', 'Bajrang Punia', 'Ravi Dahiya'],
+        wrongPool: ["Yogeshwar Dutt", "Bajrang Punia", "Ravi Dahiya", "Ravi Kumar Dahiya", "Narsingh Yadav"],
     },
     {
         id: 'q3767',
@@ -863,7 +679,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the Indian boxer known as Magnificent Mary?',
         correctPool: ['Mary Kom'],
-        wrongPool: ['Lovlina Borgohain', 'Nikhat Zareen', 'Sarita Devi'],
+        wrongPool: ["Lovlina Borgohain", "Nikhat Zareen", "Sarita Devi", "Pooja Rani", "Saweety Boora"],
     },
     {
         id: 'q3768',
@@ -871,7 +687,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian chess player became World Champion in 2024?',
         correctPool: ['D. Gukesh'],
-        wrongPool: ['Viswanathan Anand', 'R. Praggnanandhaa', 'Arjun Erigaisi'],
+        wrongPool: ["Viswanathan Anand", "R. Praggnanandhaa", "Arjun Erigaisi", "Pentala Harikrishna", "Vidit Gujrathi"],
     },
     {
         id: 'q3769',
@@ -879,7 +695,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the Indian chess legend and five-time World Champion?',
         correctPool: ['Viswanathan Anand'],
-        wrongPool: ['D. Gukesh', 'Pentala Harikrishna', 'Vidit Gujrathi'],
+        wrongPool: ["D. Gukesh", "Pentala Harikrishna", "Vidit Gujrathi", "Arjun Erigaisi", "Koneru Humpy"],
     },
     {
         id: 'q3770',
@@ -887,7 +703,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian tennis player won the Wimbledon doubles with Leander Paes?',
         correctPool: ['Mahesh Bhupathi'],
-        wrongPool: ['Rohan Bopanna', 'Sania Mirza', 'Vijay Amritraj'],
+        wrongPool: ["Rohan Bopanna", "Sania Mirza", "Vijay Amritraj", "Somdev Devvarman", "Ramanathan Krishnan"],
     },
     {
         id: 'q3771',
@@ -895,7 +711,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the Indian tennis player who retired in 2023 and won six Grand Slam doubles titles?',
         correctPool: ['Sania Mirza'],
-        wrongPool: ['Ankita Raina', 'Leander Paes', 'Mahesh Bhupathi'],
+        wrongPool: ["Ankita Raina", "Leander Paes", "Mahesh Bhupathi", "Saina Nehwal", "Rutuja Bhosale"],
     },
     {
         id: 'q3772',
@@ -903,7 +719,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricketer scored 100 international centuries?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virat Kohli', 'Ricky Ponting', 'Rahul Dravid'],
+        wrongPool: ["Virat Kohli", "Ricky Ponting", "Rahul Dravid", "Sourav Ganguly", "Jacques Kallis"],
     },
     {
         id: 'q3773',
@@ -911,7 +727,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who holds the record for the highest individual score in Test cricket, 400 not out?',
         correctPool: ['Brian Lara'],
-        wrongPool: ['Matthew Hayden', 'Sachin Tendulkar', 'Don Bradman'],
+        wrongPool: ["Matthew Hayden", "Sachin Tendulkar", "Don Bradman", "Kumar Sangakkara", "Virender Sehwag"],
     },
     {
         id: 'q3774',
@@ -919,7 +735,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who holds the record for the most wickets in Test cricket?',
         correctPool: ['Muttiah Muralitharan'],
-        wrongPool: ['Shane Warne', 'Anil Kumble', 'James Anderson'],
+        wrongPool: ["Shane Warne", "Anil Kumble", "James Anderson", "Glenn McGrath", "Kapil Dev"],
     },
     {
         id: 'q3775',
@@ -927,15 +743,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who holds the record for the highest score in ODIs, 264?',
         correctPool: ['Rohit Sharma'],
-        wrongPool: ['Virender Sehwag', 'Martin Guptill', 'Chris Gayle'],
-    },
-    {
-        id: 'q3776',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Who scored the first double century in ODIs?',
-        correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virender Sehwag', 'Rohit Sharma', 'Chris Gayle'],
+        wrongPool: ["Virender Sehwag", "Martin Guptill", "Chris Gayle", "Sachin Tendulkar", "Shikhar Dhawan"],
     },
     {
         id: 'q3777',
@@ -943,7 +751,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who took all ten wickets in a Test innings for India in 1999?',
         correctPool: ['Anil Kumble'],
-        wrongPool: ['Harbhajan Singh', 'Kapil Dev', 'Javagal Srinath'],
+        wrongPool: ["Harbhajan Singh", "Kapil Dev", "Javagal Srinath", "Bishan Singh Bedi", "Ravichandran Ashwin"],
     },
     {
         id: 'q3778',
@@ -951,7 +759,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the leading run scorer in Test cricket?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Ricky Ponting', 'Jacques Kallis', 'Rahul Dravid'],
+        wrongPool: ["Ricky Ponting", "Jacques Kallis", "Rahul Dravid", "Alastair Cook", "Brian Lara"],
     },
     {
         id: 'q3779',
@@ -959,7 +767,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who is the only Indian to score a triple century in Tests twice?',
         correctPool: ['Virender Sehwag'],
-        wrongPool: ['Sachin Tendulkar', 'VVS Laxman', 'Karun Nair'],
+        wrongPool: ["Sachin Tendulkar", "VVS Laxman", "Karun Nair", "Rahul Dravid", "Virat Kohli"],
     },
     {
         id: 'q3780',
@@ -967,7 +775,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian bowler is known as the Jumbo?',
         correctPool: ['Anil Kumble'],
-        wrongPool: ['Harbhajan Singh', 'Zaheer Khan', 'Ravichandran Ashwin'],
+        wrongPool: ["Harbhajan Singh", "Zaheer Khan", "Ravichandran Ashwin", "Javagal Srinath", "Ishant Sharma"],
     },
     {
         id: 'q3781',
@@ -975,7 +783,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Australian cricketer was nicknamed The Don?',
         correctPool: ['Donald Bradman'],
-        wrongPool: ['Ricky Ponting', 'Steve Waugh', 'Allan Border'],
+        wrongPool: ["Ricky Ponting", "Steve Waugh", "Allan Border", "Dennis Lillee", "Shane Warne"],
     },
     {
         id: 'q3782',
@@ -983,7 +791,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Australian spin bowler was famous for the Ball of the Century?',
         correctPool: ['Shane Warne'],
-        wrongPool: ['Muttiah Muralitharan', 'Stuart MacGill', 'Nathan Lyon'],
+        wrongPool: ["Muttiah Muralitharan", "Stuart MacGill", "Nathan Lyon", "Anil Kumble", "Glenn McGrath"],
     },
     {
         id: 'q3783',
@@ -991,7 +799,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which West Indian was known as the Universe Boss?',
         correctPool: ['Chris Gayle'],
-        wrongPool: ['Brian Lara', 'Viv Richards', 'Sir Garfield Sobers'],
+        wrongPool: ["Brian Lara", "Viv Richards", "Sir Garfield Sobers", "Kieron Pollard", "Andre Russell"],
     },
     {
         id: 'q3784',
@@ -999,7 +807,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which cricketer hit six sixes in an over in the 2007 T20 World Cup?',
         correctPool: ['Yuvraj Singh'],
-        wrongPool: ['MS Dhoni', 'Chris Gayle', 'Rohit Sharma'],
+        wrongPool: ["MS Dhoni", "Chris Gayle", "Rohit Sharma", "Kieron Pollard", "Herschelle Gibbs"],
     },
     {
         id: 'q3785',
@@ -1007,7 +815,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which stadium is the largest cricket stadium in the world?',
         correctPool: ['Narendra Modi Stadium, Ahmedabad'],
-        wrongPool: ['Melbourne Cricket Ground', 'Eden Gardens', 'Lord\'s'],
+        wrongPool: ["Melbourne Cricket Ground", "Eden Gardens", "Lord's", "Lord's, London", "Wankhede Stadium, Mumbai"],
     },
     {
         id: 'q3786',
@@ -1015,7 +823,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which cricket ground is known as the Home of Cricket?',
         correctPool: ['Lord\'s'],
-        wrongPool: ['The Oval', 'Eden Gardens', 'MCG'],
+        wrongPool: ["The Oval", "Eden Gardens", "MCG", "Wankhede", "Sydney Cricket Ground"],
     },
     {
         id: 'q3787',
@@ -1023,7 +831,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricket ground is in Kolkata?',
         correctPool: ['Eden Gardens'],
-        wrongPool: ['Wankhede Stadium', 'Chinnaswamy Stadium', 'Feroz Shah Kotla'],
+        wrongPool: ["Wankhede Stadium", "Chinnaswamy Stadium", "Feroz Shah Kotla", "Arun Jaitley Stadium", "Chepauk"],
     },
     {
         id: 'q3788',
@@ -1031,7 +839,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricket ground is in Mumbai?',
         correctPool: ['Wankhede Stadium'],
-        wrongPool: ['Eden Gardens', 'Chepauk', 'Green Park'],
+        wrongPool: ["Eden Gardens", "Chepauk", "Green Park", "Feroz Shah Kotla", "Chinnaswamy Stadium"],
     },
     {
         id: 'q3789',
@@ -1039,7 +847,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricket ground is in Chennai?',
         correctPool: ['M. A. Chidambaram Stadium (Chepauk)'],
-        wrongPool: ['Eden Gardens', 'Wankhede', 'Chinnaswamy'],
+        wrongPool: ["Eden Gardens", "Wankhede", "Chinnaswamy", "Chinnaswamy Stadium", "Green Park"],
     },
     {
         id: 'q3790',
@@ -1047,7 +855,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian cricket ground is in Bengaluru?',
         correctPool: ['M. Chinnaswamy Stadium'],
-        wrongPool: ['Chepauk', 'Wankhede', 'Eden Gardens'],
+        wrongPool: ["Chepauk", "Wankhede", "Eden Gardens", "Green Park", "Barabati Stadium"],
     },
     {
         id: 'q3791',
@@ -1055,15 +863,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do players compete for the Davis Cup?',
         correctPool: ['Tennis'],
-        wrongPool: ['Golf', 'Badminton', 'Table tennis'],
-    },
-    {
-        id: 'q3792',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'In which sport do players compete for the Thomas Cup?',
-        correctPool: ['Badminton'],
-        wrongPool: ['Tennis', 'Squash', 'Table tennis'],
+        wrongPool: ["Golf", "Badminton", "Table tennis", "Cricket", "Hockey"],
     },
     {
         id: 'q3793',
@@ -1071,7 +871,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do players compete for the Ryder Cup?',
         correctPool: ['Golf'],
-        wrongPool: ['Tennis', 'Rugby', 'Cricket'],
+        wrongPool: ["Tennis", "Rugby", "Cricket", "Polo", "Sailing"],
     },
     {
         id: 'q3794',
@@ -1079,7 +879,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport is the Stanley Cup awarded?',
         correctPool: ['Ice hockey'],
-        wrongPool: ['Basketball', 'Baseball', 'American football'],
+        wrongPool: ["Basketball", "Baseball", "American football", "Football", "Golf"],
     },
     {
         id: 'q3795',
@@ -1087,7 +887,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport is the Super Bowl played?',
         correctPool: ['American football'],
-        wrongPool: ['Baseball', 'Basketball', 'Rugby'],
+        wrongPool: ["Baseball", "Basketball", "Rugby", "Ice hockey", "Cricket"],
     },
     {
         id: 'q3796',
@@ -1095,7 +895,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport is the Tour de France held?',
         correctPool: ['Cycling'],
-        wrongPool: ['Running', 'Rowing', 'Motor racing'],
+        wrongPool: ["Running", "Rowing", "Motor racing", "Sailing", "Skiing"],
     },
     {
         id: 'q3797',
@@ -1103,7 +903,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport do athletes use a pommel horse?',
         correctPool: ['Gymnastics'],
-        wrongPool: ['Equestrian', 'Wrestling', 'Weightlifting'],
+        wrongPool: ["Equestrian", "Wrestling", "Weightlifting", "Polo", "Fencing"],
     },
     {
         id: 'q3798',
@@ -1111,15 +911,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'In which sport is the Monaco Grand Prix held?',
         correctPool: ['Formula 1'],
-        wrongPool: ['MotoGP', 'Rally', 'NASCAR'],
-    },
-    {
-        id: 'q3799',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Who has won the most Formula 1 World Championships, tied with Hamilton at seven?',
-        correctPool: ['Michael Schumacher'],
-        wrongPool: ['Ayrton Senna', 'Sebastian Vettel', 'Juan Manuel Fangio'],
+        wrongPool: ["MotoGP", "Rally", "NASCAR", "Cycling", "Sailing"],
     },
     {
         id: 'q3800',
@@ -1127,7 +919,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which tennis player has won the most men\'s Grand Slam singles titles (24)?',
         correctPool: ['Novak Djokovic'],
-        wrongPool: ['Rafael Nadal', 'Roger Federer', 'Pete Sampras'],
+        wrongPool: ["Rafael Nadal", "Roger Federer", "Pete Sampras", "Andy Murray", "Roy Emerson"],
     },
     {
         id: 'q3801',
@@ -1135,7 +927,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which tennis player is known as the King of Clay?',
         correctPool: ['Rafael Nadal'],
-        wrongPool: ['Roger Federer', 'Novak Djokovic', 'Andy Murray'],
+        wrongPool: ["Roger Federer", "Novak Djokovic", "Andy Murray", "Pete Sampras", "Andre Agassi"],
     },
     {
         id: 'q3802',
@@ -1143,15 +935,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which tennis player has won 8 Wimbledon men\'s singles titles?',
         correctPool: ['Roger Federer'],
-        wrongPool: ['Pete Sampras', 'Novak Djokovic', 'Boris Becker'],
-    },
-    {
-        id: 'q3803',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which female tennis player won 23 Grand Slam singles titles?',
-        correctPool: ['Serena Williams'],
-        wrongPool: ['Steffi Graf', 'Margaret Court', 'Martina Navratilova'],
+        wrongPool: ["Pete Sampras", "Novak Djokovic", "Boris Becker", "Rafael Nadal", "Bjorn Borg"],
     },
     {
         id: 'q3804',
@@ -1159,7 +943,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which basketball player is nicknamed His Airness?',
         correctPool: ['Michael Jordan'],
-        wrongPool: ['LeBron James', 'Kobe Bryant', 'Magic Johnson'],
+        wrongPool: ["LeBron James", "Kobe Bryant", "Magic Johnson", "Shaquille O'Neal", "Stephen Curry"],
     },
     {
         id: 'q3805',
@@ -1167,15 +951,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which swimmer has won the most Olympic gold medals, 23?',
         correctPool: ['Michael Phelps'],
-        wrongPool: ['Mark Spitz', 'Ian Thorpe', 'Ryan Lochte'],
-    },
-    {
-        id: 'q3806',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which sprinter holds the 100 m world record of 9.58 seconds?',
-        correctPool: ['Usain Bolt'],
-        wrongPool: ['Carl Lewis', 'Tyson Gay', 'Justin Gatlin'],
+        wrongPool: ["Mark Spitz", "Ian Thorpe", "Ryan Lochte", "Usain Bolt", "Caeleb Dressel"],
     },
     {
         id: 'q3807',
@@ -1183,15 +959,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian sprinter is called the Flying Sikh?',
         correctPool: ['Milkha Singh'],
-        wrongPool: ['P. T. Usha', 'Dhyan Chand', 'Paan Singh Tomar'],
-    },
-    {
-        id: 'q3808',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which Indian athlete is called the Payyoli Express?',
-        correctPool: ['P. T. Usha'],
-        wrongPool: ['Hima Das', 'Dutee Chand', 'Anju Bobby George'],
+        wrongPool: ["P. T. Usha", "Dhyan Chand", "Paan Singh Tomar", "Neeraj Chopra", "Hima Das"],
     },
     {
         id: 'q3809',
@@ -1199,7 +967,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian hockey player is called The Wizard?',
         correctPool: ['Dhyan Chand'],
-        wrongPool: ['Balbir Singh', 'Dhanraj Pillay', 'Sardar Singh'],
+        wrongPool: ["Balbir Singh", "Dhanraj Pillay", "Sardar Singh", "P. R. Sreejesh", "Manpreet Singh"],
     },
     {
         id: 'q3810',
@@ -1207,7 +975,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many Olympic gold medals did India win in men\'s hockey up to 1980?',
         correctPool: ['Eight'],
-        wrongPool: ['Six', 'Seven', 'Five'],
+        wrongPool: ["Six", "Seven", "Five", "Ten", "Four"],
     },
     {
         id: 'q3811',
@@ -1215,7 +983,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian hockey captain led India to the Tokyo 2020 bronze?',
         correctPool: ['Manpreet Singh'],
-        wrongPool: ['PR Sreejesh', 'Harmanpreet Singh', 'Sardar Singh'],
+        wrongPool: ["PR Sreejesh", "Harmanpreet Singh", "Sardar Singh", "Rupinder Pal Singh", "Dhanraj Pillay"],
     },
     {
         id: 'q3812',
@@ -1223,7 +991,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian goalkeeper retired after the 2024 Olympics and is nicknamed the Wall?',
         correctPool: ['P. R. Sreejesh'],
-        wrongPool: ['Savita Punia', 'Manpreet Singh', 'Harmanpreet Singh'],
+        wrongPool: ["Savita Punia", "Manpreet Singh", "Harmanpreet Singh", "Dhanraj Pillay", "Adrian D'Souza"],
     },
     {
         id: 'q3813',
@@ -1231,7 +999,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who holds the record for the most centuries in international cricket, 100?',
         correctPool: ['Sachin Tendulkar'],
-        wrongPool: ['Virat Kohli', 'Ricky Ponting', 'Jacques Kallis'],
+        wrongPool: ["Virat Kohli", "Ricky Ponting", "Jacques Kallis", "Kumar Sangakkara", "Brian Lara"],
     },
     {
         id: 'q3814',
@@ -1239,7 +1007,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who has the most ODI centuries as of 2024?',
         correctPool: ['Virat Kohli'],
-        wrongPool: ['Sachin Tendulkar', 'Ricky Ponting', 'Rohit Sharma'],
+        wrongPool: ["Sachin Tendulkar", "Ricky Ponting", "Rohit Sharma", "Sanath Jayasuriya", "AB de Villiers"],
     },
     {
         id: 'q3816',
@@ -1248,7 +1016,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who has scored the fastest ODI century, off 31 balls?',
         correctPool: ['AB de Villiers'],
-        wrongPool: ['Corey Anderson', 'Shahid Afridi', 'Glenn Maxwell'],
+        wrongPool: ["Corey Anderson", "Shahid Afridi", "Glenn Maxwell", "Chris Gayle", "Virender Sehwag"],
     },
     {
         id: 'q3817',
@@ -1257,7 +1025,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who scored the highest Test score by an Indian, 319, against South Africa in 2008?',
         correctPool: ['Virender Sehwag'],
-        wrongPool: ['Karun Nair', 'Sachin Tendulkar', 'Rahul Dravid'],
+        wrongPool: ["Karun Nair", "Sachin Tendulkar", "Rahul Dravid", "Sunil Gavaskar", "VVS Laxman"],
     },
     {
         id: 'q3818',
@@ -1266,7 +1034,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who scored 281 against Australia at Kolkata in 2001?',
         correctPool: ['VVS Laxman'],
-        wrongPool: ['Rahul Dravid', 'Sachin Tendulkar', 'Sourav Ganguly'],
+        wrongPool: ["Rahul Dravid", "Sachin Tendulkar", "Sourav Ganguly", "Virender Sehwag", "Mohammad Azharuddin"],
     },
     {
         id: 'q3819',
@@ -1275,7 +1043,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian bowler took a hat-trick in Tests against Australia in 2001?',
         correctPool: ['Harbhajan Singh'],
-        wrongPool: ['Anil Kumble', 'Zaheer Khan', 'Javagal Srinath'],
+        wrongPool: ["Anil Kumble", "Zaheer Khan", "Javagal Srinath", "Ravichandran Ashwin", "Irfan Pathan"],
     },
     {
         id: 'q3820',
@@ -1283,16 +1051,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country did Sir Garfield Sobers represent?',
         correctPool: ['West Indies'],
-        wrongPool: ['England', 'Australia', 'India'],
-    },
-    {
-        id: 'q3821',
-        difficulty: 'hard',
-        level: 5,
-        category: 'sport',
-        prompt: 'Which team won the first Cricket World Cup in 1975?',
-        correctPool: ['West Indies'],
-        wrongPool: ['Australia', 'England', 'India'],
+        wrongPool: ["England", "Australia", "India", "South Africa", "New Zealand"],
     },
     {
         id: 'q3822',
@@ -1301,7 +1060,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the 1992 Cricket World Cup?',
         correctPool: ['Pakistan'],
-        wrongPool: ['England', 'Australia', 'India'],
+        wrongPool: ["England", "Australia", "India", "New Zealand", "South Africa"],
     },
     {
         id: 'q3823',
@@ -1310,7 +1069,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the 1996 Cricket World Cup?',
         correctPool: ['Sri Lanka'],
-        wrongPool: ['Australia', 'India', 'Pakistan'],
+        wrongPool: ["Australia", "India", "Pakistan", "West Indies", "England"],
     },
     {
         id: 'q3824',
@@ -1318,7 +1077,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the 2019 Cricket World Cup in a Super Over?',
         correctPool: ['England'],
-        wrongPool: ['New Zealand', 'India', 'Australia'],
+        wrongPool: ["New Zealand", "India", "Australia", "Pakistan", "South Africa"],
     },
     {
         id: 'q3825',
@@ -1327,7 +1086,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the first IPL in 2008?',
         correctPool: ['Rajasthan Royals'],
-        wrongPool: ['Chennai Super Kings', 'Mumbai Indians', 'Kolkata Knight Riders'],
+        wrongPool: ["Chennai Super Kings", "Mumbai Indians", "Kolkata Knight Riders", "Deccan Chargers", "Royal Challengers Bangalore"],
     },
     {
         id: 'q3826',
@@ -1336,7 +1095,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which captain led Rajasthan Royals to the first IPL title?',
         correctPool: ['Shane Warne'],
-        wrongPool: ['Rahul Dravid', 'Steve Smith', 'Sanju Samson'],
+        wrongPool: ["Rahul Dravid", "Steve Smith", "Sanju Samson", "Shane Watson", "Adam Gilchrist"],
     },
     {
         id: 'q3827',
@@ -1344,7 +1103,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the IPL in 2024?',
         correctPool: ['Kolkata Knight Riders'],
-        wrongPool: ['Sunrisers Hyderabad', 'Rajasthan Royals', 'Chennai Super Kings'],
+        wrongPool: ["Sunrisers Hyderabad", "Rajasthan Royals", "Chennai Super Kings", "Mumbai Indians", "Royal Challengers Bengaluru"],
     },
     {
         id: 'q3828',
@@ -1352,7 +1111,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which team won the 2024 T20 World Cup?',
         correctPool: ['India'],
-        wrongPool: ['South Africa', 'Australia', 'England'],
+        wrongPool: ["South Africa", "Australia", "England", "West Indies", "Pakistan"],
     },
     {
         id: 'q3830',
@@ -1360,7 +1119,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian shooter won two medals in a single Olympics at Paris 2024?',
         correctPool: ['Manu Bhaker'],
-        wrongPool: ['Sift Kaur Samra', 'Avani Lekhara', 'Rhythm Sangwan'],
+        wrongPool: ["Sift Kaur Samra", "Avani Lekhara", "Rhythm Sangwan", "Mehuli Ghosh", "Heena Sidhu"],
     },
     {
         id: 'q3831',
@@ -1369,16 +1128,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which Indian won India\'s first Olympic medal in wrestling, a bronze in 1952?',
         correctPool: ['K. D. Jadhav'],
-        wrongPool: ['Sushil Kumar', 'Dara Singh', 'Sakshi Malik'],
-    },
-    {
-        id: 'q3832',
-        difficulty: 'hard',
-        level: 5,
-        category: 'sport',
-        prompt: 'Who was the first Indian woman to win an Olympic medal in 2000?',
-        correctPool: ['Karnam Malleswari'],
-        wrongPool: ['Mary Kom', 'Saina Nehwal', 'P. V. Sindhu'],
+        wrongPool: ["Sushil Kumar", "Dara Singh", "Sakshi Malik", "Leander Paes", "Milkha Singh"],
     },
     {
         id: 'q3833',
@@ -1387,15 +1137,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Who was the first Indian to win an individual Olympic medal in tennis, bronze in 1996?',
         correctPool: ['Leander Paes'],
-        wrongPool: ['Mahesh Bhupathi', 'Vijay Amritraj', 'Sania Mirza'],
-    },
-    {
-        id: 'q3834',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which Indian won the 2012 Olympic bronze in badminton?',
-        correctPool: ['Saina Nehwal'],
-        wrongPool: ['P. V. Sindhu', 'Jwala Gutta', 'Ashwini Ponnappa'],
+        wrongPool: ["Mahesh Bhupathi", "Vijay Amritraj", "Sania Mirza", "Rohan Bopanna", "Somdev Devvarman"],
     },
     {
         id: 'q3835',
@@ -1404,7 +1146,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which country won the football gold at the first Asian Games in 1951?',
         correctPool: ['India'],
-        wrongPool: ['Iran', 'Japan', 'South Korea'],
+        wrongPool: ["Iran", "Japan", "South Korea", "China", "Pakistan"],
     },
     {
         id: 'q3836',
@@ -1412,15 +1154,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'Which sport is the Dronacharya Award given for?',
         correctPool: ['Coaching'],
-        wrongPool: ['Playing', 'Refereeing', 'Sports journalism'],
-    },
-    {
-        id: 'q3837',
-        difficulty: 'medium',
-        category: 'sport',
-        prompt: 'Which Indian sports award is given for lifetime achievement in sports and games, named after a hockey legend?',
-        correctPool: ['Dhyan Chand Award'],
-        wrongPool: ['Arjuna Award', 'Dronacharya Award', 'Rajiv Gandhi Khel Ratna'],
+        wrongPool: ["Playing", "Refereeing", "Sports journalism", "Bravery", "Lifetime playing career"],
     },
     {
         id: 'q3838',
@@ -1428,7 +1162,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is a score of one under par in golf called?',
         correctPool: ['Birdie'],
-        wrongPool: ['Eagle', 'Bogey', 'Albatross'],
+        wrongPool: ["Eagle", "Bogey", "Albatross", "Par", "Double bogey"],
     },
     {
         id: 'q3839',
@@ -1437,7 +1171,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is a score of two under par on a hole in golf called?',
         correctPool: ['Eagle'],
-        wrongPool: ['Birdie', 'Bogey', 'Albatross'],
+        wrongPool: ["Birdie", "Bogey", "Albatross", "Par", "Condor"],
     },
     {
         id: 'q3842',
@@ -1445,7 +1179,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'How many players are in a kabaddi team on the mat?',
         correctPool: ['Seven'],
-        wrongPool: ['Five', 'Six', 'Nine'],
+        wrongPool: ["Five", "Six", "Nine", "Eleven", "Eight"],
     },
     {
         id: 'q3843',
@@ -1453,7 +1187,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is the baseball infield called, after its shape?',
         correctPool: ['Diamond'],
-        wrongPool: ['Square', 'Triangle', 'Circle'],
+        wrongPool: ["Square", "Triangle", "Circle", "Pentagon", "Oval"],
     },
     {
         id: 'q3844',
@@ -1461,7 +1195,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: 'What is the term for a score of zero in cricket for a batter?',
         correctPool: ['Duck'],
-        wrongPool: ['Goose', 'Hen', 'Egg'],
+        wrongPool: ["Goose", "Hen", "Egg", "Zero", "Blank"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1471,7 +1205,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In which sport is the Duckworth–Lewis–Stern method used?",
         correctPool: ["Cricket"],
-        wrongPool: ["Football", "Tennis", "Hockey", "Baseball"],
+        wrongPool: ["Football", "Tennis", "Hockey", "Baseball", "Golf"],
     },
     {
         id: 'q4566',
@@ -1480,7 +1214,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How many players does a field hockey team have on the field?",
         correctPool: ["11"],
-        wrongPool: ["10", "12", "9", "7"],
+        wrongPool: ["10", "12", "9", "7", "15"],
     },
     {
         id: 'q4567',
@@ -1489,7 +1223,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In which city were the first modern Olympics held, in 1896?",
         correctPool: ["Athens"],
-        wrongPool: ["Paris", "London", "Rome", "Stockholm"],
+        wrongPool: ["Paris", "London", "Rome", "Stockholm", "Olympia"],
     },
     {
         id: 'q4568',
@@ -1498,7 +1232,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which city has hosted the Summer Olympics three times, most recently in 2012?",
         correctPool: ["London"],
-        wrongPool: ["Paris", "Los Angeles", "Athens", "Tokyo"],
+        wrongPool: ["Paris", "Los Angeles", "Athens", "Tokyo", "Sydney"],
     },
     {
         id: 'q4569',
@@ -1507,7 +1241,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which city will host the 2032 Summer Olympics?",
         correctPool: ["Brisbane"],
-        wrongPool: ["Doha", "Madrid", "Ahmedabad", "Istanbul"],
+        wrongPool: ["Doha", "Madrid", "Ahmedabad", "Istanbul", "Jakarta"],
     },
     {
         id: 'q4570',
@@ -1516,7 +1250,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How many Olympic gold medals has India won in men's hockey?",
         correctPool: ["8"],
-        wrongPool: ["6", "7", "10", "5"],
+        wrongPool: ["6", "7", "10", "5", "4"],
     },
     {
         id: 'q4571',
@@ -1525,7 +1259,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In tennis, what is a score of zero called?",
         correctPool: ["Love"],
-        wrongPool: ["Nil", "Duck", "Blank", "Zero-all"],
+        wrongPool: ["Nil", "Duck", "Blank", "Zero-all", "Zip"],
     },
     {
         id: 'q4572',
@@ -1534,7 +1268,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who has won the most French Open men's singles titles?",
         correctPool: ["Rafael Nadal"],
-        wrongPool: ["Novak Djokovic", "Roger Federer", "Björn Borg", "Pete Sampras"],
+        wrongPool: ["Novak Djokovic", "Roger Federer", "Björn Borg", "Pete Sampras", "Andre Agassi"],
     },
     {
         id: 'q4573',
@@ -1543,7 +1277,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How many French Open singles titles did Rafael Nadal win?",
         correctPool: ["14"],
-        wrongPool: ["12", "11", "13", "16"],
+        wrongPool: ["12", "11", "13", "16", "9"],
     },
     {
         id: 'q4574',
@@ -1552,7 +1286,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who was India's first chess Grandmaster?",
         correctPool: ["Viswanathan Anand"],
-        wrongPool: ["Dibyendu Barua", "Pravin Thipsay", "Koneru Humpy", "Pentala Harikrishna"],
+        wrongPool: ["Dibyendu Barua", "Pravin Thipsay", "Koneru Humpy", "Pentala Harikrishna", "Dronavalli Harika"],
     },
     {
         id: 'q4575',
@@ -1561,7 +1295,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian became the youngest undisputed World Chess Champion in 2024?",
         correctPool: ["Gukesh Dommaraju"],
-        wrongPool: ["R. Praggnanandhaa", "Arjun Erigaisi", "Nihal Sarin", "Viswanathan Anand"],
+        wrongPool: ["R. Praggnanandhaa", "Arjun Erigaisi", "Nihal Sarin", "Viswanathan Anand", "Pentala Harikrishna"],
     },
     {
         id: 'q4576',
@@ -1570,7 +1304,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "At which course is golf's Masters tournament played?",
         correctPool: ["Augusta National"],
-        wrongPool: ["St Andrews", "Pebble Beach", "Wentworth", "Carnoustie"],
+        wrongPool: ["St Andrews", "Pebble Beach", "Wentworth", "Carnoustie", "Royal Birkdale"],
     },
     {
         id: 'q4577',
@@ -1579,7 +1313,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How long is a cricket pitch?",
         correctPool: ["22 yards"],
-        wrongPool: ["20 yards", "24 yards", "18 yards", "26 yards"],
+        wrongPool: ["20 yards", "24 yards", "18 yards", "26 yards", "30 yards"],
     },
     {
         id: 'q4578',
@@ -1588,7 +1322,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "What is an over in which no runs are scored called?",
         correctPool: ["A maiden over"],
-        wrongPool: ["A dead over", "A duck over", "A dot over", "A blank over"],
+        wrongPool: ["A dead over", "A duck over", "A dot over", "A blank over", "A golden over"],
     },
     {
         id: 'q4579',
@@ -1597,7 +1331,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who was the first bowler to take all 10 wickets in a Test innings, in 1956?",
         correctPool: ["Jim Laker"],
-        wrongPool: ["Anil Kumble", "Fred Trueman", "Richard Hadlee", "Shane Warne"],
+        wrongPool: ["Anil Kumble", "Fred Trueman", "Richard Hadlee", "Shane Warne", "Muttiah Muralitharan"],
     },
     {
         id: 'q4580',
@@ -1606,7 +1340,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who scored India's first century in men's T20 internationals?",
         correctPool: ["Suresh Raina"],
-        wrongPool: ["Rohit Sharma", "Virat Kohli", "Yuvraj Singh", "Virender Sehwag"],
+        wrongPool: ["Rohit Sharma", "Virat Kohli", "Yuvraj Singh", "Virender Sehwag", "MS Dhoni"],
     },
     {
         id: 'q4581',
@@ -1615,7 +1349,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which is the largest cricket stadium in the world?",
         correctPool: ["Narendra Modi Stadium"],
-        wrongPool: ["Melbourne Cricket Ground", "Eden Gardens", "Lord's", "Optus Stadium"],
+        wrongPool: ["Melbourne Cricket Ground", "Eden Gardens", "Lord's", "Optus Stadium", "Wankhede Stadium"],
     },
     {
         id: 'q4582',
@@ -1624,7 +1358,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which trophy do India and Australia play for in Test cricket?",
         correctPool: ["Border–Gavaskar Trophy"],
-        wrongPool: ["The Ashes", "Anthony de Mellow Trophy", "Frank Worrell Trophy", "Pataudi Trophy"],
+        wrongPool: ["The Ashes", "Anthony de Mellow Trophy", "Frank Worrell Trophy", "Pataudi Trophy", "Wisden Trophy"],
     },
     {
         id: 'q4583',
@@ -1633,7 +1367,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which is India's premier first-class domestic cricket tournament?",
         correctPool: ["Ranji Trophy"],
-        wrongPool: ["Duleep Trophy", "Vijay Hazare Trophy", "Irani Cup", "Syed Mushtaq Ali Trophy"],
+        wrongPool: ["Duleep Trophy", "Vijay Hazare Trophy", "Irani Cup", "Syed Mushtaq Ali Trophy", "Deodhar Trophy"],
     },
     {
         id: 'q4584',
@@ -1642,7 +1376,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which team has won the most Ranji Trophy titles?",
         correctPool: ["Mumbai"],
-        wrongPool: ["Karnataka", "Delhi", "Vidarbha", "Tamil Nadu"],
+        wrongPool: ["Karnataka", "Delhi", "Vidarbha", "Tamil Nadu", "Bengal"],
     },
     {
         id: 'q4585',
@@ -1651,7 +1385,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In which sport is the Durand Cup, one of Asia's oldest tournaments, contested?",
         correctPool: ["Football"],
-        wrongPool: ["Hockey", "Polo", "Cricket", "Rowing"],
+        wrongPool: ["Hockey", "Polo", "Cricket", "Rowing", "Kabaddi"],
     },
     {
         id: 'q4586',
@@ -1660,7 +1394,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which sport is Pullela Gopichand famous for?",
         correctPool: ["Badminton"],
-        wrongPool: ["Tennis", "Table tennis", "Squash", "Shooting"],
+        wrongPool: ["Tennis", "Table tennis", "Squash", "Shooting", "Wrestling"],
     },
     {
         id: 'q4587',
@@ -1669,7 +1403,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "What was Milkha Singh's nickname?",
         correctPool: ["The Flying Sikh"],
-        wrongPool: ["The Wizard", "The Payyoli Express", "The Little Master", "The Wall"],
+        wrongPool: ["The Wizard", "The Payyoli Express", "The Little Master", "The Wall", "The Rocket"],
     },
     {
         id: 'q4588',
@@ -1678,7 +1412,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian shooter won silver at the 2004 Athens Olympics?",
         correctPool: ["Rajyavardhan Singh Rathore"],
-        wrongPool: ["Abhinav Bindra", "Gagan Narang", "Vijay Kumar", "Jaspal Rana"],
+        wrongPool: ["Abhinav Bindra", "Gagan Narang", "Vijay Kumar", "Jaspal Rana", "Anjali Bhagwat"],
     },
     {
         id: 'q4589',
@@ -1687,7 +1421,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian boxer won bronze at the Tokyo 2020 Olympics?",
         correctPool: ["Lovlina Borgohain"],
-        wrongPool: ["Mary Kom", "Nikhat Zareen", "Pooja Rani", "Simranjit Kaur"],
+        wrongPool: ["Mary Kom", "Nikhat Zareen", "Pooja Rani", "Simranjit Kaur", "Sarita Devi"],
     },
     {
         id: 'q4590',
@@ -1696,7 +1430,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which trophy goes to the winners of the men's Rugby World Cup?",
         correctPool: ["Webb Ellis Cup"],
-        wrongPool: ["Calcutta Cup", "Bledisloe Cup", "Six Nations Trophy", "Lombardi Trophy"],
+        wrongPool: ["Calcutta Cup", "Bledisloe Cup", "Six Nations Trophy", "Lombardi Trophy", "Stanley Cup"],
     },
     {
         id: 'q4591',
@@ -1705,7 +1439,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "What is the national sport of Japan?",
         correctPool: ["Sumo"],
-        wrongPool: ["Judo", "Karate", "Baseball", "Kendo"],
+        wrongPool: ["Judo", "Karate", "Baseball", "Kendo", "Cricket"],
     },
     {
         id: 'q4592',
@@ -1714,7 +1448,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which martial art's name means 'the gentle way'?",
         correctPool: ["Judo"],
-        wrongPool: ["Karate", "Aikido", "Taekwondo", "Kung fu"],
+        wrongPool: ["Karate", "Aikido", "Taekwondo", "Kung fu", "Jiu-jitsu"],
     },
     {
         id: 'q4593',
@@ -1723,7 +1457,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which NBA star is nicknamed 'King James'?",
         correctPool: ["LeBron James"],
-        wrongPool: ["Michael Jordan", "Kobe Bryant", "Stephen Curry", "Kevin Durant"],
+        wrongPool: ["Michael Jordan", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Shaquille O'Neal"],
     },
     {
         id: 'q4594',
@@ -1732,7 +1466,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How many Olympic gold medals did Michael Phelps win?",
         correctPool: ["23"],
-        wrongPool: ["18", "20", "28", "14"],
+        wrongPool: ["18", "20", "28", "14", "10"],
     },
     {
         id: 'q4595',
@@ -1741,7 +1475,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who scored the first perfect 10 in Olympic gymnastics, in 1976?",
         correctPool: ["Nadia Comăneci"],
-        wrongPool: ["Olga Korbut", "Simone Biles", "Mary Lou Retton", "Larisa Latynina"],
+        wrongPool: ["Olga Korbut", "Simone Biles", "Mary Lou Retton", "Larisa Latynina", "Nellie Kim"],
     },
     {
         id: 'q4596',
@@ -1750,7 +1484,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who was the first Indian to race in Formula One?",
         correctPool: ["Narain Karthikeyan"],
-        wrongPool: ["Karun Chandhok", "Jehan Daruvala", "Kush Maini", "Armaan Ebrahim"],
+        wrongPool: ["Karun Chandhok", "Jehan Daruvala", "Kush Maini", "Armaan Ebrahim", "Arjun Maini"],
     },
     {
         id: 'q4597',
@@ -1759,7 +1493,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian has won many world titles in billiards and snooker?",
         correctPool: ["Pankaj Advani"],
-        wrongPool: ["Geet Sethi", "Michael Ferreira", "Aditya Mehta", "Yasin Merchant"],
+        wrongPool: ["Geet Sethi", "Michael Ferreira", "Aditya Mehta", "Yasin Merchant", "Sourav Kothari"],
     },
     {
         id: 'q4598',
@@ -1768,7 +1502,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian won the 2023 World Athletics Championships javelin gold?",
         correctPool: ["Neeraj Chopra"],
-        wrongPool: ["Kishore Jena", "Arshad Nadeem", "D. P. Manu", "Rohit Yadav"],
+        wrongPool: ["Kishore Jena", "Arshad Nadeem", "D. P. Manu", "Rohit Yadav", "Annu Rani"],
     },
     {
         id: 'q4609',
@@ -1777,7 +1511,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who captained India in its first Test match, in 1932?",
         correctPool: ["C. K. Nayudu"],
-        wrongPool: ["Lala Amarnath", "Vijay Hazare", "Maharaja of Porbandar", "Vinoo Mankad"],
+        wrongPool: ["Lala Amarnath", "Vijay Hazare", "Maharaja of Porbandar", "Vinoo Mankad", "Kapil Dev"],
     },
     {
         id: 'q4610',
@@ -1786,7 +1520,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Who was the first Indian woman to win a Grand Slam tennis title?",
         correctPool: ["Sania Mirza"],
-        wrongPool: ["Ankita Raina", "Nirupama Vaidyanathan", "Karman Kaur Thandi", "Rohan Bopanna"],
+        wrongPool: ["Ankita Raina", "Nirupama Vaidyanathan", "Karman Kaur Thandi", "Rohan Bopanna", "Saina Nehwal"],
     },
     {
         id: 'q4611',
@@ -1795,7 +1529,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In ten-pin bowling, what are three strikes in a row called?",
         correctPool: ["A turkey"],
-        wrongPool: ["A hat-trick", "A triple", "A hen", "A clean sweep"],
+        wrongPool: ["A hat-trick", "A triple", "A hen", "A clean sweep", "A double"],
     },
     {
         id: 'q4612',
@@ -1804,7 +1538,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "How many points is a touchdown worth in American football?",
         correctPool: ["6"],
-        wrongPool: ["3", "7", "5", "2"],
+        wrongPool: ["3", "7", "5", "2", "1"],
     },
     {
         id: 'q4613',
@@ -1813,7 +1547,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "What is a score of 40–40 called in tennis?",
         correctPool: ["Deuce"],
-        wrongPool: ["Advantage", "Love", "Break point", "Tie"],
+        wrongPool: ["Advantage", "Love", "Break point", "Tie", "Game point"],
     },
     {
         id: 'q4614',
@@ -1822,7 +1556,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "In kabaddi, what must a raider keep chanting during a raid?",
         correctPool: ["\"Kabaddi\""],
-        wrongPool: ["\"Chal\"", "\"Hu tu tu\"", "Their own name", "Nothing at all"],
+        wrongPool: ["\"Chal\"", "\"Hu tu tu\"", "Their own name", "Nothing at all", "\"Jai Ho\""],
     },
     {
         id: 'q4615',
@@ -1831,7 +1565,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which martial art comes from Kerala?",
         correctPool: ["Kalaripayattu"],
-        wrongPool: ["Gatka", "Silambam", "Thang-ta", "Mallakhamb"],
+        wrongPool: ["Gatka", "Silambam", "Thang-ta", "Mallakhamb", "Kathakali"],
     },
     {
         id: 'q4616',
@@ -1840,7 +1574,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which traditional Indian game uses a long stick to flick a small wooden piece?",
         correctPool: ["Gilli-danda"],
-        wrongPool: ["Kho-kho", "Pitthu", "Lagori", "Kancha"],
+        wrongPool: ["Kho-kho", "Pitthu", "Lagori", "Kancha", "Kabaddi"],
     },
     {
         id: 'q4617',
@@ -1849,7 +1583,7 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "What is each period of play in polo called?",
         correctPool: ["A chukka"],
-        wrongPool: ["A quarter", "An innings", "A set", "A round"],
+        wrongPool: ["A quarter", "An innings", "A set", "A round", "A frame"],
     },
     {
         id: 'q4618',
@@ -1858,6 +1592,6 @@ export const sportQuestions: QuizQuestion[] = [
         category: 'sport',
         prompt: "Which Indian sport involves gymnastics on a vertical wooden pole?",
         correctPool: ["Mallakhamb"],
-        wrongPool: ["Kalaripayattu", "Silambam", "Gatka", "Kho-kho"],
+        wrongPool: ["Kalaripayattu", "Silambam", "Gatka", "Kho-kho", "Kabaddi"],
     },
 ];

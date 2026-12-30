@@ -261,7 +261,7 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     const fireAt = gameState.revealEndsAt + (isHost ? 0 : FAILSAFE_GRACE_MS);
     let lastAttempt = 0;
     const check = () => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = now;
       endPersonalityReveal(group.id);
@@ -288,7 +288,7 @@ export default function BombFlowScreen({ navigation, route }: Props) {
       if (!currentGroup) return;
       if (gameState.isPaused) return;
 
-      const now = Date.now();
+      const now = getServerNow();
 
       // Real-time moment the timer hits the panic threshold.
       const panicAt =
@@ -327,7 +327,7 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     const fireAt = gameState.pauseResumeAt + (isHost ? 0 : FAILSAFE_GRACE_MS);
     let lastAttempt = 0;
     const check = () => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = now;
       resumeTimer(group.id);
@@ -346,7 +346,7 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     const fireAt = pending.arrivesAt + (isHost ? 0 : FAILSAFE_GRACE_MS);
     let lastAttempt = 0;
     const check = () => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = now;
       const g = groupRef.current;
@@ -368,7 +368,7 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     const fireAt = gameState.heatDeadline + (isHost ? 0 : FAILSAFE_GRACE_MS);
     let lastAttempt = 0;
     const check = () => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = now;
       overheatBomb(group.id);
@@ -383,13 +383,13 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     const auction = gameState?.auction;
     if (!group || phase !== "playing" || !auction) return;
     if (auctionSeenRef.current?.id !== auction.id) {
-      auctionSeenRef.current = { id: auction.id, at: Date.now() };
+      auctionSeenRef.current = { id: auction.id, at: getServerNow() };
     }
     const fireAt =
       auctionSeenRef.current.at + auction.durationMs + (isHost ? 0 : FAILSAFE_GRACE_MS);
     let lastAttempt = 0;
     const check = () => {
-      const now = Date.now();
+      const now = getServerNow();
       if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
       lastAttempt = now;
       const g = groupRef.current;

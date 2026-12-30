@@ -21,6 +21,7 @@ import {
     TicketNewsItem,
 } from './passPerks';
 import { getRandomInstruction } from '../../data/content';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 // ── PASS MODE ────────────────────────────────────────────────────────
 // Turn-based, no clocks anywhere. Every change is a player's tap, applied in
@@ -62,11 +63,6 @@ export const CALLOUT_MIN_VOTERS = 2;    // with 1 possible voter, one vote would
 // Passes stripped by a successful cheat callout — scales with the stack.
 export const calloutPenalty = (gs: PassGameState): number => Math.max(2, Math.ceil(gs.budget / 4));
 const MAX_USED_QUESTIONS = 200;
-
-// Leaderboard points at game end. In team play every member of the side gets
-// the full amount. Placeholders — set these to match timer mode's values.
-export const PASS_WIN_SCORE = 10;
-export const PASS_RUNNER_UP_SCORE = 5; // only awarded with 3+ sides
 
 // ── CURRENCY ──────────────────────────────────────────────────────────
 // Earned for clean play, never deducted (a wrong answer already costs a pass).
@@ -586,7 +582,7 @@ export const promptDone = async (group: Group, playerId: string, seq: number): P
             if (!holderGuard(gs, playerId)) return;
             const t = gs.turn;
             if (t.seq !== seq || !t.targetId || !isPromptTurn(t) || t.doneAt) return;
-            tx.update(groupRef, { 'gameState.turn.doneAt': Date.now(), 'gameState.turn.doneBy': playerId });
+            tx.update(groupRef, { 'gameState.turn.doneAt': getServerNow(), 'gameState.turn.doneBy': playerId });
         });
     } catch (e) {
         if (__DEV__) console.warn('[promptDone] failed', e);
@@ -613,7 +609,7 @@ export const completePromptPass = async (group: Group, seq: number): Promise<voi
             const t = gs.turn;
             if (t.seq !== seq || !t.targetId) return;
             const live = gs.callout?.seq === seq && (gs.callout.voterIds?.length ?? 0) > 0;
-            if (!promptPassDue(t, live, Date.now() + 300)) return;
+            if (!promptPassDue(t, live, getServerNow() + 300)) return;
             let next = passOnCorrect(gs, t.doneBy ?? gs.holderId, news);
             next = publishTicketNews(next, news);
             tx.update(groupRef, { gameState: next });

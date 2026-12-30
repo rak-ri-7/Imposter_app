@@ -3,20 +3,12 @@ import type { QuizQuestion } from '../types';
 // technology — difficulty: easy (fast games) · medium (any game) · hard (games where a miss costs).
 export const technologyQuestions: QuizQuestion[] = [
     {
-        id: 'q148',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Who invented the World Wide Web?',
-        correctPool: ['Tim Berners-Lee'],
-        wrongPool: ['Vint Cerf', 'Bill Gates', 'Steve Jobs', 'Alan Turing'],
-    },
-    {
         id: 'q363',
         difficulty: 'easy',
         category: 'technology',
         prompt: 'How many bits are in a byte?',
         correctPool: ['8'],
-        wrongPool: ['4', '16', '10', '2'],
+        wrongPool: ["4", "16", "10", "2", "32"],
     },
     {
         id: 'q364',
@@ -24,7 +16,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does \'CPU\' stand for?',
         correctPool: ['Central Processing Unit'],
-        wrongPool: ['Central Program Utility', 'Computer Personal Unit', 'Core Processing Utility', 'Central Power Unit'],
+        wrongPool: ["Central Program Utility", "Computer Personal Unit", "Core Processing Utility", "Central Power Unit", "Control Processing Unit"],
     },
     {
         id: 'q365',
@@ -32,7 +24,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does \'HTTP\' stand for?',
         correctPool: ['HyperText Transfer Protocol'],
-        wrongPool: ['High Transfer Text Protocol', 'HyperText Transmission Program', 'Hyperlink Text Transfer Process', 'Home Tool Transfer Protocol'],
+        wrongPool: ["High Transfer Text Protocol", "HyperText Transmission Program", "Hyperlink Text Transfer Process", "Home Tool Transfer Protocol", "Hyper Terminal Text Program"],
     },
     {
         id: 'q366',
@@ -40,7 +32,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which programming language was created by Guido van Rossum?',
         correctPool: ['Python'],
-        wrongPool: ['Java', 'Ruby', 'C++', 'Perl'],
+        wrongPool: ["Java", "Ruby", "C++", "Perl", "Go"],
     },
     {
         id: 'q367',
@@ -48,7 +40,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who co-founded Microsoft with Bill Gates?',
         correctPool: ['Paul Allen'],
-        wrongPool: ['Steve Wozniak', 'Steve Ballmer', 'Larry Ellison', 'Gordon Moore'],
+        wrongPool: ["Steve Wozniak", "Steve Ballmer", "Larry Ellison", "Gordon Moore", "Steve Jobs"],
     },
     {
         id: 'q369',
@@ -56,15 +48,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does \'RAM\' stand for?',
         correctPool: ['Random Access Memory'],
-        wrongPool: ['Read And Modify', 'Rapid Access Memory', 'Remote Area Machine', 'Run-time Allocated Memory'],
-    },
-    {
-        id: 'q370',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Who became CEO of Google in 2015?',
-        correctPool: ['Sundar Pichai'],
-        wrongPool: ['Satya Nadella', 'Parag Agrawal', 'Arvind Krishna', 'Shantanu Narayen'],
+        wrongPool: ["Read And Modify", "Rapid Access Memory", "Remote Area Machine", "Run-time Allocated Memory", "Rewritable Access Module"],
     },
     {
         id: 'q371',
@@ -72,7 +56,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'The QWERTY keyboard layout was first designed for?',
         correctPool: ['Typewriters'],
-        wrongPool: ['Telegraphs', 'Early computers', 'Calculators', 'Printing presses'],
+        wrongPool: ["Telegraphs", "Early computers", "Calculators", "Printing presses", "Telephones"],
     },
     {
         id: 'q372',
@@ -80,7 +64,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who designed the Analytical Engine, an early mechanical computer?',
         correctPool: ['Charles Babbage'],
-        wrongPool: ['Alan Turing', 'Blaise Pascal', 'John von Neumann', 'Herman Hollerith'],
+        wrongPool: ["Alan Turing", "Blaise Pascal", "John von Neumann", "Herman Hollerith", "Thomas Edison"],
     },
     {
         id: 'q373',
@@ -89,7 +73,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'In which year was the first iPhone released?',
         correctPool: ['2007'],
-        wrongPool: ['2005', '2008', '2009', '2006'],
+        wrongPool: ["2005", "2008", "2009", "2006", "2010"],
     },
     {
         id: 'q374',
@@ -98,7 +82,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'In which year did Google buy Android?',
         correctPool: ['2005'],
-        wrongPool: ['2003', '2007', '2008', '2010'],
+        wrongPool: ["2003", "2007", "2008", "2010", "2011"],
     },
     {
         id: 'q375',
@@ -107,7 +91,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which machine, completed in 1945, was the first general-purpose electronic digital computer?',
         correctPool: ['ENIAC'],
-        wrongPool: ['UNIVAC', 'Colossus', 'EDSAC', 'Harvard Mark I'],
+        wrongPool: ["UNIVAC", "Colossus", "EDSAC", "Harvard Mark I", "Apple I"],
     },
     {
         id: 'q376',
@@ -116,7 +100,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Moore\'s Law says the number of transistors on a chip doubles roughly every?',
         correctPool: ['2 years'],
-        wrongPool: ['6 months', '5 years', '10 years', '1 month'],
+        wrongPool: ["6 months", "5 years", "10 years", "1 month", "20 years"],
     },
     {
         id: 'q377',
@@ -125,7 +109,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What was the very first web browser called?',
         correctPool: ['WorldWideWeb'],
-        wrongPool: ['Mosaic', 'Netscape Navigator', 'Internet Explorer', 'Opera'],
+        wrongPool: ["Mosaic", "Netscape Navigator", "Internet Explorer", "Opera", "Firefox"],
     },
     {
         id: 'q378',
@@ -134,7 +118,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which 1960s US network became the foundation of the internet?',
         correctPool: ['ARPANET'],
-        wrongPool: ['ETHERNET', 'USENET', 'BITNET', 'NSFNET'],
+        wrongPool: ["ETHERNET", "USENET", "BITNET", "NSFNET", "INTERNET-1"],
     },
     {
         id: 'q436',
@@ -182,7 +166,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does HTML stand for?',
         correctPool: ['HyperText Markup Language'],
-        wrongPool: ['HyperText Machine Language', 'High Tech Markup Language', 'Home Tool Markup Language', 'Hyperlink Text Mode Language'],
+        wrongPool: ["HyperText Machine Language", "High Tech Markup Language", "Home Tool Markup Language", "Hyperlink Text Mode Language", "Hyper Transfer Media Language"],
     },
     {
         id: 'q1570',
@@ -190,7 +174,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does URL stand for?',
         correctPool: ['Uniform Resource Locator'],
-        wrongPool: ['Universal Resource Link', 'Uniform Reference Locator', 'United Resource Locator', 'Unique Resource Line'],
+        wrongPool: ["Universal Resource Link", "Uniform Reference Locator", "United Resource Locator", "Unique Resource Line", "Universal Routing Line"],
     },
     {
         id: 'q1571',
@@ -198,7 +182,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does USB stand for?',
         correctPool: ['Universal Serial Bus'],
-        wrongPool: ['Universal Social Bus', 'United Serial Board', 'Universal System Backup', 'Unified Serial Bridge'],
+        wrongPool: ["Universal Social Bus", "United Serial Board", "Universal System Backup", "Unified Serial Bridge", "Unified Signal Bridge"],
     },
     {
         id: 'q1572',
@@ -206,7 +190,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who founded Microsoft?',
         correctPool: ['Bill Gates and Paul Allen'],
-        wrongPool: ['Steve Jobs and Steve Wozniak', 'Larry Page and Sergey Brin', 'Michael Dell and Steve Ballmer', 'Elon Musk and Peter Thiel'],
+        wrongPool: ["Steve Jobs and Steve Wozniak", "Larry Page and Sergey Brin", "Michael Dell and Steve Ballmer", "Elon Musk and Peter Thiel", "Jeff Bezos and MacKenzie Scott"],
     },
     {
         id: 'q1573',
@@ -214,7 +198,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who co-founded Apple with Steve Wozniak?',
         correctPool: ['Steve Jobs'],
-        wrongPool: ['Bill Gates', 'Tim Cook', 'Jony Ive', 'Elon Musk'],
+        wrongPool: ["Bill Gates", "Tim Cook", "Jony Ive", "Elon Musk", "Paul Allen"],
     },
     {
         id: 'q1574',
@@ -222,7 +206,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who founded Amazon?',
         correctPool: ['Jeff Bezos'],
-        wrongPool: ['Elon Musk', 'Bill Gates', 'Larry Page', 'Jack Ma'],
+        wrongPool: ["Elon Musk", "Bill Gates", "Larry Page", "Jack Ma", "Mark Zuckerberg"],
     },
     {
         id: 'q1575',
@@ -230,7 +214,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who founded Facebook?',
         correctPool: ['Mark Zuckerberg'],
-        wrongPool: ['Jack Dorsey', 'Evan Spiegel', 'Elon Musk', 'Larry Page'],
+        wrongPool: ["Jack Dorsey", "Evan Spiegel", "Elon Musk", "Larry Page", "Kevin Systrom"],
     },
     {
         id: 'q1576',
@@ -238,7 +222,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is the CEO of Alphabet and Google?',
         correctPool: ['Sundar Pichai'],
-        wrongPool: ['Satya Nadella', 'Tim Cook', 'Jensen Huang', 'Andy Jassy'],
+        wrongPool: ["Satya Nadella", "Tim Cook", "Jensen Huang", "Andy Jassy", "Mark Zuckerberg"],
     },
     {
         id: 'q1577',
@@ -246,23 +230,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company owns and develops the Android operating system?',
         correctPool: ['Google'],
-        wrongPool: ['Apple', 'Microsoft', 'Samsung', 'Nokia'],
-    },
-    {
-        id: 'q1578',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which company makes the iPhone?',
-        correctPool: ['Apple'],
-        wrongPool: ['Samsung', 'Google', 'Sony', 'Huawei'],
-    },
-    {
-        id: 'q1579',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which company makes the Galaxy smartphone line?',
-        correctPool: ['Samsung'],
-        wrongPool: ['Apple', 'Sony', 'LG', 'Xiaomi'],
+        wrongPool: ["Apple", "Microsoft", "Samsung", "Nokia", "Sony"],
     },
     {
         id: 'q1580',
@@ -270,7 +238,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which programming language shares its name with a snake?',
         correctPool: ['Python'],
-        wrongPool: ['Ruby', 'Java', 'Perl', 'Swift'],
+        wrongPool: ["Ruby", "Java", "Perl", "Swift", "Kotlin"],
     },
     {
         id: 'q1581',
@@ -278,7 +246,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which language is used to query relational databases?',
         correctPool: ['SQL'],
-        wrongPool: ['HTML', 'CSS', 'JavaScript', 'XML'],
+        wrongPool: ["HTML", "CSS", "JavaScript", "XML", "PHP"],
     },
     {
         id: 'q1582',
@@ -286,7 +254,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which language is mainly used to style the look of web pages?',
         correctPool: ['CSS'],
-        wrongPool: ['HTML', 'Python', 'SQL', 'PHP'],
+        wrongPool: ["HTML", "Python", "SQL", "PHP", "C++"],
     },
     {
         id: 'q1583',
@@ -294,7 +262,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is credited with inventing the World Wide Web in 1989?',
         correctPool: ['Tim Berners-Lee'],
-        wrongPool: ['Vint Cerf', 'Bill Gates', 'Marc Andreessen', 'Steve Jobs'],
+        wrongPool: ["Vint Cerf", "Bill Gates", "Marc Andreessen", "Steve Jobs", "Mark Zuckerberg"],
     },
     {
         id: 'q1584',
@@ -303,7 +271,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who are known as the "fathers of the Internet" for developing TCP/IP?',
         correctPool: ['Vint Cerf and Bob Kahn'],
-        wrongPool: ['Tim Berners-Lee and Marc Andreessen', 'Bill Gates and Paul Allen', 'Larry Page and Sergey Brin', 'Steve Jobs and Steve Wozniak'],
+        wrongPool: ["Tim Berners-Lee and Marc Andreessen", "Bill Gates and Paul Allen", "Larry Page and Sergey Brin", "Steve Jobs and Steve Wozniak", "Ada Lovelace and Charles Babbage"],
     },
     {
         id: 'q1585',
@@ -311,7 +279,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the Linux kernel?',
         correctPool: ['Linus Torvalds'],
-        wrongPool: ['Richard Stallman', 'Dennis Ritchie', 'Ken Thompson', 'Bill Joy'],
+        wrongPool: ["Richard Stallman", "Dennis Ritchie", "Ken Thompson", "Bill Joy", "Linus Pauling"],
     },
     {
         id: 'q1586',
@@ -319,7 +287,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company developed the Windows operating system?',
         correctPool: ['Microsoft'],
-        wrongPool: ['Apple', 'IBM', 'Google', 'Intel'],
+        wrongPool: ["Apple", "IBM", "Google", "Intel", "Oracle"],
     },
     {
         id: 'q1587',
@@ -327,7 +295,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian IT services company was co-founded by N. R. Narayana Murthy?',
         correctPool: ['Infosys'],
-        wrongPool: ['Wipro', 'TCS', 'HCL', 'Tech Mahindra'],
+        wrongPool: ["Wipro", "TCS", "HCL", "Tech Mahindra", "Mphasis"],
     },
     {
         id: 'q1588',
@@ -335,7 +303,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Tata group company is India\'s largest IT services firm?',
         correctPool: ['Tata Consultancy Services'],
-        wrongPool: ['Infosys', 'Wipro', 'HCL Technologies', 'Tech Mahindra'],
+        wrongPool: ["Infosys", "Wipro", "HCL Technologies", "Tech Mahindra", "Tata Elxsi"],
     },
     {
         id: 'q1589',
@@ -343,7 +311,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does AI stand for?',
         correctPool: ['Artificial Intelligence'],
-        wrongPool: ['Automated Interface', 'Advanced Internet', 'Analog Integration', 'Applied Instruction'],
+        wrongPool: ["Automated Interface", "Advanced Internet", "Analog Integration", "Applied Instruction", "Audio Input"],
     },
     {
         id: 'q1590',
@@ -351,7 +319,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does GPU stand for?',
         correctPool: ['Graphics Processing Unit'],
-        wrongPool: ['General Processing Unit', 'Graphical Program Utility', 'Game Performance Unit', 'Grid Processing Unit'],
+        wrongPool: ["General Processing Unit", "Graphical Program Utility", "Game Performance Unit", "Grid Processing Unit", "Graphic Power Unit"],
     },
     {
         id: 'q1591',
@@ -359,7 +327,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does SSD stand for?',
         correctPool: ['Solid State Drive'],
-        wrongPool: ['Super Speed Disk', 'Static System Drive', 'Solid System Disk', 'Secure Storage Device'],
+        wrongPool: ["Super Speed Disk", "Static System Drive", "Solid System Disk", "Secure Storage Device", "Single Storage Disk"],
     },
     {
         id: 'q1592',
@@ -367,7 +335,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does the "S" in HTTPS stand for?',
         correctPool: ['Secure'],
-        wrongPool: ['Standard', 'Server', 'System', 'Simple'],
+        wrongPool: ["Standard", "Server", "System", "Simple", "Speed"],
     },
     {
         id: 'q1593',
@@ -375,7 +343,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does VPN stand for?',
         correctPool: ['Virtual Private Network'],
-        wrongPool: ['Verified Public Network', 'Virtual Protected Node', 'Variable Private Network', 'Visual Proxy Network'],
+        wrongPool: ["Verified Public Network", "Virtual Protected Node", "Variable Private Network", "Visual Proxy Network", "Visual Public Node"],
     },
     {
         id: 'q1594',
@@ -383,7 +351,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does GPS stand for?',
         correctPool: ['Global Positioning System'],
-        wrongPool: ['Global Position Signal', 'General Positioning Service', 'Geographic Point System', 'Global Path Sensor'],
+        wrongPool: ["Global Position Signal", "General Positioning Service", "Geographic Point System", "Global Path Sensor", "Geo Pointing Satellite"],
     },
     {
         id: 'q1595',
@@ -391,7 +359,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which technology underlies Bitcoin?',
         correctPool: ['Blockchain'],
-        wrongPool: ['Cloud computing', 'Quantum computing', 'Neural networks', 'Fibre optics'],
+        wrongPool: ["Cloud computing", "Quantum computing", "Neural networks", "Fibre optics", "Bluetooth"],
     },
     {
         id: 'q1596',
@@ -399,7 +367,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created Bitcoin under a pseudonym?',
         correctPool: ['Satoshi Nakamoto'],
-        wrongPool: ['Vitalik Buterin', 'Elon Musk', 'Charlie Lee', 'Nick Szabo'],
+        wrongPool: ["Vitalik Buterin", "Elon Musk", "Charlie Lee", "Nick Szabo", "Satoshi Tajiri"],
     },
     {
         id: 'q1597',
@@ -407,7 +375,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which AI chatbot did OpenAI release in November 2022?',
         correctPool: ['ChatGPT'],
-        wrongPool: ['Gemini', 'Claude', 'Bard', 'Copilot'],
+        wrongPool: ["Gemini", "Claude", "Bard", "Copilot", "Grok"],
     },
     {
         id: 'q1598',
@@ -415,7 +383,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company develops the Claude AI models?',
         correctPool: ['Anthropic'],
-        wrongPool: ['OpenAI', 'Google DeepMind', 'Meta', 'Mistral AI'],
+        wrongPool: ["OpenAI", "Google DeepMind", "Meta", "Mistral AI", "xAI"],
     },
     {
         id: 'q1599',
@@ -423,7 +391,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company designs the Snapdragon processors?',
         correctPool: ['Qualcomm'],
-        wrongPool: ['Intel', 'AMD', 'MediaTek', 'Nvidia'],
+        wrongPool: ["Intel", "AMD", "MediaTek", "Nvidia", "Apple"],
     },
     {
         id: 'q1600',
@@ -431,7 +399,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company makes the GeForce graphics cards?',
         correctPool: ['Nvidia'],
-        wrongPool: ['AMD', 'Intel', 'Qualcomm', 'ARM'],
+        wrongPool: ["AMD", "Intel", "Qualcomm", "ARM", "Samsung"],
     },
     {
         id: 'q1601',
@@ -439,15 +407,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of Apple\'s voice assistant?',
         correctPool: ['Siri'],
-        wrongPool: ['Alexa', 'Cortana', 'Bixby', 'Google Assistant'],
-    },
-    {
-        id: 'q1602',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'What is the name of Amazon\'s voice assistant?',
-        correctPool: ['Alexa'],
-        wrongPool: ['Siri', 'Cortana', 'Bixby', 'Google Assistant'],
+        wrongPool: ["Alexa", "Cortana", "Bixby", "Google Assistant", "Clippy"],
     },
     {
         id: 'q1603',
@@ -455,7 +415,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which social media platform was formerly called Twitter?',
         correctPool: ['X'],
-        wrongPool: ['Threads', 'Mastodon', 'Bluesky', 'Tumblr'],
+        wrongPool: ["Threads", "Mastodon", "Bluesky", "Tumblr", "Reddit"],
     },
     {
         id: 'q1604',
@@ -463,7 +423,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian real-time payment system was launched by NPCI?',
         correctPool: ['UPI'],
-        wrongPool: ['NEFT', 'RTGS', 'SWIFT', 'Paytm Wallet'],
+        wrongPool: ["NEFT", "RTGS", "SWIFT", "Paytm Wallet", "IMPS Wallet"],
     },
     {
         id: 'q1605',
@@ -472,7 +432,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company created the Java programming language originally?',
         correctPool: ['Sun Microsystems'],
-        wrongPool: ['Microsoft', 'Oracle', 'IBM', 'Apple'],
+        wrongPool: ["Microsoft", "Oracle", "IBM", "Apple", "Google"],
     },
     {
         id: 'q1785',
@@ -480,7 +440,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do we call the screen-and-keyboard machine used to browse the internet?',
         correctPool: ['Computer'],
-        wrongPool: ['Radio', 'Television', 'Calculator', 'Telephone'],
+        wrongPool: ["Radio", "Television", "Calculator", "Telephone", "Microwave"],
     },
     {
         id: 'q1786',
@@ -488,7 +448,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which search engine is the most widely used in the world?',
         correctPool: ['Google'],
-        wrongPool: ['Bing', 'Yahoo', 'DuckDuckGo', 'Ask'],
+        wrongPool: ["Bing", "Yahoo", "DuckDuckGo", "Ask", "Baidu"],
     },
     {
         id: 'q1787',
@@ -496,7 +456,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do we call the input device used to move the pointer on a screen?',
         correctPool: ['Mouse'],
-        wrongPool: ['Keyboard', 'Monitor', 'Printer', 'Speaker'],
+        wrongPool: ["Keyboard", "Monitor", "Printer", "Speaker", "Webcam"],
     },
     {
         id: 'q1788',
@@ -504,7 +464,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does "Wi-Fi" let you do?',
         correctPool: ['Connect wirelessly to the internet'],
-        wrongPool: ['Charge a phone', 'Print documents', 'Make tea', 'Play CDs'],
+        wrongPool: ["Charge a phone", "Print documents", "Make tea", "Play CDs", "Wash clothes"],
     },
     {
         id: 'q1789',
@@ -512,7 +472,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which app is commonly used to watch videos and is owned by Google?',
         correctPool: ['YouTube'],
-        wrongPool: ['Instagram', 'TikTok', 'Netflix', 'Snapchat'],
+        wrongPool: ["Instagram", "TikTok", "Netflix", "Snapchat", "Spotify"],
     },
     {
         id: 'q1790',
@@ -520,7 +480,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which social media app uses a ghost as its logo?',
         correctPool: ['Snapchat'],
-        wrongPool: ['Instagram', 'TikTok', 'Facebook', 'Pinterest'],
+        wrongPool: ["Instagram", "TikTok", "Facebook", "Pinterest", "WhatsApp"],
     },
     {
         id: 'q1791',
@@ -528,7 +488,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of Amazon\'s smart speaker assistant?',
         correctPool: ['Alexa'],
-        wrongPool: ['Siri', 'Cortana', 'Bixby', 'Jarvis'],
+        wrongPool: ["Siri", "Cortana", "Bixby", "Jarvis", "Google Assistant"],
     },
     {
         id: 'q1792',
@@ -536,15 +496,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device do you use to take calls and also browse apps?',
         correctPool: ['Smartphone'],
-        wrongPool: ['Printer', 'Scanner', 'Router', 'Projector'],
-    },
-    {
-        id: 'q1793',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which company created Windows?',
-        correctPool: ['Microsoft'],
-        wrongPool: ['Apple', 'Google', 'Intel', 'Dell'],
+        wrongPool: ["Printer", "Scanner", "Router", "Projector", "Calculator"],
     },
     {
         id: 'q1794',
@@ -552,7 +504,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does "PDF" commonly refer to?',
         correctPool: ['A document file format'],
-        wrongPool: ['A video format', 'A music format', 'A programming language', 'A game console'],
+        wrongPool: ["A video format", "A music format", "A programming language", "A game console", "A photo filter"],
     },
     {
         id: 'q1795',
@@ -560,7 +512,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which key do you press to delete the character to the left of the cursor?',
         correctPool: ['Backspace'],
-        wrongPool: ['Enter', 'Shift', 'Tab', 'Caps Lock'],
+        wrongPool: ["Enter", "Shift", "Tab", "Caps Lock", "Escape"],
     },
     {
         id: 'q1945',
@@ -568,7 +520,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which key do you hold down to type a capital letter?',
         correctPool: ['Shift'],
-        wrongPool: ['Ctrl', 'Alt', 'Tab', 'Enter'],
+        wrongPool: ["Ctrl", "Alt", "Tab", "Enter", "Space"],
     },
     {
         id: 'q1946',
@@ -576,7 +528,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who co-founded Microsoft with Paul Allen?',
         correctPool: ['Bill Gates'],
-        wrongPool: ['Steve Jobs', 'Mark Zuckerberg', 'Larry Page', 'Elon Musk'],
+        wrongPool: ["Steve Jobs", "Mark Zuckerberg", "Larry Page", "Elon Musk", "Steve Wozniak"],
     },
     {
         id: 'q1947',
@@ -584,7 +536,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do we call a program you download onto a smartphone?',
         correctPool: ['App', 'An app', 'Application'],
-        wrongPool: ['Widget', 'Virus', 'Cookie', 'Browser'],
+        wrongPool: ["Widget", "Virus", "Cookie", "Browser", "Folder"],
     },
     {
         id: 'q1948',
@@ -592,7 +544,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does \'www\' stand for in a web address?',
         correctPool: ['World Wide Web'],
-        wrongPool: ['World Wide Wire', 'Web World Wide', 'Wide World Web', 'World Web Wire'],
+        wrongPool: ["World Wide Wire", "Web World Wide", "Wide World Web", "World Web Wire", "Web Wide World"],
     },
     {
         id: 'q1949',
@@ -600,7 +552,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company makes the PlayStation?',
         correctPool: ['Sony'],
-        wrongPool: ['Microsoft', 'Nintendo', 'Sega', 'Samsung'],
+        wrongPool: ["Microsoft", "Nintendo", "Sega", "Samsung", "Atari"],
     },
     {
         id: 'q1950',
@@ -608,7 +560,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which part of a computer is often called its brain?',
         correctPool: ['CPU', 'Processor', 'Central processing unit'],
-        wrongPool: ['Monitor', 'Keyboard', 'Hard disk', 'Power supply'],
+        wrongPool: ["Monitor", "Keyboard", "Hard disk", "Power supply", "Mouse"],
     },
     {
         id: 'q1951',
@@ -616,7 +568,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device puts documents from a computer onto paper?',
         correctPool: ['Printer'],
-        wrongPool: ['Scanner', 'Monitor', 'Projector', 'Router'],
+        wrongPool: ["Scanner", "Monitor", "Projector", "Router", "Speaker"],
     },
     {
         id: 'q1952',
@@ -624,7 +576,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which messaging app has a green logo with a phone inside a speech bubble?',
         correctPool: ['WhatsApp'],
-        wrongPool: ['Telegram', 'Signal', 'Messenger', 'Viber'],
+        wrongPool: ["Telegram", "Signal", "Messenger", "Viber", "Skype"],
     },
     {
         id: 'q1953',
@@ -632,7 +584,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which key do you press to start a new line when typing?',
         correctPool: ['Enter', 'Return'],
-        wrongPool: ['Shift', 'Space', 'Tab', 'Esc'],
+        wrongPool: ["Shift", "Space", "Tab", "Esc", "Ctrl"],
     },
     {
         id: 'q1954',
@@ -640,15 +592,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company, founded by Jeff Bezos, started as an online bookstore?',
         correctPool: ['Amazon'],
-        wrongPool: ['eBay', 'Flipkart', 'Alibaba', 'Netflix'],
-    },
-    {
-        id: 'q3845',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'What does WWW stand for?',
-        correctPool: ['World Wide Web'],
-        wrongPool: ['World Web Wide', 'Wide World Web', 'Web World Wide'],
+        wrongPool: ["eBay", "Flipkart", "Alibaba", "Netflix", "Myntra"],
     },
     {
         id: 'q3846',
@@ -656,7 +600,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does Wi-Fi allow you to do?',
         correctPool: ['Connect to the internet wirelessly'],
-        wrongPool: ['Charge a phone', 'Print photos', 'Play music only'],
+        wrongPool: ["Charge a phone", "Print photos", "Play music only", "Cool a room", "Wash dishes"],
     },
     {
         id: 'q3847',
@@ -664,7 +608,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does PDF stand for?',
         correctPool: ['Portable Document Format'],
-        wrongPool: ['Printable Document Format', 'Public Data File', 'Personal Document File'],
+        wrongPool: ["Printable Document Format", "Public Data File", "Personal Document File", "Picture Display File", "Printed Data Format"],
     },
     {
         id: 'q3848',
@@ -672,15 +616,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does SMS stand for?',
         correctPool: ['Short Message Service'],
-        wrongPool: ['Simple Message System', 'Short Mail Service', 'Smart Message Service'],
-    },
-    {
-        id: 'q3849',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'What is the brain of a computer called?',
-        correctPool: ['CPU'],
-        wrongPool: ['Monitor', 'Keyboard', 'Mouse'],
+        wrongPool: ["Simple Message System", "Short Mail Service", "Smart Message Service", "Secure Mobile Signal", "System Mail Sender"],
     },
     {
         id: 'q3850',
@@ -688,7 +624,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device is used to point and click on a computer screen?',
         correctPool: ['Mouse'],
-        wrongPool: ['Keyboard', 'Monitor', 'Speaker'],
+        wrongPool: ["Keyboard", "Monitor", "Speaker", "Printer", "Scanner"],
     },
     {
         id: 'q3851',
@@ -696,15 +632,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device is used to type on a computer?',
         correctPool: ['Keyboard'],
-        wrongPool: ['Mouse', 'Printer', 'Scanner'],
-    },
-    {
-        id: 'q3852',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which device prints documents?',
-        correctPool: ['Printer'],
-        wrongPool: ['Scanner', 'Monitor', 'Router'],
+        wrongPool: ["Mouse", "Printer", "Scanner", "Speaker", "Monitor"],
     },
     {
         id: 'q3853',
@@ -712,23 +640,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device is used to scan documents into a computer?',
         correctPool: ['Scanner'],
-        wrongPool: ['Printer', 'Monitor', 'Speaker'],
-    },
-    {
-        id: 'q3854',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which company makes the Windows operating system?',
-        correctPool: ['Microsoft'],
-        wrongPool: ['Apple', 'Google', 'IBM'],
-    },
-    {
-        id: 'q3855',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which company makes the Android operating system?',
-        correctPool: ['Google'],
-        wrongPool: ['Apple', 'Microsoft', 'Samsung'],
+        wrongPool: ["Printer", "Monitor", "Speaker", "Router", "Keyboard"],
     },
     {
         id: 'q3856',
@@ -736,7 +648,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company makes the iOS operating system?',
         correctPool: ['Apple'],
-        wrongPool: ['Google', 'Microsoft', 'Samsung'],
+        wrongPool: ["Google", "Microsoft", "Samsung", "Nokia", "Intel"],
     },
     {
         id: 'q3857',
@@ -744,7 +656,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company created the Chrome browser?',
         correctPool: ['Google'],
-        wrongPool: ['Microsoft', 'Apple', 'Mozilla'],
+        wrongPool: ["Microsoft", "Apple", "Mozilla", "Opera", "Samsung"],
     },
     {
         id: 'q3858',
@@ -752,15 +664,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company created the Firefox browser?',
         correctPool: ['Mozilla'],
-        wrongPool: ['Google', 'Microsoft', 'Apple'],
-    },
-    {
-        id: 'q3859',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which search engine is most widely used in the world?',
-        correctPool: ['Google'],
-        wrongPool: ['Bing', 'Yahoo', 'DuckDuckGo'],
+        wrongPool: ["Google", "Microsoft", "Apple", "Opera", "Brave"],
     },
     {
         id: 'q3860',
@@ -768,7 +672,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which app is used for video calls and was widely used during the pandemic, with a blue camera logo?',
         correctPool: ['Zoom'],
-        wrongPool: ['Spotify', 'Pinterest', 'Dropbox'],
+        wrongPool: ["Spotify", "Pinterest", "Dropbox", "Netflix", "Notepad"],
     },
     {
         id: 'q3861',
@@ -776,7 +680,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company is famous for its search engine and has a four-colour logo?',
         correctPool: ['Google'],
-        wrongPool: ['Microsoft', 'Yahoo', 'Apple'],
+        wrongPool: ["Microsoft", "Yahoo", "Apple", "Amazon", "IBM"],
     },
     {
         id: 'q3862',
@@ -784,15 +688,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company created the Facebook social network?',
         correctPool: ['Meta'],
-        wrongPool: ['Google', 'Twitter', 'Snap'],
-    },
-    {
-        id: 'q3863',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Who founded Apple?',
-        correctPool: ['Steve Jobs'],
-        wrongPool: ['Bill Gates', 'Larry Page', 'Elon Musk'],
+        wrongPool: ["Google", "Twitter", "Snap", "Amazon", "Apple"],
     },
     {
         id: 'q3864',
@@ -800,7 +696,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who founded Tesla and SpaceX?',
         correctPool: ['Elon Musk'],
-        wrongPool: ['Jeff Bezos', 'Bill Gates', 'Larry Page'],
+        wrongPool: ["Jeff Bezos", "Bill Gates", "Larry Page", "Mark Zuckerberg", "Sundar Pichai"],
     },
     {
         id: 'q3865',
@@ -808,7 +704,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of Google\'s voice assistant?',
         correctPool: ['Google Assistant'],
-        wrongPool: ['Alexa', 'Siri', 'Cortana'],
+        wrongPool: ["Alexa", "Siri", "Cortana", "Bixby", "Jarvis"],
     },
     {
         id: 'q3866',
@@ -816,7 +712,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which is an example of a social media website?',
         correctPool: ['Instagram'],
-        wrongPool: ['Wikipedia', 'Gmail', 'Chrome'],
+        wrongPool: ["Wikipedia", "Gmail", "Chrome", "Notepad", "Calculator"],
     },
     {
         id: 'q3867',
@@ -824,15 +720,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which key do you press to make letters uppercase?',
         correctPool: ['Shift'],
-        wrongPool: ['Tab', 'Enter', 'Ctrl'],
-    },
-    {
-        id: 'q3868',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which key deletes the character to the left of the cursor?',
-        correctPool: ['Backspace'],
-        wrongPool: ['Enter', 'Tab', 'Shift'],
+        wrongPool: ["Tab", "Enter", "Ctrl", "Alt", "Space"],
     },
     {
         id: 'q3869',
@@ -840,7 +728,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the symbol @ called in an email address?',
         correctPool: ['At sign'],
-        wrongPool: ['Hash', 'Percent', 'Ampersand'],
+        wrongPool: ["Hash", "Percent", "Ampersand", "Star", "Dollar"],
     },
     {
         id: 'q3870',
@@ -848,7 +736,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is a small image on a computer that represents a program called?',
         correctPool: ['Icon'],
-        wrongPool: ['Cursor', 'Pixel', 'Folder'],
+        wrongPool: ["Cursor", "Pixel", "Folder", "Window", "Tab"],
     },
     {
         id: 'q3871',
@@ -856,7 +744,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the term for unwanted email?',
         correctPool: ['Spam'],
-        wrongPool: ['Phishing', 'Malware', 'Trojan'],
+        wrongPool: ["Phishing", "Malware", "Trojan", "Cookies", "Cache"],
     },
     {
         id: 'q3872',
@@ -864,7 +752,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is the co-founder of Google along with Larry Page?',
         correctPool: ['Sergey Brin'],
-        wrongPool: ['Eric Schmidt', 'Sundar Pichai', 'Jack Ma'],
+        wrongPool: ["Eric Schmidt", "Sundar Pichai", "Jack Ma", "Steve Jobs", "Paul Allen"],
     },
     {
         id: 'q3873',
@@ -872,7 +760,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is the CEO of Tesla?',
         correctPool: ['Elon Musk'],
-        wrongPool: ['Jeff Bezos', 'Tim Cook', 'Mark Zuckerberg'],
+        wrongPool: ["Jeff Bezos", "Tim Cook", "Mark Zuckerberg", "Sundar Pichai", "Satya Nadella"],
     },
     {
         id: 'q3874',
@@ -880,7 +768,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the Python programming language?',
         correctPool: ['Guido van Rossum'],
-        wrongPool: ['James Gosling', 'Bjarne Stroustrup', 'Dennis Ritchie'],
+        wrongPool: ["James Gosling", "Bjarne Stroustrup", "Dennis Ritchie", "Linus Torvalds", "Brendan Eich"],
     },
     {
         id: 'q3875',
@@ -888,7 +776,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the Java programming language?',
         correctPool: ['James Gosling'],
-        wrongPool: ['Guido van Rossum', 'Bjarne Stroustrup', 'Dennis Ritchie'],
+        wrongPool: ["Guido van Rossum", "Bjarne Stroustrup", "Dennis Ritchie", "Brendan Eich", "Linus Torvalds"],
     },
     {
         id: 'q3876',
@@ -896,7 +784,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the C programming language?',
         correctPool: ['Dennis Ritchie'],
-        wrongPool: ['Bjarne Stroustrup', 'James Gosling', 'Ken Thompson'],
+        wrongPool: ["Bjarne Stroustrup", "James Gosling", "Ken Thompson", "Guido van Rossum", "Brendan Eich"],
     },
     {
         id: 'q3877',
@@ -904,7 +792,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the C++ programming language?',
         correctPool: ['Bjarne Stroustrup'],
-        wrongPool: ['Dennis Ritchie', 'James Gosling', 'Guido van Rossum'],
+        wrongPool: ["Dennis Ritchie", "James Gosling", "Guido van Rossum", "Brendan Eich", "Linus Torvalds"],
     },
     {
         id: 'q3878',
@@ -912,7 +800,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created JavaScript?',
         correctPool: ['Brendan Eich'],
-        wrongPool: ['Tim Berners-Lee', 'James Gosling', 'Guido van Rossum'],
+        wrongPool: ["Tim Berners-Lee", "James Gosling", "Guido van Rossum", "Bjarne Stroustrup", "Dennis Ritchie"],
     },
     {
         id: 'q3879',
@@ -920,7 +808,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is called the Father of Computers?',
         correctPool: ['Charles Babbage'],
-        wrongPool: ['Alan Turing', 'Bill Gates', 'John von Neumann'],
+        wrongPool: ["Alan Turing", "Bill Gates", "John von Neumann", "Steve Jobs", "Blaise Pascal"],
     },
     {
         id: 'q3880',
@@ -928,15 +816,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who is called the Father of Computer Science?',
         correctPool: ['Alan Turing'],
-        wrongPool: ['Charles Babbage', 'Bill Gates', 'John von Neumann'],
-    },
-    {
-        id: 'q3881',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Who is considered the first computer programmer?',
-        correctPool: ['Ada Lovelace'],
-        wrongPool: ['Grace Hopper', 'Katherine Johnson', 'Margaret Hamilton'],
+        wrongPool: ["Charles Babbage", "Bill Gates", "John von Neumann", "Steve Jobs", "Ada Lovelace"],
     },
     {
         id: 'q3882',
@@ -944,15 +824,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who developed COBOL and popularised the term \'debugging\'?',
         correctPool: ['Grace Hopper'],
-        wrongPool: ['Ada Lovelace', 'Margaret Hamilton', 'Radia Perlman'],
-    },
-    {
-        id: 'q3883',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which year was the first iPhone launched?',
-        correctPool: ['2007'],
-        wrongPool: ['2005', '2009', '2010'],
+        wrongPool: ["Ada Lovelace", "Margaret Hamilton", "Radia Perlman", "Katherine Johnson", "Hedy Lamarr"],
     },
     {
         id: 'q3884',
@@ -960,15 +832,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which year was Google founded?',
         correctPool: ['1998'],
-        wrongPool: ['1995', '2000', '2004'],
-    },
-    {
-        id: 'q3885',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which year was Facebook founded?',
-        correctPool: ['2004'],
-        wrongPool: ['2001', '2006', '2008'],
+        wrongPool: ["1995", "2000", "2004", "1990", "2008"],
     },
     {
         id: 'q3886',
@@ -976,7 +840,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which year was Amazon founded?',
         correctPool: ['1994'],
-        wrongPool: ['1990', '1998', '2000'],
+        wrongPool: ["1990", "1998", "2000", "2004", "1985"],
     },
     {
         id: 'q3887',
@@ -984,7 +848,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which year was Apple founded?',
         correctPool: ['1976'],
-        wrongPool: ['1980', '1984', '1990'],
+        wrongPool: ["1980", "1984", "1990", "1970", "1995"],
     },
     {
         id: 'q3888',
@@ -992,7 +856,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which year was Microsoft founded?',
         correctPool: ['1975'],
-        wrongPool: ['1980', '1985', '1990'],
+        wrongPool: ["1980", "1985", "1990", "1965", "1995"],
     },
     {
         id: 'q3889',
@@ -1000,7 +864,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the binary representation of the decimal number 5?',
         correctPool: ['101'],
-        wrongPool: ['110', '100', '111'],
+        wrongPool: ["110", "100", "111", "011", "1001"],
     },
     {
         id: 'q3890',
@@ -1008,7 +872,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'How many bytes are in a kilobyte (traditionally)?',
         correctPool: ['1024'],
-        wrongPool: ['1000', '512', '2048'],
+        wrongPool: ["1000", "512", "2048", "100", "2000"],
     },
     {
         id: 'q3891',
@@ -1016,15 +880,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is 1 GB equal to in MB (traditionally)?',
         correctPool: ['1024 MB'],
-        wrongPool: ['1000 MB', '512 MB', '2048 MB'],
-    },
-    {
-        id: 'q3892',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which language is used to style web pages?',
-        correctPool: ['CSS'],
-        wrongPool: ['HTML', 'JavaScript', 'Python'],
+        wrongPool: ["1000 MB", "512 MB", "2048 MB", "100 MB", "10,000 MB"],
     },
     {
         id: 'q3893',
@@ -1032,7 +888,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which language is used to structure web pages?',
         correctPool: ['HTML'],
-        wrongPool: ['CSS', 'Python', 'C'],
+        wrongPool: ["CSS", "Python", "C", "SQL", "Java"],
     },
     {
         id: 'q3895',
@@ -1040,7 +896,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does HTTPS add to HTTP?',
         correctPool: ['Security via encryption'],
-        wrongPool: ['Speed', 'Colour', 'Graphics'],
+        wrongPool: ["Speed", "Colour", "Graphics", "Sound", "Storage space"],
     },
     {
         id: 'q3896',
@@ -1048,7 +904,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does an IP address identify?',
         correctPool: ['A device on a network'],
-        wrongPool: ['A website\'s colour', 'A user\'s age', 'A program\'s size'],
+        wrongPool: ["A website's colour", "A user's age", "A program's size", "A file's type", "A screen's size"],
     },
     {
         id: 'q3897',
@@ -1056,7 +912,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does LAN stand for?',
         correctPool: ['Local Area Network'],
-        wrongPool: ['Large Area Network', 'Long Access Network', 'Linked Area Network'],
+        wrongPool: ["Large Area Network", "Long Access Network", "Linked Area Network", "Logical Access Node", "Line Area Network"],
     },
     {
         id: 'q3898',
@@ -1064,7 +920,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does GUI stand for?',
         correctPool: ['Graphical User Interface'],
-        wrongPool: ['General User Interface', 'Graphic Utility Input', 'Graphical Utility Interface'],
+        wrongPool: ["General User Interface", "Graphic Utility Input", "Graphical Utility Interface", "Global User Index", "Guided User Input"],
     },
     {
         id: 'q3899',
@@ -1072,7 +928,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does HDD stand for?',
         correctPool: ['Hard Disk Drive'],
-        wrongPool: ['High Density Disk', 'Hard Data Drive', 'Heavy Disk Drive'],
+        wrongPool: ["High Density Disk", "Hard Data Drive", "Heavy Disk Drive", "Hybrid Digital Disk", "Home Data Device"],
     },
     {
         id: 'q3900',
@@ -1080,7 +936,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does OCR stand for?',
         correctPool: ['Optical Character Recognition'],
-        wrongPool: ['Optical Code Reader', 'Open Character Reader', 'Online Character Recognition'],
+        wrongPool: ["Optical Code Reader", "Open Character Reader", "Online Character Recognition", "Online Code Repository", "Optical Colour Reader"],
     },
     {
         id: 'q3901',
@@ -1088,7 +944,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does QR stand for in QR code?',
         correctPool: ['Quick Response'],
-        wrongPool: ['Quality Reader', 'Quick Read', 'Quantum Resolution'],
+        wrongPool: ["Quality Reader", "Quick Read", "Quantum Resolution", "Quick Record", "Quality Resolution"],
     },
     {
         id: 'q3902',
@@ -1096,7 +952,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does NFC stand for?',
         correctPool: ['Near Field Communication'],
-        wrongPool: ['Network Field Connection', 'Near Frequency Communication', 'New Field Code'],
+        wrongPool: ["Network Field Connection", "Near Frequency Communication", "New Field Code", "Network File Control", "Near Fibre Connection"],
     },
     {
         id: 'q3903',
@@ -1104,7 +960,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does LED stand for?',
         correctPool: ['Light Emitting Diode'],
-        wrongPool: ['Light Energy Display', 'Low Energy Diode', 'Liquid Emitting Diode'],
+        wrongPool: ["Light Energy Display", "Low Energy Diode", "Liquid Emitting Diode", "Light Electric Display", "Laser Emitting Device"],
     },
     {
         id: 'q3904',
@@ -1112,7 +968,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does LCD stand for?',
         correctPool: ['Liquid Crystal Display'],
-        wrongPool: ['Light Crystal Display', 'Liquid Colour Display', 'Low Contrast Display'],
+        wrongPool: ["Light Crystal Display", "Liquid Colour Display", "Low Contrast Display", "Laser Crystal Device", "Liquid Coloured Diode"],
     },
     {
         id: 'q3905',
@@ -1120,7 +976,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does UPI stand for?',
         correctPool: ['Unified Payments Interface'],
-        wrongPool: ['Universal Payment Index', 'United Payments Interface', 'Unified Payment Information'],
+        wrongPool: ["Universal Payment Index", "United Payments Interface", "Unified Payment Information", "Universal Pay Interface", "United Pay India"],
     },
     {
         id: 'q3906',
@@ -1128,15 +984,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which organisation developed UPI in India?',
         correctPool: ['NPCI'],
-        wrongPool: ['RBI', 'SEBI', 'NITI Aayog'],
-    },
-    {
-        id: 'q3907',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which Indian space agency launches satellites?',
-        correctPool: ['ISRO'],
-        wrongPool: ['DRDO', 'HAL', 'BARC'],
+        wrongPool: ["RBI", "SEBI", "NITI Aayog", "SBI", "ISRO"],
     },
     {
         id: 'q3908',
@@ -1144,15 +992,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian company is a major IT services firm founded by J. R. D. Tata?',
         correctPool: ['Tata Consultancy Services'],
-        wrongPool: ['Infosys', 'Wipro', 'HCL'],
-    },
-    {
-        id: 'q3909',
-        difficulty: 'medium',
-        category: 'technology',
-        prompt: 'Which Indian IT company was co-founded by N. R. Narayana Murthy?',
-        correctPool: ['Infosys'],
-        wrongPool: ['TCS', 'Wipro', 'HCL'],
+        wrongPool: ["Infosys", "Wipro", "HCL", "HCL Technologies", "Tech Mahindra"],
     },
     {
         id: 'q3910',
@@ -1160,7 +1000,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian company is led by Azim Premji?',
         correctPool: ['Wipro'],
-        wrongPool: ['Infosys', 'TCS', 'Tech Mahindra'],
+        wrongPool: ["Infosys", "TCS", "Tech Mahindra", "HCL", "Mindtree"],
     },
     {
         id: 'q3913',
@@ -1169,7 +1009,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which was the first web browser with a graphical interface, released in 1993?',
         correctPool: ['Mosaic'],
-        wrongPool: ['Netscape', 'Internet Explorer', 'Opera'],
+        wrongPool: ["Netscape", "Internet Explorer", "Opera", "Safari", "Google Chrome"],
     },
     {
         id: 'q3915',
@@ -1178,7 +1018,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Who created the first email system in 1971 and used the @ symbol?',
         correctPool: ['Ray Tomlinson'],
-        wrongPool: ['Tim Berners-Lee', 'Vint Cerf', 'Bob Kahn'],
+        wrongPool: ["Tim Berners-Lee", "Vint Cerf", "Bob Kahn", "Bill Gates", "Ray Kurzweil"],
     },
     {
         id: 'q3916',
@@ -1187,7 +1027,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company developed the first graphical user interface at its Palo Alto research centre?',
         correctPool: ['Xerox PARC'],
-        wrongPool: ['Apple', 'IBM', 'Microsoft'],
+        wrongPool: ["Apple", "IBM", "Microsoft", "Intel", "Sony"],
     },
     {
         id: 'q3917',
@@ -1195,7 +1035,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which computer was IBM\'s chess-playing computer that beat Garry Kasparov in 1997?',
         correctPool: ['Deep Blue'],
-        wrongPool: ['Watson', 'AlphaGo', 'Big Blue'],
+        wrongPool: ["Watson", "AlphaGo", "Big Blue", "Deep Thought", "HAL 9000"],
     },
     {
         id: 'q3918',
@@ -1203,7 +1043,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which AI program beat world Go champion Lee Sedol in 2016?',
         correctPool: ['AlphaGo'],
-        wrongPool: ['Deep Blue', 'Watson', 'Siri'],
+        wrongPool: ["Deep Blue", "Watson", "Siri", "ChatGPT", "Deep Thought"],
     },
     {
         id: 'q3919',
@@ -1211,7 +1051,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which AI company created ChatGPT?',
         correctPool: ['OpenAI'],
-        wrongPool: ['Google', 'Anthropic', 'Meta'],
+        wrongPool: ["Google", "Anthropic", "Meta", "Microsoft", "Nvidia"],
     },
     {
         id: 'q3921',
@@ -1219,7 +1059,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Google AI lab created AlphaFold, a protein folding AI?',
         correctPool: ['DeepMind'],
-        wrongPool: ['OpenAI', 'Anthropic', 'Meta AI'],
+        wrongPool: ["OpenAI", "Anthropic", "Meta AI", "IBM Research", "Microsoft Research"],
     },
     {
         id: 'q3922',
@@ -1228,7 +1068,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does GPT stand for in ChatGPT?',
         correctPool: ['Generative Pre-trained Transformer'],
-        wrongPool: ['General Purpose Text', 'Generative Program Training', 'Global Pre-trained Text'],
+        wrongPool: ["General Purpose Text", "Generative Program Training", "Global Pre-trained Text", "Graphical Processing Tool", "Global Pattern Transmitter"],
     },
     {
         id: 'q3923',
@@ -1236,7 +1076,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does LLM stand for?',
         correctPool: ['Large Language Model'],
-        wrongPool: ['Long Language Machine', 'Large Learning Model', 'Linear Language Method'],
+        wrongPool: ["Long Language Machine", "Large Learning Model", "Linear Language Method", "Logical Learning Machine", "Large Linked Memory"],
     },
     {
         id: 'q3924',
@@ -1244,7 +1084,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does CAPTCHA aim to tell apart?',
         correctPool: ['Humans from bots'],
-        wrongPool: ['Fast from slow computers', 'Old from new files', 'Texts from images'],
+        wrongPool: ["Fast from slow computers", "Old from new files", "Texts from images", "Wired from wireless networks", "Phones from tablets"],
     },
     {
         id: 'q3925',
@@ -1252,7 +1092,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name for a program that appears useful but contains malware?',
         correctPool: ['Trojan horse'],
-        wrongPool: ['Worm', 'Spyware', 'Adware'],
+        wrongPool: ["Worm", "Spyware", "Adware", "Firewall", "Cookie"],
     },
     {
         id: 'q3926',
@@ -1260,7 +1100,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name for malware that locks files and demands payment?',
         correctPool: ['Ransomware'],
-        wrongPool: ['Spyware', 'Adware', 'Worm'],
+        wrongPool: ["Spyware", "Adware", "Worm", "Trojan horse", "Rootkit"],
     },
     {
         id: 'q3927',
@@ -1268,7 +1108,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name for fraudulent emails that trick people into sharing information?',
         correctPool: ['Phishing'],
-        wrongPool: ['Spamming', 'Hacking', 'Spoofing'],
+        wrongPool: ["Spamming", "Hacking", "Spoofing", "Streaming", "Caching"],
     },
     {
         id: 'q3928',
@@ -1276,7 +1116,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What does a firewall do?',
         correctPool: ['Blocks unauthorised network access'],
-        wrongPool: ['Speeds up the internet', 'Stores passwords', 'Cleans files'],
+        wrongPool: ["Speeds up the internet", "Stores passwords", "Cleans files", "Charges the battery", "Draws graphics"],
     },
     {
         id: 'q3929',
@@ -1285,7 +1125,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of the Linux mascot, a penguin?',
         correctPool: ['Tux'],
-        wrongPool: ['Beastie', 'Puffy', 'Gnu'],
+        wrongPool: ["Beastie", "Puffy", "Gnu", "Duke", "Octocat"],
     },
     {
         id: 'q3930',
@@ -1294,7 +1134,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is Android\'s mascot called?',
         correctPool: ['Bugdroid'],
-        wrongPool: ['Tux', 'Beastie', 'Clippy'],
+        wrongPool: ["Tux", "Beastie", "Clippy", "Duke", "Octocat"],
     },
     {
         id: 'q3931',
@@ -1302,7 +1142,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of the old Microsoft Office paperclip assistant?',
         correctPool: ['Clippy'],
-        wrongPool: ['Cortana', 'Bob', 'Merlin'],
+        wrongPool: ["Cortana", "Bob", "Merlin", "Siri", "Alexa"],
     },
     {
         id: 'q3933',
@@ -1311,7 +1151,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is quantum computing\'s basic unit of information called?',
         correctPool: ['Qubit'],
-        wrongPool: ['Bit', 'Byte', 'Nibble'],
+        wrongPool: ["Bit", "Byte", "Nibble", "Pixel", "Megabit"],
     },
     {
         id: 'q3934',
@@ -1320,7 +1160,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian chip design initiative was launched in 2021 to boost semiconductor manufacturing?',
         correctPool: ['India Semiconductor Mission'],
-        wrongPool: ['Digital India', 'Make in India', 'Startup India'],
+        wrongPool: ["Digital India", "Make in India", "Startup India", "Digital India Mission", "Make in India Chip Plan"],
     },
     {
         id: 'q3935',
@@ -1328,7 +1168,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian digital identity system provides a 12-digit number to residents?',
         correctPool: ['Aadhaar'],
-        wrongPool: ['PAN', 'Voter ID', 'Passport'],
+        wrongPool: ["PAN", "Voter ID", "Passport", "Ration card", "Driving licence"],
     },
     {
         id: 'q3936',
@@ -1336,7 +1176,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian government platform handles digital lockers for documents?',
         correctPool: ['DigiLocker'],
-        wrongPool: ['Aadhaar', 'BHIM', 'UMANG'],
+        wrongPool: ["Aadhaar", "BHIM", "UMANG", "Aarogya Setu", "IRCTC"],
     },
     {
         id: 'q3937',
@@ -1344,7 +1184,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian government app is used for online payments via UPI?',
         correctPool: ['BHIM'],
-        wrongPool: ['DigiLocker', 'UMANG', 'Aarogya Setu'],
+        wrongPool: ["DigiLocker", "UMANG", "Aarogya Setu", "IRCTC", "Aadhaar"],
     },
     {
         id: 'q3938',
@@ -1352,7 +1192,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian e-commerce company was acquired by Walmart in 2018?',
         correctPool: ['Flipkart'],
-        wrongPool: ['Myntra', 'Snapdeal', 'Paytm'],
+        wrongPool: ["Myntra", "Snapdeal", "Paytm", "Nykaa", "Meesho"],
     },
     {
         id: 'q3939',
@@ -1360,7 +1200,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian company launched Jio in 2016?',
         correctPool: ['Reliance Industries'],
-        wrongPool: ['Bharti Airtel', 'Vodafone Idea', 'Tata Group'],
+        wrongPool: ["Bharti Airtel", "Vodafone Idea", "Tata Group", "Infosys", "Adani Group"],
     },
     {
         id: 'q3940',
@@ -1368,7 +1208,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which Indian payments company\'s founder is Vijay Shekhar Sharma?',
         correctPool: ['Paytm'],
-        wrongPool: ['PhonePe', 'Razorpay', 'MobiKwik'],
+        wrongPool: ["PhonePe", "Razorpay", "MobiKwik", "Freecharge", "Zerodha"],
     },
     {
         id: 'q3941',
@@ -1376,7 +1216,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device lets you make calls and access the internet while moving around?',
         correctPool: ['Smartphone'],
-        wrongPool: ['Printer', 'Scanner', 'Router'],
+        wrongPool: ["Printer", "Scanner", "Router", "Desktop computer", "Television"],
     },
     {
         id: 'q3942',
@@ -1384,7 +1224,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which device sends internet signal wirelessly to your home devices?',
         correctPool: ['Router'],
-        wrongPool: ['Printer', 'Speaker', 'Webcam'],
+        wrongPool: ["Printer", "Speaker", "Webcam", "Scanner", "Monitor"],
     },
     {
         id: 'q3943',
@@ -1392,7 +1232,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which part of a laptop shows the display?',
         correctPool: ['Screen'],
-        wrongPool: ['Keyboard', 'Touchpad', 'Hinge'],
+        wrongPool: ["Keyboard", "Touchpad", "Hinge", "Battery", "Charger"],
     },
     {
         id: 'q3944',
@@ -1400,7 +1240,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do you call the programs and apps on a computer?',
         correctPool: ['Software'],
-        wrongPool: ['Hardware', 'Firmware', 'Cables'],
+        wrongPool: ["Hardware", "Firmware", "Cables", "Peripherals", "Circuits"],
     },
     {
         id: 'q3945',
@@ -1408,7 +1248,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do you call the physical parts of a computer?',
         correctPool: ['Hardware'],
-        wrongPool: ['Software', 'Cloud', 'Network'],
+        wrongPool: ["Software", "Cloud", "Network", "Apps", "Data"],
     },
     {
         id: 'q3946',
@@ -1416,7 +1256,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is the name of the tiny picture elements that make up a screen image?',
         correctPool: ['Pixels'],
-        wrongPool: ['Bytes', 'Icons', 'Bits'],
+        wrongPool: ["Bytes", "Icons", "Bits", "Cursors", "Widgets"],
     },
     {
         id: 'q3947',
@@ -1424,7 +1264,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What do you press to refresh a webpage in most browsers?',
         correctPool: ['F5'],
-        wrongPool: ['F1', 'F12', 'Esc'],
+        wrongPool: ["F1", "F12", "Esc", "F2", "F10"],
     },
     {
         id: 'q3948',
@@ -1432,7 +1272,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which key do you press to copy with Ctrl?',
         correctPool: ['C'],
-        wrongPool: ['V', 'X', 'Z'],
+        wrongPool: ["V", "X", "Z", "P", "A"],
     },
     {
         id: 'q3949',
@@ -1440,7 +1280,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which shortcut with Ctrl pastes copied text?',
         correctPool: ['V'],
-        wrongPool: ['C', 'X', 'Z'],
+        wrongPool: ["C", "X", "Z", "P", "A"],
     },
     {
         id: 'q3950',
@@ -1448,7 +1288,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which shortcut with Ctrl undoes the last action?',
         correctPool: ['Z'],
-        wrongPool: ['C', 'V', 'Y'],
+        wrongPool: ["C", "V", "Y", "X", "P"],
     },
     {
         id: 'q3951',
@@ -1456,7 +1296,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which icon shape is commonly used for the Save button?',
         correctPool: ['Floppy disk'],
-        wrongPool: ['Folder', 'Printer', 'Cloud'],
+        wrongPool: ["Folder", "Printer", "Cloud", "Lightning bolt", "Trash can"],
     },
     {
         id: 'q3952',
@@ -1464,15 +1304,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'What is it called when you download an app for free from an app store and use it on your phone?',
         correctPool: ['Installing an app'],
-        wrongPool: ['Printing', 'Scanning', 'Formatting'],
-    },
-    {
-        id: 'q3953',
-        difficulty: 'easy',
-        category: 'technology',
-        prompt: 'Which company owns the Android Play Store?',
-        correctPool: ['Google'],
-        wrongPool: ['Apple', 'Microsoft', 'Samsung'],
+        wrongPool: ["Printing", "Scanning", "Formatting", "Deleting an app", "Updating the phone"],
     },
     {
         id: 'q3954',
@@ -1480,7 +1312,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company owns the App Store for iPhones?',
         correctPool: ['Apple'],
-        wrongPool: ['Google', 'Microsoft', 'Samsung'],
+        wrongPool: ["Google", "Microsoft", "Samsung", "Amazon", "Nokia"],
     },
     {
         id: 'q3955',
@@ -1488,7 +1320,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: 'Which company makes the Galaxy series of phones?',
         correctPool: ['Samsung'],
-        wrongPool: ['Apple', 'Sony', 'Xiaomi'],
+        wrongPool: ["Apple", "Sony", "Xiaomi", "Nokia", "Google"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1498,7 +1330,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does 'SQL' stand for?",
         correctPool: ["Structured Query Language"],
-        wrongPool: ["Simple Question Language", "System Query Logic", "Standard Queue List", "Server Quality Layer"],
+        wrongPool: ["Simple Question Language", "System Query Logic", "Standard Queue List", "Server Quality Layer", "Sequential Query Lookup"],
     },
     {
         id: 'q4767',
@@ -1507,7 +1339,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does 'IoT' stand for?",
         correctPool: ["Internet of Things"],
-        wrongPool: ["Input Output Terminal", "Interface of Technology", "Internal Operating Tool", "Internet over Television"],
+        wrongPool: ["Input Output Terminal", "Interface of Technology", "Internal Operating Tool", "Internet over Television", "Integrated Online Tools"],
     },
     {
         id: 'q4768',
@@ -1516,16 +1348,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does 'OLED' stand for?",
         correctPool: ["Organic Light-Emitting Diode"],
-        wrongPool: ["Optical Liquid Electronic Display", "Output Level Emitting Device", "Organic LCD", "Open Light Energy Display"],
-    },
-    {
-        id: 'q4769',
-        difficulty: 'hard',
-        level: 5,
-        category: 'technology',
-        prompt: "How many bits make a byte?",
-        correctPool: ["8"],
-        wrongPool: ["4", "10", "16", "2"],
+        wrongPool: ["Optical Liquid Electronic Display", "Output Level Emitting Device", "Organic LCD", "Open Light Energy Display", "Optical Laser Emitting Display"],
     },
     {
         id: 'q4770',
@@ -1534,7 +1357,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What is the binary number 1010 in decimal?",
         correctPool: ["10"],
-        wrongPool: ["5", "8", "12", "1010"],
+        wrongPool: ["5", "8", "12", "1010", "101"],
     },
     {
         id: 'q4771',
@@ -1543,7 +1366,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who co-founded Apple with Steve Jobs?",
         correctPool: ["Steve Wozniak"],
-        wrongPool: ["Bill Gates", "Paul Allen", "Tim Cook", "Larry Ellison"],
+        wrongPool: ["Bill Gates", "Paul Allen", "Tim Cook", "Larry Ellison", "Steve Ballmer"],
     },
     {
         id: 'q4772',
@@ -1552,7 +1375,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who became Microsoft's CEO in 2014?",
         correctPool: ["Satya Nadella"],
-        wrongPool: ["Sundar Pichai", "Steve Ballmer", "Shantanu Narayen", "Arvind Krishna"],
+        wrongPool: ["Sundar Pichai", "Steve Ballmer", "Shantanu Narayen", "Arvind Krishna", "Bill Gates"],
     },
     {
         id: 'q4773',
@@ -1561,7 +1384,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which company bought YouTube in 2006?",
         correctPool: ["Google"],
-        wrongPool: ["Microsoft", "Yahoo", "Facebook", "Amazon"],
+        wrongPool: ["Microsoft", "Yahoo", "Facebook", "Amazon", "Apple"],
     },
     {
         id: 'q4774',
@@ -1570,7 +1393,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "In which year was Facebook launched?",
         correctPool: ["2004"],
-        wrongPool: ["2002", "2006", "2008", "2000"],
+        wrongPool: ["2002", "2006", "2008", "2000", "1998"],
     },
     {
         id: 'q4775',
@@ -1579,7 +1402,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What was the first PC virus to spread widely, made in Pakistan in 1986?",
         correctPool: ["Brain"],
-        wrongPool: ["ILOVEYOU", "Melissa", "Creeper", "Morris worm"],
+        wrongPool: ["ILOVEYOU", "Melissa", "Creeper", "Morris worm", "Stuxnet"],
     },
     {
         id: 'q4776',
@@ -1588,7 +1411,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which British code-breaking machine of WWII was the first programmable electronic computer?",
         correctPool: ["Colossus"],
-        wrongPool: ["Enigma", "ENIAC", "Bombe", "Z3"],
+        wrongPool: ["Enigma", "ENIAC", "Bombe", "Z3", "UNIVAC"],
     },
     {
         id: 'q4777',
@@ -1597,7 +1420,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does the Turing test check?",
         correctPool: ["Whether a machine can pass as human in conversation"],
-        wrongPool: ["How fast a computer is", "Whether code has bugs", "How strong a password is", "Whether a network is secure"],
+        wrongPool: ["How fast a computer is", "Whether code has bugs", "How strong a password is", "Whether a network is secure", "How much memory a computer has"],
     },
     {
         id: 'q4778',
@@ -1606,7 +1429,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which company made the first commercial microprocessor, the 4004?",
         correctPool: ["Intel"],
-        wrongPool: ["IBM", "AMD", "Texas Instruments", "Motorola"],
+        wrongPool: ["IBM", "AMD", "Texas Instruments", "Motorola", "Nvidia"],
     },
     {
         id: 'q4779',
@@ -1615,7 +1438,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What is the name of India's supercomputer series built by C-DAC?",
         correctPool: ["PARAM"],
-        wrongPool: ["Aditya", "Pratyush", "Mihir", "Shakti"],
+        wrongPool: ["Aditya", "Pratyush", "Mihir", "Shakti", "Vikram"],
     },
     {
         id: 'q4780',
@@ -1624,7 +1447,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who led the building of India's first supercomputer, PARAM 8000?",
         correctPool: ["Vijay Bhatkar"],
-        wrongPool: ["Sam Pitroda", "Raj Reddy", "Nandan Nilekani", "F. C. Kohli"],
+        wrongPool: ["Sam Pitroda", "Raj Reddy", "Nandan Nilekani", "F. C. Kohli", "Narayana Murthy"],
     },
     {
         id: 'q4781',
@@ -1633,7 +1456,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What is India's own satellite navigation system called?",
         correctPool: ["NavIC"],
-        wrongPool: ["GAGAN", "GPS India", "Bhuvan", "IRNSS-Map"],
+        wrongPool: ["GAGAN", "GPS India", "Bhuvan", "IRNSS-Map", "Galileo"],
     },
     {
         id: 'q4782',
@@ -1642,7 +1465,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What was Google's original name?",
         correctPool: ["BackRub"],
-        wrongPool: ["Googol", "PageRank", "Searchly", "Yahoo"],
+        wrongPool: ["Googol", "PageRank", "Searchly", "Yahoo", "Alphabet"],
     },
     {
         id: 'q4783',
@@ -1651,7 +1474,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "In 2017, Twitter raised its tweet limit from 140 to how many characters?",
         correctPool: ["280"],
-        wrongPool: ["200", "250", "300", "500"],
+        wrongPool: ["200", "250", "300", "500", "1000"],
     },
     {
         id: 'q4784',
@@ -1660,7 +1483,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Junk email is called 'spam' after what?",
         correctPool: ["A Monty Python sketch"],
-        wrongPool: ["An old computer virus", "A type of fish", "A military code", "A newspaper headline"],
+        wrongPool: ["An old computer virus", "A type of fish", "A military code", "A newspaper headline", "A spelling mistake"],
     },
     {
         id: 'q4785',
@@ -1669,7 +1492,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What was the title of the first video uploaded to YouTube?",
         correctPool: ["Me at the zoo"],
-        wrongPool: ["Hello World", "Charlie Bit My Finger", "My First Video", "YouTube Test"],
+        wrongPool: ["Hello World", "Charlie Bit My Finger", "My First Video", "YouTube Test", "Gangnam Style"],
     },
     {
         id: 'q4786',
@@ -1678,7 +1501,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which company made the Tamagotchi virtual pet?",
         correctPool: ["Bandai"],
-        wrongPool: ["Nintendo", "Sega", "Sony", "Tomy"],
+        wrongPool: ["Nintendo", "Sega", "Sony", "Tomy", "Hasbro"],
     },
     {
         id: 'q4787',
@@ -1687,7 +1510,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "A computer 'bug' is said to be named after what, found in a machine in 1947?",
         correctPool: ["A moth"],
-        wrongPool: ["A cockroach", "A spider", "A beetle", "A fly"],
+        wrongPool: ["A cockroach", "A spider", "A beetle", "A fly", "A mouse"],
     },
     {
         id: 'q4788',
@@ -1696,7 +1519,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which unit measures a processor's clock speed?",
         correctPool: ["Hertz"],
-        wrongPool: ["Bytes", "Watts", "Pixels", "Volts"],
+        wrongPool: ["Bytes", "Watts", "Pixels", "Volts", "Amperes"],
     },
     {
         id: 'q4789',
@@ -1705,7 +1528,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What is 'open source' software?",
         correctPool: ["Software whose code anyone can see and change"],
-        wrongPool: ["Software that is always free of bugs", "Software that runs without the internet", "Software made by governments", "Software with no password"],
+        wrongPool: ["Software that is always free of bugs", "Software that runs without the internet", "Software made by governments", "Software with no password", "Software that only runs offline"],
     },
     {
         id: 'q4790',
@@ -1714,7 +1537,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What is the most widely used mobile operating system in the world?",
         correctPool: ["Android"],
-        wrongPool: ["iOS", "Windows Phone", "HarmonyOS", "KaiOS"],
+        wrongPool: ["iOS", "Windows Phone", "HarmonyOS", "KaiOS", "Symbian"],
     },
     {
         id: 'q4791',
@@ -1723,7 +1546,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which country is Samsung from?",
         correctPool: ["South Korea"],
-        wrongPool: ["Japan", "China", "Taiwan", "Singapore"],
+        wrongPool: ["Japan", "China", "Taiwan", "Singapore", "Vietnam"],
     },
     {
         id: 'q4792',
@@ -1732,7 +1555,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which country is Nokia from?",
         correctPool: ["Finland"],
-        wrongPool: ["Sweden", "Japan", "Denmark", "Norway"],
+        wrongPool: ["Sweden", "Japan", "Denmark", "Norway", "Iceland"],
     },
     {
         id: 'q4793',
@@ -1741,7 +1564,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which country is Lenovo from?",
         correctPool: ["China"],
-        wrongPool: ["Japan", "South Korea", "Taiwan", "USA"],
+        wrongPool: ["Japan", "South Korea", "Taiwan", "USA", "Vietnam"],
     },
     {
         id: 'q4794',
@@ -1750,7 +1573,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who co-founded the ride-hailing company Ola?",
         correctPool: ["Bhavish Aggarwal"],
-        wrongPool: ["Kunal Shah", "Ritesh Agarwal", "Deepinder Goyal", "Sachin Bansal"],
+        wrongPool: ["Kunal Shah", "Ritesh Agarwal", "Deepinder Goyal", "Sachin Bansal", "Nandan Nilekani"],
     },
     {
         id: 'q4795',
@@ -1759,7 +1582,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who founded the food-delivery company Zomato?",
         correctPool: ["Deepinder Goyal"],
-        wrongPool: ["Sriharsha Majety", "Bhavish Aggarwal", "Vijay Shekhar Sharma", "Ritesh Agarwal"],
+        wrongPool: ["Sriharsha Majety", "Bhavish Aggarwal", "Vijay Shekhar Sharma", "Ritesh Agarwal", "Kunal Shah"],
     },
     {
         id: 'q4796',
@@ -1768,7 +1591,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who founded the hotel chain OYO?",
         correctPool: ["Ritesh Agarwal"],
-        wrongPool: ["Kunal Bahl", "Bhavish Aggarwal", "Nithin Kamath", "Byju Raveendran"],
+        wrongPool: ["Kunal Bahl", "Bhavish Aggarwal", "Nithin Kamath", "Byju Raveendran", "Deepinder Goyal"],
     },
     {
         id: 'q4797',
@@ -1777,7 +1600,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which Indian online brokerage was founded by Nithin and Nikhil Kamath?",
         correctPool: ["Zerodha"],
-        wrongPool: ["Groww", "Upstox", "Paytm Money", "Angel One"],
+        wrongPool: ["Groww", "Upstox", "Paytm Money", "Angel One", "Sharekhan"],
     },
     {
         id: 'q4835',
@@ -1786,7 +1609,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who co-founded Wikipedia with Larry Sanger?",
         correctPool: ["Jimmy Wales"],
-        wrongPool: ["Larry Page", "Jack Dorsey", "Craig Newmark", "Reid Hoffman"],
+        wrongPool: ["Larry Page", "Jack Dorsey", "Craig Newmark", "Reid Hoffman", "Mark Zuckerberg"],
     },
     {
         id: 'q4836',
@@ -1795,7 +1618,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "In which year did Wikipedia launch?",
         correctPool: ["2001"],
-        wrongPool: ["1998", "2004", "2006", "1995"],
+        wrongPool: ["1998", "2004", "2006", "1995", "2010"],
     },
     {
         id: 'q4837',
@@ -1804,7 +1627,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which 1994 device is often called the first smartphone?",
         correctPool: ["IBM Simon"],
-        wrongPool: ["BlackBerry 850", "Nokia 9000", "Palm Pilot", "Apple Newton"],
+        wrongPool: ["BlackBerry 850", "Nokia 9000", "Palm Pilot", "Apple Newton", "Motorola Razr"],
     },
     {
         id: 'q4838',
@@ -1813,7 +1636,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which company developed the compact disc together with Sony?",
         correctPool: ["Philips"],
-        wrongPool: ["Panasonic", "Toshiba", "Samsung", "Pioneer"],
+        wrongPool: ["Panasonic", "Toshiba", "Samsung", "Pioneer", "JVC"],
     },
     {
         id: 'q4839',
@@ -1822,7 +1645,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does 'DSLR' stand for in cameras?",
         correctPool: ["Digital single-lens reflex"],
-        wrongPool: ["Dual sensor long range", "Digital slide-light recorder", "Direct sight light reflex", "Double shutter lens ring"],
+        wrongPool: ["Dual sensor long range", "Digital slide-light recorder", "Direct sight light reflex", "Double shutter lens ring", "Dual-screen laser recorder"],
     },
     {
         id: 'q4840',
@@ -1831,7 +1654,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Which company made the first handheld mobile phone, the DynaTAC?",
         correctPool: ["Motorola"],
-        wrongPool: ["Nokia", "Ericsson", "Siemens", "AT&T"],
+        wrongPool: ["Nokia", "Ericsson", "Siemens", "AT&T", "Apple"],
     },
     {
         id: 'q4841',
@@ -1840,7 +1663,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "Who made the first handheld mobile phone call, in 1973?",
         correctPool: ["Martin Cooper"],
-        wrongPool: ["Alexander Graham Bell", "Steve Jobs", "Douglas Engelbart", "Robert Metcalfe"],
+        wrongPool: ["Alexander Graham Bell", "Steve Jobs", "Douglas Engelbart", "Robert Metcalfe", "Thomas Edison"],
     },
     {
         id: 'q4842',
@@ -1849,7 +1672,7 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "In 'cloud computing', what is the cloud?",
         correctPool: ["Remote servers reached over the internet"],
-        wrongPool: ["Weather satellites", "A wireless signal", "A computer's cooling fan", "Your phone's memory"],
+        wrongPool: ["Weather satellites", "A wireless signal", "A computer's cooling fan", "Your phone's memory", "A storage box under the desk"],
     },
     {
         id: 'q4843',
@@ -1858,6 +1681,6 @@ export const technologyQuestions: QuizQuestion[] = [
         category: 'technology',
         prompt: "What does it mean when an AI chatbot 'hallucinates'?",
         correctPool: ["It confidently states false information"],
-        wrongPool: ["It crashes", "It sees images", "It talks too slowly", "It forgets your name"],
+        wrongPool: ["It crashes", "It sees images", "It talks too slowly", "It forgets your name", "It runs out of battery"],
     },
 ];

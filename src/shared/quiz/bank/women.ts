@@ -8,47 +8,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win a Nobel Prize?',
         correctPool: ['Marie Curie'],
-        wrongPool: ['Rosalind Franklin', 'Ada Lovelace', 'Dorothy Hodgkin', 'Lise Meitner'],
-    },
-    {
-        id: 'q379',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was India\'s first woman Prime Minister?',
-        correctPool: ['Indira Gandhi'],
-        wrongPool: ['Sarojini Naidu', 'Pratibha Patil', 'Sushma Swaraj', 'Sonia Gandhi'],
-    },
-    {
-        id: 'q380',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first woman in space?',
-        correctPool: ['Valentina Tereshkova'],
-        wrongPool: ['Sally Ride', 'Kalpana Chawla', 'Svetlana Savitskaya', 'Mae Jemison'],
-    },
-    {
-        id: 'q381',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first woman to climb Mount Everest?',
-        correctPool: ['Junko Tabei'],
-        wrongPool: ['Bachendri Pal', 'Wanda Rutkiewicz', 'Lhakpa Sherpa', 'Arunima Sinha'],
-    },
-    {
-        id: 'q382',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who is the youngest-ever Nobel Prize laureate?',
-        correctPool: ['Malala Yousafzai'],
-        wrongPool: ['Greta Thunberg', 'Lawrence Bragg', 'Nadia Murad', 'Mother Teresa'],
-    },
-    {
-        id: 'q383',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first woman President of India?',
-        correctPool: ['Pratibha Patil'],
-        wrongPool: ['Indira Gandhi', 'Droupadi Murmu', 'Sarojini Naidu', 'Sushma Swaraj'],
+        wrongPool: ["Rosalind Franklin", "Ada Lovelace", "Dorothy Hodgkin", "Lise Meitner", "Rachel Carson"],
     },
     {
         id: 'q384',
@@ -56,7 +16,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the only person to win Nobel Prizes in two different sciences?',
         correctPool: ['Marie Curie'],
-        wrongPool: ['Linus Pauling', 'Dorothy Hodgkin', 'Frederick Sanger', 'Irène Joliot-Curie'],
+        wrongPool: ["Linus Pauling", "Dorothy Hodgkin", "Frederick Sanger", "Irène Joliot-Curie", "Albert Einstein"],
     },
     {
         id: 'q385',
@@ -64,7 +24,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to fly solo across the Atlantic?',
         correctPool: ['Amelia Earhart'],
-        wrongPool: ['Bessie Coleman', 'Harriet Quimby', 'Amy Johnson', 'Jacqueline Cochran'],
+        wrongPool: ["Bessie Coleman", "Harriet Quimby", "Amy Johnson", "Jacqueline Cochran", "Valentina Tereshkova"],
     },
     {
         id: 'q388',
@@ -73,23 +33,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Hollywood actress co-invented frequency-hopping radio technology during WWII?',
         correctPool: ['Hedy Lamarr'],
-        wrongPool: ['Marilyn Monroe', 'Audrey Hepburn', 'Grace Kelly', 'Ingrid Bergman'],
-    },
-    {
-        id: 'q389',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who was the first India-born woman in space?',
-        correctPool: ['Kalpana Chawla'],
-        wrongPool: ['Sunita Williams', 'Tessy Thomas', 'Ritu Karidhal', 'Shakuntala Devi'],
-    },
-    {
-        id: 'q390',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first Indian woman to climb Mount Everest?',
-        correctPool: ['Bachendri Pal'],
-        wrongPool: ['Arunima Sinha', 'Santosh Yadav', 'Premlata Agarwal', 'Junko Tabei'],
+        wrongPool: ["Marilyn Monroe", "Audrey Hepburn", "Grace Kelly", "Ingrid Bergman", "Rita Hayworth"],
     },
     {
         id: 'q391',
@@ -98,7 +42,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who led the team that wrote the onboard flight software for NASA\'s Apollo missions?',
         correctPool: ['Margaret Hamilton'],
-        wrongPool: ['Grace Hopper', 'Katherine Johnson', 'Ada Lovelace', 'Mary Jackson'],
+        wrongPool: ["Grace Hopper", "Katherine Johnson", "Ada Lovelace", "Mary Jackson", "Hedy Lamarr"],
     },
     {
         id: 'q392',
@@ -107,7 +51,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Whose X-ray image \'Photo 51\' was key to discovering DNA\'s double helix?',
         correctPool: ['Rosalind Franklin'],
-        wrongPool: ['Dorothy Hodgkin', 'Barbara McClintock', 'Marie Curie', 'Lise Meitner'],
+        wrongPool: ["Dorothy Hodgkin", "Barbara McClintock", "Marie Curie", "Lise Meitner", "Rachel Carson"],
     },
     {
         id: 'q393',
@@ -116,7 +60,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win the Nobel Peace Prize?',
         correctPool: ['Bertha von Suttner'],
-        wrongPool: ['Mother Teresa', 'Jane Addams', 'Malala Yousafzai', 'Marie Curie'],
+        wrongPool: ["Mother Teresa", "Jane Addams", "Malala Yousafzai", "Marie Curie", "Eleanor Roosevelt"],
     },
     {
         id: 'q394',
@@ -125,15 +69,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was independent India\'s first woman Governor?',
         correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Vijaya Lakshmi Pandit', 'Sucheta Kriplani', 'Indira Gandhi', 'Fathima Beevi'],
-    },
-    {
-        id: 'q395',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first Indian woman to win an Olympic silver medal?',
-        correctPool: ['P. V. Sindhu'],
-        wrongPool: ['Saina Nehwal', 'Mary Kom', 'Mirabai Chanu', 'Sakshi Malik'],
+        wrongPool: ["Vijaya Lakshmi Pandit", "Sucheta Kriplani", "Indira Gandhi", "Fathima Beevi", "Annie Besant"],
     },
     {
         id: 'q441',
@@ -181,7 +117,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first American woman in space?',
         correctPool: ['Sally Ride'],
-        wrongPool: ['Mae Jemison', 'Valentina Tereshkova', 'Judith Resnik', 'Peggy Whitson'],
+        wrongPool: ["Mae Jemison", "Valentina Tereshkova", "Judith Resnik", "Peggy Whitson", "Kalpana Chawla"],
     },
     {
         id: 'q1607',
@@ -189,7 +125,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian-born woman in space?',
         correctPool: ['Kalpana Chawla'],
-        wrongPool: ['Sunita Williams', 'Tessy Thomas', 'Indira Gandhi', 'Kiran Bedi'],
+        wrongPool: ["Sunita Williams", "Tessy Thomas", "Indira Gandhi", "Kiran Bedi", "Valentina Tereshkova"],
     },
     {
         id: 'q1608',
@@ -197,7 +133,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Prime Minister of India?',
         correctPool: ['Indira Gandhi'],
-        wrongPool: ['Sarojini Naidu', 'Pratibha Patil', 'Sonia Gandhi', 'Sushma Swaraj'],
+        wrongPool: ["Sarojini Naidu", "Pratibha Patil", "Sonia Gandhi", "Sushma Swaraj", "Droupadi Murmu"],
     },
     {
         id: 'q1609',
@@ -205,7 +141,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first tribal woman President of India?',
         correctPool: ['Droupadi Murmu'],
-        wrongPool: ['Pratibha Patil', 'Sarojini Naidu', 'Smriti Irani', 'Nirmala Sitharaman'],
+        wrongPool: ["Pratibha Patil", "Sarojini Naidu", "Smriti Irani", "Nirmala Sitharaman", "Meira Kumar"],
     },
     {
         id: 'q1610',
@@ -213,39 +149,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Prime Minister of the United Kingdom?',
         correctPool: ['Margaret Thatcher'],
-        wrongPool: ['Theresa May', 'Queen Victoria', 'Liz Truss', 'Elizabeth II'],
-    },
-    {
-        id: 'q1611',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who founded the Missionaries of Charity?',
-        correctPool: ['Mother Teresa'],
-        wrongPool: ['Florence Nightingale', 'Sister Nivedita', 'Annie Besant', 'Pandita Ramabai'],
-    },
-    {
-        id: 'q1612',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who is known as The Lady with the Lamp?',
-        correctPool: ['Florence Nightingale'],
-        wrongPool: ['Mother Teresa', 'Clara Barton', 'Mary Seacole', 'Edith Cavell'],
-    },
-    {
-        id: 'q1613',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who is the youngest Nobel Peace Prize laureate?',
-        correctPool: ['Malala Yousafzai'],
-        wrongPool: ['Greta Thunberg', 'Mother Teresa', 'Wangari Maathai', 'Aung San Suu Kyi'],
-    },
-    {
-        id: 'q1614',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who refused to give up her bus seat in Montgomery in 1955?',
-        correctPool: ['Rosa Parks'],
-        wrongPool: ['Harriet Tubman', 'Coretta Scott King', 'Angela Davis', 'Ruby Bridges'],
+        wrongPool: ["Theresa May", "Queen Victoria", "Liz Truss", "Elizabeth II", "Angela Merkel"],
     },
     {
         id: 'q1617',
@@ -253,7 +157,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is regarded as the first computer programmer?',
         correctPool: ['Ada Lovelace'],
-        wrongPool: ['Grace Hopper', 'Katherine Johnson', 'Hedy Lamarr', 'Margaret Hamilton'],
+        wrongPool: ["Grace Hopper", "Katherine Johnson", "Hedy Lamarr", "Margaret Hamilton", "Marie Curie"],
     },
     {
         id: 'q1618',
@@ -262,7 +166,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which computer scientist developed the first compiler?',
         correctPool: ['Grace Hopper'],
-        wrongPool: ['Ada Lovelace', 'Margaret Hamilton', 'Radia Perlman', 'Barbara Liskov'],
+        wrongPool: ["Ada Lovelace", "Margaret Hamilton", "Radia Perlman", "Barbara Liskov", "Ada Yonath"],
     },
     {
         id: 'q1619',
@@ -271,7 +175,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Hidden Figures mathematician verified John Glenn\'s orbital calculations?',
         correctPool: ['Katherine Johnson'],
-        wrongPool: ['Margaret Hamilton', 'Ada Lovelace', 'Grace Hopper', 'Valentina Tereshkova'],
+        wrongPool: ["Margaret Hamilton", "Ada Lovelace", "Grace Hopper", "Valentina Tereshkova", "Sally Ride"],
     },
     {
         id: 'q1621',
@@ -280,7 +184,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to reach the summit of Mount Everest?',
         correctPool: ['Junko Tabei'],
-        wrongPool: ['Bachendri Pal', 'Wanda Rutkiewicz', 'Arunima Sinha', 'Santosh Yadav'],
+        wrongPool: ["Bachendri Pal", "Wanda Rutkiewicz", "Arunima Sinha", "Santosh Yadav", "Lhakpa Sherpa"],
     },
     {
         id: 'q1622',
@@ -289,7 +193,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win the Fields Medal?',
         correctPool: ['Maryam Mirzakhani'],
-        wrongPool: ['Emmy Noether', 'Sofia Kovalevskaya', 'Ingrid Daubechies', 'Karen Uhlenbeck'],
+        wrongPool: ["Emmy Noether", "Sofia Kovalevskaya", "Ingrid Daubechies", "Karen Uhlenbeck", "Marie Curie"],
     },
     {
         id: 'q1623',
@@ -298,7 +202,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was among the first Indian women to earn a Western medicine degree, graduating in the US in 1886?',
         correctPool: ['Anandi Gopal Joshi'],
-        wrongPool: ['Kadambini Ganguly', 'Muthulakshmi Reddy', 'Rukhmabai', 'Sarojini Naidu'],
+        wrongPool: ["Kadambini Ganguly", "Muthulakshmi Reddy", "Rukhmabai", "Sarojini Naidu", "Savitribai Phule"],
     },
     {
         id: 'q1624',
@@ -307,7 +211,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman president of the Indian National Congress?',
         correctPool: ['Annie Besant'],
-        wrongPool: ['Sarojini Naidu', 'Sucheta Kripalani', 'Indira Gandhi', 'Vijaya Lakshmi Pandit'],
+        wrongPool: ["Sarojini Naidu", "Sucheta Kripalani", "Indira Gandhi", "Vijaya Lakshmi Pandit", "Kamala Nehru"],
     },
     {
         id: 'q1625',
@@ -315,7 +219,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman president of the Indian National Congress?',
         correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Annie Besant', 'Indira Gandhi', 'Sucheta Kripalani', 'Vijaya Lakshmi Pandit'],
+        wrongPool: ["Annie Besant", "Indira Gandhi", "Sucheta Kripalani", "Vijaya Lakshmi Pandit", "Kamala Nehru"],
     },
     {
         id: 'q1626',
@@ -323,15 +227,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which poet and freedom fighter was known as the Nightingale of India?',
         correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Lata Mangeshkar', 'Sucheta Kripalani', 'Aruna Asaf Ali', 'Kasturba Gandhi'],
-    },
-    {
-        id: 'q1627',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which queen led the 1857 revolt at Jhansi?',
-        correctPool: ['Rani Lakshmibai'],
-        wrongPool: ['Razia Sultan', 'Rani Durgavati', 'Chand Bibi', 'Ahilyabai Holkar'],
+        wrongPool: ["Lata Mangeshkar", "Sucheta Kripalani", "Aruna Asaf Ali", "Kasturba Gandhi", "Asha Bhosle"],
     },
     {
         id: 'q1628',
@@ -339,7 +235,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman ruler of Delhi, in the 13th century?',
         correctPool: ['Razia Sultan'],
-        wrongPool: ['Noor Jahan', 'Chand Bibi', 'Rani Durgavati', 'Mumtaz Mahal'],
+        wrongPool: ["Noor Jahan", "Chand Bibi", "Rani Durgavati", "Mumtaz Mahal", "Jahanara Begum"],
     },
     {
         id: 'q1629',
@@ -348,15 +244,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Maratha queen rebuilt the Kashi Vishwanath temple in the 18th century?',
         correctPool: ['Ahilyabai Holkar'],
-        wrongPool: ['Tarabai', 'Jijabai', 'Rani Lakshmibai', 'Rani Chennamma'],
-    },
-    {
-        id: 'q1630',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Which Kittur queen fought the British in 1824?',
-        correctPool: ['Rani Chennamma'],
-        wrongPool: ['Rani Lakshmibai', 'Velu Nachiyar', 'Abbakka Chowta', 'Ahilyabai Holkar'],
+        wrongPool: ["Tarabai", "Jijabai", "Rani Lakshmibai", "Rani Chennamma", "Rani Durgavati"],
     },
     {
         id: 'q1631',
@@ -365,15 +253,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Sivaganga queen is regarded as the first Indian queen to fight the British colonial power?',
         correctPool: ['Velu Nachiyar'],
-        wrongPool: ['Rani Lakshmibai', 'Rani Chennamma', 'Begum Hazrat Mahal', 'Rani Durgavati'],
-    },
-    {
-        id: 'q1632',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who opened a school for girls in Pune in 1848 with her husband Jyotirao Phule?',
-        correctPool: ['Savitribai Phule'],
-        wrongPool: ['Pandita Ramabai', 'Anandi Gopal Joshi', 'Ramabai Ranade', 'Rukhmabai'],
+        wrongPool: ["Rani Lakshmibai", "Rani Chennamma", "Begum Hazrat Mahal", "Rani Durgavati", "Ahilyabai Holkar"],
     },
     {
         id: 'q1633',
@@ -381,7 +261,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who won the Nobel Peace Prize in 1979 for work among the poor in India?',
         correctPool: ['Mother Teresa'],
-        wrongPool: ['Aung San Suu Kyi', 'Malala Yousafzai', 'Wangari Maathai', 'Jody Williams'],
+        wrongPool: ["Aung San Suu Kyi", "Malala Yousafzai", "Wangari Maathai", "Jody Williams", "Indira Gandhi"],
     },
     {
         id: 'q1634',
@@ -390,7 +270,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first African American woman to win the Nobel Prize in Literature?',
         correctPool: ['Toni Morrison'],
-        wrongPool: ['Maya Angelou', 'Alice Walker', 'Zora Neale Hurston', 'Nadine Gordimer'],
+        wrongPool: ["Maya Angelou", "Alice Walker", "Zora Neale Hurston", "Nadine Gordimer", "Gwendolyn Brooks"],
     },
     {
         id: 'q1635',
@@ -399,7 +279,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win the Nobel Prize in Literature?',
         correctPool: ['Selma Lagerlof'],
-        wrongPool: ['Pearl S. Buck', 'Toni Morrison', 'Doris Lessing', 'Alice Munro'],
+        wrongPool: ["Pearl S. Buck", "Toni Morrison", "Doris Lessing", "Alice Munro", "Virginia Woolf"],
     },
     {
         id: 'q1636',
@@ -408,7 +288,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who founded the Self-Employed Women\'s Association (SEWA)?',
         correctPool: ['Ela Bhatt'],
-        wrongPool: ['Medha Patkar', 'Vandana Shiva', 'Aruna Roy', 'Kiran Bedi'],
+        wrongPool: ["Medha Patkar", "Vandana Shiva", "Aruna Roy", "Kiran Bedi", "Sudha Murty"],
     },
     {
         id: 'q1637',
@@ -416,7 +296,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman officer in the Indian Police Service?',
         correctPool: ['Kiran Bedi'],
-        wrongPool: ['Meera Borwankar', 'Arati Shrivastava', 'Sanjukta Parashar', 'Archana Ramasundaram'],
+        wrongPool: ["Meera Borwankar", "Arati Shrivastava", "Sanjukta Parashar", "Archana Ramasundaram", "Indira Gandhi"],
     },
     {
         id: 'q1638',
@@ -425,7 +305,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Chief Minister of an Indian state?',
         correctPool: ['Sucheta Kripalani'],
-        wrongPool: ['Jayalalithaa', 'Mayawati', 'Nandini Satpathy', 'Indira Gandhi'],
+        wrongPool: ["Jayalalithaa", "Mayawati", "Nandini Satpathy", "Indira Gandhi", "Sheila Dikshit"],
     },
     {
         id: 'q1639',
@@ -434,7 +314,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which scientist is known as the Missile Woman of India?',
         correctPool: ['Tessy Thomas'],
-        wrongPool: ['Kalpana Chawla', 'Sunita Williams', 'Ritu Karidhal', 'Moumita Dutta'],
+        wrongPool: ["Kalpana Chawla", "Sunita Williams", "Ritu Karidhal", "Moumita Dutta", "Anna Mani"],
     },
     {
         id: 'q1640',
@@ -443,7 +323,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to swim across the English Channel, in 1926?',
         correctPool: ['Gertrude Ederle'],
-        wrongPool: ['Amelia Earhart', 'Florence Chadwick', 'Annette Kellerman', 'Dawn Fraser'],
+        wrongPool: ["Amelia Earhart", "Florence Chadwick", "Annette Kellerman", "Dawn Fraser", "Mary Kom"],
     },
     {
         id: 'q1641',
@@ -451,7 +331,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who won the most Grand Slam singles titles in the Open Era, with 23?',
         correctPool: ['Serena Williams'],
-        wrongPool: ['Steffi Graf', 'Martina Navratilova', 'Venus Williams', 'Chris Evert'],
+        wrongPool: ["Steffi Graf", "Martina Navratilova", "Venus Williams", "Chris Evert", "Margaret Court"],
     },
     {
         id: 'q1642',
@@ -459,7 +339,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which woman is famous for her long-term study of chimpanzees at Gombe?',
         correctPool: ['Jane Goodall'],
-        wrongPool: ['Dian Fossey', 'Birute Galdikas', 'Rachel Carson', 'Wangari Maathai'],
+        wrongPool: ["Dian Fossey", "Birute Galdikas", "Rachel Carson", "Wangari Maathai", "Mary Leakey"],
     },
     {
         id: 'q1644',
@@ -468,7 +348,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who founded the Green Belt Movement in Kenya?',
         correctPool: ['Wangari Maathai'],
-        wrongPool: ['Jane Goodall', 'Rachel Carson', 'Vandana Shiva', 'Ellen Johnson Sirleaf'],
+        wrongPool: ["Jane Goodall", "Rachel Carson", "Vandana Shiva", "Ellen Johnson Sirleaf", "Greta Thunberg"],
     },
     {
         id: 'q1645',
@@ -477,7 +357,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who became Africa\'s first elected female head of state, as President of Liberia?',
         correctPool: ['Ellen Johnson Sirleaf'],
-        wrongPool: ['Wangari Maathai', 'Joyce Banda', 'Graca Machel', 'Winnie Mandela'],
+        wrongPool: ["Wangari Maathai", "Joyce Banda", "Graca Machel", "Winnie Mandela", "Benazir Bhutto"],
     },
     {
         id: 'q1646',
@@ -486,7 +366,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who became the world\'s first female Prime Minister, in Ceylon in 1960?',
         correctPool: ['Sirimavo Bandaranaike'],
-        wrongPool: ['Indira Gandhi', 'Golda Meir', 'Benazir Bhutto', 'Margaret Thatcher'],
+        wrongPool: ["Indira Gandhi", "Golda Meir", "Benazir Bhutto", "Margaret Thatcher", "Corazon Aquino"],
     },
     {
         id: 'q1647',
@@ -494,7 +374,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who became the first woman Prime Minister of a Muslim-majority country, in Pakistan in 1988?',
         correctPool: ['Benazir Bhutto'],
-        wrongPool: ['Sheikh Hasina', 'Khaleda Zia', 'Tansu Ciller', 'Megawati Sukarnoputri'],
+        wrongPool: ["Sheikh Hasina", "Khaleda Zia", "Tansu Ciller", "Megawati Sukarnoputri", "Golda Meir"],
     },
     {
         id: 'q1648',
@@ -502,7 +382,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Prime Minister of Israel?',
         correctPool: ['Golda Meir'],
-        wrongPool: ['Tzipi Livni', 'Indira Gandhi', 'Margaret Thatcher', 'Sirimavo Bandaranaike'],
+        wrongPool: ["Tzipi Livni", "Indira Gandhi", "Margaret Thatcher", "Sirimavo Bandaranaike", "Angela Merkel"],
     },
     {
         id: 'q1649',
@@ -510,7 +390,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who became the first woman Vice President of the United States?',
         correctPool: ['Kamala Harris'],
-        wrongPool: ['Hillary Clinton', 'Madeleine Albright', 'Nancy Pelosi', 'Condoleezza Rice'],
+        wrongPool: ["Hillary Clinton", "Madeleine Albright", "Nancy Pelosi", "Condoleezza Rice", "Michelle Obama"],
     },
     {
         id: 'q1650',
@@ -519,7 +399,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to serve as US Secretary of State?',
         correctPool: ['Madeleine Albright'],
-        wrongPool: ['Hillary Clinton', 'Condoleezza Rice', 'Janet Reno', 'Frances Perkins'],
+        wrongPool: ["Hillary Clinton", "Condoleezza Rice", "Janet Reno", "Frances Perkins", "Michelle Obama"],
     },
     {
         id: 'q1796',
@@ -527,7 +407,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to travel to space?',
         correctPool: ['Valentina Tereshkova'],
-        wrongPool: ['Sally Ride', 'Kalpana Chawla', 'Mae Jemison', 'Peggy Whitson'],
+        wrongPool: ["Sally Ride", "Kalpana Chawla", "Mae Jemison", "Peggy Whitson", "Sunita Williams"],
     },
     {
         id: 'q1797',
@@ -535,7 +415,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian-born astronaut died in the Columbia space shuttle disaster of 2003?',
         correctPool: ['Kalpana Chawla'],
-        wrongPool: ['Sunita Williams', 'Tessy Thomas', 'Bachendri Pal', 'Sally Ride'],
+        wrongPool: ["Sunita Williams", "Tessy Thomas", "Bachendri Pal", "Sally Ride", "Sirisha Bandla"],
     },
     {
         id: 'q1798',
@@ -543,7 +423,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Pakistani girl who won the Nobel Peace Prize for championing girls\' education?',
         correctPool: ['Malala Yousafzai'],
-        wrongPool: ['Greta Thunberg', 'Benazir Bhutto', 'Mother Teresa', 'Wangari Maathai'],
+        wrongPool: ["Greta Thunberg", "Benazir Bhutto", "Mother Teresa", "Wangari Maathai", "Nadia Murad"],
     },
     {
         id: 'q1799',
@@ -551,7 +431,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which nurse is known as The Lady with the Lamp?',
         correctPool: ['Florence Nightingale'],
-        wrongPool: ['Mother Teresa', 'Clara Barton', 'Mary Seacole', 'Helen Keller'],
+        wrongPool: ["Mother Teresa", "Clara Barton", "Mary Seacole", "Helen Keller", "Jane Goodall"],
     },
     {
         id: 'q1800',
@@ -559,15 +439,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which scientist discovered radium and polonium?',
         correctPool: ['Marie Curie'],
-        wrongPool: ['Rosalind Franklin', 'Ada Lovelace', 'Jane Goodall', 'Rachel Carson'],
-    },
-    {
-        id: 'q1801',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which Indian boxer is a six-time world champion?',
-        correctPool: ['Mary Kom'],
-        wrongPool: ['Saina Nehwal', 'P. V. Sindhu', 'Lovlina Borgohain', 'Sania Mirza'],
+        wrongPool: ["Rosalind Franklin", "Ada Lovelace", "Jane Goodall", "Rachel Carson", "Lise Meitner"],
     },
     {
         id: 'q1802',
@@ -575,7 +447,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen of Jhansi fought against the British in 1857?',
         correctPool: ['Rani Lakshmibai'],
-        wrongPool: ['Razia Sultan', 'Rani Padmini', 'Chand Bibi', 'Noor Jahan'],
+        wrongPool: ["Razia Sultan", "Rani Padmini", "Chand Bibi", "Noor Jahan", "Ahilyabai Holkar"],
     },
     {
         id: 'q1803',
@@ -583,23 +455,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to become President of India?',
         correctPool: ['Pratibha Patil'],
-        wrongPool: ['Droupadi Murmu', 'Indira Gandhi', 'Sarojini Naidu', 'Sonia Gandhi'],
-    },
-    {
-        id: 'q1804',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which Indian badminton player won Olympic silver in 2016 and bronze in 2020?',
-        correctPool: ['P. V. Sindhu'],
-        wrongPool: ['Saina Nehwal', 'Jwala Gutta', 'Ashwini Ponnappa', 'Aparna Popat'],
-    },
-    {
-        id: 'q1805',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which Indian tennis star was a world number one in doubles?',
-        correctPool: ['Sania Mirza'],
-        wrongPool: ['Mary Kom', 'P. V. Sindhu', 'Mithali Raj', 'Saina Nehwal'],
+        wrongPool: ["Droupadi Murmu", "Indira Gandhi", "Sarojini Naidu", "Sonia Gandhi", "Sushma Swaraj"],
     },
     {
         id: 'q1806',
@@ -607,7 +463,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian cricketer is known as the highest run-scorer in women\'s international cricket for India?',
         correctPool: ['Mithali Raj'],
-        wrongPool: ['Harmanpreet Kaur', 'Smriti Mandhana', 'Jhulan Goswami', 'Shafali Verma'],
+        wrongPool: ["Harmanpreet Kaur", "Smriti Mandhana", "Jhulan Goswami", "Shafali Verma", "P. T. Usha"],
     },
     {
         id: 'q1807',
@@ -615,7 +471,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which woman wrote the Harry Potter series?',
         correctPool: ['J. K. Rowling'],
-        wrongPool: ['Agatha Christie', 'Jane Austen', 'Enid Blyton', 'Suzanne Collins'],
+        wrongPool: ["Agatha Christie", "Jane Austen", "Enid Blyton", "Suzanne Collins", "J. R. R. Tolkien"],
     },
     {
         id: 'q1813',
@@ -623,7 +479,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian woman became the first to climb Mount Everest from India?',
         correctPool: ['Bachendri Pal'],
-        wrongPool: ['Kalpana Chawla', 'Mary Kom', 'Sania Mirza', 'Sunita Williams'],
+        wrongPool: ["Kalpana Chawla", "Mary Kom", "Sania Mirza", "Sunita Williams", "Junko Tabei"],
     },
     {
         id: 'q1814',
@@ -631,7 +487,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which woman is famous for the Montgomery bus protest in 1955?',
         correctPool: ['Rosa Parks'],
-        wrongPool: ['Harriet Tubman', 'Maya Angelou', 'Oprah Winfrey', 'Michelle Obama'],
+        wrongPool: ["Harriet Tubman", "Maya Angelou", "Oprah Winfrey", "Michelle Obama", "Coretta Scott King"],
     },
     {
         id: 'q1815',
@@ -639,15 +495,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Swedish teenager started the school strike for climate?',
         correctPool: ['Greta Thunberg'],
-        wrongPool: ['Malala Yousafzai', 'Jane Goodall', 'Wangari Maathai', 'Rachel Carson'],
-    },
-    {
-        id: 'q1955',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which Indian sprinter is known as the Payyoli Express?',
-        correctPool: ['P. T. Usha', 'PT Usha'],
-        wrongPool: ['Hima Das', 'Dutee Chand', 'Anju Bobby George', 'Ashwini Nachappa'],
+        wrongPool: ["Malala Yousafzai", "Jane Goodall", "Wangari Maathai", "Rachel Carson", "Vanessa Nakate"],
     },
     {
         id: 'q1956',
@@ -655,7 +503,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who captained India to victory in the 2025 Women\'s Cricket World Cup?',
         correctPool: ['Harmanpreet Kaur'],
-        wrongPool: ['Smriti Mandhana', 'Mithali Raj', 'Jhulan Goswami', 'Shafali Verma'],
+        wrongPool: ["Smriti Mandhana", "Mithali Raj", "Jhulan Goswami", "Shafali Verma", "Jemimah Rodrigues"],
     },
     {
         id: 'q1957',
@@ -663,7 +511,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Jewish girl wrote a famous diary while hiding from the Nazis?',
         correctPool: ['Anne Frank'],
-        wrongPool: ['Sophie Scholl', 'Hannah Arendt', 'Edith Stein', 'Golda Meir'],
+        wrongPool: ["Sophie Scholl", "Hannah Arendt", "Edith Stein", "Golda Meir", "Malala Yousafzai"],
     },
     {
         id: 'q1958',
@@ -671,7 +519,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian wrestler won bronze at the Rio 2016 Olympics?',
         correctPool: ['Sakshi Malik'],
-        wrongPool: ['Vinesh Phogat', 'Geeta Phogat', 'Babita Phogat', 'Anshu Malik'],
+        wrongPool: ["Vinesh Phogat", "Geeta Phogat", "Babita Phogat", "Anshu Malik", "Mary Kom"],
     },
     {
         id: 'q1959',
@@ -679,7 +527,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian gymnast came fourth in the vault final at the Rio 2016 Olympics?',
         correctPool: ['Dipa Karmakar'],
-        wrongPool: ['Aruna Reddy', 'Pranati Nayak', 'Hima Das', 'Manika Batra'],
+        wrongPool: ["Aruna Reddy", "Pranati Nayak", "Hima Das", "Manika Batra", "Mirabai Chanu"],
     },
     {
         id: 'q1960',
@@ -687,7 +535,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian weightlifter won silver at the Tokyo 2020 Olympics?',
         correctPool: ['Mirabai Chanu', 'Saikhom Mirabai Chanu'],
-        wrongPool: ['Karnam Malleswari', 'Hima Das', 'Dipa Karmakar', 'Saina Nehwal'],
+        wrongPool: ["Karnam Malleswari", "Hima Das", "Dipa Karmakar", "Saina Nehwal", "Sakshi Malik"],
     },
     {
         id: 'q1961',
@@ -695,7 +543,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian badminton player won bronze at the London 2012 Olympics?',
         correctPool: ['Saina Nehwal'],
-        wrongPool: ['P. V. Sindhu', 'Jwala Gutta', 'Ashwini Ponnappa', 'Aparna Popat'],
+        wrongPool: ["P. V. Sindhu", "Jwala Gutta", "Ashwini Ponnappa", "Aparna Popat", "Sania Mirza"],
     },
     {
         id: 'q1962',
@@ -703,7 +551,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which British queen reigned for over 70 years until her death in 2022?',
         correctPool: ['Queen Elizabeth II', 'Elizabeth II'],
-        wrongPool: ['Queen Victoria', 'Queen Mary', 'Queen Anne', 'Queen Elizabeth I'],
+        wrongPool: ["Queen Victoria", "Queen Mary", "Queen Anne", "Queen Elizabeth I", "Queen Elizabeth the Queen Mother"],
     },
     {
         id: 'q3956',
@@ -711,7 +559,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the current President of India as of 2024?',
         correctPool: ['Droupadi Murmu'],
-        wrongPool: ['Pratibha Patil', 'Ram Nath Kovind', 'Sonia Gandhi'],
+        wrongPool: ["Pratibha Patil", "Ram Nath Kovind", "Sonia Gandhi", "Indira Gandhi", "Meira Kumar"],
     },
     {
         id: 'q3957',
@@ -719,7 +567,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to walk in space?',
         correctPool: ['Svetlana Savitskaya'],
-        wrongPool: ['Valentina Tereshkova', 'Sally Ride', 'Kalpana Chawla'],
+        wrongPool: ["Valentina Tereshkova", "Sally Ride", "Kalpana Chawla", "Sunita Williams", "Peggy Whitson"],
     },
     {
         id: 'q3958',
@@ -727,7 +575,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Black woman in space?',
         correctPool: ['Mae Jemison'],
-        wrongPool: ['Sally Ride', 'Kalpana Chawla', 'Katherine Johnson'],
+        wrongPool: ["Sally Ride", "Kalpana Chawla", "Katherine Johnson", "Valentina Tereshkova", "Sunita Williams"],
     },
     {
         id: 'q3959',
@@ -735,7 +583,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is known as the Iron Lady of India?',
         correctPool: ['Indira Gandhi'],
-        wrongPool: ['Sarojini Naidu', 'Sonia Gandhi', 'Mayawati'],
+        wrongPool: ["Sarojini Naidu", "Sonia Gandhi", "Mayawati", "Vijaya Lakshmi Pandit", "Pratibha Patil"],
     },
     {
         id: 'q3960',
@@ -743,7 +591,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is known as the Mother of Modern Nursing?',
         correctPool: ['Florence Nightingale'],
-        wrongPool: ['Mother Teresa', 'Clara Barton', 'Marie Curie'],
+        wrongPool: ["Mother Teresa", "Clara Barton", "Marie Curie", "Rosa Parks", "Mary Kom"],
     },
     {
         id: 'q3961',
@@ -751,15 +599,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which woman founded the Missionaries of Charity in Kolkata?',
         correctPool: ['Mother Teresa'],
-        wrongPool: ['Sister Nivedita', 'Annie Besant', 'Pandita Ramabai'],
-    },
-    {
-        id: 'q3962',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who was the first woman to climb Mount Everest from India?',
-        correctPool: ['Bachendri Pal'],
-        wrongPool: ['Santosh Yadav', 'Arunima Sinha', 'Premlata Agarwal'],
+        wrongPool: ["Sister Nivedita", "Annie Besant", "Pandita Ramabai", "Savitribai Phule", "Sarojini Naidu"],
     },
     {
         id: 'q3963',
@@ -767,7 +607,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to climb Mount Everest twice?',
         correctPool: ['Santosh Yadav'],
-        wrongPool: ['Bachendri Pal', 'Arunima Sinha', 'Junko Tabei'],
+        wrongPool: ["Bachendri Pal", "Arunima Sinha", "Junko Tabei", "Malavath Purna", "Lhakpa Sherpa"],
     },
     {
         id: 'q3964',
@@ -775,15 +615,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first Indian woman to win an individual Olympic medal?',
         correctPool: ['Karnam Malleswari'],
-        wrongPool: ['P. V. Sindhu', 'Saina Nehwal', 'Mary Kom'],
-    },
-    {
-        id: 'q3965',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who is the Indian boxer with six World Championship titles?',
-        correctPool: ['Mary Kom'],
-        wrongPool: ['Lovlina Borgohain', 'Nikhat Zareen', 'Sarita Devi'],
+        wrongPool: ["P. V. Sindhu", "Saina Nehwal", "Mary Kom", "P. T. Usha", "Mirabai Chanu"],
     },
     {
         id: 'q3966',
@@ -791,7 +623,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian badminton player who won silver at Rio 2016?',
         correctPool: ['P. V. Sindhu'],
-        wrongPool: ['Saina Nehwal', 'Jwala Gutta', 'Ashwini Ponnappa'],
+        wrongPool: ["Saina Nehwal", "Jwala Gutta", "Ashwini Ponnappa", "Mary Kom", "Sania Mirza"],
     },
     {
         id: 'q3967',
@@ -799,7 +631,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian wrestler who was disqualified at Paris 2024 for being overweight in the final?',
         correctPool: ['Vinesh Phogat'],
-        wrongPool: ['Sakshi Malik', 'Geeta Phogat', 'Babita Phogat'],
+        wrongPool: ["Sakshi Malik", "Geeta Phogat", "Babita Phogat", "Antim Panghal", "Ritu Phogat"],
     },
     {
         id: 'q3968',
@@ -807,7 +639,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian cricketer known as the Lady Tendulkar?',
         correctPool: ['Mithali Raj'],
-        wrongPool: ['Jhulan Goswami', 'Harmanpreet Kaur', 'Smriti Mandhana'],
+        wrongPool: ["Jhulan Goswami", "Harmanpreet Kaur", "Smriti Mandhana", "Deepti Sharma", "Anjum Chopra"],
     },
     {
         id: 'q3970',
@@ -815,7 +647,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is called the Queen of Indian Classical Dance, Bharatanatyam revival pioneer?',
         correctPool: ['Rukmini Devi Arundale'],
-        wrongPool: ['Sonal Mansingh', 'Birju Maharaj', 'Yamini Krishnamurthy'],
+        wrongPool: ["Sonal Mansingh", "Birju Maharaj", "Yamini Krishnamurthy", "Mallika Sarabhai", "Hema Malini"],
     },
     {
         id: 'q3971',
@@ -823,7 +655,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman to win the Miss World title in 1966?',
         correctPool: ['Reita Faria'],
-        wrongPool: ['Aishwarya Rai', 'Priyanka Chopra', 'Sushmita Sen'],
+        wrongPool: ["Aishwarya Rai", "Priyanka Chopra", "Sushmita Sen", "Diana Hayden", "Manushi Chhillar"],
     },
     {
         id: 'q3972',
@@ -831,23 +663,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman to win the Miss Universe title in 1994?',
         correctPool: ['Sushmita Sen'],
-        wrongPool: ['Lara Dutta', 'Harnaaz Sandhu', 'Aishwarya Rai'],
-    },
-    {
-        id: 'q3973',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who is the author of Harry Potter?',
-        correctPool: ['J. K. Rowling'],
-        wrongPool: ['Suzanne Collins', 'Enid Blyton', 'Stephenie Meyer'],
-    },
-    {
-        id: 'q3974',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who was the first woman Prime Minister in the world, in Sri Lanka in 1960?',
-        correctPool: ['Sirimavo Bandaranaike'],
-        wrongPool: ['Indira Gandhi', 'Golda Meir', 'Margaret Thatcher'],
+        wrongPool: ["Lara Dutta", "Harnaaz Sandhu", "Aishwarya Rai", "Reita Faria", "Priyanka Chopra"],
     },
     {
         id: 'q3975',
@@ -855,7 +671,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first female Chancellor of Germany?',
         correctPool: ['Angela Merkel'],
-        wrongPool: ['Margaret Thatcher', 'Ursula von der Leyen', 'Annalena Baerbock'],
+        wrongPool: ["Margaret Thatcher", "Ursula von der Leyen", "Annalena Baerbock", "Theresa May", "Christine Lagarde"],
     },
     {
         id: 'q3976',
@@ -863,15 +679,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the youngest Nobel Peace Prize winner at age 17?',
         correctPool: ['Malala Yousafzai'],
-        wrongPool: ['Greta Thunberg', 'Mother Teresa', 'Aung San Suu Kyi'],
-    },
-    {
-        id: 'q3977',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who is the Swedish climate activist who started school strikes in 2018?',
-        correctPool: ['Greta Thunberg'],
-        wrongPool: ['Malala Yousafzai', 'Vanessa Nakate', 'Jane Goodall'],
+        wrongPool: ["Greta Thunberg", "Mother Teresa", "Aung San Suu Kyi", "Anne Frank", "Nadia Murad"],
     },
     {
         id: 'q3978',
@@ -879,7 +687,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the American civil rights activist who refused to give up her bus seat in 1955?',
         correctPool: ['Rosa Parks'],
-        wrongPool: ['Harriet Tubman', 'Maya Angelou', 'Coretta Scott King'],
+        wrongPool: ["Harriet Tubman", "Maya Angelou", "Coretta Scott King", "Michelle Obama", "Oprah Winfrey"],
     },
     {
         id: 'q3979',
@@ -887,7 +695,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who led enslaved people to freedom through the Underground Railroad?',
         correctPool: ['Harriet Tubman'],
-        wrongPool: ['Rosa Parks', 'Sojourner Truth', 'Ida B. Wells'],
+        wrongPool: ["Rosa Parks", "Sojourner Truth", "Ida B. Wells", "Michelle Obama", "Maya Angelou"],
     },
     {
         id: 'q3980',
@@ -895,7 +703,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Governor of an Indian state?',
         correctPool: ['Sarojini Naidu'],
-        wrongPool: ['Vijaya Lakshmi Pandit', 'Sucheta Kripalani', 'Padmaja Naidu'],
+        wrongPool: ["Vijaya Lakshmi Pandit", "Sucheta Kripalani", "Padmaja Naidu", "Indira Gandhi", "Annie Besant"],
     },
     {
         id: 'q3981',
@@ -903,7 +711,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman President of the UN General Assembly, an Indian?',
         correctPool: ['Vijaya Lakshmi Pandit'],
-        wrongPool: ['Sarojini Naidu', 'Indira Gandhi', 'Annie Besant'],
+        wrongPool: ["Sarojini Naidu", "Indira Gandhi", "Annie Besant", "Sucheta Kripalani", "Hansa Mehta", "Rajkumari Amrit Kaur"],
     },
     {
         id: 'q3982',
@@ -911,7 +719,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Speaker of the Lok Sabha?',
         correctPool: ['Meira Kumar'],
-        wrongPool: ['Sumitra Mahajan', 'Shivraj Patil', 'Najma Heptulla'],
+        wrongPool: ["Sumitra Mahajan", "Shivraj Patil", "Najma Heptulla", "Pratibha Patil", "Sushma Swaraj"],
     },
     {
         id: 'q3983',
@@ -919,7 +727,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman judge of the Supreme Court of India?',
         correctPool: ['M. Fathima Beevi'],
-        wrongPool: ['Leila Seth', 'Ruma Pal', 'Sujata Manohar'],
+        wrongPool: ["Leila Seth", "Ruma Pal", "Sujata Manohar", "Indira Banerjee", "Anna Chandy"],
     },
     {
         id: 'q3984',
@@ -927,7 +735,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman to become a doctor with a Western medical degree?',
         correctPool: ['Anandibai Joshi'],
-        wrongPool: ['Kadambini Ganguly', 'Muthulakshmi Reddy', 'Rukhmabai'],
+        wrongPool: ["Kadambini Ganguly", "Muthulakshmi Reddy", "Rukhmabai", "Savitribai Phule", "Sarojini Naidu"],
     },
     {
         id: 'q3985',
@@ -935,7 +743,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman doctor to practice medicine in India, trained in Kolkata?',
         correctPool: ['Kadambini Ganguly'],
-        wrongPool: ['Anandibai Joshi', 'Rukhmabai', 'Muthulakshmi Reddy'],
+        wrongPool: ["Anandibai Joshi", "Rukhmabai", "Muthulakshmi Reddy", "Savitribai Phule", "Pandita Ramabai"],
     },
     {
         id: 'q3986',
@@ -943,7 +751,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is known as the first woman teacher of India?',
         correctPool: ['Savitribai Phule'],
-        wrongPool: ['Pandita Ramabai', 'Rukhmabai', 'Begum Rokeya'],
+        wrongPool: ["Pandita Ramabai", "Rukhmabai", "Begum Rokeya", "Sarojini Naidu", "Annie Besant"],
     },
     {
         id: 'q3987',
@@ -951,7 +759,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who opened the first school for girls in Pune in 1848 along with Jyotirao Phule?',
         correctPool: ['Savitribai Phule'],
-        wrongPool: ['Pandita Ramabai', 'Tarabai Shinde', 'Anandibai Joshi'],
+        wrongPool: ["Pandita Ramabai", "Tarabai Shinde", "Anandibai Joshi", "Sarojini Naidu", "Kasturba Gandhi"],
     },
     {
         id: 'q3988',
@@ -959,7 +767,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who founded the Sharada Sadan to educate widows and women?',
         correctPool: ['Pandita Ramabai'],
-        wrongPool: ['Savitribai Phule', 'Annie Besant', 'Sister Nivedita'],
+        wrongPool: ["Savitribai Phule", "Annie Besant", "Sister Nivedita", "Sarojini Naidu", "Kasturba Gandhi"],
     },
     {
         id: 'q3989',
@@ -967,7 +775,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the Irish disciple of Swami Vivekananda who worked for women\'s education in Kolkata?',
         correctPool: ['Sister Nivedita'],
-        wrongPool: ['Annie Besant', 'Mother Teresa', 'Madam Cama'],
+        wrongPool: ["Annie Besant", "Mother Teresa", "Madam Cama", "Mirra Alfassa", "Madeleine Slade"],
     },
     {
         id: 'q3990',
@@ -975,7 +783,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who unfurled the first Indian flag on foreign soil in Stuttgart in 1907?',
         correctPool: ['Madam Bhikaji Cama'],
-        wrongPool: ['Annie Besant', 'Sarojini Naidu', 'Kamala Nehru'],
+        wrongPool: ["Annie Besant", "Sarojini Naidu", "Kamala Nehru", "Aruna Asaf Ali", "Sister Nivedita"],
     },
     {
         id: 'q3991',
@@ -983,7 +791,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the founder of the Home Rule League in India with Tilak?',
         correctPool: ['Annie Besant'],
-        wrongPool: ['Sarojini Naidu', 'Madam Cama', 'Sister Nivedita'],
+        wrongPool: ["Sarojini Naidu", "Madam Cama", "Sister Nivedita", "Aruna Asaf Ali", "Kasturba Gandhi"],
     },
     {
         id: 'q3992',
@@ -991,7 +799,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who led the women\'s regiment in the Indian National Army, the Rani of Jhansi Regiment?',
         correctPool: ['Lakshmi Sahgal'],
-        wrongPool: ['Sarojini Naidu', 'Aruna Asaf Ali', 'Sucheta Kripalani'],
+        wrongPool: ["Sarojini Naidu", "Aruna Asaf Ali", "Sucheta Kripalani", "Usha Mehta", "Kalpana Datta"],
     },
     {
         id: 'q3993',
@@ -999,7 +807,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who hoisted the Indian flag at Gowalia Tank Maidan in 1942?',
         correctPool: ['Aruna Asaf Ali'],
-        wrongPool: ['Sarojini Naidu', 'Usha Mehta', 'Kamala Nehru'],
+        wrongPool: ["Sarojini Naidu", "Usha Mehta", "Kamala Nehru", "Annie Besant", "Madam Cama"],
     },
     {
         id: 'q3994',
@@ -1007,15 +815,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who ran the secret Congress Radio during the Quit India Movement?',
         correctPool: ['Usha Mehta'],
-        wrongPool: ['Aruna Asaf Ali', 'Sarojini Naidu', 'Sucheta Kripalani'],
-    },
-    {
-        id: 'q3995',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the Rani of Jhansi who fought in the 1857 revolt?',
-        correctPool: ['Rani Lakshmibai'],
-        wrongPool: ['Rani Chennamma', 'Rani Durgavati', 'Begum Hazrat Mahal'],
+        wrongPool: ["Aruna Asaf Ali", "Sarojini Naidu", "Sucheta Kripalani", "Annie Besant", "Kamala Nehru"],
     },
     {
         id: 'q3996',
@@ -1023,7 +823,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen of Kittur fought the British in 1824?',
         correctPool: ['Rani Chennamma'],
-        wrongPool: ['Rani Lakshmibai', 'Rani Durgavati', 'Rani Abbakka'],
+        wrongPool: ["Rani Lakshmibai", "Rani Durgavati", "Rani Abbakka", "Velu Nachiyar", "Ahilyabai Holkar"],
     },
     {
         id: 'q3997',
@@ -1031,7 +831,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen of Ullal in Karnataka fought the Portuguese?',
         correctPool: ['Rani Abbakka'],
-        wrongPool: ['Rani Chennamma', 'Rani Lakshmibai', 'Rani Durgavati'],
+        wrongPool: ["Rani Chennamma", "Rani Lakshmibai", "Rani Durgavati", "Velu Nachiyar", "Ahilyabai Holkar"],
     },
     {
         id: 'q3998',
@@ -1039,7 +839,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Gond queen fought the Mughal general Asaf Khan in 1564?',
         correctPool: ['Rani Durgavati'],
-        wrongPool: ['Rani Chennamma', 'Rani Lakshmibai', 'Rani Abbakka'],
+        wrongPool: ["Rani Chennamma", "Rani Lakshmibai", "Rani Abbakka", "Velu Nachiyar", "Chand Bibi"],
     },
     {
         id: 'q3999',
@@ -1047,7 +847,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Sultana ruled Delhi in 1236?',
         correctPool: ['Razia Sultana'],
-        wrongPool: ['Noor Jahan', 'Chand Bibi', 'Jahanara'],
+        wrongPool: ["Noor Jahan", "Chand Bibi", "Jahanara", "Mumtaz Mahal", "Gulbadan Begum"],
     },
     {
         id: 'q4000',
@@ -1055,7 +855,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Mughal empress was the power behind Jahangir\'s throne?',
         correctPool: ['Nur Jahan'],
-        wrongPool: ['Mumtaz Mahal', 'Jodha Bai', 'Razia Sultana'],
+        wrongPool: ["Mumtaz Mahal", "Jodha Bai", "Razia Sultana", "Jahanara", "Gulbadan Begum"],
     },
     {
         id: 'q4001',
@@ -1063,7 +863,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen defended Ahmednagar against Akbar in 1595?',
         correctPool: ['Chand Bibi'],
-        wrongPool: ['Razia Sultana', 'Nur Jahan', 'Rani Durgavati'],
+        wrongPool: ["Razia Sultana", "Nur Jahan", "Rani Durgavati", "Tarabai", "Ahilyabai Holkar"],
     },
     {
         id: 'q4002',
@@ -1071,7 +871,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Maratha queen is known as the philosopher queen of Indore?',
         correctPool: ['Ahilyabai Holkar'],
-        wrongPool: ['Tarabai', 'Jijabai', 'Rani Lakshmibai'],
+        wrongPool: ["Tarabai", "Jijabai", "Rani Lakshmibai", "Rani Chennamma", "Velu Nachiyar"],
     },
     {
         id: 'q4003',
@@ -1079,7 +879,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Maratha queen ruled as regent in the 1700s and fought the Mughals?',
         correctPool: ['Tarabai'],
-        wrongPool: ['Jijabai', 'Ahilyabai Holkar', 'Rani Lakshmibai'],
+        wrongPool: ["Jijabai", "Ahilyabai Holkar", "Rani Lakshmibai", "Rani Chennamma", "Velu Nachiyar"],
     },
     {
         id: 'q4004',
@@ -1087,15 +887,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the mother of Chhatrapati Shivaji?',
         correctPool: ['Jijabai'],
-        wrongPool: ['Tarabai', 'Soyarabai', 'Putalabai'],
-    },
-    {
-        id: 'q4005',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first woman Governor-General\'s wife... no, the first woman to head the Indian National Congress was?',
-        correctPool: ['Annie Besant'],
-        wrongPool: ['Sarojini Naidu', 'Kamala Nehru', 'Indira Gandhi'],
+        wrongPool: ["Tarabai", "Soyarabai", "Putalabai", "Ahilyabai", "Jodha Bai"],
     },
     {
         id: 'q4006',
@@ -1103,7 +895,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian woman is the first to win a Nobel Prize in any category?',
         correctPool: ['Mother Teresa'],
-        wrongPool: ['Amartya Sen', 'Kailash Satyarthi', 'Venkatraman Ramakrishnan'],
+        wrongPool: ["Amartya Sen", "Kailash Satyarthi", "Venkatraman Ramakrishnan", "Indira Gandhi", "Sarojini Naidu"],
     },
     {
         id: 'q4007',
@@ -1111,15 +903,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian woman scientist known for the Mars Orbiter Mission?',
         correctPool: ['Ritu Karidhal'],
-        wrongPool: ['Tessy Thomas', 'Kalpana Chawla', 'Gagandeep Kang'],
-    },
-    {
-        id: 'q4008',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who is known as the Missile Woman of India?',
-        correctPool: ['Tessy Thomas'],
-        wrongPool: ['Ritu Karidhal', 'Muthayya Vanitha', 'Nandini Harinath'],
+        wrongPool: ["Tessy Thomas", "Kalpana Chawla", "Gagandeep Kang", "Sunita Williams", "Kiran Mazumdar-Shaw"],
     },
     {
         id: 'q4009',
@@ -1127,7 +911,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is called the Weather Woman of India?',
         correctPool: ['Anna Mani'],
-        wrongPool: ['Janaki Ammal', 'Asima Chatterjee', 'Kamala Sohonie'],
+        wrongPool: ["Janaki Ammal", "Asima Chatterjee", "Kamala Sohonie", "Tessy Thomas", "Ritu Karidhal"],
     },
     {
         id: 'q4010',
@@ -1135,7 +919,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian woman botanist worked on sugarcane and magnolia hybrids?',
         correctPool: ['Janaki Ammal'],
-        wrongPool: ['Anna Mani', 'Asima Chatterjee', 'Kamala Sohonie'],
+        wrongPool: ["Anna Mani", "Asima Chatterjee", "Kamala Sohonie", "Tessy Thomas", "Bibha Chowdhuri"],
     },
     {
         id: 'q4011',
@@ -1143,7 +927,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman to get a doctorate in a scientific discipline, in biochemistry, in 1939?',
         correctPool: ['Kamala Sohonie'],
-        wrongPool: ['Asima Chatterjee', 'Anna Mani', 'Janaki Ammal'],
+        wrongPool: ["Asima Chatterjee", "Anna Mani", "Janaki Ammal", "Tessy Thomas", "Ritu Karidhal"],
     },
     {
         id: 'q4013',
@@ -1152,7 +936,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was India's first full-time woman External Affairs Minister?",
         correctPool: ['Sushma Swaraj'],
-        wrongPool: ['Indira Gandhi', 'Nirmala Sitharaman', 'Meira Kumar'],
+        wrongPool: ["Indira Gandhi", "Nirmala Sitharaman", "Meira Kumar", "Smriti Irani", "Sonia Gandhi"],
     },
     {
         id: 'q4014',
@@ -1160,7 +944,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first full-time woman Finance Minister of India?',
         correctPool: ['Nirmala Sitharaman'],
-        wrongPool: ['Indira Gandhi', 'Sushma Swaraj', 'Smriti Irani'],
+        wrongPool: ["Indira Gandhi", "Sushma Swaraj", "Smriti Irani", "Sonia Gandhi", "Pratibha Patil"],
     },
     {
         id: 'q4015',
@@ -1169,7 +953,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first Indian woman to head a major Indian public sector bank, SBI?',
         correctPool: ['Arundhati Bhattacharya'],
-        wrongPool: ['Chanda Kochhar', 'Shikha Sharma', 'Kiran Mazumdar-Shaw'],
+        wrongPool: ["Chanda Kochhar", "Shikha Sharma", "Kiran Mazumdar-Shaw", "Indra Nooyi", "Naina Lal Kidwai"],
     },
     {
         id: 'q4016',
@@ -1177,7 +961,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who founded Biocon, one of India\'s leading biotech firms?',
         correctPool: ['Kiran Mazumdar-Shaw'],
-        wrongPool: ['Falguni Nayar', 'Indra Nooyi', 'Vandana Luthra'],
+        wrongPool: ["Falguni Nayar", "Indra Nooyi", "Vandana Luthra", "Kiran Bedi", "Ritu Kumar"],
     },
     {
         id: 'q4017',
@@ -1185,7 +969,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who founded the beauty and e-commerce platform Nykaa?',
         correctPool: ['Falguni Nayar'],
-        wrongPool: ['Kiran Mazumdar-Shaw', 'Ritu Kumar', 'Radhika Gupta'],
+        wrongPool: ["Kiran Mazumdar-Shaw", "Ritu Kumar", "Radhika Gupta", "Indra Nooyi", "Vineeta Singh"],
     },
     {
         id: 'q4018',
@@ -1193,7 +977,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the CEO of PepsiCo from 2006 to 2018, an Indian-born woman?',
         correctPool: ['Indra Nooyi'],
-        wrongPool: ['Ginni Rometty', 'Marillyn Hewson', 'Mary Barra'],
+        wrongPool: ["Ginni Rometty", "Marillyn Hewson", "Mary Barra", "Kiran Mazumdar-Shaw", "Sheryl Sandberg"],
     },
     {
         id: 'q4019',
@@ -1202,7 +986,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first Indian woman to receive the Bharat Ratna?',
         correctPool: ['Indira Gandhi'],
-        wrongPool: ['Lata Mangeshkar', 'Mother Teresa', 'M. S. Subbulakshmi'],
+        wrongPool: ["Lata Mangeshkar", "Mother Teresa", "M. S. Subbulakshmi", "Sarojini Naidu", "Aruna Asaf Ali"],
     },
     {
         id: 'q4020',
@@ -1210,7 +994,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was awarded the Bharat Ratna in 2001, the Melody Queen?',
         correctPool: ['Lata Mangeshkar'],
-        wrongPool: ['Asha Bhosle', 'M. S. Subbulakshmi', 'Gangubai Hansal'],
+        wrongPool: ["Asha Bhosle", "M. S. Subbulakshmi", "Gangubai Hansal", "Kishori Amonkar", "Shreya Ghoshal"],
     },
     {
         id: 'q4023',
@@ -1219,7 +1003,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the woman who discovered nuclear fission with Otto Hahn but wasn\'t awarded the Nobel Prize?',
         correctPool: ['Lise Meitner'],
-        wrongPool: ['Marie Curie', 'Irène Joliot-Curie', 'Chien-Shiung Wu'],
+        wrongPool: ["Marie Curie", "Irène Joliot-Curie", "Chien-Shiung Wu", "Rosalind Franklin", "Ada Lovelace"],
     },
     {
         id: 'q4027',
@@ -1228,7 +1012,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first woman to win the Turing Award, in 2006?',
         correctPool: ['Frances Allen'],
-        wrongPool: ['Barbara Liskov', 'Shafi Goldwasser', 'Grace Hopper'],
+        wrongPool: ["Barbara Liskov", "Shafi Goldwasser", "Grace Hopper", "Ada Lovelace", "Margaret Hamilton"],
     },
     {
         id: 'q4028',
@@ -1237,7 +1021,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first woman to win the Nobel Prize in Economics, in 2009?',
         correctPool: ['Elinor Ostrom'],
-        wrongPool: ['Esther Duflo', 'Claudia Goldin', 'Janet Yellen'],
+        wrongPool: ["Esther Duflo", "Claudia Goldin", "Janet Yellen", "Christine Lagarde", "Marie Curie"],
     },
     {
         id: 'q4029',
@@ -1246,7 +1030,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the woman who won the Nobel Prize in Chemistry in 2020 for CRISPR gene editing, along with Charpentier?',
         correctPool: ['Jennifer Doudna'],
-        wrongPool: ['Frances Arnold', 'Ada Yonath', 'Dorothy Hodgkin'],
+        wrongPool: ["Frances Arnold", "Ada Yonath", "Dorothy Hodgkin", "Marie Curie", "Rosalind Franklin"],
     },
     {
         id: 'q4031',
@@ -1255,7 +1039,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first woman to win the Pulitzer Prize for Fiction?',
         correctPool: ['Edith Wharton'],
-        wrongPool: ['Pearl Buck', 'Harper Lee', 'Margaret Mitchell'],
+        wrongPool: ["Pearl Buck", "Harper Lee", "Margaret Mitchell", "Toni Morrison", "Louisa May Alcott"],
     },
     {
         id: 'q4032',
@@ -1264,7 +1048,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win the Booker Prize, in 1970?',
         correctPool: ['Bernice Rubens'],
-        wrongPool: ['Iris Murdoch', 'Penelope Fitzgerald', 'Anita Brookner'],
+        wrongPool: ["Iris Murdoch", "Penelope Fitzgerald", "Anita Brookner", "Arundhati Roy", "Hilary Mantel"],
     },
     {
         id: 'q4033',
@@ -1273,7 +1057,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who wrote The Second Sex?',
         correctPool: ['Simone de Beauvoir'],
-        wrongPool: ['Betty Friedan', 'Virginia Woolf', 'Gloria Steinem'],
+        wrongPool: ["Betty Friedan", "Virginia Woolf", "Gloria Steinem", "Mary Wollstonecraft", "Germaine Greer"],
     },
     {
         id: 'q4034',
@@ -1282,7 +1066,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who wrote A Room of One\'s Own?',
         correctPool: ['Virginia Woolf'],
-        wrongPool: ['Simone de Beauvoir', 'Jane Austen', 'George Eliot'],
+        wrongPool: ["Simone de Beauvoir", "Jane Austen", "George Eliot", "Betty Friedan", "Mary Wollstonecraft"],
     },
     {
         id: 'q4035',
@@ -1291,7 +1075,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who wrote The Feminine Mystique?',
         correctPool: ['Betty Friedan'],
-        wrongPool: ['Gloria Steinem', 'Simone de Beauvoir', 'Germaine Greer'],
+        wrongPool: ["Gloria Steinem", "Simone de Beauvoir", "Germaine Greer", "Virginia Woolf", "Mary Wollstonecraft"],
     },
     {
         id: 'q4037',
@@ -1300,7 +1084,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the leader of the suffragette movement Women\'s Social and Political Union?',
         correctPool: ['Emmeline Pankhurst'],
-        wrongPool: ['Susan B. Anthony', 'Millicent Fawcett', 'Elizabeth Cady Stanton'],
+        wrongPool: ["Susan B. Anthony", "Millicent Fawcett", "Elizabeth Cady Stanton", "Florence Nightingale", "Queen Victoria"],
     },
     {
         id: 'q4038',
@@ -1309,7 +1093,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which country was the first to grant women the right to vote nationally, in 1893?',
         correctPool: ['New Zealand'],
-        wrongPool: ['United Kingdom', 'United States', 'Finland'],
+        wrongPool: ["United Kingdom", "United States", "Finland", "Australia", "Sweden"],
     },
     {
         id: 'q4039',
@@ -1318,7 +1102,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'In which year did women in the United States gain the right to vote nationally?',
         correctPool: ['1920'],
-        wrongPool: ['1900', '1911', '1945'],
+        wrongPool: ["1900", "1911", "1945", "1865", "1965"],
     },
     {
         id: 'q4040',
@@ -1327,7 +1111,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'In which year did women in the United Kingdom get the vote on equal terms with men?',
         correctPool: ['1928'],
-        wrongPool: ['1918', '1948', '1903'],
+        wrongPool: ["1918", "1948", "1903", "1945", "1969"],
     },
     {
         id: 'q4041',
@@ -1336,15 +1120,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'In which year did women in India get the right to vote, through the Constitution?',
         correctPool: ['1950'],
-        wrongPool: ['1935', '1947', '1952'],
-    },
-    {
-        id: 'q4042',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Which queen of Egypt is famous for her relationship with Julius Caesar and Mark Antony?',
-        correctPool: ['Cleopatra'],
-        wrongPool: ['Nefertiti', 'Hatshepsut', 'Isis'],
+        wrongPool: ["1935", "1947", "1952", "1960", "1919"],
     },
     {
         id: 'q4043',
@@ -1352,7 +1128,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which French woman led armies in the Hundred Years\' War and was burned at the stake?',
         correctPool: ['Joan of Arc'],
-        wrongPool: ['Marie Antoinette', 'Catherine de\' Medici', 'Eleanor of Aquitaine'],
+        wrongPool: ["Marie Antoinette", "Catherine de' Medici", "Eleanor of Aquitaine", "Queen Isabella", "Marie Curie"],
     },
     {
         id: 'q4044',
@@ -1360,7 +1136,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen ruled Britain for 63 years in the 19th and early 20th century?',
         correctPool: ['Queen Victoria'],
-        wrongPool: ['Elizabeth I', 'Elizabeth II', 'Mary I'],
+        wrongPool: ["Elizabeth I", "Elizabeth II", "Mary I", "Queen Mary II", "Queen Anne"],
     },
     {
         id: 'q4045',
@@ -1368,7 +1144,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which queen was the longest-reigning British monarch?',
         correctPool: ['Elizabeth II'],
-        wrongPool: ['Victoria', 'Elizabeth I', 'Anne'],
+        wrongPool: ["Victoria", "Elizabeth I", "Anne", "Mary I", "Mary II"],
     },
     {
         id: 'q4046',
@@ -1376,23 +1152,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Pakistani girl who was shot by the Taliban for going to school?',
         correctPool: ['Malala Yousafzai'],
-        wrongPool: ['Benazir Bhutto', 'Greta Thunberg', 'Rosa Parks'],
-    },
-    {
-        id: 'q4047',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who was the first woman Prime Minister of Pakistan?',
-        correctPool: ['Benazir Bhutto'],
-        wrongPool: ['Sheikh Hasina', 'Khaleda Zia', 'Indira Gandhi'],
-    },
-    {
-        id: 'q4048',
-        difficulty: 'easy',
-        category: 'women',
-        prompt: 'Who is the first woman Vice President of the United States?',
-        correctPool: ['Kamala Harris'],
-        wrongPool: ['Hillary Clinton', 'Michelle Obama', 'Nancy Pelosi'],
+        wrongPool: ["Benazir Bhutto", "Greta Thunberg", "Rosa Parks", "Mother Teresa", "Nadia Murad"],
     },
     {
         id: 'q4049',
@@ -1400,7 +1160,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the First Lady of the US from 2009 to 2017?',
         correctPool: ['Michelle Obama'],
-        wrongPool: ['Laura Bush', 'Hillary Clinton', 'Melania Trump'],
+        wrongPool: ["Laura Bush", "Hillary Clinton", "Melania Trump", "Jill Biden", "Barbara Bush"],
     },
     {
         id: 'q4050',
@@ -1408,7 +1168,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to be a major party\'s nominee for US President, in 2016?',
         correctPool: ['Hillary Clinton'],
-        wrongPool: ['Kamala Harris', 'Nancy Pelosi', 'Elizabeth Warren'],
+        wrongPool: ["Kamala Harris", "Nancy Pelosi", "Elizabeth Warren", "Michelle Obama", "Sarah Palin"],
     },
     {
         id: 'q4051',
@@ -1416,7 +1176,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian playback singer known for cabaret songs and sister of Lata Mangeshkar?',
         correctPool: ['Asha Bhosle'],
-        wrongPool: ['Usha Mangeshkar', 'Alka Yagnik', 'Geeta Dutt'],
+        wrongPool: ["Usha Mangeshkar", "Alka Yagnik", "Geeta Dutt", "Shreya Ghoshal", "Kavita Krishnamurthy"],
     },
     {
         id: 'q4052',
@@ -1424,7 +1184,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian tennis star who became world number one in doubles in 2015?',
         correctPool: ['Sania Mirza'],
-        wrongPool: ['Ankita Raina', 'Sunitha Rao', 'Nirupama Sanjeev'],
+        wrongPool: ["Ankita Raina", "Sunitha Rao", "Nirupama Sanjeev", "Saina Nehwal", "Mary Kom"],
     },
     {
         id: 'q4053',
@@ -1432,7 +1192,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian sprinter known as the Dhing Express?',
         correctPool: ['Hima Das'],
-        wrongPool: ['Dutee Chand', 'P. T. Usha', 'Sarita Gayakwad'],
+        wrongPool: ["Dutee Chand", "P. T. Usha", "Sarita Gayakwad", "Mary Kom", "Saina Nehwal"],
     },
     {
         id: 'q4054',
@@ -1440,7 +1200,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian sprinter known as the Payyoli Express?',
         correctPool: ['P. T. Usha'],
-        wrongPool: ['Hima Das', 'Dutee Chand', 'Anju Bobby George'],
+        wrongPool: ["Hima Das", "Dutee Chand", "Anju Bobby George", "Mary Kom", "Karnam Malleswari"],
     },
     {
         id: 'q4055',
@@ -1448,7 +1208,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian woman mountaineer who lost a leg and climbed Everest?',
         correctPool: ['Arunima Sinha'],
-        wrongPool: ['Bachendri Pal', 'Santosh Yadav', 'Malavath Purna'],
+        wrongPool: ["Bachendri Pal", "Santosh Yadav", "Malavath Purna", "Junko Tabei", "Premlata Agarwal"],
     },
     {
         id: 'q4056',
@@ -1456,23 +1216,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the youngest girl from India to climb Mount Everest, at age 13?',
         correctPool: ['Malavath Purna'],
-        wrongPool: ['Arunima Sinha', 'Bachendri Pal', 'Tashi Malik'],
-    },
-    {
-        id: 'q4057',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first Indian woman to win a Grand Slam title?',
-        correctPool: ['Sania Mirza'],
-        wrongPool: ['Nirupama Vaidyanathan', 'Ankita Raina', 'Sunitha Rao'],
-    },
-    {
-        id: 'q4058',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who is the Indian astronaut who died in the Columbia disaster in 2003?',
-        correctPool: ['Kalpana Chawla'],
-        wrongPool: ['Sunita Williams', 'Ellison Onizuka', 'Mae Jemison'],
+        wrongPool: ["Arunima Sinha", "Bachendri Pal", "Tashi Malik", "Santosh Yadav", "Junko Tabei"],
     },
     {
         id: 'q4059',
@@ -1480,7 +1224,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian-origin astronaut who spent long periods on the ISS, born in Ohio?',
         correctPool: ['Sunita Williams'],
-        wrongPool: ['Kalpana Chawla', 'Anita Rao', 'Raja Chari'],
+        wrongPool: ["Kalpana Chawla", "Anita Rao", "Raja Chari", "Sirisha Bandla", "Sally Ride"],
     },
     {
         id: 'q4060',
@@ -1488,7 +1232,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Chief Minister of Bihar?',
         correctPool: ['Rabri Devi'],
-        wrongPool: ['Mayawati', 'Jayalalithaa', 'Mamata Banerjee'],
+        wrongPool: ["Mayawati", "Jayalalithaa", "Mamata Banerjee", "Sheila Dikshit", "Sushma Swaraj"],
     },
     {
         id: 'q4061',
@@ -1496,7 +1240,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Chief Minister of West Bengal?',
         correctPool: ['Mamata Banerjee'],
-        wrongPool: ['Sucheta Kripalani', 'Jayalalithaa', 'Mayawati'],
+        wrongPool: ["Sucheta Kripalani", "Jayalalithaa", "Mayawati", "Sheila Dikshit", "Rabri Devi"],
     },
     {
         id: 'q4062',
@@ -1504,7 +1248,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Chief Minister of Delhi?',
         correctPool: ['Sushma Swaraj'],
-        wrongPool: ['Sheila Dikshit', 'Atishi', 'Rekha Gupta'],
+        wrongPool: ["Sheila Dikshit", "Atishi", "Rekha Gupta", "Mamata Banerjee", "Mayawati"],
     },
     {
         id: 'q4063',
@@ -1512,7 +1256,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who served as Delhi\'s Chief Minister for 15 years from 1998 to 2013?',
         correctPool: ['Sheila Dikshit'],
-        wrongPool: ['Sushma Swaraj', 'Atishi', 'Rekha Gupta'],
+        wrongPool: ["Sushma Swaraj", "Atishi", "Rekha Gupta", "Mamata Banerjee", "Mayawati"],
     },
     {
         id: 'q4064',
@@ -1520,7 +1264,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is called Amma and was a long-time Chief Minister of Tamil Nadu?',
         correctPool: ['J. Jayalalithaa'],
-        wrongPool: ['Mamata Banerjee', 'Mayawati', 'Indira Gandhi'],
+        wrongPool: ["Mamata Banerjee", "Mayawati", "Indira Gandhi", "Sheila Dikshit", "Rabri Devi"],
     },
     {
         id: 'q4065',
@@ -1528,7 +1272,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who became the first Indian woman to fly a fighter jet solo, a MiG-21 Bison, in 2018?',
         correctPool: ['Avani Chaturvedi'],
-        wrongPool: ['Mohana Singh', 'Bhawana Kanth', 'Shivangi Singh'],
+        wrongPool: ["Mohana Singh", "Bhawana Kanth", "Shivangi Singh", "Kalpana Chawla", "Sarla Thakral"],
     },
     {
         id: 'q4066',
@@ -1536,7 +1280,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who led the Narmada Bachao Andolan?',
         correctPool: ['Medha Patkar'],
-        wrongPool: ['Arundhati Roy', 'Aruna Roy', 'Vandana Shiva'],
+        wrongPool: ["Arundhati Roy", "Aruna Roy", "Vandana Shiva", "Ela Bhatt", "Sunita Narain"],
     },
     {
         id: 'q4067',
@@ -1544,7 +1288,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Which Indian environmentalist is known for the Navdanya seed saving movement?',
         correctPool: ['Vandana Shiva'],
-        wrongPool: ['Medha Patkar', 'Sunita Narain', 'Arundhati Roy'],
+        wrongPool: ["Medha Patkar", "Sunita Narain", "Arundhati Roy", "Ela Bhatt", "Aruna Roy"],
     },
     {
         id: 'q4068',
@@ -1552,7 +1296,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Prime Minister of Britain to win three consecutive elections?',
         correctPool: ['Margaret Thatcher'],
-        wrongPool: ['Theresa May', 'Queen Victoria', 'Liz Truss'],
+        wrongPool: ["Theresa May", "Queen Victoria", "Liz Truss", "Angela Merkel", "Elizabeth II"],
     },
     {
         id: 'q4069',
@@ -1560,7 +1304,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the Burmese pro-democracy leader and Nobel Peace Prize winner of 1991?',
         correctPool: ['Aung San Suu Kyi'],
-        wrongPool: ['Benazir Bhutto', 'Sheikh Hasina', 'Corazon Aquino'],
+        wrongPool: ["Benazir Bhutto", "Sheikh Hasina", "Corazon Aquino", "Megawati Sukarnoputri", "Indira Gandhi"],
     },
     {
         id: 'q4070',
@@ -1568,7 +1312,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman President of Ireland?',
         correctPool: ['Mary Robinson'],
-        wrongPool: ['Mary McAleese', 'Enda Kenny', 'Maeve Binchy'],
+        wrongPool: ["Mary McAleese", "Enda Kenny", "Maeve Binchy", "Sinéad O'Connor", "Margaret Thatcher"],
     },
     {
         id: 'q4071',
@@ -1576,23 +1320,15 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman President of the Philippines?',
         correctPool: ['Corazon Aquino'],
-        wrongPool: ['Gloria Arroyo', 'Imelda Marcos', 'Gabriela Silang'],
-    },
-    {
-        id: 'q4072',
-        difficulty: 'medium',
-        category: 'women',
-        prompt: 'Who was the first woman to head a government in Asia, as PM of Sri Lanka?',
-        correctPool: ['Sirimavo Bandaranaike'],
-        wrongPool: ['Indira Gandhi', 'Benazir Bhutto', 'Golda Meir'],
+        wrongPool: ["Gloria Arroyo", "Imelda Marcos", "Gabriela Silang", "Aung San Suu Kyi", "Megawati Sukarnoputri"],
     },
     {
         id: 'q4073',
         difficulty: 'medium',
         category: 'women',
-        prompt: 'Who was the first woman to win an Olympic gold medal in the Games\' modern history in individual event, a tennis player in 1900?',
+        prompt: 'Which tennis player became the first woman to win an individual Olympic title, in 1900?',
         correctPool: ['Charlotte Cooper'],
-        wrongPool: ['Serena Williams', 'Steffi Graf', 'Suzanne Lenglen'],
+        wrongPool: ["Serena Williams", "Steffi Graf", "Suzanne Lenglen", "Martina Navratilova", "Venus Williams"],
     },
     {
         id: 'q4074',
@@ -1600,7 +1336,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman to win a Nobel Prize in Chemistry?',
         correctPool: ['Marie Curie'],
-        wrongPool: ['Dorothy Hodgkin', 'Ada Yonath', 'Irène Joliot-Curie'],
+        wrongPool: ["Dorothy Hodgkin", "Ada Yonath", "Irène Joliot-Curie", "Rosalind Franklin", "Lise Meitner"],
     },
     {
         id: 'q4075',
@@ -1608,7 +1344,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first female Prime Minister of Italy?',
         correctPool: ['Giorgia Meloni'],
-        wrongPool: ['Margaret Thatcher', 'Angela Merkel', 'Mary McAleese'],
+        wrongPool: ["Margaret Thatcher", "Angela Merkel", "Mary McAleese", "Theresa May", "Sophia Loren"],
     },
     {
         id: 'q4076',
@@ -1616,7 +1352,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first woman President of the European Commission?',
         correctPool: ['Ursula von der Leyen'],
-        wrongPool: ['Angela Merkel', 'Christine Lagarde', 'Roberta Metsola'],
+        wrongPool: ["Angela Merkel", "Christine Lagarde", "Roberta Metsola", "Theresa May", "Kamala Harris"],
     },
     {
         id: 'q4077',
@@ -1624,7 +1360,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the first woman Managing Director of the IMF?',
         correctPool: ['Christine Lagarde'],
-        wrongPool: ['Kristalina Georgieva', 'Janet Yellen', 'Ursula von der Leyen'],
+        wrongPool: ["Kristalina Georgieva", "Janet Yellen", "Ursula von der Leyen", "Angela Merkel", "Gita Gopinath"],
     },
     {
         id: 'q4078',
@@ -1632,7 +1368,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who was the first woman Chair of the US Federal Reserve?',
         correctPool: ['Janet Yellen'],
-        wrongPool: ['Christine Lagarde', 'Nirmala Sitharaman', 'Gita Gopinath'],
+        wrongPool: ["Christine Lagarde", "Nirmala Sitharaman", "Gita Gopinath", "Angela Merkel", "Kristalina Georgieva"],
     },
     {
         id: 'q4079',
@@ -1640,7 +1376,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: 'Who is the Indian-born economist who served as the IMF\'s First Deputy Managing Director?',
         correctPool: ['Gita Gopinath'],
-        wrongPool: ['Raghuram Rajan', 'Amartya Sen', 'Esther Duflo'],
+        wrongPool: ["Raghuram Rajan", "Amartya Sen", "Esther Duflo", "Indra Nooyi", "Nirmala Sitharaman"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1650,7 +1386,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first woman Chief Justice of an Indian High Court?",
         correctPool: ["Leila Seth"],
-        wrongPool: ["Fathima Beevi", "Anna Chandy", "Sujata Manohar", "Kiran Bedi"],
+        wrongPool: ["Fathima Beevi", "Anna Chandy", "Sujata Manohar", "Kiran Bedi", "Indira Gandhi"],
     },
     {
         id: 'q4799',
@@ -1659,7 +1395,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first woman IAS officer of independent India?",
         correctPool: ["Anna Rajam Malhotra"],
-        wrongPool: ["Kiran Bedi", "Sarojini Naidu", "Vijaya Lakshmi Pandit", "Isha Basant Joshi"],
+        wrongPool: ["Kiran Bedi", "Sarojini Naidu", "Vijaya Lakshmi Pandit", "Isha Basant Joshi", "Sucheta Kripalani"],
     },
     {
         id: 'q4800',
@@ -1668,7 +1404,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first Indian woman to earn a pilot's licence, in 1936?",
         correctPool: ["Sarla Thakral"],
-        wrongPool: ["Prem Mathur", "Durba Banerjee", "Avani Chaturvedi", "Harita Kaur Deol"],
+        wrongPool: ["Prem Mathur", "Durba Banerjee", "Avani Chaturvedi", "Harita Kaur Deol", "Kalpana Chawla"],
     },
     {
         id: 'q4801',
@@ -1677,7 +1413,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first Indian to win an Oscar, for costume design in 'Gandhi'?",
         correctPool: ["Bhanu Athaiya"],
-        wrongPool: ["Satyajit Ray", "Resul Pookutty", "A. R. Rahman", "Gulzar"],
+        wrongPool: ["Satyajit Ray", "Resul Pookutty", "A. R. Rahman", "Gulzar", "Ravi Shankar"],
     },
     {
         id: 'q4802',
@@ -1686,7 +1422,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first woman to win the Jnanpith Award?",
         correctPool: ["Ashapoorna Devi"],
-        wrongPool: ["Amrita Pritam", "Mahasweta Devi", "Mahadevi Verma", "Indira Goswami"],
+        wrongPool: ["Amrita Pritam", "Mahasweta Devi", "Mahadevi Verma", "Indira Goswami", "Sarojini Naidu"],
     },
     {
         id: 'q4803',
@@ -1695,7 +1431,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which ISRO scientist is called the 'Rocket Woman of India'?",
         correctPool: ["Ritu Karidhal"],
-        wrongPool: ["Tessy Thomas", "Muthayya Vanitha", "Minal Rohit", "Nandini Harinath"],
+        wrongPool: ["Tessy Thomas", "Muthayya Vanitha", "Minal Rohit", "Nandini Harinath", "Kalpana Chawla"],
     },
     {
         id: 'q4804',
@@ -1704,7 +1440,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Indian-American astronaut has spent over 600 days in space?",
         correctPool: ["Sunita Williams"],
-        wrongPool: ["Kalpana Chawla", "Sirisha Bandla", "Peggy Whitson", "Christina Koch"],
+        wrongPool: ["Kalpana Chawla", "Sirisha Bandla", "Peggy Whitson", "Christina Koch", "Mae Jemison"],
     },
     {
         id: 'q4805',
@@ -1713,7 +1449,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who became India's first woman chess Grandmaster?",
         correctPool: ["Subbaraman Vijayalakshmi"],
-        wrongPool: ["Koneru Humpy", "Harika Dronavalli", "Divya Deshmukh", "Tania Sachdev"],
+        wrongPool: ["Koneru Humpy", "Harika Dronavalli", "Divya Deshmukh", "Tania Sachdev", "Judit Polgár"],
     },
     {
         id: 'q4806',
@@ -1722,7 +1458,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Indian won the Women's World Rapid Chess Championship in 2019?",
         correctPool: ["Koneru Humpy"],
-        wrongPool: ["Harika Dronavalli", "Vaishali Rameshbabu", "Divya Deshmukh", "Tania Sachdev"],
+        wrongPool: ["Harika Dronavalli", "Vaishali Rameshbabu", "Divya Deshmukh", "Tania Sachdev", "Judit Polgár"],
     },
     {
         id: 'q4807',
@@ -1731,7 +1467,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which New Zealand Prime Minister gave birth while in office in 2018?",
         correctPool: ["Jacinda Ardern"],
-        wrongPool: ["Helen Clark", "Theresa May", "Sanna Marin", "Julia Gillard"],
+        wrongPool: ["Helen Clark", "Theresa May", "Sanna Marin", "Julia Gillard", "Angela Merkel"],
     },
     {
         id: 'q4808',
@@ -1740,7 +1476,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which daughter of Marie Curie also won a Nobel Prize?",
         correctPool: ["Irène Joliot-Curie"],
-        wrongPool: ["Ève Curie", "Hélène Langevin", "Marguerite Perey", "Lise Meitner"],
+        wrongPool: ["Ève Curie", "Hélène Langevin", "Marguerite Perey", "Lise Meitner", "Ada Yonath"],
     },
     {
         id: 'q4809',
@@ -1749,7 +1485,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first woman to win the Nobel Prize in Medicine?",
         correctPool: ["Gerty Cori"],
-        wrongPool: ["Barbara McClintock", "Rita Levi-Montalcini", "Marie Curie", "Tu Youyou"],
+        wrongPool: ["Barbara McClintock", "Rita Levi-Montalcini", "Marie Curie", "Tu Youyou", "Dorothy Hodgkin"],
     },
     {
         id: 'q4810',
@@ -1758,7 +1494,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who painted 'The Two Fridas'?",
         correctPool: ["Frida Kahlo"],
-        wrongPool: ["Georgia O'Keeffe", "Tamara de Lempicka", "Amrita Sher-Gil", "Leonora Carrington"],
+        wrongPool: ["Georgia O'Keeffe", "Tamara de Lempicka", "Amrita Sher-Gil", "Leonora Carrington", "Mary Cassatt"],
     },
     {
         id: 'q4811',
@@ -1767,7 +1503,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which dancer founded the Kalakshetra academy in Chennai?",
         correctPool: ["Rukmini Devi Arundale"],
-        wrongPool: ["Balasaraswati", "Mrinalini Sarabhai", "Yamini Krishnamurthy", "Padma Subrahmanyam"],
+        wrongPool: ["Balasaraswati", "Mrinalini Sarabhai", "Yamini Krishnamurthy", "Padma Subrahmanyam", "Sonal Mansingh"],
     },
     {
         id: 'q4812',
@@ -1776,7 +1512,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first musician to receive the Bharat Ratna, in 1998?",
         correctPool: ["M. S. Subbulakshmi"],
-        wrongPool: ["Lata Mangeshkar", "Ravi Shankar", "Bismillah Khan", "Bhimsen Joshi"],
+        wrongPool: ["Lata Mangeshkar", "Ravi Shankar", "Bismillah Khan", "Bhimsen Joshi", "Asha Bhosle"],
     },
     {
         id: 'q4813',
@@ -1785,7 +1521,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who founded the Gulabi Gang, which fights for women's rights in Bundelkhand?",
         correctPool: ["Sampat Pal"],
-        wrongPool: ["Phoolan Devi", "Irom Sharmila", "Bhanwari Devi", "Sunitha Krishnan"],
+        wrongPool: ["Phoolan Devi", "Irom Sharmila", "Bhanwari Devi", "Sunitha Krishnan", "Kiran Bedi"],
     },
     {
         id: 'q4814',
@@ -1794,7 +1530,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which activist fasted for 16 years in Manipur against AFSPA?",
         correctPool: ["Irom Sharmila"],
-        wrongPool: ["Medha Patkar", "Mary Kom", "Sampat Pal", "Aruna Roy"],
+        wrongPool: ["Medha Patkar", "Mary Kom", "Sampat Pal", "Aruna Roy", "Arundhati Roy"],
     },
     {
         id: 'q4815',
@@ -1803,7 +1539,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who became India's first woman Director General of Police, in 2004?",
         correctPool: ["Kanchan Chaudhary Bhattacharya"],
-        wrongPool: ["Kiran Bedi", "Archana Ramasundaram", "Meeran Chadha Borwankar", "Sanjukta Parashar"],
+        wrongPool: ["Kiran Bedi", "Archana Ramasundaram", "Meeran Chadha Borwankar", "Sanjukta Parashar", "Indira Gandhi"],
     },
     {
         id: 'q4816',
@@ -1812,7 +1548,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first Indian woman to win a Paralympic medal, in 2016?",
         correctPool: ["Deepa Malik"],
-        wrongPool: ["Avani Lekhara", "Bhavina Patel", "Manasi Joshi", "Pooja Jatyan"],
+        wrongPool: ["Avani Lekhara", "Bhavina Patel", "Manasi Joshi", "Pooja Jatyan", "Mary Kom"],
     },
     {
         id: 'q4817',
@@ -1821,7 +1557,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which para-shooter won gold at both the Tokyo 2020 and Paris 2024 Paralympics?",
         correctPool: ["Avani Lekhara"],
-        wrongPool: ["Mona Agarwal", "Rubina Francis", "Manish Narwal", "Deepa Malik"],
+        wrongPool: ["Mona Agarwal", "Rubina Francis", "Manish Narwal", "Deepa Malik", "Bhavina Patel"],
     },
     {
         id: 'q4818',
@@ -1830,7 +1566,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Prime Minister also ran the Finance Ministry in 1969–70, the first woman to hold it?",
         correctPool: ["Indira Gandhi"],
-        wrongPool: ["Nirmala Sitharaman", "Sushma Swaraj", "Tarkeshwari Sinha", "Sucheta Kripalani"],
+        wrongPool: ["Nirmala Sitharaman", "Sushma Swaraj", "Tarkeshwari Sinha", "Sucheta Kripalani", "Pratibha Patil"],
     },
     {
         id: 'q4819',
@@ -1839,7 +1575,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who discovered the first pulsars as a PhD student in 1967?",
         correctPool: ["Jocelyn Bell Burnell"],
-        wrongPool: ["Vera Rubin", "Henrietta Leavitt", "Cecilia Payne", "Annie Jump Cannon"],
+        wrongPool: ["Vera Rubin", "Henrietta Leavitt", "Cecilia Payne", "Annie Jump Cannon", "Marie Curie"],
     },
     {
         id: 'q4820',
@@ -1848,7 +1584,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which astronomer's work on galaxy rotation gave key evidence for dark matter?",
         correctPool: ["Vera Rubin"],
-        wrongPool: ["Jocelyn Bell Burnell", "Carolyn Shoemaker", "Nancy Roman", "Andrea Ghez"],
+        wrongPool: ["Jocelyn Bell Burnell", "Carolyn Shoemaker", "Nancy Roman", "Andrea Ghez", "Rosalind Franklin"],
     },
     {
         id: 'q4821',
@@ -1857,7 +1593,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which scientist studied mountain gorillas in Rwanda for nearly 20 years?",
         correctPool: ["Dian Fossey"],
-        wrongPool: ["Jane Goodall", "Biruté Galdikas", "Cynthia Moss", "Joy Adamson"],
+        wrongPool: ["Jane Goodall", "Biruté Galdikas", "Cynthia Moss", "Joy Adamson", "Rachel Carson"],
     },
     {
         id: 'q4822',
@@ -1866,7 +1602,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which scientist is known for studying orangutans in Borneo?",
         correctPool: ["Biruté Galdikas"],
-        wrongPool: ["Dian Fossey", "Jane Goodall", "Penny Patterson", "Rachel Carson"],
+        wrongPool: ["Dian Fossey", "Jane Goodall", "Penny Patterson", "Rachel Carson", "Mary Leakey"],
     },
     {
         id: 'q4823',
@@ -1875,16 +1611,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who was the first woman to win the Oscar for Best Director?",
         correctPool: ["Kathryn Bigelow"],
-        wrongPool: ["Jane Campion", "Chloé Zhao", "Sofia Coppola", "Greta Gerwig"],
-    },
-    {
-        id: 'q4824',
-        difficulty: 'hard',
-        level: 6,
-        category: 'women',
-        prompt: "Which Indian botanist bred sweeter sugarcane and has a magnolia named after her?",
-        correctPool: ["E. K. Janaki Ammal"],
-        wrongPool: ["Asima Chatterjee", "Kamala Sohonie", "Anna Mani", "Bibha Chowdhuri"],
+        wrongPool: ["Jane Campion", "Chloé Zhao", "Sofia Coppola", "Greta Gerwig", "Ava DuVernay"],
     },
     {
         id: 'q4825',
@@ -1893,7 +1620,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which chemist became the first Indian woman to earn a Doctorate of Science from an Indian university?",
         correctPool: ["Asima Chatterjee"],
-        wrongPool: ["Kamala Sohonie", "Janaki Ammal", "Anna Mani", "Darshan Ranganathan"],
+        wrongPool: ["Kamala Sohonie", "Janaki Ammal", "Anna Mani", "Darshan Ranganathan", "Tessy Thomas"],
     },
     {
         id: 'q4826',
@@ -1902,7 +1629,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who, with Anandi Gopal Joshi, was among India's first women doctors of Western medicine?",
         correctPool: ["Kadambini Ganguly"],
-        wrongPool: ["Rukhmabai", "Savitribai Phule", "Pandita Ramabai", "Haimabati Sen"],
+        wrongPool: ["Rukhmabai", "Savitribai Phule", "Pandita Ramabai", "Haimabati Sen", "Anna Mani"],
     },
     {
         id: 'q4827',
@@ -1911,7 +1638,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Indian mathematician, the 'human computer', entered the Guinness book in 1982?",
         correctPool: ["Shakuntala Devi"],
-        wrongPool: ["Raman Parimala", "Neena Gupta", "Sujatha Ramdorai", "Anna Mani"],
+        wrongPool: ["Raman Parimala", "Neena Gupta", "Sujatha Ramdorai", "Anna Mani", "Kadambini Ganguly"],
     },
     {
         id: 'q4828',
@@ -1920,7 +1647,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Who became Mexico's first woman President in 2024?",
         correctPool: ["Claudia Sheinbaum"],
-        wrongPool: ["Xóchitl Gálvez", "Rosario Robles", "Beatriz Paredes", "Margarita Zavala"],
+        wrongPool: ["Xóchitl Gálvez", "Rosario Robles", "Beatriz Paredes", "Margarita Zavala", "Michelle Bachelet"],
     },
     {
         id: 'q4829',
@@ -1929,7 +1656,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Egyptian pharaoh, famous for her temple at Deir el-Bahari, ruled with full powers?",
         correctPool: ["Hatshepsut"],
-        wrongPool: ["Nefertiti", "Cleopatra", "Nefertari", "Tiye"],
+        wrongPool: ["Nefertiti", "Cleopatra", "Nefertari", "Tiye", "Ankhesenamun"],
     },
     {
         id: 'q4830',
@@ -1938,7 +1665,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Russian empress, called 'the Great', ruled in the 18th century?",
         correctPool: ["Catherine the Great"],
-        wrongPool: ["Anna Ivanovna", "Elizabeth Petrovna", "Alexandra Feodorovna", "Maria Theresa"],
+        wrongPool: ["Anna Ivanovna", "Elizabeth Petrovna", "Alexandra Feodorovna", "Maria Theresa", "Catherine of Aragon"],
     },
     {
         id: 'q4831',
@@ -1947,7 +1674,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Mughal princess laid out the Chandni Chowk bazaar?",
         correctPool: ["Jahanara Begum"],
-        wrongPool: ["Roshanara Begum", "Zeb-un-Nissa", "Gulbadan Begum", "Nur Jahan"],
+        wrongPool: ["Roshanara Begum", "Zeb-un-Nissa", "Gulbadan Begum", "Nur Jahan", "Mumtaz Mahal"],
     },
     {
         id: 'q4832',
@@ -1956,16 +1683,7 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Kakatiya queen of the 13th century was praised by Marco Polo?",
         correctPool: ["Rudrama Devi"],
-        wrongPool: ["Rani Durgavati", "Chennamma", "Ahilyabai Holkar", "Tarabai"],
-    },
-    {
-        id: 'q4833',
-        difficulty: 'hard',
-        level: 6,
-        category: 'women',
-        prompt: "Who unfurled an early Indian flag at Stuttgart, Germany, in 1907?",
-        correctPool: ["Bhikaiji Cama"],
-        wrongPool: ["Sarojini Naidu", "Annie Besant", "Sucheta Kripalani", "Kasturba Gandhi"],
+        wrongPool: ["Rani Durgavati", "Chennamma", "Ahilyabai Holkar", "Tarabai", "Razia Sultan"],
     },
     {
         id: 'q4834',
@@ -1974,6 +1692,6 @@ export const womenQuestions: QuizQuestion[] = [
         category: 'women',
         prompt: "Which Naga freedom fighter, given the title 'Rani' by Nehru, led a revolt as a teenager?",
         correctPool: ["Rani Gaidinliu"],
-        wrongPool: ["Rani Velu Nachiyar", "Rani Chennamma", "Rani Durgavati", "Rani Avantibai"],
+        wrongPool: ["Rani Velu Nachiyar", "Rani Chennamma", "Rani Durgavati", "Rani Avantibai", "Rani Abbakka"],
     },
 ];

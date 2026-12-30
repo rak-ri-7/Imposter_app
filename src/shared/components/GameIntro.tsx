@@ -90,6 +90,7 @@ const ROUTE_GAME: Record<string, GameType> = {
   MtfFlow: "match-the-following",
   MtfPass: "match-the-following",
   RrfFlow: "roof-race",
+  MlFlow: "money-laundromat",
 };
 
 const SHOW_MS = 2800; // how long it stays before fading away

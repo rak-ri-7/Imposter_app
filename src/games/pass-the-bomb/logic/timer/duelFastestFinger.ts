@@ -2,9 +2,9 @@ import { doc, updateDoc, deleteField, getDoc, runTransaction } from 'firebase/fi
 import { db } from '../../../../shared/firebase/config';
 import { Group, BombGameState, ActiveQuiz } from '../../../../shared/types';
 import { getRandomQuestion, generateQuizInstance, TIMER_QUIZ } from '../../data/quizQuestions';
-import { addScore } from '../../../../shared/firebase/groups';
-import { ROUND_WIN_SCORE, FUSE_POINTS, applyFusePoints, markDisputeOutcome } from './bombHelpers';
+import { FUSE_POINTS, applyFusePoints, markDisputeOutcome } from './bombHelpers';
 import { applySuperShield } from './superShield';
+import { getServerNow } from '../../../../shared/firebase/time';
 
 const DUEL_FFF_IDLE_TIMEOUT_MS = 8000; // silent-skip window
 const DUEL_FFF_LOCK_MS = 3000;         // holder lock duration on failure
@@ -24,7 +24,7 @@ const rollNextQuestion = (usedQuizQuestions: string[]) => {
     const instance = generateQuizInstance(question);
     const activeQuiz: ActiveQuiz = {
         question: instance,
-        startedAt: Date.now(),
+        startedAt: getServerNow(),
         durationMs: DUEL_FFF_IDLE_TIMEOUT_MS,
         answers: {},
         resolved: false,
@@ -47,7 +47,7 @@ export const startDuelFastestFinger = async (group: Group): Promise<void> => {
     try {
         await updateDoc(groupRef, {
             'gameState.phase': 'duel',
-            'gameState.duelFffTimerStartedAt': Date.now(),
+            'gameState.duelFffTimerStartedAt': getServerNow(),
             'gameState.duelFffTimerDuration': getRandomHiddenDuration(),
             'gameState.activeQuiz': activeQuiz,
             'gameState.usedQuizQuestions': [
@@ -115,7 +115,7 @@ export const evaluateDuelFastestFinger = async (
                 });
             } else {
                 transaction.update(groupRef, {
-                    'gameState.duelFffLockedUntil': Date.now() + DUEL_FFF_LOCK_MS,
+                    'gameState.duelFffLockedUntil': getServerNow() + DUEL_FFF_LOCK_MS,
                     'gameState.duelFffLockReason':
                         decision === 'too-slow' ? 'too-slow' : 'wrong',
                     'gameState.activeQuiz.resolved': true,
@@ -176,7 +176,7 @@ export const continueDuelFastestFinger = async (group: Group): Promise<void> => 
             const gameState = snap.data().gameState as BombGameState;
 
             if (!gameState.duelFffLockedUntil) return;
-            if (Date.now() < gameState.duelFffLockedUntil) return;
+            if (getServerNow() < gameState.duelFffLockedUntil) return;
 
             const { activeQuiz, usedQuestionId } = rollNextQuestion(
                 gameState.usedQuizQuestions ?? []
@@ -221,7 +221,7 @@ export const duelFffManualPass = async (
             const passEvent = {
                 from: holderId,
                 to: opponentId,
-                timestamp: Date.now(),
+                timestamp: getServerNow(),
                 instruction: '(Fastest Finger First)',
             };
 
@@ -272,7 +272,7 @@ export const startTrialByCombat = async (group: Group): Promise<void> => {
     const instance = generateQuizInstance(question);
     const activeQuiz: ActiveQuiz = {
         question: instance,
-        startedAt: Date.now(),
+        startedAt: getServerNow(),
         durationMs: DUEL_FFF_IDLE_TIMEOUT_MS,
         answers: {},
         resolved: false,
@@ -284,7 +284,7 @@ export const startTrialByCombat = async (group: Group): Promise<void> => {
         // Deliberately NOT touching gameState.phase — it stays 'penalty',
         // the main game is unaffected and still visible to everyone else.
         'gameState.tbcHolderId': challenge.accusedId,
-        'gameState.duelFffTimerStartedAt': Date.now(),
+        'gameState.duelFffTimerStartedAt': getServerNow(),
         'gameState.duelFffTimerDuration': getRandomHiddenDuration(),
         'gameState.activeQuiz': activeQuiz,
         'gameState.usedQuizQuestions': [
@@ -365,14 +365,7 @@ export const resolveTbcTimeout = async (group: Group): Promise<void> => {
             : gameState.everGhosted ?? [];
 
     const challenge = gameState.tbcChallenge;
-    const winnerId =
-        challenge && loserId === challenge.accusedId
-            ? challenge.opponentId
-            : challenge && loserId === challenge.opponentId
-                ? challenge.accusedId
-                : undefined;
     // 🏆 No leaderboard points per round: the game pays once, by place.
-    void winnerId;
 
 
     const updates: Record<string, unknown> = {
@@ -433,12 +426,8 @@ export const closeTrialByCombat = async (groupId: string): Promise<void> => {
 // fields during 'penalty' and has its own resolveTbcTimeout.
 export const explodeDuelFuse = async (group: Group): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
-    let survivorId = null as string | null;
-
     try {
         await runTransaction(db, async (transaction) => {
-            survivorId = null; // a retried attempt must not inherit the last one's result
-
             const snap = await transaction.get(groupRef);
             if (!snap.exists()) return;
             const gs = snap.data().gameState as BombGameState;
@@ -448,7 +437,7 @@ export const explodeDuelFuse = async (group: Group): Promise<void> => {
             const startedAt = gs.duelFffTimerStartedAt;
             const duration = gs.duelFffTimerDuration;
             if (!startedAt || !duration) return;
-            if (Date.now() < startedAt + duration * 1000 - CLOCK_TOLERANCE_MS) return;
+            if (getServerNow() < startedAt + duration * 1000 - CLOCK_TOLERANCE_MS) return;
 
             const victim = gs.currentHolderId;
             const survivor = group.players.find(
@@ -485,12 +474,8 @@ export const explodeDuelFuse = async (group: Group): Promise<void> => {
                 applyFusePoints(updates, gs, survivor, FUSE_POINTS.WIRE_DEFUSED, 'Survived the duel round!');
             }
             transaction.update(groupRef, updates);
-            survivorId = survivor ?? null;
         });
     } catch (e) {
         if (__DEV__) console.warn('[explodeDuelFuse] transaction failed', e);
     }
-
-    // 🏆 No leaderboard points per round: the game pays once, by place.
-    void survivorId;
 };

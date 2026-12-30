@@ -24,7 +24,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: '[NOT_A] continent?',
         correctPool: ['Asia', 'Africa', 'Europe', 'Antarctica', 'North America'],
-        wrongPool: ['Greenland', 'Sahara', 'Amazon', 'Arctic'],
+        wrongPool: ["Greenland", "Sahara", "Amazon", "Arctic", "Siberia"],
     },
     {
         id: 'q86',
@@ -32,7 +32,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: '[NOT_A] river?',
         correctPool: ['Nile', 'Amazon', 'Ganges', 'Thames', 'Yangtze'],
-        wrongPool: ['Everest', 'Sahara', 'Pacific', 'Kilimanjaro'],
+        wrongPool: ["Everest", "Sahara", "Pacific", "Kilimanjaro", "Andes"],
     },
     {
         id: 'q87',
@@ -40,7 +40,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: '[NOT_AN] ocean?',
         correctPool: ['Pacific', 'Atlantic', 'Indian', 'Arctic', 'Southern'],
-        wrongPool: ['Amazon', 'Nile', 'Sahara', 'Mediterranean'],
+        wrongPool: ["Amazon", "Nile", "Sahara", "Mediterranean", "Caribbean"],
     },
     {
         id: 'q88',
@@ -48,7 +48,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: '[NOT_A] desert?',
         correctPool: ['Sahara', 'Gobi', 'Thar', 'Kalahari', 'Atacama'],
-        wrongPool: ['Amazon', 'Everest', 'Nile', 'Alps'],
+        wrongPool: ["Amazon", "Everest", "Nile", "Alps", "Himalaya"],
     },
     {
         id: 'q89',
@@ -56,7 +56,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: '[NOT_A] mountain range?',
         correctPool: ['Himalayas', 'Alps', 'Andes', 'Rockies', 'Urals'],
-        wrongPool: ['Sahara', 'Amazon', 'Pacific', 'Gobi'],
+        wrongPool: ["Sahara", "Amazon", "Pacific", "Gobi", "Nile"],
     },
     {
         id: 'q90',
@@ -72,7 +72,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which city was formerly known as Constantinople?',
         correctPool: ['Istanbul'],
-        wrongPool: ['Ankara', 'Athens', 'Izmir', 'Thessaloniki'],
+        wrongPool: ["Ankara", "Athens", "Izmir", "Thessaloniki", "Bursa"],
     },
     {
         id: 'q254',
@@ -81,7 +81,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest country in Africa by area?',
         correctPool: ['Algeria'],
-        wrongPool: ['Nigeria', 'Sudan', 'Egypt', 'DR Congo'],
+        wrongPool: ["Nigeria", "Sudan", "Egypt", "DR Congo", "Libya"],
     },
     {
         id: 'q255',
@@ -90,7 +90,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river flows through Baghdad?',
         correctPool: ['Tigris'],
-        wrongPool: ['Euphrates', 'Jordan', 'Nile', 'Indus'],
+        wrongPool: ["Euphrates", "Jordan", "Nile", "Indus", "Orontes"],
     },
     {
         id: 'q256',
@@ -99,7 +99,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Lake Titicaca lies on the border of Peru and which country?',
         correctPool: ['Bolivia'],
-        wrongPool: ['Chile', 'Ecuador', 'Colombia', 'Argentina'],
+        wrongPool: ["Chile", "Ecuador", "Colombia", "Argentina", "Paraguay"],
     },
     {
         id: 'q257',
@@ -108,7 +108,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the longest coastline in the world?',
         correctPool: ['Canada'],
-        wrongPool: ['Russia', 'Australia', 'Indonesia', 'Norway'],
+        wrongPool: ["Russia", "Australia", "Indonesia", "Norway", "Greenland"],
     },
     {
         id: 'q258',
@@ -116,7 +116,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Mount Kilimanjaro is in which country?',
         correctPool: ['Tanzania'],
-        wrongPool: ['Kenya', 'Uganda', 'Ethiopia', 'Rwanda'],
+        wrongPool: ["Kenya", "Uganda", "Ethiopia", "Rwanda", "Malawi"],
     },
     {
         id: 'q259',
@@ -133,7 +133,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country was formerly known as Abyssinia?',
         correctPool: ['Ethiopia'],
-        wrongPool: ['Eritrea', 'Somalia', 'Sudan', 'Kenya'],
+        wrongPool: ["Eritrea", "Somalia", "Sudan", "Kenya", "Djibouti"],
     },
     {
         id: 'q261',
@@ -142,7 +142,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Myanmar?',
         correctPool: ['Naypyidaw'],
-        wrongPool: ['Yangon', 'Mandalay', 'Bagan', 'Mawlamyine'],
+        wrongPool: ["Yangon", "Mandalay", "Bagan", "Mawlamyine", "Bago"],
     },
     {
         id: 'q262',
@@ -151,7 +151,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'The Atacama, one of the driest places on Earth, is mostly in which country?',
         correctPool: ['Chile'],
-        wrongPool: ['Mexico', 'Mongolia', 'Namibia', 'Egypt'],
+        wrongPool: ["Mexico", "Mongolia", "Namibia", "Egypt", "Peru"],
     },
     {
         id: 'q263',
@@ -159,7 +159,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Australia?',
         correctPool: ['Canberra'],
-        wrongPool: ['Sydney', 'Melbourne', 'Perth', 'Brisbane'],
+        wrongPool: ["Sydney", "Melbourne", "Perth", "Brisbane", "Adelaide"],
     },
     {
         id: 'q264',
@@ -167,15 +167,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Canada?',
         correctPool: ['Ottawa'],
-        wrongPool: ['Toronto', 'Montreal', 'Vancouver', 'Quebec City'],
-    },
-    {
-        id: 'q265',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'What is the smallest country in the world by area?',
-        correctPool: ['Vatican City'],
-        wrongPool: ['Monaco', 'San Marino', 'Liechtenstein', 'Malta'],
+        wrongPool: ["Toronto", "Montreal", "Vancouver", "Quebec City", "Calgary"],
     },
     {
         id: 'q266',
@@ -183,7 +175,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Turkey?',
         correctPool: ['Ankara'],
-        wrongPool: ['Istanbul', 'Izmir', 'Antalya', 'Bursa'],
+        wrongPool: ["Istanbul", "Izmir", "Antalya", "Bursa", "Konya"],
     },
     {
         id: 'q267',
@@ -191,7 +183,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of New Zealand?',
         correctPool: ['Wellington'],
-        wrongPool: ['Auckland', 'Christchurch', 'Queenstown', 'Hamilton'],
+        wrongPool: ["Auckland", "Christchurch", "Queenstown", "Hamilton", "Dunedin"],
     },
     {
         id: 'q268',
@@ -199,7 +191,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which strait separates Spain from Morocco?',
         correctPool: ['Strait of Gibraltar'],
-        wrongPool: ['Bosporus', 'Strait of Hormuz', 'Strait of Malacca', 'Bab-el-Mandeb'],
+        wrongPool: ["Bosporus", "Strait of Hormuz", "Strait of Malacca", "Bab-el-Mandeb", "Strait of Dover"],
     },
     {
         id: 'q472',
@@ -239,7 +231,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Brazil?',
         correctPool: ['Brasilia'],
-        wrongPool: ['Rio de Janeiro', 'Sao Paulo', 'Salvador', 'Buenos Aires'],
+        wrongPool: ["Rio de Janeiro", "Sao Paulo", "Salvador", "Buenos Aires", "Belo Horizonte"],
     },
     {
         id: 'q1235',
@@ -247,7 +239,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Switzerland?',
         correctPool: ['Bern'],
-        wrongPool: ['Zurich', 'Geneva', 'Basel', 'Lausanne'],
+        wrongPool: ["Zurich", "Geneva", "Basel", "Lausanne", "Lucerne"],
     },
     {
         id: 'q1236',
@@ -255,7 +247,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Nigeria?',
         correctPool: ['Abuja'],
-        wrongPool: ['Lagos', 'Kano', 'Ibadan', 'Accra'],
+        wrongPool: ["Lagos", "Kano", "Ibadan", "Accra", "Port Harcourt"],
     },
     {
         id: 'q1237',
@@ -263,7 +255,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Kenya?',
         correctPool: ['Nairobi'],
-        wrongPool: ['Mombasa', 'Kampala', 'Dar es Salaam', 'Kisumu'],
+        wrongPool: ["Mombasa", "Kampala", "Dar es Salaam", "Kisumu", "Nakuru"],
     },
     {
         id: 'q1238',
@@ -271,7 +263,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Vietnam?',
         correctPool: ['Hanoi'],
-        wrongPool: ['Ho Chi Minh City', 'Da Nang', 'Hue', 'Hai Phong'],
+        wrongPool: ["Ho Chi Minh City", "Da Nang", "Hue", "Hai Phong", "Nha Trang"],
     },
     {
         id: 'q1239',
@@ -279,7 +271,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of South Korea?',
         correctPool: ['Seoul'],
-        wrongPool: ['Busan', 'Incheon', 'Daegu', 'Pyongyang'],
+        wrongPool: ["Busan", "Incheon", "Daegu", "Pyongyang", "Gwangju"],
     },
     {
         id: 'q1240',
@@ -287,7 +279,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Egypt?',
         correctPool: ['Cairo'],
-        wrongPool: ['Alexandria', 'Giza', 'Luxor', 'Aswan'],
+        wrongPool: ["Alexandria", "Giza", "Luxor", "Aswan", "Port Said"],
     },
     {
         id: 'q1241',
@@ -296,7 +288,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Kazakhstan?',
         correctPool: ['Astana'],
-        wrongPool: ['Almaty', 'Tashkent', 'Bishkek', 'Baku'],
+        wrongPool: ["Almaty", "Tashkent", "Bishkek", "Baku", "Shymkent"],
     },
     {
         id: 'q1242',
@@ -304,7 +296,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Bhutan?',
         correctPool: ['Thimphu'],
-        wrongPool: ['Paro', 'Punakha', 'Kathmandu', 'Dhaka'],
+        wrongPool: ["Paro", "Punakha", "Kathmandu", "Dhaka", "Gangtok"],
     },
     {
         id: 'q1243',
@@ -312,7 +304,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Nepal?',
         correctPool: ['Kathmandu'],
-        wrongPool: ['Pokhara', 'Thimphu', 'Biratnagar', 'Dhaka'],
+        wrongPool: ["Pokhara", "Thimphu", "Biratnagar", "Dhaka", "Lalitpur"],
     },
     {
         id: 'q1244',
@@ -320,7 +312,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Bangladesh?',
         correctPool: ['Dhaka'],
-        wrongPool: ['Chittagong', 'Sylhet', 'Khulna', 'Rajshahi'],
+        wrongPool: ["Chittagong", "Sylhet", "Khulna", "Rajshahi", "Barisal"],
     },
     {
         id: 'q1245',
@@ -329,7 +321,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Ethiopia?',
         correctPool: ['Addis Ababa'],
-        wrongPool: ['Nairobi', 'Asmara', 'Khartoum', 'Mogadishu'],
+        wrongPool: ["Nairobi", "Asmara", "Khartoum", "Mogadishu", "Dire Dawa"],
     },
     {
         id: 'q1246',
@@ -337,7 +329,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Peru?',
         correctPool: ['Lima'],
-        wrongPool: ['Cusco', 'Arequipa', 'Quito', 'Bogota'],
+        wrongPool: ["Cusco", "Arequipa", "Quito", "Bogota", "Trujillo"],
     },
     {
         id: 'q1247',
@@ -345,7 +337,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Colombia?',
         correctPool: ['Bogota'],
-        wrongPool: ['Medellin', 'Cali', 'Quito', 'Caracas'],
+        wrongPool: ["Medellin", "Cali", "Quito", "Caracas", "Cartagena"],
     },
     {
         id: 'q1248',
@@ -354,7 +346,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Morocco?',
         correctPool: ['Rabat'],
-        wrongPool: ['Casablanca', 'Marrakesh', 'Fez', 'Tangier'],
+        wrongPool: ["Casablanca", "Marrakesh", "Fez", "Tangier", "Agadir"],
     },
     {
         id: 'q1249',
@@ -362,7 +354,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Iceland?',
         correctPool: ['Reykjavik'],
-        wrongPool: ['Akureyri', 'Oslo', 'Torshavn', 'Helsinki'],
+        wrongPool: ["Akureyri", "Oslo", "Torshavn", "Helsinki", "Reykjanes"],
     },
     {
         id: 'q1250',
@@ -371,7 +363,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Mongolia?',
         correctPool: ['Ulaanbaatar'],
-        wrongPool: ['Astana', 'Bishkek', 'Tashkent', 'Hohhot'],
+        wrongPool: ["Astana", "Bishkek", "Tashkent", "Hohhot", "Erdenet"],
     },
     {
         id: 'q1251',
@@ -379,7 +371,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the smallest country in the world by area?',
         correctPool: ['Vatican City'],
-        wrongPool: ['Monaco', 'San Marino', 'Liechtenstein', 'Malta'],
+        wrongPool: ["Monaco", "San Marino", "Liechtenstein", "Malta", "Andorra"],
     },
     {
         id: 'q1252',
@@ -387,7 +379,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest country in the world by area?',
         correctPool: ['Russia'],
-        wrongPool: ['Canada', 'China', 'United States', 'Brazil'],
+        wrongPool: ["Canada", "China", "United States", "Brazil", "Australia"],
     },
     {
         id: 'q1253',
@@ -396,7 +388,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the most time zones when overseas territories are counted?',
         correctPool: ['France'],
-        wrongPool: ['Russia', 'United States', 'United Kingdom', 'China'],
+        wrongPool: ["Russia", "United States", "United Kingdom", "China", "Australia"],
     },
     {
         id: 'q1254',
@@ -404,7 +396,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest river in Africa?',
         correctPool: ['Nile'],
-        wrongPool: ['Congo', 'Niger', 'Zambezi', 'Limpopo'],
+        wrongPool: ["Congo", "Niger", "Zambezi", "Limpopo", "Orange"],
     },
     {
         id: 'q1255',
@@ -412,16 +404,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river flows through Paris?',
         correctPool: ['Seine'],
-        wrongPool: ['Loire', 'Rhone', 'Garonne', 'Thames'],
-    },
-    {
-        id: 'q1256',
-        difficulty: 'hard',
-        level: 5,
-        category: 'geography',
-        prompt: 'Which river flows through Vienna?',
-        correctPool: ['Danube'],
-        wrongPool: ['Rhine', 'Elbe', 'Oder', 'Seine'],
+        wrongPool: ["Loire", "Rhone", "Garonne", "Thames", "Marne"],
     },
     {
         id: 'q1257',
@@ -429,7 +412,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which body of water has the lowest surface elevation on Earth and is extremely salty?',
         correctPool: ['Dead Sea'],
-        wrongPool: ['Red Sea', 'Caspian Sea', 'Black Sea', 'Aral Sea'],
+        wrongPool: ["Red Sea", "Caspian Sea", "Black Sea", "Aral Sea", "Salton Sea"],
     },
     {
         id: 'q1258',
@@ -438,7 +421,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which mountain range traditionally marks the boundary between Europe and Asia?',
         correctPool: ['Ural Mountains'],
-        wrongPool: ['Alps', 'Pyrenees', 'Carpathians', 'Andes'],
+        wrongPool: ["Alps", "Pyrenees", "Carpathians", "Andes", "Caucasus"],
     },
     {
         id: 'q1259',
@@ -446,7 +429,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the highest mountain in Africa?',
         correctPool: ['Mount Kilimanjaro'],
-        wrongPool: ['Mount Kenya', 'Mount Elgon', 'Mount Stanley', 'Table Mountain'],
+        wrongPool: ["Mount Kenya", "Mount Elgon", "Mount Stanley", "Table Mountain", "Ras Dashen"],
     },
     {
         id: 'q1260',
@@ -455,7 +438,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the highest mountain in South America?',
         correctPool: ['Aconcagua'],
-        wrongPool: ['Chimborazo', 'Huascaran', 'Cotopaxi', 'Illimani'],
+        wrongPool: ["Chimborazo", "Huascaran", "Cotopaxi", "Illimani", "Mount Roraima"],
     },
     {
         id: 'q1261',
@@ -464,7 +447,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the highest mountain in North America?',
         correctPool: ['Denali'],
-        wrongPool: ['Mount Logan', 'Mount Whitney', 'Mount Rainier', 'Pico de Orizaba'],
+        wrongPool: ["Mount Logan", "Mount Whitney", "Mount Rainier", "Pico de Orizaba", "Mount Foraker"],
     },
     {
         id: 'q1262',
@@ -472,7 +455,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which strait separates Europe from Africa at the western end of the Mediterranean?',
         correctPool: ['Strait of Gibraltar'],
-        wrongPool: ['Bosphorus', 'Strait of Hormuz', 'Dardanelles', 'Strait of Malacca'],
+        wrongPool: ["Bosphorus", "Strait of Hormuz", "Dardanelles", "Strait of Malacca", "Strait of Messina"],
     },
     {
         id: 'q1263',
@@ -480,7 +463,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which strait lies between India and Sri Lanka?',
         correctPool: ['Palk Strait'],
-        wrongPool: ['Strait of Malacca', 'Bering Strait', 'Strait of Hormuz', 'Bass Strait'],
+        wrongPool: ["Strait of Malacca", "Bering Strait", "Strait of Hormuz", "Bass Strait", "Torres Strait"],
     },
     {
         id: 'q1264',
@@ -488,7 +471,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which canal connects the Mediterranean Sea with the Red Sea?',
         correctPool: ['Suez Canal'],
-        wrongPool: ['Panama Canal', 'Kiel Canal', 'Corinth Canal', 'Erie Canal'],
+        wrongPool: ["Panama Canal", "Kiel Canal", "Corinth Canal", "Erie Canal", "Grand Canal"],
     },
     {
         id: 'q1265',
@@ -497,23 +480,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country\'s coastline touches both the Atlantic and Indian Oceans?',
         correctPool: ['South Africa'],
-        wrongPool: ['Egypt', 'Kenya', 'Tanzania', 'Namibia'],
-    },
-    {
-        id: 'q1696',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which is the largest continent?',
-        correctPool: ['Asia'],
-        wrongPool: ['Africa', 'Europe', 'North America', 'Australia'],
-    },
-    {
-        id: 'q1697',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which is the largest ocean?',
-        correctPool: ['Pacific Ocean'],
-        wrongPool: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean', 'Southern Ocean'],
+        wrongPool: ["Egypt", "Kenya", "Tanzania", "Namibia", "Morocco"],
     },
     {
         id: 'q1698',
@@ -521,7 +488,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of France?',
         correctPool: ['Paris'],
-        wrongPool: ['Lyon', 'Marseille', 'Nice', 'Berlin'],
+        wrongPool: ["Lyon", "Marseille", "Nice", "Berlin", "Brussels"],
     },
     {
         id: 'q1699',
@@ -529,7 +496,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Japan?',
         correctPool: ['Tokyo'],
-        wrongPool: ['Osaka', 'Kyoto', 'Seoul', 'Beijing'],
+        wrongPool: ["Osaka", "Kyoto", "Seoul", "Beijing", "Hiroshima"],
     },
     {
         id: 'q1700',
@@ -537,7 +504,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of the United States?',
         correctPool: ['Washington, D.C.'],
-        wrongPool: ['New York', 'Los Angeles', 'Chicago', 'Boston'],
+        wrongPool: ["New York", "Los Angeles", "Chicago", "Boston", "Philadelphia"],
     },
     {
         id: 'q1701',
@@ -545,7 +512,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of the United Kingdom?',
         correctPool: ['London'],
-        wrongPool: ['Manchester', 'Edinburgh', 'Dublin', 'Paris'],
+        wrongPool: ["Manchester", "Edinburgh", "Dublin", "Paris", "Birmingham"],
     },
     {
         id: 'q1702',
@@ -553,7 +520,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'On which continent is Egypt?',
         correctPool: ['Africa'],
-        wrongPool: ['Asia', 'Europe', 'South America', 'Australia'],
+        wrongPool: ["Asia", "Europe", "South America", "Australia", "North America"],
     },
     {
         id: 'q1703',
@@ -561,15 +528,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which desert is the largest hot desert in the world?',
         correctPool: ['Sahara'],
-        wrongPool: ['Gobi', 'Thar', 'Kalahari', 'Arabian'],
-    },
-    {
-        id: 'q1704',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which is the longest river in the world, traditionally?',
-        correctPool: ['Nile'],
-        wrongPool: ['Amazon', 'Ganga', 'Yangtze', 'Mississippi'],
+        wrongPool: ["Gobi", "Thar", "Kalahari", "Arabian", "Atacama"],
     },
     {
         id: 'q1705',
@@ -577,7 +536,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is shaped like a boot?',
         correctPool: ['Italy'],
-        wrongPool: ['Spain', 'France', 'Greece', 'Portugal'],
+        wrongPool: ["Spain", "France", "Greece", "Portugal", "Croatia"],
     },
     {
         id: 'q1860',
@@ -585,7 +544,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Italy?',
         correctPool: ['Rome'],
-        wrongPool: ['Milan', 'Venice', 'Naples', 'Florence'],
+        wrongPool: ["Milan", "Venice", "Naples", "Florence", "Turin"],
     },
     {
         id: 'q1861',
@@ -593,7 +552,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Russia?',
         correctPool: ['Moscow'],
-        wrongPool: ['Saint Petersburg', 'Kyiv', 'Minsk', 'Novosibirsk'],
+        wrongPool: ["Saint Petersburg", "Kyiv", "Minsk", "Novosibirsk", "Kazan"],
     },
     {
         id: 'q1862',
@@ -601,7 +560,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of China?',
         correctPool: ['Beijing'],
-        wrongPool: ['Shanghai', 'Hong Kong', 'Guangzhou', 'Shenzhen'],
+        wrongPool: ["Shanghai", "Hong Kong", "Guangzhou", "Shenzhen", "Xi'an"],
     },
     {
         id: 'q1863',
@@ -609,7 +568,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'On which continent is Brazil?',
         correctPool: ['South America'],
-        wrongPool: ['North America', 'Africa', 'Europe', 'Australia'],
+        wrongPool: ["North America", "Africa", "Europe", "Australia", "Asia"],
     },
     {
         id: 'q1864',
@@ -617,7 +576,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the coldest continent?',
         correctPool: ['Antarctica'],
-        wrongPool: ['Asia', 'Europe', 'North America', 'Australia'],
+        wrongPool: ["Asia", "Europe", "North America", "Australia", "South America"],
     },
     {
         id: 'q1865',
@@ -625,7 +584,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Germany?',
         correctPool: ['Berlin'],
-        wrongPool: ['Munich', 'Frankfurt', 'Hamburg', 'Vienna'],
+        wrongPool: ["Munich", "Frankfurt", "Hamburg", "Vienna", "Cologne"],
     },
     {
         id: 'q2551',
@@ -633,7 +592,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest continent by area?',
         correctPool: ['Asia'],
-        wrongPool: ['Africa', 'North America', 'Europe'],
+        wrongPool: ["Africa", "North America", "Europe", "South America", "Antarctica"],
     },
     {
         id: 'q2552',
@@ -641,7 +600,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the smallest continent by area?',
         correctPool: ['Australia (Oceania)'],
-        wrongPool: ['Europe', 'Antarctica', 'South America'],
+        wrongPool: ["Europe", "Antarctica", "South America", "Asia", "Africa"],
     },
     {
         id: 'q2553',
@@ -649,7 +608,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest river in India?',
         correctPool: ['Ganga'],
-        wrongPool: ['Yamuna', 'Godavari', 'Brahmaputra'],
+        wrongPool: ["Yamuna", "Godavari", "Brahmaputra", "Narmada", "Krishna"],
     },
     {
         id: 'q2554',
@@ -657,15 +616,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the highest mountain peak in the world?',
         correctPool: ['Mount Everest'],
-        wrongPool: ['K2', 'Kangchenjunga', 'Lhotse'],
-    },
-    {
-        id: 'q2555',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which ocean is the largest?',
-        correctPool: ['Pacific Ocean'],
-        wrongPool: ['Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'],
+        wrongPool: ["K2", "Kangchenjunga", "Lhotse", "Makalu", "Nanda Devi"],
     },
     {
         id: 'q2556',
@@ -673,7 +624,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the smallest ocean?',
         correctPool: ['Arctic Ocean'],
-        wrongPool: ['Indian Ocean', 'Atlantic Ocean', 'Southern Ocean'],
+        wrongPool: ["Indian Ocean", "Atlantic Ocean", "Southern Ocean", "Pacific Ocean", "Mediterranean Ocean"],
     },
     {
         id: 'q2557',
@@ -681,7 +632,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the hottest continent?',
         correctPool: ['Africa'],
-        wrongPool: ['Asia', 'Australia', 'South America'],
+        wrongPool: ["Asia", "Australia", "South America", "Europe", "Antarctica"],
     },
     {
         id: 'q2558',
@@ -689,7 +640,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of the USA?',
         correctPool: ['Washington, D.C.'],
-        wrongPool: ['New York', 'Los Angeles', 'Chicago'],
+        wrongPool: ["New York", "Los Angeles", "Chicago", "San Francisco", "Philadelphia"],
     },
     {
         id: 'q2560',
@@ -697,7 +648,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Pakistan?',
         correctPool: ['Islamabad'],
-        wrongPool: ['Karachi', 'Lahore', 'Peshawar'],
+        wrongPool: ["Karachi", "Lahore", "Peshawar", "Rawalpindi", "Quetta"],
     },
     {
         id: 'q2561',
@@ -705,15 +656,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the largest population?',
         correctPool: ['India'],
-        wrongPool: ['China', 'United States', 'Indonesia'],
-    },
-    {
-        id: 'q2562',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which is the smallest country in the world?',
-        correctPool: ['Vatican City'],
-        wrongPool: ['Monaco', 'San Marino', 'Liechtenstein'],
+        wrongPool: ["China", "United States", "Indonesia", "Pakistan", "Brazil"],
     },
     {
         id: 'q2563',
@@ -721,7 +664,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river flows through Egypt?',
         correctPool: ['Nile'],
-        wrongPool: ['Amazon', 'Congo', 'Niger'],
+        wrongPool: ["Amazon", "Congo", "Niger", "Zambezi", "Euphrates"],
     },
     {
         id: 'q2564',
@@ -729,7 +672,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest river in the world, by many measures?',
         correctPool: ['Nile'],
-        wrongPool: ['Amazon', 'Yangtze', 'Mississippi'],
+        wrongPool: ["Amazon", "Yangtze", "Mississippi", "Congo", "Ganga"],
     },
     {
         id: 'q2565',
@@ -737,7 +680,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which desert is found in Rajasthan?',
         correctPool: ['Thar Desert'],
-        wrongPool: ['Sahara', 'Gobi', 'Kalahari'],
+        wrongPool: ["Sahara", "Gobi", "Kalahari", "Atacama", "Namib"],
     },
     {
         id: 'q2566',
@@ -745,7 +688,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which sea is the saltiest and lowest point on land?',
         correctPool: ['Dead Sea'],
-        wrongPool: ['Red Sea', 'Black Sea', 'Caspian Sea'],
+        wrongPool: ["Red Sea", "Black Sea", "Caspian Sea", "Arabian Sea", "Mediterranean Sea"],
     },
     {
         id: 'q2567',
@@ -753,7 +696,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest state in India by area?',
         correctPool: ['Rajasthan'],
-        wrongPool: ['Madhya Pradesh', 'Maharashtra', 'Uttar Pradesh'],
+        wrongPool: ["Madhya Pradesh", "Maharashtra", "Uttar Pradesh", "Karnataka", "Gujarat"],
     },
     {
         id: 'q2568',
@@ -761,7 +704,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the smallest state in India by area?',
         correctPool: ['Goa'],
-        wrongPool: ['Sikkim', 'Tripura', 'Nagaland'],
+        wrongPool: ["Sikkim", "Tripura", "Nagaland", "Kerala", "Manipur"],
     },
     {
         id: 'q2569',
@@ -769,15 +712,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the most populous state in India?',
         correctPool: ['Uttar Pradesh'],
-        wrongPool: ['Maharashtra', 'Bihar', 'West Bengal'],
-    },
-    {
-        id: 'q2570',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which Indian city is called the Silicon Valley of India?',
-        correctPool: ['Bengaluru'],
-        wrongPool: ['Hyderabad', 'Pune', 'Chennai'],
+        wrongPool: ["Maharashtra", "Bihar", "West Bengal", "Tamil Nadu", "Rajasthan"],
     },
     {
         id: 'q2571',
@@ -785,7 +720,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian city is known as the financial capital?',
         correctPool: ['Mumbai'],
-        wrongPool: ['Delhi', 'Kolkata', 'Chennai'],
+        wrongPool: ["Delhi", "Kolkata", "Chennai", "Bengaluru", "Hyderabad"],
     },
     {
         id: 'q2572',
@@ -793,7 +728,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital city of India?',
         correctPool: ['New Delhi'],
-        wrongPool: ['Mumbai', 'Kolkata', 'Chennai'],
+        wrongPool: ["Mumbai", "Kolkata", "Chennai", "Bengaluru", "Hyderabad"],
     },
     {
         id: 'q2573',
@@ -801,7 +736,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which mountain range separates India from China?',
         correctPool: ['Himalayas'],
-        wrongPool: ['Western Ghats', 'Aravalli', 'Vindhya'],
+        wrongPool: ["Western Ghats", "Aravalli", "Vindhya", "Satpura", "Eastern Ghats"],
     },
     {
         id: 'q2574',
@@ -809,7 +744,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which famous landmark is in Agra?',
         correctPool: ['Taj Mahal'],
-        wrongPool: ['Qutub Minar', 'Red Fort', 'Hawa Mahal'],
+        wrongPool: ["Qutub Minar", "Red Fort", "Hawa Mahal", "Gateway of India", "Charminar"],
     },
     {
         id: 'q2575',
@@ -817,7 +752,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is called the Land of the Rising Sun?',
         correctPool: ['Japan'],
-        wrongPool: ['China', 'Thailand', 'South Korea'],
+        wrongPool: ["China", "Thailand", "South Korea", "Vietnam", "Indonesia"],
     },
     {
         id: 'q2576',
@@ -825,7 +760,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is called the Land of Thunder Dragon?',
         correctPool: ['Bhutan'],
-        wrongPool: ['Nepal', 'Myanmar', 'Sri Lanka'],
+        wrongPool: ["Nepal", "Myanmar", "Sri Lanka", "Tibet", "Bangladesh"],
     },
     {
         id: 'q2577',
@@ -833,7 +768,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is the Eiffel Tower in?',
         correctPool: ['France'],
-        wrongPool: ['Italy', 'Belgium', 'Germany'],
+        wrongPool: ["Italy", "Belgium", "Germany", "Spain", "Switzerland"],
     },
     {
         id: 'q2578',
@@ -841,7 +776,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is the Great Wall in?',
         correctPool: ['China'],
-        wrongPool: ['Japan', 'India', 'Mongolia'],
+        wrongPool: ["Japan", "India", "Mongolia", "Korea", "Vietnam"],
     },
     {
         id: 'q2579',
@@ -849,7 +784,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is the Statue of Liberty in?',
         correctPool: ['United States'],
-        wrongPool: ['France', 'United Kingdom', 'Canada'],
+        wrongPool: ["France", "United Kingdom", "Canada", "Australia", "Mexico"],
     },
     {
         id: 'q2580',
@@ -857,7 +792,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of South Africa\'s executive branch?',
         correctPool: ['Pretoria'],
-        wrongPool: ['Cape Town', 'Johannesburg', 'Durban'],
+        wrongPool: ["Cape Town", "Johannesburg", "Durban", "Port Elizabeth", "Pietermaritzburg"],
     },
     {
         id: 'q2581',
@@ -865,7 +800,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Thailand?',
         correctPool: ['Bangkok'],
-        wrongPool: ['Chiang Mai', 'Phuket', 'Pattaya'],
+        wrongPool: ["Chiang Mai", "Phuket", "Pattaya", "Krabi", "Ayutthaya"],
     },
     {
         id: 'q2582',
@@ -873,7 +808,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Indonesia?',
         correctPool: ['Jakarta'],
-        wrongPool: ['Surabaya', 'Bandung', 'Bali'],
+        wrongPool: ["Surabaya", "Bandung", "Bali", "Medan", "Yogyakarta"],
     },
     {
         id: 'q2583',
@@ -881,7 +816,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Saudi Arabia?',
         correctPool: ['Riyadh'],
-        wrongPool: ['Jeddah', 'Mecca', 'Medina'],
+        wrongPool: ["Jeddah", "Mecca", "Medina", "Dammam", "Taif"],
     },
     {
         id: 'q2584',
@@ -889,7 +824,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Iran?',
         correctPool: ['Tehran'],
-        wrongPool: ['Isfahan', 'Shiraz', 'Mashhad'],
+        wrongPool: ["Isfahan", "Shiraz", "Mashhad", "Tabriz", "Qom"],
     },
     {
         id: 'q2585',
@@ -897,7 +832,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Argentina?',
         correctPool: ['Buenos Aires'],
-        wrongPool: ['Córdoba', 'Rosario', 'Mendoza'],
+        wrongPool: ["Córdoba", "Rosario", "Mendoza", "La Plata", "Montevideo"],
     },
     {
         id: 'q2586',
@@ -905,7 +840,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Mexico?',
         correctPool: ['Mexico City'],
-        wrongPool: ['Guadalajara', 'Monterrey', 'Cancún'],
+        wrongPool: ["Guadalajara", "Monterrey", "Cancún", "Puebla", "Tijuana"],
     },
     {
         id: 'q2587',
@@ -913,7 +848,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Spain?',
         correctPool: ['Madrid'],
-        wrongPool: ['Barcelona', 'Valencia', 'Seville'],
+        wrongPool: ["Barcelona", "Valencia", "Seville", "Bilbao", "Málaga"],
     },
     {
         id: 'q2588',
@@ -921,7 +856,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Portugal?',
         correctPool: ['Lisbon'],
-        wrongPool: ['Porto', 'Faro', 'Braga'],
+        wrongPool: ["Porto", "Faro", "Braga", "Coimbra", "Madrid"],
     },
     {
         id: 'q2589',
@@ -929,7 +864,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Greece?',
         correctPool: ['Athens'],
-        wrongPool: ['Thessaloniki', 'Sparta', 'Patras'],
+        wrongPool: ["Thessaloniki", "Sparta", "Patras", "Heraklion", "Corinth"],
     },
     {
         id: 'q2590',
@@ -937,7 +872,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Sweden?',
         correctPool: ['Stockholm'],
-        wrongPool: ['Gothenburg', 'Malmö', 'Uppsala'],
+        wrongPool: ["Gothenburg", "Malmö", "Uppsala", "Oslo", "Västerås"],
     },
     {
         id: 'q2591',
@@ -945,7 +880,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Norway?',
         correctPool: ['Oslo'],
-        wrongPool: ['Bergen', 'Trondheim', 'Stavanger'],
+        wrongPool: ["Bergen", "Trondheim", "Stavanger", "Tromsø", "Stockholm"],
     },
     {
         id: 'q2592',
@@ -953,7 +888,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest river in India that flows entirely within India?',
         correctPool: ['Godavari'],
-        wrongPool: ['Ganga', 'Brahmaputra', 'Yamuna'],
+        wrongPool: ["Ganga", "Brahmaputra", "Yamuna", "Krishna", "Narmada"],
     },
     {
         id: 'q2593',
@@ -961,7 +896,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river is known as the Sorrow of Bihar?',
         correctPool: ['Kosi'],
-        wrongPool: ['Ganga', 'Son', 'Gandak'],
+        wrongPool: ["Ganga", "Son", "Gandak", "Bagmati", "Yamuna"],
     },
     {
         id: 'q2594',
@@ -969,7 +904,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river is known as the Sorrow of Bengal?',
         correctPool: ['Damodar'],
-        wrongPool: ['Hooghly', 'Teesta', 'Mahanadi'],
+        wrongPool: ["Hooghly", "Teesta", "Mahanadi", "Subarnarekha", "Rupnarayan"],
     },
     {
         id: 'q2595',
@@ -977,7 +912,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest lake in India?',
         correctPool: ['Chilika Lake'],
-        wrongPool: ['Wular Lake', 'Dal Lake', 'Sambhar Lake'],
+        wrongPool: ["Wular Lake", "Dal Lake", "Sambhar Lake", "Loktak Lake", "Vembanad Lake"],
     },
     {
         id: 'q2596',
@@ -985,15 +920,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest freshwater lake in India?',
         correctPool: ['Wular Lake'],
-        wrongPool: ['Chilika', 'Dal', 'Loktak'],
-    },
-    {
-        id: 'q2597',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which is the highest peak in India?',
-        correctPool: ['Kangchenjunga'],
-        wrongPool: ['Nanda Devi', 'K2', 'Kamet'],
+        wrongPool: ["Chilika", "Dal", "Loktak", "Vembanad", "Pulicat"],
     },
     {
         id: 'q2598',
@@ -1001,7 +928,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which peak is the highest in the Indian-administered Himalayas, found in Sikkim and Nepal?',
         correctPool: ['Kangchenjunga'],
-        wrongPool: ['Nanda Devi', 'Kamet', 'Nanga Parbat'],
+        wrongPool: ["Nanda Devi", "Kamet", "Nanga Parbat", "K2", "Trisul"],
     },
     {
         id: 'q2599',
@@ -1009,15 +936,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which state is Sundarbans mangrove forest located in?',
         correctPool: ['West Bengal'],
-        wrongPool: ['Odisha', 'Assam', 'Bihar'],
-    },
-    {
-        id: 'q2600',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which state is Kaziranga National Park in?',
-        correctPool: ['Assam'],
-        wrongPool: ['Odisha', 'West Bengal', 'Arunachal Pradesh'],
+        wrongPool: ["Odisha", "Assam", "Bihar", "Kerala", "Gujarat"],
     },
     {
         id: 'q2601',
@@ -1025,15 +944,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which state is Gir National Park in?',
         correctPool: ['Gujarat'],
-        wrongPool: ['Rajasthan', 'Madhya Pradesh', 'Maharashtra'],
-    },
-    {
-        id: 'q2602',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which state is Jim Corbett National Park in?',
-        correctPool: ['Uttarakhand'],
-        wrongPool: ['Himachal Pradesh', 'Uttar Pradesh', 'Haryana'],
+        wrongPool: ["Rajasthan", "Madhya Pradesh", "Maharashtra", "Karnataka", "Goa"],
     },
     {
         id: 'q2603',
@@ -1041,7 +952,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian state shares the longest border with Bangladesh?',
         correctPool: ['West Bengal'],
-        wrongPool: ['Assam', 'Tripura', 'Meghalaya'],
+        wrongPool: ["Assam", "Tripura", "Meghalaya", "Mizoram", "Bihar"],
     },
     {
         id: 'q2604',
@@ -1049,31 +960,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian state is bordered by the most other states?',
         correctPool: ['Uttar Pradesh'],
-        wrongPool: ['Madhya Pradesh', 'Maharashtra', 'Assam'],
-    },
-    {
-        id: 'q2605',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which strait separates India and Sri Lanka?',
-        correctPool: ['Palk Strait'],
-        wrongPool: ['Strait of Malacca', 'Bosphorus', 'Strait of Hormuz'],
-    },
-    {
-        id: 'q2606',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which strait separates Europe from Africa?',
-        correctPool: ['Strait of Gibraltar'],
-        wrongPool: ['Bosphorus', 'Strait of Hormuz', 'Bering Strait'],
-    },
-    {
-        id: 'q2607',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which canal links the Mediterranean to the Red Sea?',
-        correctPool: ['Suez Canal'],
-        wrongPool: ['Panama Canal', 'Kiel Canal', 'Erie Canal'],
+        wrongPool: ["Madhya Pradesh", "Maharashtra", "Assam", "Rajasthan", "Karnataka"],
     },
     {
         id: 'q2608',
@@ -1081,15 +968,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which canal links the Atlantic and Pacific oceans?',
         correctPool: ['Panama Canal'],
-        wrongPool: ['Suez Canal', 'Kiel Canal', 'Corinth Canal'],
-    },
-    {
-        id: 'q2609',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which is the largest island in the world?',
-        correctPool: ['Greenland'],
-        wrongPool: ['Borneo', 'Madagascar', 'New Guinea'],
+        wrongPool: ["Suez Canal", "Kiel Canal", "Corinth Canal", "Rhine–Main Canal", "Volga–Don Canal"],
     },
     {
         id: 'q2610',
@@ -1097,7 +976,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest island country in the world?',
         correctPool: ['Indonesia'],
-        wrongPool: ['Japan', 'Philippines', 'Madagascar'],
+        wrongPool: ["Japan", "Philippines", "Madagascar", "Sri Lanka", "New Zealand"],
     },
     {
         id: 'q2611',
@@ -1105,7 +984,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest mountain range in the world on land?',
         correctPool: ['Andes'],
-        wrongPool: ['Himalayas', 'Rockies', 'Alps'],
+        wrongPool: ["Himalayas", "Rockies", "Alps", "Urals", "Atlas Mountains"],
     },
     {
         id: 'q2612',
@@ -1113,15 +992,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the deepest ocean trench?',
         correctPool: ['Mariana Trench'],
-        wrongPool: ['Tonga Trench', 'Java Trench', 'Puerto Rico Trench'],
-    },
-    {
-        id: 'q2613',
-        difficulty: 'medium',
-        category: 'geography',
-        prompt: 'Which is the largest lake by area in the world?',
-        correctPool: ['Caspian Sea'],
-        wrongPool: ['Lake Superior', 'Lake Victoria', 'Lake Baikal'],
+        wrongPool: ["Tonga Trench", "Java Trench", "Puerto Rico Trench", "Kermadec Trench", "Peru-Chile Trench"],
     },
     {
         id: 'q2614',
@@ -1129,7 +1000,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the most populous country in Africa?',
         correctPool: ['Nigeria'],
-        wrongPool: ['Ethiopia', 'Egypt', 'DR Congo'],
+        wrongPool: ["Ethiopia", "Egypt", "DR Congo", "South Africa", "Kenya"],
     },
     {
         id: 'q2615',
@@ -1137,7 +1008,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is both in Europe and Asia and has Istanbul as its largest city?',
         correctPool: ['Turkey'],
-        wrongPool: ['Greece', 'Russia', 'Cyprus', 'Georgia'],
+        wrongPool: ["Greece", "Russia", "Cyprus", "Georgia", "Armenia"],
     },
     {
         id: 'q2616',
@@ -1145,7 +1016,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which line divides the Earth into the Northern and Southern Hemispheres?',
         correctPool: ['Equator'],
-        wrongPool: ['Prime Meridian', 'Tropic of Cancer', 'International Date Line'],
+        wrongPool: ["Prime Meridian", "Tropic of Cancer", "International Date Line", "Tropic of Capricorn", "Arctic Circle"],
     },
     {
         id: 'q2617',
@@ -1153,7 +1024,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which line passes through Greenwich, London?',
         correctPool: ['Prime Meridian'],
-        wrongPool: ['Equator', 'Tropic of Cancer', 'Arctic Circle'],
+        wrongPool: ["Equator", "Tropic of Cancer", "Arctic Circle", "International Date Line", "Tropic of Capricorn"],
     },
     {
         id: 'q2618',
@@ -1161,7 +1032,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which tropic passes through India?',
         correctPool: ['Tropic of Cancer'],
-        wrongPool: ['Tropic of Capricorn', 'Equator', 'Arctic Circle'],
+        wrongPool: ["Tropic of Capricorn", "Equator", "Arctic Circle", "Antarctic Circle", "Prime Meridian"],
     },
     {
         id: 'q2619',
@@ -1170,7 +1041,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian state does the Tropic of Cancer NOT pass through?',
         correctPool: ['Odisha'],
-        wrongPool: ['Gujarat', 'Rajasthan', 'West Bengal'],
+        wrongPool: ["Gujarat", "Rajasthan", "West Bengal", "Jharkhand", "Tripura"],
     },
     {
         id: 'q2620',
@@ -1179,7 +1050,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Through how many Indian states does the Tropic of Cancer pass?',
         correctPool: ['Eight'],
-        wrongPool: ['Six', 'Seven', 'Nine', 'Ten'],
+        wrongPool: ["Six", "Seven", "Nine", "Ten", "Five"],
     },
     {
         id: 'q2622',
@@ -1188,7 +1059,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the southernmost point of India?',
         correctPool: ['Indira Point'],
-        wrongPool: ['Kanyakumari', 'Cape Comorin', 'Lakshadweep'],
+        wrongPool: ["Kanyakumari", "Cape Comorin", "Lakshadweep", "Rameswaram", "Minicoy"],
     },
     {
         id: 'q2623',
@@ -1196,7 +1067,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the highest plateau in the world?',
         correctPool: ['Tibetan Plateau'],
-        wrongPool: ['Deccan Plateau', 'Altiplano', 'Colorado Plateau'],
+        wrongPool: ["Deccan Plateau", "Altiplano", "Colorado Plateau", "Ethiopian Highlands", "Iranian Plateau"],
     },
     {
         id: 'q2624',
@@ -1205,7 +1076,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the longest river in Europe?',
         correctPool: ['Volga'],
-        wrongPool: ['Danube', 'Rhine', 'Seine'],
+        wrongPool: ["Danube", "Rhine", "Seine", "Thames", "Elbe"],
     },
     {
         id: 'q2626',
@@ -1214,7 +1085,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river runs through Vienna, Budapest and Belgrade?',
         correctPool: ['Danube'],
-        wrongPool: ['Rhine', 'Elbe', 'Seine'],
+        wrongPool: ["Rhine", "Elbe", "Seine", "Vistula", "Volga"],
     },
     {
         id: 'q2627',
@@ -1223,7 +1094,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which river forms the border between the US and Mexico?',
         correctPool: ['Rio Grande'],
-        wrongPool: ['Colorado', 'Mississippi', 'Missouri'],
+        wrongPool: ["Colorado", "Mississippi", "Missouri", "Columbia", "Ohio"],
     },
     {
         id: 'q2628',
@@ -1232,7 +1103,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which African lake is the largest by area?',
         correctPool: ['Lake Victoria'],
-        wrongPool: ['Lake Tanganyika', 'Lake Malawi', 'Lake Chad'],
+        wrongPool: ["Lake Tanganyika", "Lake Malawi", "Lake Chad", "Lake Turkana", "Lake Albert"],
     },
     {
         id: 'q2629',
@@ -1241,7 +1112,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest hot desert after the Sahara?',
         correctPool: ['Arabian Desert'],
-        wrongPool: ['Gobi', 'Kalahari', 'Great Victoria'],
+        wrongPool: ["Gobi", "Kalahari", "Great Victoria", "Thar", "Mojave"],
     },
     {
         id: 'q2630',
@@ -1250,7 +1121,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which desert is the driest non-polar desert on Earth?',
         correctPool: ['Atacama'],
-        wrongPool: ['Sahara', 'Gobi', 'Namib'],
+        wrongPool: ["Sahara", "Gobi", "Namib", "Thar", "Mojave"],
     },
     {
         id: 'q2632',
@@ -1259,7 +1130,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the most official languages?',
         correctPool: ['Zimbabwe'],
-        wrongPool: ['India', 'South Africa', 'Switzerland'],
+        wrongPool: ["India", "South Africa", "Switzerland", "Canada", "Belgium"],
     },
     {
         id: 'q2633',
@@ -1268,7 +1139,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country contains the most lakes in the world?',
         correctPool: ['Canada'],
-        wrongPool: ['Finland', 'Russia', 'United States'],
+        wrongPool: ["Finland", "Russia", "United States", "Brazil", "Sweden"],
     },
     {
         id: 'q2634',
@@ -1277,7 +1148,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the only country to span all four hemispheres?',
         correctPool: ['Kiribati'],
-        wrongPool: ['Indonesia', 'Ecuador', 'Brazil'],
+        wrongPool: ["Indonesia", "Ecuador", "Brazil", "Kenya", "Singapore"],
     },
     {
         id: 'q2635',
@@ -1286,7 +1157,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the landlocked country entirely surrounded by South Africa?',
         correctPool: ['Lesotho'],
-        wrongPool: ['Eswatini', 'Botswana', 'Zimbabwe'],
+        wrongPool: ["Eswatini", "Botswana", "Zimbabwe", "Namibia", "Malawi"],
     },
     {
         id: 'q2636',
@@ -1295,7 +1166,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the city of Timbuktu?',
         correctPool: ['Mali'],
-        wrongPool: ['Niger', 'Chad', 'Sudan'],
+        wrongPool: ["Niger", "Chad", "Sudan", "Mauritania", "Senegal"],
     },
     {
         id: 'q2638',
@@ -1304,7 +1175,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Uzbekistan?',
         correctPool: ['Tashkent'],
-        wrongPool: ['Samarkand', 'Bukhara', 'Almaty'],
+        wrongPool: ["Samarkand", "Bukhara", "Almaty", "Khiva", "Bishkek"],
     },
     {
         id: 'q2640',
@@ -1312,7 +1183,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Finland?',
         correctPool: ['Helsinki'],
-        wrongPool: ['Espoo', 'Tampere', 'Turku'],
+        wrongPool: ["Espoo", "Tampere", "Turku", "Oulu", "Stockholm"],
     },
     {
         id: 'q2641',
@@ -1320,7 +1191,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Poland?',
         correctPool: ['Warsaw'],
-        wrongPool: ['Krakow', 'Gdańsk', 'Wrocław'],
+        wrongPool: ["Krakow", "Gdańsk", "Wrocław", "Poznań", "Łódź"],
     },
     {
         id: 'q2642',
@@ -1328,7 +1199,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of the Czech Republic?',
         correctPool: ['Prague'],
-        wrongPool: ['Brno', 'Ostrava', 'Pilsen'],
+        wrongPool: ["Brno", "Ostrava", "Pilsen", "Bratislava", "Olomouc"],
     },
     {
         id: 'q2643',
@@ -1336,7 +1207,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Hungary?',
         correctPool: ['Budapest'],
-        wrongPool: ['Debrecen', 'Szeged', 'Pécs'],
+        wrongPool: ["Debrecen", "Szeged", "Pécs", "Győr", "Vienna"],
     },
     {
         id: 'q2644',
@@ -1344,7 +1215,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'What is the capital of Austria?',
         correctPool: ['Vienna'],
-        wrongPool: ['Salzburg', 'Graz', 'Innsbruck'],
+        wrongPool: ["Salzburg", "Graz", "Innsbruck", "Linz", "Munich"],
     },
     {
         id: 'q2645',
@@ -1352,7 +1223,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian state has the highest literacy rate?',
         correctPool: ['Kerala'],
-        wrongPool: ['Goa', 'Mizoram', 'Tripura'],
+        wrongPool: ["Goa", "Mizoram", "Tripura", "Himachal Pradesh", "Maharashtra"],
     },
     {
         id: 'q2646',
@@ -1361,7 +1232,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian state has the lowest population density in the Union?',
         correctPool: ['Arunachal Pradesh'],
-        wrongPool: ['Sikkim', 'Mizoram', 'Nagaland'],
+        wrongPool: ["Sikkim", "Mizoram", "Nagaland", "Himachal Pradesh", "Manipur"],
     },
     {
         id: 'q2647',
@@ -1370,7 +1241,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Union Territory has the capital Kavaratti?',
         correctPool: ['Lakshadweep'],
-        wrongPool: ['Puducherry', 'Daman and Diu', 'Andaman and Nicobar'],
+        wrongPool: ["Puducherry", "Daman and Diu", "Andaman and Nicobar", "Ladakh", "Chandigarh"],
     },
     {
         id: 'q2648',
@@ -1378,7 +1249,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Union Territory has Port Blair as capital?',
         correctPool: ['Andaman and Nicobar Islands'],
-        wrongPool: ['Lakshadweep', 'Puducherry', 'Chandigarh'],
+        wrongPool: ["Lakshadweep", "Puducherry", "Chandigarh", "Daman and Diu", "Ladakh"],
     },
     {
         id: 'q2649',
@@ -1386,7 +1257,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which hill station is known as the Queen of Hill Stations in South India?',
         correctPool: ['Ooty'],
-        wrongPool: ['Munnar', 'Kodaikanal', 'Coorg'],
+        wrongPool: ["Munnar", "Kodaikanal", "Coorg", "Wayanad", "Yercaud"],
     },
     {
         id: 'q2650',
@@ -1395,7 +1266,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which pass connects Kashmir valley to Ladakh?',
         correctPool: ['Zoji La'],
-        wrongPool: ['Nathu La', 'Khardung La', 'Rohtang'],
+        wrongPool: ["Nathu La", "Khardung La", "Rohtang", "Banihal", "Shipki La"],
     },
     {
         id: 'q2651',
@@ -1404,23 +1275,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which pass connects Sikkim to Tibet?',
         correctPool: ['Nathu La'],
-        wrongPool: ['Zoji La', 'Khardung La', 'Shipki La'],
-    },
-    {
-        id: 'q2652',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which continent is Egypt in?',
-        correctPool: ['Africa'],
-        wrongPool: ['Asia', 'Europe', 'South America'],
-    },
-    {
-        id: 'q2653',
-        difficulty: 'easy',
-        category: 'geography',
-        prompt: 'Which continent is Brazil in?',
-        correctPool: ['South America'],
-        wrongPool: ['North America', 'Africa', 'Europe'],
+        wrongPool: ["Zoji La", "Khardung La", "Shipki La", "Rohtang", "Banihal"],
     },
     {
         id: 'q2654',
@@ -1428,7 +1283,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which continent is India in?',
         correctPool: ['Asia'],
-        wrongPool: ['Africa', 'Europe', 'Oceania'],
+        wrongPool: ["Africa", "Europe", "Oceania", "South America", "North America"],
     },
     {
         id: 'q2655',
@@ -1436,7 +1291,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which ocean lies to the south of India?',
         correctPool: ['Indian Ocean'],
-        wrongPool: ['Pacific Ocean', 'Atlantic Ocean', 'Arctic Ocean'],
+        wrongPool: ["Pacific Ocean", "Atlantic Ocean", "Arctic Ocean", "Southern Ocean", "Mediterranean"],
     },
     {
         id: 'q2656',
@@ -1444,7 +1299,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which sea lies to the west of India?',
         correctPool: ['Arabian Sea'],
-        wrongPool: ['Bay of Bengal', 'Red Sea', 'Black Sea'],
+        wrongPool: ["Bay of Bengal", "Red Sea", "Black Sea", "Andaman Sea", "Persian Gulf"],
     },
     {
         id: 'q2657',
@@ -1452,7 +1307,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which bay lies to the east of India?',
         correctPool: ['Bay of Bengal'],
-        wrongPool: ['Arabian Sea', 'Bay of Biscay', 'Gulf of Mexico'],
+        wrongPool: ["Arabian Sea", "Bay of Biscay", "Gulf of Mexico", "Gulf of Mannar", "Persian Gulf"],
     },
     {
         id: 'q2658',
@@ -1460,7 +1315,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the tallest building in the world, located in Dubai?',
         correctPool: ['Burj Khalifa'],
-        wrongPool: ['Taipei 101', 'Shanghai Tower', 'Petronas Towers'],
+        wrongPool: ["Taipei 101", "Shanghai Tower", "Petronas Towers", "One World Trade Center", "Lotte World Tower"],
     },
     {
         id: 'q2659',
@@ -1468,7 +1323,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country is home to the Amazon rainforest, mostly?',
         correctPool: ['Brazil'],
-        wrongPool: ['Peru', 'Colombia', 'Argentina'],
+        wrongPool: ["Peru", "Colombia", "Argentina", "Venezuela", "Bolivia"],
     },
     {
         id: 'q2660',
@@ -1476,7 +1331,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the capital of Sri Lanka\'s commercial hub?',
         correctPool: ['Colombo'],
-        wrongPool: ['Kandy', 'Galle', 'Jaffna'],
+        wrongPool: ["Kandy", "Galle", "Jaffna", "Trincomalee", "Negombo"],
     },
     {
         id: 'q2661',
@@ -1484,7 +1339,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the city of Venice?',
         correctPool: ['Italy'],
-        wrongPool: ['Spain', 'Greece', 'France'],
+        wrongPool: ["Spain", "Greece", "France", "Croatia", "Portugal"],
     },
     {
         id: 'q2662',
@@ -1492,7 +1347,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the pyramids of Giza?',
         correctPool: ['Egypt'],
-        wrongPool: ['Mexico', 'Sudan', 'Libya'],
+        wrongPool: ["Mexico", "Sudan", "Libya", "Iraq", "Peru"],
     },
     {
         id: 'q2663',
@@ -1500,7 +1355,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which country has the city of Dubai?',
         correctPool: ['United Arab Emirates'],
-        wrongPool: ['Saudi Arabia', 'Qatar', 'Oman'],
+        wrongPool: ["Saudi Arabia", "Qatar", "Oman", "Bahrain", "Kuwait"],
     },
     {
         id: 'q2664',
@@ -1508,7 +1363,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest city of Australia by population?',
         correctPool: ['Sydney'],
-        wrongPool: ['Melbourne', 'Brisbane', 'Perth'],
+        wrongPool: ["Melbourne", "Brisbane", "Perth", "Adelaide", "Canberra"],
     },
     {
         id: 'q2665',
@@ -1516,7 +1371,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the capital of Ghana?',
         correctPool: ['Accra'],
-        wrongPool: ['Kumasi', 'Lagos', 'Dakar'],
+        wrongPool: ["Kumasi", "Lagos", "Dakar", "Abidjan", "Takoradi"],
     },
     {
         id: 'q2666',
@@ -1524,7 +1379,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which Indian city is known as the City of Lakes?',
         correctPool: ['Udaipur'],
-        wrongPool: ['Jaipur', 'Jodhpur', 'Bhopal'],
+        wrongPool: ["Jaipur", "Jodhpur", "Bhopal", "Ajmer", "Nainital"],
     },
     {
         id: 'q2667',
@@ -1532,7 +1387,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which is the largest city in Canada by population?',
         correctPool: ['Toronto'],
-        wrongPool: ['Vancouver', 'Montreal', 'Ottawa'],
+        wrongPool: ["Vancouver", "Montreal", "Ottawa", "Calgary", "Edmonton"],
     },
     {
         id: 'q2668',
@@ -1540,7 +1395,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: 'Which continent has the most countries?',
         correctPool: ['Africa'],
-        wrongPool: ['Asia', 'Europe', 'South America'],
+        wrongPool: ["Asia", "Europe", "South America", "Oceania", "North America"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1550,7 +1405,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the longest river in Asia?",
         correctPool: ["Yangtze"],
-        wrongPool: ["Ganges", "Mekong", "Indus", "Yellow River"],
+        wrongPool: ["Ganges", "Mekong", "Indus", "Yellow River", "Brahmaputra"],
     },
     {
         id: 'q4311',
@@ -1559,7 +1414,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which river carries the most water in the world?",
         correctPool: ["Amazon"],
-        wrongPool: ["Nile", "Congo", "Yangtze", "Mississippi"],
+        wrongPool: ["Nile", "Congo", "Yangtze", "Mississippi", "Mekong"],
     },
     {
         id: 'q4312',
@@ -1568,7 +1423,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which African country has the largest population?",
         correctPool: ["Nigeria"],
-        wrongPool: ["Egypt", "Ethiopia", "South Africa", "DR Congo"],
+        wrongPool: ["Egypt", "Ethiopia", "South Africa", "DR Congo", "Kenya"],
     },
     {
         id: 'q4313',
@@ -1577,7 +1432,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which country is called the 'Land of a Thousand Lakes'?",
         correctPool: ["Finland"],
-        wrongPool: ["Canada", "Sweden", "Norway", "Switzerland"],
+        wrongPool: ["Canada", "Sweden", "Norway", "Switzerland", "Scotland"],
     },
     {
         id: 'q4314',
@@ -1586,7 +1441,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which strait separates Asia from North America?",
         correctPool: ["Bering Strait"],
-        wrongPool: ["Strait of Hormuz", "Strait of Malacca", "Davis Strait", "Cook Strait"],
+        wrongPool: ["Strait of Hormuz", "Strait of Malacca", "Davis Strait", "Cook Strait", "Strait of Gibraltar"],
     },
     {
         id: 'q4315',
@@ -1595,7 +1450,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which narrow sea route near Singapore links the Indian and Pacific Oceans?",
         correctPool: ["Strait of Malacca"],
-        wrongPool: ["Strait of Hormuz", "Sunda Strait", "Lombok Strait", "Palk Strait"],
+        wrongPool: ["Strait of Hormuz", "Sunda Strait", "Lombok Strait", "Palk Strait", "Bass Strait"],
     },
     {
         id: 'q4316',
@@ -1604,7 +1459,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which line formed the border between India and Pakistan at Partition?",
         correctPool: ["Radcliffe Line"],
-        wrongPool: ["McMahon Line", "Durand Line", "Line of Control", "Maginot Line"],
+        wrongPool: ["McMahon Line", "Durand Line", "Line of Control", "Maginot Line", "Mason-Dixon Line"],
     },
     {
         id: 'q4317',
@@ -1613,7 +1468,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which line marks the India–China border in the east?",
         correctPool: ["McMahon Line"],
-        wrongPool: ["Radcliffe Line", "Durand Line", "Line of Actual Control", "Curzon Line"],
+        wrongPool: ["Radcliffe Line", "Durand Line", "Line of Actual Control", "Curzon Line", "Maginot Line"],
     },
     {
         id: 'q4318',
@@ -1622,7 +1477,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "In which country is Angkor Wat?",
         correctPool: ["Cambodia"],
-        wrongPool: ["Thailand", "Laos", "Vietnam", "Myanmar"],
+        wrongPool: ["Thailand", "Laos", "Vietnam", "Myanmar", "Indonesia"],
     },
     {
         id: 'q4319',
@@ -1631,7 +1486,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "In which country is the ancient city of Petra?",
         correctPool: ["Jordan"],
-        wrongPool: ["Egypt", "Syria", "Lebanon", "Israel"],
+        wrongPool: ["Egypt", "Syria", "Lebanon", "Israel", "Saudi Arabia"],
     },
     {
         id: 'q4320',
@@ -1640,7 +1495,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Victoria Falls lies on the border of Zambia and which country?",
         correctPool: ["Zimbabwe"],
-        wrongPool: ["Botswana", "Mozambique", "Malawi", "Namibia"],
+        wrongPool: ["Botswana", "Mozambique", "Malawi", "Namibia", "Angola"],
     },
     {
         id: 'q4321',
@@ -1649,7 +1504,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which desert covers much of Mongolia and northern China?",
         correctPool: ["Gobi"],
-        wrongPool: ["Taklamakan", "Thar", "Karakum", "Kalahari"],
+        wrongPool: ["Taklamakan", "Thar", "Karakum", "Kalahari", "Sahara"],
     },
     {
         id: 'q4322',
@@ -1658,16 +1513,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which Indian city stands on the Sabarmati river?",
         correctPool: ["Ahmedabad"],
-        wrongPool: ["Surat", "Vadodara", "Jaipur", "Udaipur"],
-    },
-    {
-        id: 'q4323',
-        difficulty: 'hard',
-        level: 5,
-        category: 'geography',
-        prompt: "Which is India's easternmost state?",
-        correctPool: ["Arunachal Pradesh"],
-        wrongPool: ["Assam", "Nagaland", "Manipur", "Mizoram"],
+        wrongPool: ["Surat", "Vadodara", "Jaipur", "Udaipur", "Rajkot"],
     },
     {
         id: 'q4324',
@@ -1676,7 +1522,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which European city is built on more than a hundred small islands linked by canals?",
         correctPool: ["Venice"],
-        wrongPool: ["Amsterdam", "Stockholm", "Bruges", "Copenhagen"],
+        wrongPool: ["Amsterdam", "Stockholm", "Bruges", "Copenhagen", "Hamburg"],
     },
     {
         id: 'q4325',
@@ -1685,7 +1531,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Laos?",
         correctPool: ["Vientiane"],
-        wrongPool: ["Phnom Penh", "Luang Prabang", "Yangon", "Hanoi"],
+        wrongPool: ["Phnom Penh", "Luang Prabang", "Yangon", "Hanoi", "Bangkok"],
     },
     {
         id: 'q4326',
@@ -1694,7 +1540,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Kyrgyzstan?",
         correctPool: ["Bishkek"],
-        wrongPool: ["Almaty", "Dushanbe", "Tashkent", "Ashgabat"],
+        wrongPool: ["Almaty", "Dushanbe", "Tashkent", "Ashgabat", "Osh"],
     },
     {
         id: 'q4327',
@@ -1703,7 +1549,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Madagascar?",
         correctPool: ["Antananarivo"],
-        wrongPool: ["Toamasina", "Mahajanga", "Port Louis", "Moroni"],
+        wrongPool: ["Toamasina", "Mahajanga", "Port Louis", "Moroni", "Antsirabe"],
     },
     {
         id: 'q4328',
@@ -1712,7 +1558,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the official capital of Tanzania?",
         correctPool: ["Dodoma"],
-        wrongPool: ["Dar es Salaam", "Arusha", "Zanzibar City", "Mwanza"],
+        wrongPool: ["Dar es Salaam", "Arusha", "Zanzibar City", "Mwanza", "Morogoro"],
     },
     {
         id: 'q4329',
@@ -1721,7 +1567,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the official capital of Côte d'Ivoire (Ivory Coast)?",
         correctPool: ["Yamoussoukro"],
-        wrongPool: ["Abidjan", "Bouaké", "Accra", "Dakar"],
+        wrongPool: ["Abidjan", "Bouaké", "Accra", "Dakar", "Lomé"],
     },
     {
         id: 'q4330',
@@ -1730,7 +1576,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the official capital of Sri Lanka?",
         correctPool: ["Sri Jayawardenepura Kotte"],
-        wrongPool: ["Colombo", "Kandy", "Galle", "Jaffna"],
+        wrongPool: ["Colombo", "Kandy", "Galle", "Jaffna", "Trincomalee"],
     },
     {
         id: 'q4331',
@@ -1739,7 +1585,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Liechtenstein?",
         correctPool: ["Vaduz"],
-        wrongPool: ["Schaan", "Bern", "Monaco", "Luxembourg"],
+        wrongPool: ["Schaan", "Bern", "Monaco", "Luxembourg", "Zurich"],
     },
     {
         id: 'q4332',
@@ -1748,7 +1594,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which country has the most islands in the world?",
         correctPool: ["Sweden"],
-        wrongPool: ["Indonesia", "Philippines", "Norway", "Canada"],
+        wrongPool: ["Indonesia", "Philippines", "Norway", "Canada", "Japan"],
     },
     {
         id: 'q4333',
@@ -1757,7 +1603,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which sea has no coastline at all?",
         correctPool: ["Sargasso Sea"],
-        wrongPool: ["Caspian Sea", "Dead Sea", "Coral Sea", "Aral Sea"],
+        wrongPool: ["Caspian Sea", "Dead Sea", "Coral Sea", "Aral Sea", "Sea of Galilee"],
     },
     {
         id: 'q4334',
@@ -1766,7 +1612,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which African country avoided colonisation, apart from a brief Italian occupation?",
         correctPool: ["Ethiopia"],
-        wrongPool: ["Liberia", "Ghana", "Kenya", "Egypt"],
+        wrongPool: ["Liberia", "Ghana", "Kenya", "Egypt", "Morocco"],
     },
     {
         id: 'q4335',
@@ -1775,7 +1621,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which line has divided North and South Korea since 1945?",
         correctPool: ["38th parallel"],
-        wrongPool: ["17th parallel", "49th parallel", "Durand Line", "Oder–Neisse line"],
+        wrongPool: ["17th parallel", "49th parallel", "Durand Line", "Oder–Neisse line", "Mason–Dixon line"],
     },
     {
         id: 'q4336',
@@ -1784,7 +1630,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which line marks the border between Pakistan and Afghanistan?",
         correctPool: ["Durand Line"],
-        wrongPool: ["Radcliffe Line", "McMahon Line", "Curzon Line", "Line of Control"],
+        wrongPool: ["Radcliffe Line", "McMahon Line", "Curzon Line", "Line of Control", "Oder–Neisse line"],
     },
     {
         id: 'q4337',
@@ -1793,7 +1639,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which country has the highest population density in the world?",
         correctPool: ["Monaco"],
-        wrongPool: ["Singapore", "Bangladesh", "Vatican City", "Hong Kong"],
+        wrongPool: ["Singapore", "Bangladesh", "Vatican City", "Hong Kong", "Malta"],
     },
     {
         id: 'q4338',
@@ -1802,7 +1648,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the highest active volcano in Europe?",
         correctPool: ["Mount Etna"],
-        wrongPool: ["Mount Vesuvius", "Stromboli", "Hekla", "Mount Elbrus"],
+        wrongPool: ["Mount Vesuvius", "Stromboli", "Hekla", "Mount Elbrus", "Mount Teide"],
     },
     {
         id: 'q4339',
@@ -1811,7 +1657,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Iguazu Falls lie on the border of Argentina and which country?",
         correctPool: ["Brazil"],
-        wrongPool: ["Paraguay", "Uruguay", "Chile", "Bolivia"],
+        wrongPool: ["Paraguay", "Uruguay", "Chile", "Bolivia", "Venezuela"],
     },
     {
         id: 'q4340',
@@ -1820,7 +1666,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the largest freshwater lake in the world by surface area?",
         correctPool: ["Lake Superior"],
-        wrongPool: ["Lake Victoria", "Lake Baikal", "Lake Huron", "Lake Tanganyika"],
+        wrongPool: ["Lake Victoria", "Lake Baikal", "Lake Huron", "Lake Tanganyika", "Lake Michigan"],
     },
     {
         id: 'q4341',
@@ -1829,7 +1675,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the only country that lies entirely above 1,000 metres in elevation?",
         correctPool: ["Lesotho"],
-        wrongPool: ["Bhutan", "Nepal", "Andorra", "Switzerland"],
+        wrongPool: ["Bhutan", "Nepal", "Andorra", "Switzerland", "Mongolia"],
     },
     {
         id: 'q4342',
@@ -1838,7 +1684,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which country has the longest land border with India?",
         correctPool: ["Bangladesh"],
-        wrongPool: ["China", "Pakistan", "Nepal", "Myanmar"],
+        wrongPool: ["China", "Pakistan", "Nepal", "Myanmar", "Bhutan"],
     },
     {
         id: 'q4343',
@@ -1847,7 +1693,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the largest island in the Mediterranean Sea?",
         correctPool: ["Sicily"],
-        wrongPool: ["Sardinia", "Cyprus", "Crete", "Corsica"],
+        wrongPool: ["Sardinia", "Cyprus", "Crete", "Corsica", "Malta"],
     },
     {
         id: 'q4351',
@@ -1856,7 +1702,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Arunachal Pradesh?",
         correctPool: ["Itanagar"],
-        wrongPool: ["Tawang", "Ziro", "Pasighat", "Aizawl"],
+        wrongPool: ["Tawang", "Ziro", "Pasighat", "Aizawl", "Bomdila"],
     },
     {
         id: 'q4352',
@@ -1865,7 +1711,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Meghalaya?",
         correctPool: ["Shillong"],
-        wrongPool: ["Cherrapunji", "Tura", "Kohima", "Guwahati"],
+        wrongPool: ["Cherrapunji", "Tura", "Kohima", "Guwahati", "Jowai"],
     },
     {
         id: 'q4353',
@@ -1874,7 +1720,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Sikkim?",
         correctPool: ["Gangtok"],
-        wrongPool: ["Namchi", "Pelling", "Darjeeling", "Shillong"],
+        wrongPool: ["Namchi", "Pelling", "Darjeeling", "Shillong", "Mangan"],
     },
     {
         id: 'q4354',
@@ -1883,7 +1729,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which mountains separate the Deccan plateau from India's western coastal plain?",
         correctPool: ["Western Ghats"],
-        wrongPool: ["Eastern Ghats", "Aravalli Range", "Vindhya Range", "Satpura Range"],
+        wrongPool: ["Eastern Ghats", "Aravalli Range", "Vindhya Range", "Satpura Range", "Shivalik Hills"],
     },
     {
         id: 'q4355',
@@ -1892,7 +1738,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of the Australian state of Victoria?",
         correctPool: ["Melbourne"],
-        wrongPool: ["Sydney", "Brisbane", "Adelaide", "Perth"],
+        wrongPool: ["Sydney", "Brisbane", "Adelaide", "Perth", "Hobart"],
     },
     {
         id: 'q4356',
@@ -1901,7 +1747,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Mizoram?",
         correctPool: ["Aizawl"],
-        wrongPool: ["Imphal", "Agartala", "Kohima", "Lunglei"],
+        wrongPool: ["Imphal", "Agartala", "Kohima", "Lunglei", "Shillong"],
     },
     {
         id: 'q4357',
@@ -1910,7 +1756,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "What is the capital of Nagaland?",
         correctPool: ["Kohima"],
-        wrongPool: ["Dimapur", "Imphal", "Aizawl", "Mokokchung"],
+        wrongPool: ["Dimapur", "Imphal", "Aizawl", "Mokokchung", "Wokha"],
     },
     {
         id: 'q4358',
@@ -1919,7 +1765,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which is the highest peak of the Western Ghats?",
         correctPool: ["Anamudi"],
-        wrongPool: ["Doddabetta", "Mullayanagiri", "Kalsubai", "Meesapulimala"],
+        wrongPool: ["Doddabetta", "Mullayanagiri", "Kalsubai", "Meesapulimala", "Agasthyamala"],
     },
     {
         id: 'q4359',
@@ -1928,7 +1774,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which Indian river flows west to the Arabian Sea through a rift valley?",
         correctPool: ["Narmada"],
-        wrongPool: ["Godavari", "Krishna", "Mahanadi", "Kaveri"],
+        wrongPool: ["Godavari", "Krishna", "Mahanadi", "Kaveri", "Tungabhadra"],
     },
     {
         id: 'q4360',
@@ -1937,7 +1783,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which tiny country is surrounded entirely by Italy, besides Vatican City?",
         correctPool: ["San Marino"],
-        wrongPool: ["Monaco", "Andorra", "Malta", "Liechtenstein"],
+        wrongPool: ["Monaco", "Andorra", "Malta", "Liechtenstein", "Luxembourg"],
     },
     {
         id: 'q4361',
@@ -1946,7 +1792,7 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which of these is one of only two doubly landlocked countries?",
         correctPool: ["Uzbekistan"],
-        wrongPool: ["Kazakhstan", "Mongolia", "Nepal", "Switzerland"],
+        wrongPool: ["Kazakhstan", "Mongolia", "Nepal", "Switzerland", "Turkmenistan"],
     },
     {
         id: 'q4362',
@@ -1955,6 +1801,6 @@ export const geographyQuestions: QuizQuestion[] = [
         category: 'geography',
         prompt: "Which river forms much of the border between Germany and France?",
         correctPool: ["Rhine"],
-        wrongPool: ["Danube", "Moselle", "Seine", "Elbe"],
+        wrongPool: ["Danube", "Moselle", "Seine", "Elbe", "Oder"],
     },
 ];

@@ -11,20 +11,12 @@ export const footballQuestions: QuizQuestion[] = [
         wrongPool: ['Touchdown', 'Home run', 'Strike', 'Slam dunk', 'LBW'],
     },
     {
-        id: 'q313',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Which country has won the most FIFA World Cups?',
-        correctPool: ['Brazil'],
-        wrongPool: ['Germany', 'Italy', 'Argentina', 'France'],
-    },
-    {
         id: 'q396',
         difficulty: 'easy',
         category: 'football',
         prompt: 'How long is a professional football match, not counting stoppage time?',
         correctPool: ['90 minutes'],
-        wrongPool: ['80 minutes', '100 minutes', '60 minutes', '120 minutes'],
+        wrongPool: ["80 minutes", "100 minutes", "60 minutes", "120 minutes", "75 minutes"],
     },
     {
         id: 'q397',
@@ -32,15 +24,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What does a referee show to send a player off?',
         correctPool: ['A red card'],
-        wrongPool: ['A yellow card', 'A blue card', 'A green card', 'A white card'],
-    },
-    {
-        id: 'q398',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Who scored the \'Hand of God\' goal?',
-        correctPool: ['Diego Maradona'],
-        wrongPool: ['Pelé', 'Lionel Messi', 'Zinedine Zidane', 'Ronaldo Nazário'],
+        wrongPool: ["A yellow card", "A blue card", "A green card", "A white card", "An orange card"],
     },
     {
         id: 'q399',
@@ -48,7 +32,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club is nicknamed \'The Red Devils\'?',
         correctPool: ['Manchester United'],
-        wrongPool: ['Liverpool', 'Arsenal', 'AC Milan', 'Bayern Munich'],
+        wrongPool: ["Liverpool", "Arsenal", "AC Milan", "Bayern Munich", "Juventus"],
     },
     {
         id: 'q400',
@@ -56,15 +40,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country hosted the 2022 FIFA World Cup?',
         correctPool: ['Qatar'],
-        wrongPool: ['Russia', 'UAE', 'Saudi Arabia', 'Brazil'],
-    },
-    {
-        id: 'q401',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Who won the 2022 FIFA World Cup?',
-        correctPool: ['Argentina'],
-        wrongPool: ['France', 'Croatia', 'Brazil', 'Morocco'],
+        wrongPool: ["Russia", "UAE", "Saudi Arabia", "Brazil", "Japan"],
     },
     {
         id: 'q403',
@@ -72,7 +48,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is India\'s all-time top men\'s international goalscorer?',
         correctPool: ['Sunil Chhetri'],
-        wrongPool: ['Bhaichung Bhutia', 'I. M. Vijayan', 'Jeje Lalpekhlua', 'Sandesh Jhingan'],
+        wrongPool: ["Bhaichung Bhutia", "I. M. Vijayan", "Jeje Lalpekhlua", "Sandesh Jhingan", "Udanta Singh"],
     },
     {
         id: 'q404',
@@ -80,7 +56,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which footballer is known as \'O Rei\' (The King)?',
         correctPool: ['Pelé'],
-        wrongPool: ['Ronaldinho', 'Garrincha', 'Zico', 'Romário'],
+        wrongPool: ["Ronaldinho", "Garrincha", "Zico", "Romário", "Eusébio"],
     },
     {
         id: 'q405',
@@ -88,7 +64,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the first FIFA World Cup in 1930?',
         correctPool: ['Uruguay'],
-        wrongPool: ['Argentina', 'Brazil', 'Italy', 'England'],
+        wrongPool: ["Argentina", "Brazil", "Italy", "England", "France"],
     },
     {
         id: 'q406',
@@ -97,7 +73,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who won the first Ballon d\'Or in 1956?',
         correctPool: ['Stanley Matthews'],
-        wrongPool: ['Alfredo Di Stéfano', 'Pelé', 'Ferenc Puskás', 'Lev Yashin'],
+        wrongPool: ["Alfredo Di Stéfano", "Pelé", "Ferenc Puskás", "Lev Yashin", "Johan Cruyff"],
     },
     {
         id: 'q407',
@@ -106,7 +82,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is the only goalkeeper to have won the Ballon d\'Or?',
         correctPool: ['Lev Yashin'],
-        wrongPool: ['Gianluigi Buffon', 'Manuel Neuer', 'Iker Casillas', 'Oliver Kahn'],
+        wrongPool: ["Gianluigi Buffon", "Manuel Neuer", "Iker Casillas", "Oliver Kahn", "Thibaut Courtois"],
     },
     {
         id: 'q408',
@@ -114,7 +90,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which is the only country to have played at every FIFA World Cup?',
         correctPool: ['Brazil'],
-        wrongPool: ['Germany', 'Italy', 'Argentina', 'England'],
+        wrongPool: ["Germany", "Italy", "Argentina", "England", "Spain"],
     },
     {
         id: 'q409',
@@ -123,7 +99,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'India qualified for, then withdrew from, which year\'s World Cup?',
         correctPool: ['1950'],
-        wrongPool: ['1954', '1962', '1938', '1966'],
+        wrongPool: ["1954", "1962", "1938", "1966", "1974"],
     },
     {
         id: 'q410',
@@ -131,7 +107,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club went unbeaten through the 2003–04 Premier League season?',
         correctPool: ['Arsenal'],
-        wrongPool: ['Chelsea', 'Manchester United', 'Liverpool', 'Manchester City'],
+        wrongPool: ["Chelsea", "Manchester United", "Liverpool", "Manchester City", "Leicester City"],
     },
     {
         id: 'q446',
@@ -179,7 +155,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2022 FIFA World Cup?',
         correctPool: ['Argentina'],
-        wrongPool: ['France', 'Brazil', 'Croatia', 'Germany'],
+        wrongPool: ["France", "Brazil", "Croatia", "Germany", "Spain"],
     },
     {
         id: 'q1198',
@@ -187,7 +163,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2018 FIFA World Cup?',
         correctPool: ['France'],
-        wrongPool: ['Croatia', 'Belgium', 'England', 'Brazil'],
+        wrongPool: ["Croatia", "Belgium", "England", "Brazil", "Argentina"],
     },
     {
         id: 'q1199',
@@ -195,7 +171,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2014 FIFA World Cup?',
         correctPool: ['Germany'],
-        wrongPool: ['Argentina', 'Netherlands', 'Brazil', 'Spain'],
+        wrongPool: ["Argentina", "Netherlands", "Brazil", "Spain", "Italy"],
     },
     {
         id: 'q1200',
@@ -203,7 +179,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2010 FIFA World Cup?',
         correctPool: ['Spain'],
-        wrongPool: ['Netherlands', 'Germany', 'Uruguay', 'Argentina'],
+        wrongPool: ["Netherlands", "Germany", "Uruguay", "Argentina", "Brazil"],
     },
     {
         id: 'q1201',
@@ -211,7 +187,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country has won the most men\'s FIFA World Cups?',
         correctPool: ['Brazil'],
-        wrongPool: ['Germany', 'Italy', 'Argentina', 'France'],
+        wrongPool: ["Germany", "Italy", "Argentina", "France", "England"],
     },
     {
         id: 'q1203',
@@ -219,7 +195,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who won the Golden Boot at the 2022 World Cup?',
         correctPool: ['Kylian Mbappe'],
-        wrongPool: ['Lionel Messi', 'Olivier Giroud', 'Julian Alvarez', 'Harry Kane'],
+        wrongPool: ["Lionel Messi", "Olivier Giroud", "Julian Alvarez", "Harry Kane", "Richarlison"],
     },
     {
         id: 'q1204',
@@ -227,7 +203,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who scored the famous "Hand of God" goal at the 1986 World Cup?',
         correctPool: ['Diego Maradona'],
-        wrongPool: ['Pele', 'Romario', 'Mario Kempes', 'Zico'],
+        wrongPool: ["Pele", "Romario", "Mario Kempes", "Zico", "Gabriel Batistuta"],
     },
     {
         id: 'q1205',
@@ -236,7 +212,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is the all-time top scorer in World Cup history?',
         correctPool: ['Miroslav Klose'],
-        wrongPool: ['Ronaldo Nazario', 'Gerd Muller', 'Pele', 'Just Fontaine'],
+        wrongPool: ["Ronaldo Nazario", "Gerd Muller", "Pele", "Just Fontaine", "Lionel Messi"],
     },
     {
         id: 'q1206',
@@ -245,7 +221,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who scored 13 goals in a single World Cup, in 1958?',
         correctPool: ['Just Fontaine'],
-        wrongPool: ['Pele', 'Gerd Muller', 'Eusebio', 'Sandor Kocsis'],
+        wrongPool: ["Pele", "Gerd Muller", "Eusebio", "Sandor Kocsis", "Ronaldo Nazário"],
     },
     {
         id: 'q1207',
@@ -253,7 +229,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club has won the most European Cup/Champions League titles?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['AC Milan', 'Bayern Munich', 'Liverpool', 'Barcelona'],
+        wrongPool: ["AC Milan", "Bayern Munich", "Liverpool", "Barcelona", "Ajax"],
     },
     {
         id: 'q1208',
@@ -261,7 +237,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at Old Trafford?',
         correctPool: ['Manchester United'],
-        wrongPool: ['Manchester City', 'Liverpool', 'Arsenal', 'Chelsea'],
+        wrongPool: ["Manchester City", "Liverpool", "Arsenal", "Chelsea", "Tottenham Hotspur"],
     },
     {
         id: 'q1209',
@@ -269,7 +245,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at Anfield?',
         correctPool: ['Liverpool'],
-        wrongPool: ['Everton', 'Chelsea', 'Tottenham', 'Newcastle United'],
+        wrongPool: ["Everton", "Chelsea", "Tottenham", "Newcastle United", "Manchester United"],
     },
     {
         id: 'q1210',
@@ -277,7 +253,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at Camp Nou?',
         correctPool: ['Barcelona'],
-        wrongPool: ['Real Madrid', 'Atletico Madrid', 'Valencia', 'Sevilla'],
+        wrongPool: ["Real Madrid", "Atletico Madrid", "Valencia", "Sevilla", "Athletic Bilbao"],
     },
     {
         id: 'q1211',
@@ -285,7 +261,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at the Santiago Bernabeu?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['Barcelona', 'Atletico Madrid', 'Sevilla', 'Villarreal'],
+        wrongPool: ["Barcelona", "Atletico Madrid", "Sevilla", "Villarreal", "Valencia"],
     },
     {
         id: 'q1212',
@@ -293,7 +269,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at the Allianz Arena?',
         correctPool: ['Bayern Munich'],
-        wrongPool: ['Borussia Dortmund', 'RB Leipzig', 'Schalke 04', 'Bayer Leverkusen'],
+        wrongPool: ["Borussia Dortmund", "RB Leipzig", "Schalke 04", "Bayer Leverkusen", "Eintracht Frankfurt"],
     },
     {
         id: 'q1213',
@@ -301,7 +277,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club shares San Siro with AC Milan?',
         correctPool: ['Inter Milan'],
-        wrongPool: ['Juventus', 'Napoli', 'AS Roma', 'Lazio'],
+        wrongPool: ["Juventus", "Napoli", "AS Roma", "Lazio", "Fiorentina"],
     },
     {
         id: 'q1215',
@@ -310,7 +286,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is the Premier League\'s all-time top scorer?',
         correctPool: ['Alan Shearer'],
-        wrongPool: ['Wayne Rooney', 'Harry Kane', 'Thierry Henry', 'Andy Cole'],
+        wrongPool: ["Wayne Rooney", "Harry Kane", "Thierry Henry", "Andy Cole", "Sergio Agüero"],
     },
     {
         id: 'q1216',
@@ -318,7 +294,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which manager led Manchester United for 26 years until 2013?',
         correctPool: ['Alex Ferguson'],
-        wrongPool: ['Arsene Wenger', 'Jose Mourinho', 'Matt Busby', 'David Moyes'],
+        wrongPool: ["Arsene Wenger", "Jose Mourinho", "Matt Busby", "David Moyes", "Ole Gunnar Solskjær"],
     },
     {
         id: 'q1217',
@@ -326,7 +302,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which manager led Arsenal from 1996 to 2018?',
         correctPool: ['Arsene Wenger'],
-        wrongPool: ['Alex Ferguson', 'Jose Mourinho', 'Unai Emery', 'Mikel Arteta'],
+        wrongPool: ["Alex Ferguson", "Jose Mourinho", "Unai Emery", "Mikel Arteta", "George Graham"],
     },
     {
         id: 'q1218',
@@ -334,7 +310,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which player has won the most Ballon d\'Or awards?',
         correctPool: ['Lionel Messi'],
-        wrongPool: ['Cristiano Ronaldo', 'Michel Platini', 'Johan Cruyff', 'Marco van Basten'],
+        wrongPool: ["Cristiano Ronaldo", "Michel Platini", "Johan Cruyff", "Marco van Basten", "Ronaldinho"],
     },
     {
         id: 'q1219',
@@ -342,15 +318,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many Ballon d\'Or awards has Lionel Messi won?',
         correctPool: ['Eight'],
-        wrongPool: ['Six', 'Seven', 'Nine', 'Five'],
-    },
-    {
-        id: 'q1220',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'What colour card sends a player off the pitch?',
-        correctPool: ['Red'],
-        wrongPool: ['Yellow', 'Green', 'Blue', 'Orange'],
+        wrongPool: ["Six", "Seven", "Nine", "Five", "Ten"],
     },
     {
         id: 'q1221',
@@ -358,7 +326,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many minutes are in a standard football match, excluding stoppage time?',
         correctPool: ['90'],
-        wrongPool: ['80', '70', '100', '120'],
+        wrongPool: ["80", "70", "100", "120", "60"],
     },
     {
         id: 'q1222',
@@ -367,7 +335,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'A goal cannot be scored directly from which restart?',
         correctPool: ['Throw-in'],
-        wrongPool: ['Corner kick', 'Penalty kick', 'Direct free kick', 'Kick-off'],
+        wrongPool: ["Corner kick", "Penalty kick", "Direct free kick", "Kick-off", "Goal kick"],
     },
     {
         id: 'q1223',
@@ -375,7 +343,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who won the 2023-24 Premier League?',
         correctPool: ['Manchester City'],
-        wrongPool: ['Arsenal', 'Liverpool', 'Aston Villa', 'Chelsea'],
+        wrongPool: ["Arsenal", "Liverpool", "Aston Villa", "Chelsea", "Manchester United"],
     },
     {
         id: 'q1224',
@@ -383,7 +351,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club won the 2015-16 Premier League at 5000-1 odds?',
         correctPool: ['Leicester City'],
-        wrongPool: ['Tottenham Hotspur', 'Everton', 'West Ham United', 'Southampton'],
+        wrongPool: ["Tottenham Hotspur", "Everton", "West Ham United", "Southampton", "Aston Villa"],
     },
     {
         id: 'q1225',
@@ -391,7 +359,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won Euro 2020 (played in 2021)?',
         correctPool: ['Italy'],
-        wrongPool: ['England', 'Spain', 'France', 'Denmark'],
+        wrongPool: ["England", "Spain", "France", "Denmark", "Portugal"],
     },
     {
         id: 'q1226',
@@ -399,7 +367,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won Euro 2024?',
         correctPool: ['Spain'],
-        wrongPool: ['England', 'France', 'Germany', 'Portugal'],
+        wrongPool: ["England", "France", "Germany", "Portugal", "Italy"],
     },
     {
         id: 'q1227',
@@ -407,7 +375,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won Euro 2016?',
         correctPool: ['Portugal'],
-        wrongPool: ['France', 'Germany', 'Italy', 'Wales'],
+        wrongPool: ["France", "Germany", "Italy", "Wales", "Spain"],
     },
     {
         id: 'q1228',
@@ -415,15 +383,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club won the 2023-24 UEFA Champions League?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['Borussia Dortmund', 'Manchester City', 'Bayern Munich', 'Paris Saint-Germain'],
-    },
-    {
-        id: 'q1229',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Who is India\'s all-time top international goalscorer?',
-        correctPool: ['Sunil Chhetri'],
-        wrongPool: ['Bhaichung Bhutia', 'I. M. Vijayan', 'Sandesh Jhingan', 'Gurpreet Singh Sandhu'],
+        wrongPool: ["Borussia Dortmund", "Manchester City", "Bayern Munich", "Paris Saint-Germain", "Inter Milan"],
     },
     {
         id: 'q1230',
@@ -432,7 +392,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club did Pele spend most of his career with?',
         correctPool: ['Santos'],
-        wrongPool: ['Flamengo', 'Corinthians', 'Palmeiras', 'Sao Paulo'],
+        wrongPool: ["Flamengo", "Corinthians", "Palmeiras", "Sao Paulo", "Fluminense"],
     },
     {
         id: 'q1231',
@@ -441,7 +401,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country has won the most Africa Cup of Nations titles?',
         correctPool: ['Egypt'],
-        wrongPool: ['Cameroon', 'Ghana', 'Nigeria', 'Ivory Coast'],
+        wrongPool: ["Cameroon", "Ghana", "Nigeria", "Ivory Coast", "Senegal"],
     },
     {
         id: 'q1232',
@@ -450,7 +410,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2023 Women\'s World Cup?',
         correctPool: ['Spain'],
-        wrongPool: ['England', 'Australia', 'Sweden', 'United States'],
+        wrongPool: ["England", "Australia", "Sweden", "United States", "Germany"],
     },
     {
         id: 'q1233',
@@ -459,7 +419,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the 2019 Women\'s World Cup?',
         correctPool: ['United States'],
-        wrongPool: ['Netherlands', 'England', 'France', 'Sweden'],
+        wrongPool: ["Netherlands", "England", "France", "Sweden", "Germany"],
     },
     {
         id: 'q1266',
@@ -468,15 +428,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Indian football club won both the ISL League Shield and the ISL Cup in 2024-25?',
         correctPool: ['Mohun Bagan Super Giant'],
-        wrongPool: ['Mumbai City FC', 'Kerala Blasters', 'Bengaluru FC', 'FC Goa'],
-    },
-    {
-        id: 'q1686',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'How many players are in a football team on the pitch?',
-        correctPool: ['Eleven'],
-        wrongPool: ['Nine', 'Ten', 'Twelve', 'Seven'],
+        wrongPool: ["Mumbai City FC", "Kerala Blasters", "Bengaluru FC", "FC Goa", "East Bengal"],
     },
     {
         id: 'q1687',
@@ -484,7 +436,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which part of the body can outfield players not use to touch the ball?',
         correctPool: ['Hands'],
-        wrongPool: ['Head', 'Feet', 'Chest', 'Knees'],
+        wrongPool: ["Head", "Feet", "Chest", "Knees", "Thigh"],
     },
     {
         id: 'q1688',
@@ -492,7 +444,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which player is nicknamed CR7?',
         correctPool: ['Cristiano Ronaldo'],
-        wrongPool: ['Lionel Messi', 'Neymar', 'Kylian Mbappe', 'Luis Suarez'],
+        wrongPool: ["Lionel Messi", "Neymar", "Kylian Mbappe", "Luis Suarez", "Robert Lewandowski"],
     },
     {
         id: 'q1689',
@@ -500,7 +452,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country is Lionel Messi from?',
         correctPool: ['Argentina'],
-        wrongPool: ['Brazil', 'Spain', 'Portugal', 'Uruguay'],
+        wrongPool: ["Brazil", "Spain", "Portugal", "Uruguay", "Mexico"],
     },
     {
         id: 'q1690',
@@ -508,7 +460,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country is Neymar from?',
         correctPool: ['Brazil'],
-        wrongPool: ['Argentina', 'Portugal', 'Spain', 'Colombia'],
+        wrongPool: ["Argentina", "Portugal", "Spain", "Colombia", "Mexico"],
     },
     {
         id: 'q1691',
@@ -516,15 +468,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the trophy of the FIFA World Cup called?',
         correctPool: ['FIFA World Cup Trophy'],
-        wrongPool: ['Ballon d\'Or', 'Premier League Trophy', 'Copa America', 'Champions League Cup'],
-    },
-    {
-        id: 'q1692',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which colour card means a player is sent off?',
-        correctPool: ['Red'],
-        wrongPool: ['Yellow', 'Green', 'Blue', 'White'],
+        wrongPool: ["Ballon d'Or", "Premier League Trophy", "Copa America", "Champions League Cup", "Golden Boot"],
     },
     {
         id: 'q1693',
@@ -532,7 +476,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What do you call the player who guards the goal?',
         correctPool: ['Goalkeeper'],
-        wrongPool: ['Striker', 'Defender', 'Midfielder', 'Winger'],
+        wrongPool: ["Striker", "Defender", "Midfielder", "Winger", "Referee"],
     },
     {
         id: 'q1694',
@@ -540,15 +484,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How often is the FIFA World Cup held?',
         correctPool: ['Every four years'],
-        wrongPool: ['Every year', 'Every two years', 'Every three years', 'Every five years'],
-    },
-    {
-        id: 'q1695',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which country has won the most men\'s World Cups?',
-        correctPool: ['Brazil'],
-        wrongPool: ['Germany', 'Argentina', 'France', 'Italy'],
+        wrongPool: ["Every year", "Every two years", "Every three years", "Every five years", "Every six years"],
     },
     {
         id: 'q1851',
@@ -556,7 +492,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country is Kylian Mbappé from?',
         correctPool: ['France'],
-        wrongPool: ['Belgium', 'Spain', 'Cameroon', 'Portugal'],
+        wrongPool: ["Belgium", "Spain", "Cameroon", "Portugal", "Switzerland"],
     },
     {
         id: 'q1852',
@@ -564,7 +500,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the name of England\'s top football league?',
         correctPool: ['Premier League', 'The Premier League', 'English Premier League'],
-        wrongPool: ['La Liga', 'Serie A', 'Bundesliga', 'Ligue 1'],
+        wrongPool: ["La Liga", "Serie A", "Bundesliga", "Ligue 1", "Eredivisie"],
     },
     {
         id: 'q1853',
@@ -572,15 +508,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is it called when a player scores three goals in one match?',
         correctPool: ['Hat-trick', 'Hat trick'],
-        wrongPool: ['Treble', 'Brace', 'Triple', 'Full house'],
-    },
-    {
-        id: 'q1854',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which country is Mohamed Salah from?',
-        correctPool: ['Egypt'],
-        wrongPool: ['Morocco', 'Senegal', 'Algeria', 'Tunisia'],
+        wrongPool: ["Treble", "Brace", "Triple", "Full house", "Clean sheet"],
     },
     {
         id: 'q1855',
@@ -588,7 +516,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is given when a defender fouls an attacker inside their own penalty area?',
         correctPool: ['A penalty', 'Penalty kick', 'A penalty kick', 'Penalty'],
-        wrongPool: ['Free kick', 'Corner kick', 'Throw-in', 'Goal kick'],
+        wrongPool: ["Free kick", "Corner kick", "Throw-in", "Goal kick", "A drop ball"],
     },
     {
         id: 'q1856',
@@ -596,7 +524,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which colour card does a referee show as a warning?',
         correctPool: ['Yellow'],
-        wrongPool: ['Red', 'Blue', 'Green', 'White'],
+        wrongPool: ["Red", "Blue", "Green", "White", "Black"],
     },
     {
         id: 'q1857',
@@ -604,7 +532,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How does play restart when the ball goes out over the sideline?',
         correctPool: ['A throw-in', 'Throw-in'],
-        wrongPool: ['Corner kick', 'Goal kick', 'Free kick', 'Drop ball'],
+        wrongPool: ["Corner kick", "Goal kick", "Free kick", "Drop ball", "Penalty kick"],
     },
     {
         id: 'q1858',
@@ -612,7 +540,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country hosted the 2014 FIFA World Cup?',
         correctPool: ['Brazil'],
-        wrongPool: ['Germany', 'Russia', 'South Africa', 'Argentina'],
+        wrongPool: ["Germany", "Russia", "South Africa", "Argentina", "Mexico"],
     },
     {
         id: 'q1859',
@@ -620,7 +548,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which famous yearly award goes to the world\'s best footballer and is French for \'Golden Ball\'?',
         correctPool: ['Ballon d\'Or'],
-        wrongPool: ['Golden Boot', 'Golden Glove', 'Puskás Award', 'FIFA Fair Play Award'],
+        wrongPool: ["Golden Boot", "Golden Glove", "Puskás Award", "FIFA Fair Play Award", "Kopa Trophy"],
     },
     {
         id: 'q2442',
@@ -628,15 +556,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many players are on the pitch for one football team?',
         correctPool: ['Eleven'],
-        wrongPool: ['Ten', 'Nine', 'Twelve', 'Eight'],
-    },
-    {
-        id: 'q2443',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'How long is a standard football match (excluding extra time)?',
-        correctPool: ['90 minutes'],
-        wrongPool: ['60 minutes', '80 minutes', '100 minutes', '120 minutes'],
+        wrongPool: ["Ten", "Nine", "Twelve", "Eight", "Fifteen"],
     },
     {
         id: 'q2444',
@@ -644,7 +564,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is nicknamed La Pulga?',
         correctPool: ['Lionel Messi'],
-        wrongPool: ['Neymar', 'Ronaldo', 'Mbappé', 'Ronaldinho'],
+        wrongPool: ["Neymar", "Ronaldo", "Mbappé", "Ronaldinho", "Luis Suárez"],
     },
     {
         id: 'q2445',
@@ -652,7 +572,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country is Cristiano Ronaldo from?',
         correctPool: ['Portugal'],
-        wrongPool: ['Spain', 'Brazil', 'Italy', 'France'],
+        wrongPool: ["Spain", "Brazil", "Italy", "France", "Argentina"],
     },
     {
         id: 'q2446',
@@ -660,23 +580,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which colour card sends a player off the pitch?',
         correctPool: ['Red'],
-        wrongPool: ['Yellow', 'Green', 'Blue', 'Orange'],
-    },
-    {
-        id: 'q2447',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which colour card is a warning to a player?',
-        correctPool: ['Yellow'],
-        wrongPool: ['Red', 'Green', 'Blue', 'White'],
-    },
-    {
-        id: 'q2448',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'What is it called when a player scores three goals in a match?',
-        correctPool: ['Hat-trick'],
-        wrongPool: ['Brace', 'Double', 'Triplet'],
+        wrongPool: ["Yellow", "Green", "Blue", "Orange", "White"],
     },
     {
         id: 'q2449',
@@ -684,7 +588,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the area in front of the goal where the goalkeeper can use hands called?',
         correctPool: ['Penalty area'],
-        wrongPool: ['Centre circle', 'Corner arc', 'Technical area'],
+        wrongPool: ["Centre circle", "Corner arc", "Technical area", "Touchline", "Halfway line"],
     },
     {
         id: 'q2450',
@@ -692,23 +596,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'From how far is a penalty kick taken?',
         correctPool: ['12 yards'],
-        wrongPool: ['6 yards', '10 yards', '18 yards', '20 yards'],
-    },
-    {
-        id: 'q2451',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which club plays at Old Trafford?',
-        correctPool: ['Manchester United'],
-        wrongPool: ['Liverpool', 'Chelsea', 'Arsenal', 'Manchester City'],
-    },
-    {
-        id: 'q2452',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which club plays at Anfield?',
-        correctPool: ['Liverpool'],
-        wrongPool: ['Everton', 'Chelsea', 'Arsenal', 'Tottenham'],
+        wrongPool: ["6 yards", "10 yards", "18 yards", "20 yards", "25 yards"],
     },
     {
         id: 'q2453',
@@ -716,15 +604,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Camp Nou?',
         correctPool: ['FC Barcelona'],
-        wrongPool: ['Real Madrid', 'Atlético Madrid', 'Valencia', 'Sevilla'],
-    },
-    {
-        id: 'q2454',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'Which club plays at the Santiago Bernabéu?',
-        correctPool: ['Real Madrid'],
-        wrongPool: ['FC Barcelona', 'Atlético Madrid', 'Valencia', 'Sevilla'],
+        wrongPool: ["Real Madrid", "Atlético Madrid", "Valencia", "Sevilla", "Athletic Bilbao"],
     },
     {
         id: 'q2455',
@@ -732,7 +612,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Indian football club is based in Kolkata and is one of the oldest?',
         correctPool: ['Mohun Bagan'],
-        wrongPool: ['Bengaluru FC', 'Kerala Blasters', 'Goa FC', 'Mumbai City'],
+        wrongPool: ["Bengaluru FC", "Kerala Blasters", "Goa FC", "Mumbai City", "Chennaiyin FC"],
     },
     {
         id: 'q2456',
@@ -740,7 +620,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which is India\'s top football league called?',
         correctPool: ['Indian Super League'],
-        wrongPool: ['I-League only', 'Santosh Trophy', 'Durand Cup', 'Federation Cup'],
+        wrongPool: ["I-League only", "Santosh Trophy", "Durand Cup", "Federation Cup", "Ranji Trophy"],
     },
     {
         id: 'q2457',
@@ -748,7 +628,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is the captain of the Indian men\'s football team, nicknamed Captain Fantastic?',
         correctPool: ['Sunil Chhetri'],
-        wrongPool: ['Gurpreet Singh Sandhu', 'Sandesh Jhingan', 'Bhaichung Bhutia', 'I. M. Vijayan'],
+        wrongPool: ["Gurpreet Singh Sandhu", "Sandesh Jhingan", "Bhaichung Bhutia", "I. M. Vijayan", "Anirudh Thapa"],
     },
     {
         id: 'q2458',
@@ -756,7 +636,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What does FIFA stand for?',
         correctPool: ['Fédération Internationale de Football Association'],
-        wrongPool: ['Football International Federation Association', 'Federal International Football Alliance', 'Federation of International Football Associations'],
+        wrongPool: ["Football International Federation Association", "Federal International Football Alliance", "Federation of International Football Associations", "Federal Institute of Football Associations", "Federation of International Football Athletes"],
     },
     {
         id: 'q2459',
@@ -764,7 +644,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which award is given to the best player in the world each year?',
         correctPool: ['Ballon d\'Or'],
-        wrongPool: ['Golden Boot', 'Golden Glove', 'Silver Shoe'],
+        wrongPool: ["Golden Boot", "Golden Glove", "Silver Shoe", "Puskás Award", "Man of the Match"],
     },
     {
         id: 'q2460',
@@ -772,7 +652,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which award is given to the top scorer of a World Cup?',
         correctPool: ['Golden Boot'],
-        wrongPool: ['Golden Ball', 'Golden Glove', 'Silver Ball'],
+        wrongPool: ["Golden Ball", "Golden Glove", "Silver Ball", "Puskás Award", "Fair Play Award"],
     },
     {
         id: 'q2461',
@@ -780,7 +660,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which player wears gloves and defends the goal?',
         correctPool: ['Goalkeeper'],
-        wrongPool: ['Striker', 'Defender', 'Midfielder', 'Winger'],
+        wrongPool: ["Striker", "Defender", "Midfielder", "Winger", "Referee"],
     },
     {
         id: 'q2462',
@@ -788,7 +668,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is it called when a player scores two goals in a match?',
         correctPool: ['Brace'],
-        wrongPool: ['Hat-trick', 'Double hat-trick', 'Pair-trick'],
+        wrongPool: ["Hat-trick", "Double hat-trick", "Pair-trick", "Clean sheet", "Own goal"],
     },
     {
         id: 'q2463',
@@ -796,7 +676,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the shape of the corner flag area called?',
         correctPool: ['Corner arc'],
-        wrongPool: ['Centre circle', 'Penalty arc', 'D-box'],
+        wrongPool: ["Centre circle", "Penalty arc", "D-box", "Six-yard box", "Touchline"],
     },
     {
         id: 'q2464',
@@ -804,7 +684,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What does the referee blow to stop or start play?',
         correctPool: ['Whistle'],
-        wrongPool: ['Horn', 'Bell', 'Siren', 'Flag'],
+        wrongPool: ["Horn", "Bell", "Siren", "Flag", "Drum"],
     },
     {
         id: 'q2465',
@@ -812,7 +692,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country hosted the 2018 FIFA World Cup?',
         correctPool: ['Russia'],
-        wrongPool: ['Brazil', 'Qatar', 'Germany', 'South Africa'],
+        wrongPool: ["Brazil", "Qatar", "Germany", "South Africa", "Spain"],
     },
     {
         id: 'q2466',
@@ -820,15 +700,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which tournament is the top club competition in Europe?',
         correctPool: ['UEFA Champions League'],
-        wrongPool: ['Europa League', 'Copa Libertadores', 'FA Cup', 'La Liga'],
-    },
-    {
-        id: 'q2467',
-        difficulty: 'easy',
-        category: 'football',
-        prompt: 'What is the top division of English football called?',
-        correctPool: ['Premier League'],
-        wrongPool: ['La Liga', 'Serie A', 'Bundesliga', 'Ligue 1'],
+        wrongPool: ["Europa League", "Copa Libertadores", "FA Cup", "La Liga", "Copa América"],
     },
     {
         id: 'q2468',
@@ -836,7 +708,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the top division of Spanish football called?',
         correctPool: ['La Liga'],
-        wrongPool: ['Serie A', 'Premier League', 'Bundesliga', 'Ligue 1'],
+        wrongPool: ["Serie A", "Premier League", "Bundesliga", "Ligue 1", "Primeira Liga"],
     },
     {
         id: 'q2469',
@@ -844,7 +716,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the top division of Italian football called?',
         correctPool: ['Serie A'],
-        wrongPool: ['La Liga', 'Bundesliga', 'Ligue 1', 'Eredivisie'],
+        wrongPool: ["La Liga", "Bundesliga", "Ligue 1", "Eredivisie", "Primeira Liga"],
     },
     {
         id: 'q2470',
@@ -852,7 +724,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the top division of German football called?',
         correctPool: ['Bundesliga'],
-        wrongPool: ['Serie A', 'La Liga', 'Ligue 1', 'Premier League'],
+        wrongPool: ["Serie A", "La Liga", "Ligue 1", "Premier League", "Eredivisie"],
     },
     {
         id: 'q2471',
@@ -860,7 +732,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club did Cristiano Ronaldo join in 2018 from Real Madrid?',
         correctPool: ['Juventus'],
-        wrongPool: ['Manchester United', 'Bayern Munich', 'Inter Milan', 'PSG'],
+        wrongPool: ["Manchester United", "Bayern Munich", "Inter Milan", "PSG", "Paris Saint-Germain"],
     },
     {
         id: 'q2472',
@@ -868,7 +740,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club did Lionel Messi join in 2021 after leaving Barcelona?',
         correctPool: ['Paris Saint-Germain'],
-        wrongPool: ['Manchester City', 'Inter Miami', 'Juventus', 'Chelsea'],
+        wrongPool: ["Manchester City", "Inter Miami", "Juventus", "Chelsea", "Al Hilal"],
     },
     {
         id: 'q2473',
@@ -876,15 +748,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club does Kylian Mbappé play for after leaving PSG in 2024?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['Barcelona', 'Liverpool', 'Manchester City', 'Bayern Munich'],
-    },
-    {
-        id: 'q2474',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Who scored the Hand of God goal in the 1986 World Cup?',
-        correctPool: ['Diego Maradona'],
-        wrongPool: ['Pelé', 'Zinedine Zidane', 'Johan Cruyff', 'Ronaldo'],
+        wrongPool: ["Barcelona", "Liverpool", "Manchester City", "Bayern Munich", "Juventus"],
     },
     {
         id: 'q2475',
@@ -892,15 +756,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country has won the men\'s World Cup 4 times, along with Germany?',
         correctPool: ['Italy'],
-        wrongPool: ['France', 'Argentina', 'Spain', 'Uruguay'],
-    },
-    {
-        id: 'q2476',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Which player won the most Ballon d\'Or awards?',
-        correctPool: ['Lionel Messi'],
-        wrongPool: ['Cristiano Ronaldo', 'Michel Platini', 'Johan Cruyff'],
+        wrongPool: ["France", "Argentina", "Spain", "Uruguay", "England"],
     },
     {
         id: 'q2477',
@@ -908,15 +764,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which English club is nicknamed The Gunners?',
         correctPool: ['Arsenal'],
-        wrongPool: ['Chelsea', 'Tottenham', 'West Ham', 'Everton'],
-    },
-    {
-        id: 'q2478',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Which English club is nicknamed The Red Devils?',
-        correctPool: ['Manchester United'],
-        wrongPool: ['Liverpool', 'Arsenal', 'Nottingham Forest', 'Bournemouth'],
+        wrongPool: ["Chelsea", "Tottenham", "West Ham", "Everton", "Aston Villa"],
     },
     {
         id: 'q2479',
@@ -924,7 +772,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which English club is nicknamed The Blues and plays at Stamford Bridge?',
         correctPool: ['Chelsea'],
-        wrongPool: ['Everton', 'Manchester City', 'Leicester City', 'Birmingham City'],
+        wrongPool: ["Everton", "Manchester City", "Leicester City", "Birmingham City", "Leeds United"],
     },
     {
         id: 'q2480',
@@ -932,7 +780,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club is nicknamed Los Blancos?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['FC Barcelona', 'Atlético Madrid', 'Sevilla', 'Valencia'],
+        wrongPool: ["FC Barcelona", "Atlético Madrid", "Sevilla", "Valencia", "Real Betis"],
     },
     {
         id: 'q2481',
@@ -940,7 +788,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club is nicknamed Blaugrana?',
         correctPool: ['FC Barcelona'],
-        wrongPool: ['Real Madrid', 'Valencia', 'Villarreal', 'Sevilla'],
+        wrongPool: ["Real Madrid", "Valencia", "Villarreal", "Sevilla", "Athletic Bilbao"],
     },
     {
         id: 'q2482',
@@ -948,7 +796,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which German club is known as Die Roten?',
         correctPool: ['Bayern Munich'],
-        wrongPool: ['Borussia Dortmund', 'RB Leipzig', 'Bayer Leverkusen', 'Schalke'],
+        wrongPool: ["Borussia Dortmund", "RB Leipzig", "Bayer Leverkusen", "Schalke", "Hamburg"],
     },
     {
         id: 'q2483',
@@ -956,7 +804,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Italian club is nicknamed The Old Lady?',
         correctPool: ['Juventus'],
-        wrongPool: ['AC Milan', 'Inter Milan', 'Roma', 'Lazio'],
+        wrongPool: ["AC Milan", "Inter Milan", "Roma", "Lazio", "Fiorentina"],
     },
     {
         id: 'q2484',
@@ -964,7 +812,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country did Zinedine Zidane play for?',
         correctPool: ['France'],
-        wrongPool: ['Algeria', 'Spain', 'Italy', 'Portugal'],
+        wrongPool: ["Algeria", "Spain", "Italy", "Portugal", "Belgium"],
     },
     {
         id: 'q2485',
@@ -972,7 +820,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which footballer is known as The Black Pearl?',
         correctPool: ['Pelé'],
-        wrongPool: ['Eusébio', 'Garrincha', 'Didier Drogba', 'George Weah'],
+        wrongPool: ["Eusébio", "Garrincha", "Didier Drogba", "George Weah", "Ronaldinho"],
     },
     {
         id: 'q2486',
@@ -980,7 +828,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which goalkeeper is nicknamed The Black Spider?',
         correctPool: ['Lev Yashin'],
-        wrongPool: ['Gordon Banks', 'Gianluigi Buffon', 'Manuel Neuer', 'Peter Schmeichel'],
+        wrongPool: ["Gordon Banks", "Gianluigi Buffon", "Manuel Neuer", "Peter Schmeichel", "Iker Casillas"],
     },
     {
         id: 'q2487',
@@ -988,7 +836,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which manager is called The Special One?',
         correctPool: ['José Mourinho'],
-        wrongPool: ['Pep Guardiola', 'Carlo Ancelotti', 'Jürgen Klopp', 'Arsène Wenger'],
+        wrongPool: ["Pep Guardiola", "Carlo Ancelotti", "Jürgen Klopp", "Arsène Wenger", "Alex Ferguson"],
     },
     {
         id: 'q2488',
@@ -996,7 +844,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who managed Manchester United for 26 years until 2013?',
         correctPool: ['Sir Alex Ferguson'],
-        wrongPool: ['Arsène Wenger', 'José Mourinho', 'David Moyes', 'Louis van Gaal'],
+        wrongPool: ["Arsène Wenger", "José Mourinho", "David Moyes", "Louis van Gaal", "Matt Busby"],
     },
     {
         id: 'q2490',
@@ -1004,7 +852,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Indian city hosts the ISL club Bengaluru FC?',
         correctPool: ['Bengaluru'],
-        wrongPool: ['Chennai', 'Hyderabad', 'Pune', 'Kochi'],
+        wrongPool: ["Chennai", "Hyderabad", "Pune", "Kochi", "Goa"],
     },
     {
         id: 'q2491',
@@ -1012,7 +860,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Indian football club is based in Kochi?',
         correctPool: ['Kerala Blasters'],
-        wrongPool: ['Chennaiyin FC', 'Jamshedpur FC', 'NorthEast United', 'Odisha FC'],
+        wrongPool: ["Chennaiyin FC", "Jamshedpur FC", "NorthEast United", "Odisha FC", "FC Goa"],
     },
     {
         id: 'q2492',
@@ -1020,7 +868,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which trophy is awarded to the winners of India\'s oldest football tournament, held since 1888?',
         correctPool: ['Durand Cup'],
-        wrongPool: ['Santosh Trophy', 'IFA Shield', 'Federation Cup', 'Rovers Cup'],
+        wrongPool: ["Santosh Trophy", "IFA Shield", "Federation Cup", "Rovers Cup", "Super Cup"],
     },
     {
         id: 'q2493',
@@ -1028,7 +876,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which team won the first ever ISL title in 2014?',
         correctPool: ['Atlético de Kolkata'],
-        wrongPool: ['Chennaiyin FC', 'Kerala Blasters', 'Mumbai City', 'FC Goa'],
+        wrongPool: ["Chennaiyin FC", "Kerala Blasters", "Mumbai City", "FC Goa", "Bengaluru FC"],
     },
     {
         id: 'q2494',
@@ -1036,7 +884,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Indian player was the first to play for an English club, Bury FC, in 1999?',
         correctPool: ['Bhaichung Bhutia'],
-        wrongPool: ['Sunil Chhetri', 'I. M. Vijayan', 'Jeje Lalpekhlua'],
+        wrongPool: ["Sunil Chhetri", "I. M. Vijayan", "Jeje Lalpekhlua", "Gurpreet Singh Sandhu", "Subrata Paul"],
     },
     {
         id: 'q2495',
@@ -1044,7 +892,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which stadium in Kolkata is one of the largest in India, also called Salt Lake Stadium?',
         correctPool: ['Yuva Bharati Krirangan'],
-        wrongPool: ['Jawaharlal Nehru Stadium', 'Eden Gardens', 'Fatorda Stadium'],
+        wrongPool: ["Jawaharlal Nehru Stadium", "Eden Gardens", "Fatorda Stadium", "Kalinga Stadium", "Barabati Stadium"],
     },
     {
         id: 'q2496',
@@ -1053,7 +901,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who scored the winning goal for Spain in the 2010 World Cup final?',
         correctPool: ['Andrés Iniesta'],
-        wrongPool: ['David Villa', 'Xavi', 'Fernando Torres'],
+        wrongPool: ["David Villa", "Xavi", "Fernando Torres", "Sergio Ramos", "Xabi Alonso"],
     },
     {
         id: 'q2497',
@@ -1062,7 +910,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who scored a hat-trick in the 1966 World Cup final for England?',
         correctPool: ['Geoff Hurst'],
-        wrongPool: ['Bobby Charlton', 'Bobby Moore', 'Gordon Banks'],
+        wrongPool: ["Bobby Charlton", "Bobby Moore", "Gordon Banks", "Jimmy Greaves", "Gary Lineker"],
     },
     {
         id: 'q2498',
@@ -1070,7 +918,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country did Johan Cruyff play for?',
         correctPool: ['Netherlands'],
-        wrongPool: ['Belgium', 'Germany', 'Denmark', 'Sweden'],
+        wrongPool: ["Belgium", "Germany", "Denmark", "Sweden", "Austria"],
     },
     {
         id: 'q2499',
@@ -1079,7 +927,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Ballon d\'Or winner was nicknamed Der Kaiser?',
         correctPool: ['Franz Beckenbauer'],
-        wrongPool: ['Gerd Müller', 'Karl-Heinz Rummenigge', 'Lothar Matthäus', 'Michael Ballack'],
+        wrongPool: ["Gerd Müller", "Karl-Heinz Rummenigge", "Lothar Matthäus", "Michael Ballack", "Jürgen Klinsmann"],
     },
     {
         id: 'q2500',
@@ -1088,7 +936,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club won the first European Cup in 1956?',
         correctPool: ['Real Madrid'],
-        wrongPool: ['Benfica', 'AC Milan', 'Ajax', 'Bayern Munich'],
+        wrongPool: ["Benfica", "AC Milan", "Ajax", "Bayern Munich", "Celtic"],
     },
     {
         id: 'q2505',
@@ -1097,7 +945,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which player scored the fastest goal in World Cup history, in 11 seconds?',
         correctPool: ['Hakan Şükür'],
-        wrongPool: ['Clint Dempsey', 'Vaclav Masek', 'Ahn Jung-hwan'],
+        wrongPool: ["Clint Dempsey", "Vaclav Masek", "Ahn Jung-hwan", "Pelé", "Miroslav Klose"],
     },
     {
         id: 'q2506',
@@ -1106,7 +954,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who scored five goals in a single World Cup match in 1994?',
         correctPool: ['Oleg Salenko'],
-        wrongPool: ['Miroslav Klose', 'Just Fontaine', 'Gerd Müller'],
+        wrongPool: ["Miroslav Klose", "Just Fontaine", "Gerd Müller", "Ronaldo Nazário", "Gabriel Batistuta"],
     },
     {
         id: 'q2507',
@@ -1114,7 +962,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who won the Golden Ball at the 2022 World Cup?',
         correctPool: ['Lionel Messi'],
-        wrongPool: ['Kylian Mbappé', 'Luka Modrić', 'Antoine Griezmann'],
+        wrongPool: ["Kylian Mbappé", "Luka Modrić", "Antoine Griezmann", "Julián Álvarez", "Achraf Hakimi"],
     },
     {
         id: 'q2508',
@@ -1123,7 +971,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who won the Golden Ball at the 2014 World Cup?',
         correctPool: ['Lionel Messi'],
-        wrongPool: ['Thomas Müller', 'James Rodríguez', 'Arjen Robben'],
+        wrongPool: ["Thomas Müller", "James Rodríguez", "Arjen Robben", "Manuel Neuer", "Neymar"],
     },
     {
         id: 'q2509',
@@ -1132,7 +980,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country has reached the most World Cup finals without winning the trophy?',
         correctPool: ['Netherlands'],
-        wrongPool: ['Hungary', 'Czechoslovakia', 'Croatia', 'Sweden'],
+        wrongPool: ["Hungary", "Czechoslovakia", "Croatia", "Sweden", "Belgium"],
     },
     {
         id: 'q2510',
@@ -1141,7 +989,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is Brazil\'s all-time top scorer for the national team?',
         correctPool: ['Neymar'],
-        wrongPool: ['Pelé', 'Ronaldo', 'Romário'],
+        wrongPool: ["Pelé", "Ronaldo", "Romário", "Zico", "Rivaldo"],
     },
     {
         id: 'q2511',
@@ -1149,7 +997,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Who is Argentina\'s all-time top scorer for the national team?',
         correctPool: ['Lionel Messi'],
-        wrongPool: ['Gabriel Batistuta', 'Diego Maradona', 'Sergio Agüero'],
+        wrongPool: ["Gabriel Batistuta", "Diego Maradona", "Sergio Agüero", "Hernán Crespo", "Mario Kempes"],
     },
     {
         id: 'q2513',
@@ -1158,7 +1006,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'In what year did India\'s national team finish fourth at the Olympics, in Melbourne?',
         correctPool: ['1956'],
-        wrongPool: ['1948', '1952', '1960', '1964'],
+        wrongPool: ["1948", "1952", "1960", "1964", "1972"],
     },
     {
         id: 'q2515',
@@ -1167,7 +1015,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which referee showed 16 cards in the 2006 World Cup Round of 16 \'Battle of Nuremberg\' match?',
         correctPool: ['Valentin Ivanov'],
-        wrongPool: ['Pierluigi Collina', 'Howard Webb', 'Horacio Elizondo', 'Mark Clattenburg'],
+        wrongPool: ["Pierluigi Collina", "Howard Webb", "Horacio Elizondo", "Mark Clattenburg", "Graham Poll"],
     },
     {
         id: 'q2516',
@@ -1176,7 +1024,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the offside law\'s usual basis for judging?',
         correctPool: ['Position of the second-last defender'],
-        wrongPool: ['Position of the ball only', 'Position of the goalkeeper', 'Position of the referee'],
+        wrongPool: ["Position of the ball only", "Position of the goalkeeper", "Position of the referee", "Position of the corner flag", "Position of the halfway line"],
     },
     {
         id: 'q2517',
@@ -1184,7 +1032,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many substitutes may a team make in a standard Premier League match?',
         correctPool: ['Five'],
-        wrongPool: ['Three', 'Four', 'Six', 'Seven'],
+        wrongPool: ["Three", "Four", "Six", "Seven", "Two"],
     },
     {
         id: 'q2518',
@@ -1192,7 +1040,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which stadium is called the Theatre of Dreams?',
         correctPool: ['Old Trafford'],
-        wrongPool: ['Anfield', 'Emirates Stadium', 'Stamford Bridge', 'Etihad Stadium'],
+        wrongPool: ["Anfield", "Emirates Stadium", "Stamford Bridge", "Etihad Stadium", "Wembley"],
     },
     {
         id: 'q2519',
@@ -1201,7 +1049,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country has won the most Copa América titles?',
         correctPool: ['Argentina'],
-        wrongPool: ['Brazil', 'Chile', 'Paraguay', 'Colombia'],
+        wrongPool: ["Brazil", "Chile", "Paraguay", "Colombia", "Mexico"],
     },
     {
         id: 'q2520',
@@ -1210,7 +1058,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Who scored both of Brazil's goals in the 2002 World Cup final?",
         correctPool: ['Ronaldo'],
-        wrongPool: ['Rivaldo', 'Ronaldinho', 'Kaká'],
+        wrongPool: ["Rivaldo", "Ronaldinho", "Kaká", "Roberto Carlos", "Cafu"],
     },
     {
         id: 'q2521',
@@ -1218,7 +1066,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many points does a team get for a win in a league match?',
         correctPool: ['Three'],
-        wrongPool: ['One', 'Two', 'Four', 'Five'],
+        wrongPool: ["One", "Two", "Four", "Five", "Ten"],
     },
     {
         id: 'q2522',
@@ -1226,7 +1074,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'How many points does a team get for a draw in a league match?',
         correctPool: ['One'],
-        wrongPool: ['Zero', 'Two', 'Three', 'Half'],
+        wrongPool: ["Zero", "Two", "Three", "Half", "Five"],
     },
     {
         id: 'q2524',
@@ -1234,7 +1082,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'What is the name of the kick awarded for a foul inside the penalty area?',
         correctPool: ['Penalty kick'],
-        wrongPool: ['Free kick', 'Corner kick', 'Goal kick', 'Drop ball'],
+        wrongPool: ["Free kick", "Corner kick", "Goal kick", "Drop ball", "Throw-in"],
     },
     {
         id: 'q2525',
@@ -1242,7 +1090,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Premier League club is based in North London and nicknamed Spurs?',
         correctPool: ['Tottenham Hotspur'],
-        wrongPool: ['Arsenal', 'West Ham', 'Fulham', 'Brentford'],
+        wrongPool: ["Arsenal", "West Ham", "Fulham", "Brentford", "Chelsea"],
     },
     {
         id: 'q2526',
@@ -1250,7 +1098,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Argentine legend won the 1986 World Cup?',
         correctPool: ['Diego Maradona'],
-        wrongPool: ['Lionel Messi', 'Gabriel Batistuta', 'Juan Román Riquelme', 'Mario Kempes'],
+        wrongPool: ["Lionel Messi", "Gabriel Batistuta", "Juan Román Riquelme", "Mario Kempes", "Javier Zanetti"],
     },
     {
         id: 'q2527',
@@ -1258,7 +1106,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Brazilian legend is called The King of Football?',
         correctPool: ['Pelé'],
-        wrongPool: ['Zico', 'Garrincha', 'Ronaldinho', 'Romário'],
+        wrongPool: ["Zico", "Garrincha", "Ronaldinho", "Romário", "Kaká"],
     },
     {
         id: 'q2528',
@@ -1266,7 +1114,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which French club did Neymar join in 2017 from Barcelona?',
         correctPool: ['Paris Saint-Germain'],
-        wrongPool: ['Marseille', 'Lyon', 'Monaco', 'Lille'],
+        wrongPool: ["Marseille", "Lyon", "Monaco", "Lille", "Nice"],
     },
     {
         id: 'q2529',
@@ -1274,7 +1122,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Norwegian striker joined Manchester City in 2022 from Borussia Dortmund?',
         correctPool: ['Erling Haaland'],
-        wrongPool: ['Martin Ødegaard', 'Alexander Sørloth', 'Ole Gunnar Solskjær', 'Joshua King'],
+        wrongPool: ["Martin Ødegaard", "Alexander Sørloth", "Ole Gunnar Solskjær", "Joshua King", "Kylian Mbappé"],
     },
     {
         id: 'q2530',
@@ -1282,7 +1130,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Egyptian forward is known as The Egyptian King at Liverpool?',
         correctPool: ['Mohamed Salah'],
-        wrongPool: ['Sadio Mané', 'Riyad Mahrez', 'Mohamed Elneny', 'Trezeguet'],
+        wrongPool: ["Sadio Mané", "Riyad Mahrez", "Mohamed Elneny", "Trezeguet", "Omar Marmoush"],
     },
     {
         id: 'q2531',
@@ -1290,7 +1138,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which English forward won the Golden Boot at the 2018 World Cup?',
         correctPool: ['Harry Kane'],
-        wrongPool: ['Raheem Sterling', 'Marcus Rashford', 'Jamie Vardy'],
+        wrongPool: ["Raheem Sterling", "Marcus Rashford", "Jamie Vardy", "Wayne Rooney", "Gary Lineker"],
     },
     {
         id: 'q2532',
@@ -1298,7 +1146,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Croatian midfielder won the Golden Ball at the 2018 World Cup?',
         correctPool: ['Luka Modrić'],
-        wrongPool: ['Ivan Rakitić', 'Mario Mandžukić', 'Ivan Perišić'],
+        wrongPool: ["Ivan Rakitić", "Mario Mandžukić", "Ivan Perišić", "Mateo Kovačić", "Davor Šuker"],
     },
     {
         id: 'q2533',
@@ -1306,7 +1154,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club has the nickname The Magpies?',
         correctPool: ['Newcastle United'],
-        wrongPool: ['Sunderland', 'Aston Villa', 'Wolves', 'Leeds United'],
+        wrongPool: ["Sunderland", "Aston Villa", "Wolves", "Leeds United", "Arsenal"],
     },
     {
         id: 'q2534',
@@ -1314,15 +1162,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays its home games at the San Siro with Inter?',
         correctPool: ['AC Milan'],
-        wrongPool: ['Juventus', 'Napoli', 'Roma', 'Fiorentina'],
-    },
-    {
-        id: 'q2535',
-        difficulty: 'medium',
-        category: 'football',
-        prompt: 'Which club plays at the Allianz Arena?',
-        correctPool: ['Bayern Munich'],
-        wrongPool: ['Borussia Dortmund', 'RB Leipzig', 'Schalke', 'Eintracht Frankfurt'],
+        wrongPool: ["Juventus", "Napoli", "Roma", "Fiorentina", "Lazio"],
     },
     {
         id: 'q2536',
@@ -1330,7 +1170,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Signal Iduna Park?',
         correctPool: ['Borussia Dortmund'],
-        wrongPool: ['Bayern Munich', 'Schalke 04', 'Bayer Leverkusen', 'Werder Bremen'],
+        wrongPool: ["Bayern Munich", "Schalke 04", "Bayer Leverkusen", "Werder Bremen", "Wolfsburg"],
     },
     {
         id: 'q2537',
@@ -1338,7 +1178,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Johan Cruyff Arena?',
         correctPool: ['Ajax'],
-        wrongPool: ['PSV Eindhoven', 'Feyenoord', 'AZ Alkmaar', 'Utrecht'],
+        wrongPool: ["PSV Eindhoven", "Feyenoord", "AZ Alkmaar", "Utrecht", "Twente"],
     },
     {
         id: 'q2538',
@@ -1346,7 +1186,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Parc des Princes?',
         correctPool: ['Paris Saint-Germain'],
-        wrongPool: ['Marseille', 'Lyon', 'Monaco', 'Lille'],
+        wrongPool: ["Marseille", "Lyon", "Monaco", "Lille", "Nice"],
     },
     {
         id: 'q2539',
@@ -1354,7 +1194,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Wanda Metropolitano?',
         correctPool: ['Atlético Madrid'],
-        wrongPool: ['Real Madrid', 'Getafe', 'Rayo Vallecano', 'Sevilla'],
+        wrongPool: ["Real Madrid", "Getafe", "Rayo Vallecano", "Sevilla", "Valencia"],
     },
     {
         id: 'q2540',
@@ -1362,7 +1202,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club plays at the Etihad Stadium?',
         correctPool: ['Manchester City'],
-        wrongPool: ['Manchester United', 'Everton', 'Burnley', 'Blackburn'],
+        wrongPool: ["Manchester United", "Everton", "Burnley", "Blackburn", "Liverpool"],
     },
     {
         id: 'q2542',
@@ -1370,7 +1210,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which German goalkeeper won the 2014 World Cup?',
         correctPool: ['Manuel Neuer'],
-        wrongPool: ['Oliver Kahn', 'Jens Lehmann', 'Bernd Leno', 'Marc-André ter Stegen'],
+        wrongPool: ["Oliver Kahn", "Jens Lehmann", "Bernd Leno", "Marc-André ter Stegen", "Sepp Maier"],
     },
     {
         id: 'q2543',
@@ -1378,7 +1218,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which club did Diego Maradona play for in Italy, winning two Serie A titles?',
         correctPool: ['Napoli'],
-        wrongPool: ['Juventus', 'AC Milan', 'Inter Milan', 'Roma'],
+        wrongPool: ["Juventus", "AC Milan", "Inter Milan", "Roma", "Lazio"],
     },
     {
         id: 'q2545',
@@ -1387,7 +1227,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which Dutchman scored the famous volley in the 1988 Euro final?',
         correctPool: ['Marco van Basten'],
-        wrongPool: ['Ruud Gullit', 'Frank Rijkaard', 'Dennis Bergkamp', 'Johan Neeskens'],
+        wrongPool: ["Ruud Gullit", "Frank Rijkaard", "Dennis Bergkamp", "Johan Neeskens", "Johan Cruyff"],
     },
     {
         id: 'q2548',
@@ -1396,7 +1236,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won the first Euro in 1960?',
         correctPool: ['Soviet Union'],
-        wrongPool: ['Spain', 'Yugoslavia', 'France', 'Czechoslovakia'],
+        wrongPool: ["Spain", "Yugoslavia", "France", "Czechoslovakia", "England"],
     },
     {
         id: 'q2549',
@@ -1405,7 +1245,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: 'Which country won Euro 2004 in a huge upset?',
         correctPool: ['Greece'],
-        wrongPool: ['Portugal', 'Czech Republic', 'Netherlands', 'Denmark'],
+        wrongPool: ["Portugal", "Czech Republic", "Netherlands", "Denmark", "Spain"],
     },
     // ── Added December 2026: harder questions for the top rows ──
     {
@@ -1415,7 +1255,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which English club is nicknamed 'The Toffees'?",
         correctPool: ["Everton"],
-        wrongPool: ["Liverpool", "Fulham", "Newcastle United", "Wolves"],
+        wrongPool: ["Liverpool", "Fulham", "Newcastle United", "Wolves", "Arsenal"],
     },
     {
         id: 'q4694',
@@ -1424,7 +1264,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "What is Barcelona's home stadium called?",
         correctPool: ["Camp Nou"],
-        wrongPool: ["Santiago Bernabéu", "Wanda Metropolitano", "Mestalla", "San Mamés"],
+        wrongPool: ["Santiago Bernabéu", "Wanda Metropolitano", "Mestalla", "San Mamés", "San Siro"],
     },
     {
         id: 'q4695',
@@ -1433,7 +1273,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "What is Real Madrid's home stadium called?",
         correctPool: ["Santiago Bernabéu"],
-        wrongPool: ["Camp Nou", "Metropolitano", "San Siro", "Allianz Arena"],
+        wrongPool: ["Camp Nou", "Metropolitano", "San Siro", "Allianz Arena", "Old Trafford"],
     },
     {
         id: 'q4696',
@@ -1442,7 +1282,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which club's anthem is 'You'll Never Walk Alone'?",
         correctPool: ["Liverpool"],
-        wrongPool: ["Manchester United", "Celtic only", "Chelsea", "Everton"],
+        wrongPool: ["Manchester United", "Celtic only", "Chelsea", "Everton", "Arsenal"],
     },
     {
         id: 'q4697',
@@ -1451,7 +1291,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which stadium is famous for Borussia Dortmund's 'Yellow Wall'?",
         correctPool: ["Signal Iduna Park"],
-        wrongPool: ["Allianz Arena", "Veltins-Arena", "Olympiastadion", "Volksparkstadion"],
+        wrongPool: ["Allianz Arena", "Veltins-Arena", "Olympiastadion", "Volksparkstadion", "Old Trafford"],
     },
     {
         id: 'q4698',
@@ -1460,7 +1300,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "'El Clásico' is a match between which two clubs?",
         correctPool: ["Real Madrid and Barcelona"],
-        wrongPool: ["Atlético and Real Madrid", "Barcelona and Espanyol", "Sevilla and Betis", "Juventus and Inter"],
+        wrongPool: ["Atlético and Real Madrid", "Barcelona and Espanyol", "Sevilla and Betis", "Juventus and Inter", "Inter and AC Milan"],
     },
     {
         id: 'q4699',
@@ -1469,7 +1309,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which derby is played between Celtic and Rangers?",
         correctPool: ["The Old Firm"],
-        wrongPool: ["El Clásico", "Derby della Madonnina", "North London Derby", "The Merseyside Derby"],
+        wrongPool: ["El Clásico", "Derby della Madonnina", "North London Derby", "The Merseyside Derby", "The Manchester Derby"],
     },
     {
         id: 'q4700',
@@ -1478,7 +1318,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which two clubs play the Kolkata Derby?",
         correctPool: ["Mohun Bagan and East Bengal"],
-        wrongPool: ["Mohammedan and Mohun Bagan", "East Bengal and Bengaluru FC", "Kerala Blasters and Mohun Bagan", "FC Goa and East Bengal"],
+        wrongPool: ["Mohammedan and Mohun Bagan", "East Bengal and Bengaluru FC", "Kerala Blasters and Mohun Bagan", "FC Goa and East Bengal", "Bengaluru FC and Kerala Blasters"],
     },
     {
         id: 'q4701',
@@ -1487,7 +1327,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Who scored a hat-trick in the 2022 World Cup final?",
         correctPool: ["Kylian Mbappé"],
-        wrongPool: ["Lionel Messi", "Julián Álvarez", "Ángel Di María", "Olivier Giroud"],
+        wrongPool: ["Lionel Messi", "Julián Álvarez", "Ángel Di María", "Olivier Giroud", "Enzo Fernández"],
     },
     {
         id: 'q4702',
@@ -1496,7 +1336,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which three countries co-host the 2026 World Cup?",
         correctPool: ["USA, Canada and Mexico"],
-        wrongPool: ["USA, Brazil and Argentina", "Spain, Portugal and Morocco", "England, Scotland and Wales", "Japan, Korea and China"],
+        wrongPool: ["USA, Brazil and Argentina", "Spain, Portugal and Morocco", "England, Scotland and Wales", "Japan, Korea and China", "USA, Canada and Cuba"],
     },
     {
         id: 'q4703',
@@ -1505,7 +1345,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "How many teams play at the 2026 World Cup?",
         correctPool: ["48"],
-        wrongPool: ["32", "40", "36", "64"],
+        wrongPool: ["32", "40", "36", "64", "24"],
     },
     {
         id: 'q4704',
@@ -1514,7 +1354,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "How many World Cups has Brazil won?",
         correctPool: ["5"],
-        wrongPool: ["4", "6", "3", "7"],
+        wrongPool: ["4", "6", "3", "7", "2"],
     },
     {
         id: 'q4705',
@@ -1523,25 +1363,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "How many men's World Cups has Germany won?",
         correctPool: ["4"],
-        wrongPool: ["3", "5", "2", "6"],
-    },
-    {
-        id: 'q4706',
-        difficulty: 'hard',
-        level: 5,
-        category: 'football',
-        prompt: "Which country won the 2018 World Cup?",
-        correctPool: ["France"],
-        wrongPool: ["Croatia", "Belgium", "Brazil", "Germany"],
-    },
-    {
-        id: 'q4707',
-        difficulty: 'hard',
-        level: 5,
-        category: 'football',
-        prompt: "Which country won the 2014 World Cup?",
-        correctPool: ["Germany"],
-        wrongPool: ["Argentina", "Brazil", "Spain", "Netherlands"],
+        wrongPool: ["3", "5", "2", "6", "1"],
     },
     {
         id: 'q4708',
@@ -1550,7 +1372,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Who scored the winning goal in the 2014 World Cup final?",
         correctPool: ["Mario Götze"],
-        wrongPool: ["Thomas Müller", "Miroslav Klose", "André Schürrle", "Toni Kroos"],
+        wrongPool: ["Thomas Müller", "Miroslav Klose", "André Schürrle", "Toni Kroos", "Mesut Özil"],
     },
     {
         id: 'q4709',
@@ -1559,7 +1381,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Who headbutted Marco Materazzi in the 2006 World Cup final?",
         correctPool: ["Zinedine Zidane"],
-        wrongPool: ["Thierry Henry", "Patrick Vieira", "Franck Ribéry", "Fabien Barthez"],
+        wrongPool: ["Thierry Henry", "Patrick Vieira", "Franck Ribéry", "Fabien Barthez", "Claude Makélélé"],
     },
     {
         id: 'q4710',
@@ -1568,7 +1390,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which Argentine goalkeeper is nicknamed 'Dibu'?",
         correctPool: ["Emiliano Martínez"],
-        wrongPool: ["Franco Armani", "Sergio Romero", "Gerónimo Rulli", "Willy Caballero"],
+        wrongPool: ["Franco Armani", "Sergio Romero", "Gerónimo Rulli", "Willy Caballero", "Juan Musso"],
     },
     {
         id: 'q4711',
@@ -1577,7 +1399,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which country does Mohamed Salah play for?",
         correctPool: ["Egypt"],
-        wrongPool: ["Morocco", "Algeria", "Tunisia", "Senegal"],
+        wrongPool: ["Morocco", "Algeria", "Tunisia", "Senegal", "Nigeria"],
     },
     {
         id: 'q4712',
@@ -1586,7 +1408,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which country does Luka Modrić play for?",
         correctPool: ["Croatia"],
-        wrongPool: ["Serbia", "Slovenia", "Bosnia and Herzegovina", "Montenegro"],
+        wrongPool: ["Serbia", "Slovenia", "Bosnia and Herzegovina", "Montenegro", "Albania"],
     },
     {
         id: 'q4713',
@@ -1595,7 +1417,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which Saudi club did Cristiano Ronaldo join in 2023?",
         correctPool: ["Al Nassr"],
-        wrongPool: ["Al Hilal", "Al Ittihad", "Al Ahli", "Al Shabab"],
+        wrongPool: ["Al Hilal", "Al Ittihad", "Al Ahli", "Al Shabab", "Al Ain"],
     },
     {
         id: 'q4714',
@@ -1604,7 +1426,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which American club did Lionel Messi join in 2023?",
         correctPool: ["Inter Miami"],
-        wrongPool: ["LA Galaxy", "New York City FC", "LAFC", "Orlando City"],
+        wrongPool: ["LA Galaxy", "New York City FC", "LAFC", "Orlando City", "Seattle Sounders"],
     },
     {
         id: 'q4715',
@@ -1613,7 +1435,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which striker set the Premier League record of 36 goals in a season, in 2022–23?",
         correctPool: ["Erling Haaland"],
-        wrongPool: ["Harry Kane", "Mohamed Salah", "Alan Shearer", "Andy Cole"],
+        wrongPool: ["Harry Kane", "Mohamed Salah", "Alan Shearer", "Andy Cole", "Thierry Henry"],
     },
     {
         id: 'q4716',
@@ -1622,7 +1444,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which manager has won the most Champions League titles, with five?",
         correctPool: ["Carlo Ancelotti"],
-        wrongPool: ["Pep Guardiola", "Zinedine Zidane", "Alex Ferguson", "Bob Paisley"],
+        wrongPool: ["Pep Guardiola", "Zinedine Zidane", "Alex Ferguson", "Bob Paisley", "Jürgen Klopp"],
     },
     {
         id: 'q4717',
@@ -1631,7 +1453,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which manager led Liverpool to the 2019 Champions League title?",
         correctPool: ["Jürgen Klopp"],
-        wrongPool: ["Rafael Benítez", "Brendan Rodgers", "Arne Slot", "Kenny Dalglish"],
+        wrongPool: ["Rafael Benítez", "Brendan Rodgers", "Arne Slot", "Kenny Dalglish", "Gérard Houllier"],
     },
     {
         id: 'q4718',
@@ -1640,7 +1462,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "What does VAR stand for?",
         correctPool: ["Video Assistant Referee"],
-        wrongPool: ["Virtual Action Replay", "Video Action Review", "Verified Assistant Ruling", "Visual Area Referee"],
+        wrongPool: ["Virtual Action Replay", "Video Action Review", "Verified Assistant Ruling", "Visual Area Referee", "Visual Analysis Ruling"],
     },
     {
         id: 'q4719',
@@ -1649,7 +1471,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "What is a 'Panenka'?",
         correctPool: ["A gently chipped penalty down the middle"],
-        wrongPool: ["A bicycle kick", "A long throw-in", "A back-heel pass", "A free kick over the wall"],
+        wrongPool: ["A bicycle kick", "A long throw-in", "A back-heel pass", "A free kick over the wall", "A sliding tackle"],
     },
     {
         id: 'q4720',
@@ -1658,7 +1480,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "What is a 'nutmeg' in football?",
         correctPool: ["Kicking the ball through an opponent's legs"],
-        wrongPool: ["A curling free kick", "A goal from a corner", "A two-footed tackle", "A header from outside the box"],
+        wrongPool: ["A curling free kick", "A goal from a corner", "A two-footed tackle", "A header from outside the box", "A header into the top corner"],
     },
     {
         id: 'q4721',
@@ -1667,7 +1489,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which is India's oldest football club, founded in 1889?",
         correctPool: ["Mohun Bagan"],
-        wrongPool: ["East Bengal", "Mohammedan Sporting", "Churchill Brothers", "Dempo"],
+        wrongPool: ["East Bengal", "Mohammedan Sporting", "Churchill Brothers", "Dempo", "Bengaluru FC"],
     },
     {
         id: 'q4722',
@@ -1676,7 +1498,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which Indian striker was nicknamed the 'Sikkimese Sniper'?",
         correctPool: ["Bhaichung Bhutia"],
-        wrongPool: ["Sunil Chhetri", "I. M. Vijayan", "Jeje Lalpekhlua", "Robin Singh"],
+        wrongPool: ["Sunil Chhetri", "I. M. Vijayan", "Jeje Lalpekhlua", "Robin Singh", "Renedy Singh"],
     },
     {
         id: 'q4723',
@@ -1685,7 +1507,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "In which year did India win football gold at the Jakarta Asian Games?",
         correctPool: ["1962"],
-        wrongPool: ["1951", "1958", "1970", "1966"],
+        wrongPool: ["1951", "1958", "1970", "1966", "1982"],
     },
     {
         id: 'q4724',
@@ -1694,7 +1516,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Who coached India to the 1962 Asian Games football gold?",
         correctPool: ["Syed Abdul Rahim"],
-        wrongPool: ["P. K. Banerjee", "Stephen Constantine", "Bob Houghton", "Igor Štimac"],
+        wrongPool: ["P. K. Banerjee", "Stephen Constantine", "Bob Houghton", "Igor Štimac", "Sukhwinder Singh"],
     },
     {
         id: 'q4725',
@@ -1703,7 +1525,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which country won the first Women's World Cup, in 1991?",
         correctPool: ["United States"],
-        wrongPool: ["Norway", "Germany", "China", "Sweden"],
+        wrongPool: ["Norway", "Germany", "China", "Sweden", "Japan"],
     },
     {
         id: 'q4726',
@@ -1712,7 +1534,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which African country reached the World Cup semi-finals in 2022?",
         correctPool: ["Morocco"],
-        wrongPool: ["Senegal", "Ghana", "Cameroon", "Nigeria"],
+        wrongPool: ["Senegal", "Ghana", "Cameroon", "Nigeria", "Tunisia"],
     },
     {
         id: 'q4727',
@@ -1721,7 +1543,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which country won the 2024 Copa América?",
         correctPool: ["Argentina"],
-        wrongPool: ["Colombia", "Uruguay", "Brazil", "Canada"],
+        wrongPool: ["Colombia", "Uruguay", "Brazil", "Canada", "Mexico"],
     },
     {
         id: 'q4728',
@@ -1730,7 +1552,7 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which club won the 2024–25 Premier League?",
         correctPool: ["Liverpool"],
-        wrongPool: ["Arsenal", "Manchester City", "Chelsea", "Newcastle United"],
+        wrongPool: ["Arsenal", "Manchester City", "Chelsea", "Newcastle United", "Tottenham Hotspur"],
     },
     {
         id: 'q4729',
@@ -1739,6 +1561,6 @@ export const footballQuestions: QuizQuestion[] = [
         category: 'football',
         prompt: "Which club won the 2024–25 Champions League?",
         correctPool: ["Paris Saint-Germain"],
-        wrongPool: ["Inter Milan", "Real Madrid", "Barcelona", "Arsenal"],
+        wrongPool: ["Inter Milan", "Real Madrid", "Barcelona", "Arsenal", "Bayern Munich"],
     },
 ];
