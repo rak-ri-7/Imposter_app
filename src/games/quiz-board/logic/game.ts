@@ -23,6 +23,7 @@ import type {
     TeamSide,
 } from '../../../shared/types';
 import { rankTeams, sessionTeamSides, teamOfPlayer } from '../../../shared/utils/teams';
+import { placePoints } from '../../../shared/utils/leaderboard';
 import type { QuizCategory } from '../../../shared/quiz';
 import {
     appendSeen,
@@ -38,6 +39,7 @@ import {
     LOCK_MS,
 } from './board';
 export { currentPicks } from './board';
+import { applyTiebreakPick, newTiebreak, quietStep, tiebreakPair, tiebreakQuestion } from './fairPlay';
 
 export const toMillis = (ts: Timestamp | number | null | undefined): number | null => {
     if (!ts) return null;
@@ -181,7 +183,7 @@ export const pickTile = async (
             value: tile.value * (double ? 2 : 1),
             ...(double ? { double: true } : {}),
             // Golden tile: the picker bets first, then only they answer.
-            ...(tile.golden ? { golden: { playerId: gs.pickerId } } : {}),
+            ...(tile.golden ? { golden: { playerId: gs.pickerId, at: serverNow } } : {}),
         };
         tx.update(groupRef, {
             'gameState.phase': tile.golden ? 'golden-wager' : 'question',
@@ -201,8 +203,8 @@ export const pickTile = async (
 };
 
 // ── GOLDEN TILE BET ─────────────────────────────────────────────────
-// Placed before the question is shown. The picker places it (the host can
-// place it for them if needed); then the question starts.
+// Placed before the question is shown, by the picker alone: nobody else,
+// not even the host, can choose or change their bet. Then the question starts.
 export const placeGoldenWager = async (
     groupId: string,
     playerId: string,
@@ -212,10 +214,10 @@ export const placeGoldenWager = async (
     await runTransaction(db, async (tx) => {
         const cur = await read(tx, groupId);
         if (!cur) return;
-        const { gs, data, groupRef } = cur;
+        const { gs, groupRef } = cur;
         const golden = gs.current?.golden;
         if (gs.phase !== 'golden-wager' || !golden) return;
-        if (playerId !== golden.playerId && playerId !== data.hostId) return;
+        if (playerId !== golden.playerId) return;
         const max = goldenMaxWager(gs.boardSize, !!gs.current?.double);
         const bet = clampWager(wager, max);
         tx.update(groupRef, {
@@ -231,7 +233,12 @@ export const placeGoldenWager = async (
 };
 
 // The picker passes on the bet: the tile plays as a normal tile at its
-// value, open to everyone.
+// value, open to everyone. If the picker has gone quiet for a whole
+// GOLDEN_HOST_WAIT_MS, the host can pass for them so the game isn't stuck
+// (but never bet for them).
+export const GOLDEN_HOST_WAIT_MS = 60_000;
+export const hostMayPassGolden = (golden: { at?: number } | undefined, serverNow: number): boolean =>
+    !!golden && (golden.at === undefined || serverNow - golden.at >= GOLDEN_HOST_WAIT_MS);
 export const passGoldenTile = async (
     groupId: string,
     playerId: string,
@@ -244,7 +251,7 @@ export const passGoldenTile = async (
         const current = gs.current;
         const golden = current?.golden;
         if (gs.phase !== 'golden-wager' || !current || !golden) return;
-        if (playerId !== golden.playerId && playerId !== data.hostId) return;
+        if (playerId !== golden.playerId && !(playerId === data.hostId && hostMayPassGolden(golden, serverNow))) return;
         const { golden: _drop, ...normal } = current;
         tx.update(groupRef, {
             'gameState.phase': 'question',
@@ -425,15 +432,30 @@ const finishRound = (
     cur: NonNullable<Awaited<ReturnType<typeof read>>>,
     round: QuizBoardRound
 ) => {
-    const { gs, groupRef } = cur;
+    const { gs, groupRef, data } = cur;
     const tiles = gs.tiles.map((t, i) => (i === round.tileIndex ? { ...t, used: true } : t));
+    // 🤐 Quiet streaks: answering resets yours; the 5th quiet question in a
+    // row costs ₹2,000. Kept apart from `deltas` so a host correction
+    // (which rewrites deltas) never touches it; a void undoes both.
+    const quiet = quietStep(gs.quiet, round, data.players.map((p) => p.id), gs.teams);
+    const fines = quiet?.fines ?? {};
+    const scored: QuizBoardRound = quiet
+        ? {
+              ...round,
+              quietBefore: { ...(gs.quiet ?? {}) },
+              ...(Object.keys(fines).length ? { quietFines: fines } : {}),
+          }
+        : round;
     const updates: Record<string, unknown> = {
         'gameState.phase': 'result',
         'gameState.tiles': tiles,
-        'gameState.rounds': [...(gs.rounds ?? []), round],
+        'gameState.rounds': [...(gs.rounds ?? []), scored],
         'gameState.pickerId': round.winnerId ?? gs.pickerId,
     };
-    for (const [id, d] of Object.entries(round.deltas)) {
+    if (quiet) updates['gameState.quiet'] = quiet.quiet;
+    const money: Record<string, number> = {};
+    for (const [id, d] of [...Object.entries(round.deltas), ...Object.entries(fines)]) money[id] = (money[id] ?? 0) + d;
+    for (const [id, d] of Object.entries(money)) {
         if (d !== 0) updates[`gameState.money.${id}`] = increment(d);
     }
     tx.update(groupRef, updates);
@@ -481,6 +503,7 @@ export const revealAnswer = async (
                 ...base,
                 winnerId: right ? golden.playerId : null,
                 deltas: { [golden.playerId]: right ? value : -value },
+                correct: right ? [golden.playerId] : [],
                 buzzOrder: [golden.playerId],
                 picks: pick === undefined ? {} : { [golden.playerId]: pick },
             });
@@ -493,7 +516,7 @@ export const revealAnswer = async (
                 tx.update(groupRef, { 'gameState.phase': 'judging' });
                 return;
             }
-            finishRound(tx, cur, { ...base, winnerId: null, deltas: {}, buzzOrder: [] });
+            finishRound(tx, cur, { ...base, winnerId: null, deltas: {}, correct: [], buzzOrder: [] });
             return;
         }
 
@@ -529,6 +552,7 @@ export const revealAnswer = async (
             ...base,
             winnerId: winner,
             deltas,
+            correct: entries.filter((e) => e.option === correctIndex).map((e) => e.id),
             buzzOrder: [],
             picks: Object.fromEntries(entries.map((e) => [e.id, e.option])),
         });
@@ -556,6 +580,7 @@ export const judgeRound = async (groupId: string, winnerId: string | null): Prom
             mode: 'buzzer',
             winnerId,
             deltas: buzzerDeltas(order, winnerId, value),
+            correct: winnerId ? [winnerId] : [],
             buzzOrder: order,
             forceEnded: !!gs.forceEnded,
             pickerBefore: gs.pickerId,
@@ -629,6 +654,7 @@ export const correctRound = async (groupId: string, winnerId: string | null): Pr
                 ...round,
                 winnerId,
                 deltas,
+                correct: winnerId ? [winnerId] : [],
                 changed: true,
                 reviewSeen: true,
             }),
@@ -674,9 +700,14 @@ export const voidRound = async (groupId: string): Promise<void> => {
             }),
             'gameState.pickerId': round.pickerBefore ?? gs.pickerId,
         };
-        for (const [id, d] of Object.entries(round.deltas)) {
-            if (d !== 0) updates[`gameState.money.${id}`] = increment(-d);
+        const undo: Record<string, number> = {};
+        for (const [id, d] of [...Object.entries(round.deltas), ...Object.entries(round.quietFines ?? {})])
+            undo[id] = (undo[id] ?? 0) - d;
+        for (const [id, d] of Object.entries(undo)) {
+            if (d !== 0) updates[`gameState.money.${id}`] = increment(d);
         }
+        // 🤐 Put the quiet streaks back as they were before this round.
+        if (round.quietBefore) updates['gameState.quiet'] = round.quietBefore;
         tx.update(ctx.groupRef, updates);
     });
 };
@@ -692,7 +723,7 @@ export const continueToBoard = async (groupId: string): Promise<void> => {
         const done = gs.tiles.every((t) => t.used);
         const pickerHere = data.players.some((p) => p.id === gs.pickerId);
         tx.update(groupRef, {
-            'gameState.phase': done ? 'final' : 'board',
+            ...(done ? toFinal(gs, data) : { 'gameState.phase': 'board' }),
             'gameState.current': null,
             'gameState.endsAt': null,
             'gameState.lockEndsAt': null,
@@ -707,12 +738,75 @@ export const endBoardEarly = async (groupId: string): Promise<void> => {
     await runTransaction(db, async (tx) => {
         const cur = await read(tx, groupId);
         if (!cur) return;
-        const { gs, groupRef } = cur;
+        const { gs, data, groupRef } = cur;
         if (gs.phase !== 'board' && gs.phase !== 'result') return;
         tx.update(groupRef, {
-            'gameState.phase': 'final',
+            ...toFinal(gs, data),
             'gameState.current': null,
+            // 🏆 Tiles left = not played in full: the leaderboard pays the leader only.
+            ...((gs.tiles ?? []).some((t) => !t.used) ? { 'gameState.endedEarly': true } : {}),
         });
+    });
+};
+
+// ── 🎯 TIE-BREAKER ──────────────────────────────────────────────────
+// The board is done. If the leader got nothing right all game, they and
+// 2nd place play a tie-breaker first; otherwise straight to the final.
+const toFinal = (gs: QuizBoardGameState, data: Group): Record<string, unknown> => {
+    const pair = tiebreakPair(gs, data.players.map((p) => p.id));
+    const avoid = new Set(gs.tiles.map((t) => t.questionId));
+    const q = pair ? tiebreakQuestion(data.quizSeenIds ?? [], avoid) : null;
+    if (!pair || !q) return { 'gameState.phase': 'final', 'gameState.tiebreak': null };
+    return {
+        'gameState.phase': 'tiebreak',
+        'gameState.tiebreak': newTiebreak(pair, 1, q),
+        quizSeenIds: appendSeen(data.quizSeenIds, [q.questionId]),
+    };
+};
+
+// The next tie-breaker question (#n+1), carrying the last one's answer.
+const nextTiebreakFields = (gs: QuizBoardGameState, data: Group, tb: NonNullable<QuizBoardGameState['tiebreak']>) => {
+    const avoid = new Set([...gs.tiles.map((t) => t.questionId), ...(tb.seen ?? [])]);
+    const q = tiebreakQuestion(data.quizSeenIds ?? [], avoid);
+    // Out of questions (practically impossible): the money leader keeps 1st.
+    if (!q) return { 'gameState.phase': 'final', 'gameState.tiebreak': { ...tb, winnerId: tb.players[0] } };
+    return {
+        'gameState.tiebreak': newTiebreak(tb.players, tb.n + 1, q, tb),
+        quizSeenIds: appendSeen(data.quizSeenIds, [q.questionId]),
+    };
+};
+
+// One of the two answers. First right answer wins; both wrong = next question.
+export const tiebreakPick = async (groupId: string, playerId: string, option: number): Promise<void> => {
+    await runTransaction(db, async (tx) => {
+        const cur = await read(tx, groupId);
+        if (!cur) return;
+        const { gs, data, groupRef } = cur;
+        const tb = gs.tiebreak;
+        if (gs.phase !== 'tiebreak' || !tb) return;
+        const r = applyTiebreakPick(tb, playerId, option);
+        if (r.kind === 'ignored') return;
+        if (r.kind === 'won') tx.update(groupRef, { 'gameState.phase': 'final', 'gameState.tiebreak': r.tb });
+        else if (r.kind === 'wait') tx.update(groupRef, { 'gameState.tiebreak': r.tb });
+        else tx.update(groupRef, nextTiebreakFields(gs, data, r.tb));
+    });
+};
+
+// Host: someone isn't answering. Move to the next question; if one of the
+// two has left the game, the one still here wins.
+export const tiebreakSkip = async (groupId: string, hostId: string, n: number): Promise<void> => {
+    await runTransaction(db, async (tx) => {
+        const cur = await read(tx, groupId);
+        if (!cur) return;
+        const { gs, data, groupRef } = cur;
+        const tb = gs.tiebreak;
+        if (gs.phase !== 'tiebreak' || !tb || tb.n !== n || data.hostId !== hostId) return;
+        const here = tb.players.filter((id) => data.players.some((p) => p.id === id));
+        if (here.length < 2) {
+            tx.update(groupRef, { 'gameState.phase': 'final', 'gameState.tiebreak': { ...tb, winnerId: here[0] ?? tb.players[0] } });
+            return;
+        }
+        tx.update(groupRef, nextTiebreakFields(gs, data, tb));
     });
 };
 
@@ -720,32 +814,40 @@ export const endBoardEarly = async (groupId: string): Promise<void> => {
 
 export type Standing = { playerId: string; money: number; rank: number; points: number };
 
-// Rank by rupees (ties share a rank). Leaderboard points follow placing,
-// like Stop the Timer, so a rupee-sized score can't swamp the other games.
+// Rank by rupees (ties share a rank). Leaderboard points follow placing
+// (10 / 5 / 2, shared/utils/leaderboard), so a rupee-sized score can't
+// swamp the other games. `full` = false when the host ended it early.
+// `first` = the tie-breaker winner: 1st whatever the money says.
 export const standings = (
     money: Record<string, number>,
-    players: { id: string }[]
+    players: { id: string }[],
+    full = true,
+    first?: string | null,
 ): Standing[] => {
-    const rows = players
+    let rows = players
         .map((p) => ({ playerId: p.id, money: money?.[p.id] ?? 0, rank: 0, points: 0 }))
         .sort((a, b) => b.money - a.money);
+    const top = first ? rows.find((r) => r.playerId === first) : undefined;
+    if (top) rows = [top, ...rows.filter((r) => r !== top)];
     rows.forEach((r, i) => {
         const prev = rows[i - 1];
-        r.rank = prev && prev.money === r.money ? prev.rank : i + 1;
-        r.points = Math.max(0, rows.length - r.rank);
+        r.rank = prev && prev.money === r.money && !(top && i === 1) ? prev.rank : i + 1;
+        r.points = placePoints(r.rank, { sides: rows.length, full });
     });
     return rows;
 };
 
 // Team mode: each team's pot is its members' money added up. Every member
-// of a team gets that team's leaderboard points (1st = number of teams).
-export const teamStandings = (money: Record<string, number>, teams: TeamSide[]) =>
-    rankTeams(teams, (t) => t.memberIds.reduce((sum, id) => sum + (money?.[id] ?? 0), 0), true).map((r) => ({
+// of a team gets that team's place on the leaderboard (10 / 5 / 2).
+export const teamStandings = (money: Record<string, number>, teams: TeamSide[], full = true) => {
+    const people = teams.reduce((n, t) => n + t.memberIds.length, 0);
+    return rankTeams(teams, (t) => t.memberIds.reduce((sum, id) => sum + (money?.[id] ?? 0), 0), true).map((r) => ({
         team: r.item,
         money: r.score,
         rank: r.place,
-        points: r.points,
+        points: placePoints(r.place, { sides: teams.length, players: people, full }),
     }));
+};
 
 // Adds leaderboard points exactly once, then returns everyone to the menu.
 export const finishQuizBoard = async (group: Group): Promise<void> => {
@@ -758,7 +860,7 @@ export const finishQuizBoard = async (group: Group): Promise<void> => {
         // Only award a game that was actually played.
         if ((gs.rounds ?? []).some((r) => !r.voided) && gs.teams?.length) {
             const inGame = new Set(data.players.map((p) => p.id));
-            const teams = teamStandings(gs.money, gs.teams);
+            const teams = teamStandings(gs.money, gs.teams, !gs.endedEarly);
             for (const t of teams) {
                 if (t.points <= 0) continue;
                 for (const id of t.team.memberIds)
@@ -768,7 +870,7 @@ export const finishQuizBoard = async (group: Group): Promise<void> => {
             const rows = teams.flatMap((t) => t.team.memberIds.filter((id) => inGame.has(id)).map((id) => ({ id, score: t.money, rank: t.rank })));
             Object.assign(updates, resultFields('quiz-board', rows, data.players));
         } else if ((gs.rounds ?? []).some((r) => !r.voided)) {
-            const rows = standings(gs.money, data.players);
+            const rows = standings(gs.money, data.players, !gs.endedEarly, gs.tiebreak?.winnerId);
             for (const s of rows) {
                 if (s.points > 0) Object.assign(updates, scoreFields('quiz-board', s.playerId, s.points));
             }

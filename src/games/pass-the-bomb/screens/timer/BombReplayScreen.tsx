@@ -10,7 +10,8 @@ import {
   Alert,
 } from "react-native";
 import { Group, BombGameState, PassDispute } from "../../../../shared/types";
-import { startNextRound, endBombGame, toggleDisputeVote } from "../../logic/timer/game";
+import { startNextRound, endBombGame, toggleDisputeVote, moveToSpot, spotOf, DoorSpot } from "../../logic/timer/game";
+import BombDoorway from "./BombDoorway";
 import BombAlleyScreen from "./BombAlleyScreen";
 import { QUIRK_INFO, QuirkVariant } from "../../logic/timer/bombQuirks";
 import { ACHIEVEMENTS, AchievementId, rewardText } from "../../data/achievements";
@@ -69,6 +70,9 @@ export default function BombReplayScreen({ group, playerId }: Props) {
   const [fadeAnim] = useState(new Animated.Value(0));
   const scrollRef = useRef<ScrollRef>(null);
   const itemOffsetsRef = useRef<Record<number, number>>({});
+  // Where the pass list starts inside the scroll, so a callout can scroll
+  // to the right pass now that the whole screen scrolls as one.
+  const journeyTopRef = useRef(0);
   // Callouts this player has dismissed ("Let it slide") — never prompted again.
   const [dismissedDisputes, setDismissedDisputes] = useState<number[]>([]);
   // One funky line per callout, picked once so it doesn't change on re-render.
@@ -78,6 +82,22 @@ export default function BombReplayScreen({ group, playerId }: Props) {
   const [showAlley, setShowAlley] = useState(false);
   const [showBets, setShowBets] = useState(false);
   const [showAch, setShowAch] = useState(false);
+  // 🚪 Where I am after the replay. The game state is the truth; the local
+  // value just makes the tap feel instant until it lands.
+  const [localSpot, setLocalSpot] = useState<DoorSpot | null>(null);
+  const [showMovePrompt, setShowMovePrompt] = useState(false);
+  const serverSpot = spotOf(gameState, playerId);
+  useEffect(() => {
+    if (localSpot && localSpot === serverSpot) setLocalSpot(null);
+  }, [serverSpot, localSpot]);
+  const spot = localSpot ?? serverSpot;
+  const goTo = (to: DoorSpot) => {
+    setLocalSpot(to);
+    moveToSpot(group.id, playerId, to).catch(() => {
+      setLocalSpot(null);
+      Alert.alert("Couldn't move", "Check your connection and try again.");
+    });
+  };
   // Everyone's unlocked achievements, for the 🏅 button / pop-up.
   const achByPlayer = group.players
     .map((p) => ({
@@ -217,7 +237,8 @@ export default function BombReplayScreen({ group, playerId }: Props) {
     if (!activePrompt) return;
     const y = itemOffsetsRef.current[activePrompt.passIndex];
     if (y !== undefined) {
-      scrollRef.current?.scrollTo({ y: Math.max(0, y - 40), animated: true });
+      const top = journeyTopRef.current + y;
+      scrollRef.current?.scrollTo({ y: Math.max(0, top - 40), animated: true });
     }
   }, [activePrompt?.passIndex]);
 
@@ -231,6 +252,18 @@ export default function BombReplayScreen({ group, playerId }: Props) {
 
   return (
     <View style={[styles.container, padBottom(styles.container, bottomInset)]}>
+      {spot !== "replay" && !gameOver ? (
+        <BombDoorway
+          group={group}
+          playerId={playerId}
+          spot={spot}
+          onMove={goTo}
+          onOpenBets={() => setShowBets(true)}
+          onOpenAlley={() => setShowAlley(true)}
+          onStart={handleNext}
+        />
+      ) : (
+      <>
       <View style={styles.headerRow}>
         <Text style={[styles.title, achCount === 0 && styles.titleTwoIcons]}>
           🎬 Round {gameState.roundNumber} Replay
@@ -263,12 +296,23 @@ export default function BombReplayScreen({ group, playerId }: Props) {
       </View>
 
       <Animated.View style={{ opacity: fadeAnim, flex: 1 }}>
+        {/* One scroll for the whole replay. The pass list used to be the only
+            part allowed to shrink (flex: 1) while the bomb card, bets and lives
+            took their full height, so on short phones or big groups it got a
+            sliver or nothing. Now it comes first at its full height and the
+            rest follows below it. */}
+        <ScrollView
+          ref={scrollRef}
+          style={styles.body}
+          contentContainerStyle={styles.bodyContent}
+          showsVerticalScrollIndicator={false}
+        >
         {/* Bomb personality */}
         <View style={styles.personalityCard}>
           <Text style={styles.personalityEmoji}>
             {gameState.personalityEmoji}
           </Text>
-          <View>
+          <View style={{ flex: 1 }}>
             <Text style={styles.personalityName}>
               {gameState.personalityName}
             </Text>
@@ -285,11 +329,15 @@ export default function BombReplayScreen({ group, playerId }: Props) {
         </View>
 
         {/* Pass journey */}
-        <Text style={styles.sectionLabel}>BOMB'S JOURNEY</Text>
-        <ScrollView
-          ref={scrollRef}
+        <Text style={styles.sectionLabel}>
+          BOMB'S JOURNEY · {gameState.passHistory.length} PASS
+          {gameState.passHistory.length === 1 ? "" : "ES"}
+        </Text>
+        <View
           style={styles.journeyList}
-          showsVerticalScrollIndicator={false}
+          onLayout={(e) => {
+            journeyTopRef.current = e.nativeEvent.layout.y;
+          }}
         >
           {gameState.passHistory.map((event, index) => {
             const dispute = disputes.find((d) => d.passIndex === index);
@@ -334,6 +382,24 @@ export default function BombReplayScreen({ group, playerId }: Props) {
                       {getPlayerName(event.to)}
                     </Text>
                   </Text>
+                  {/* ⚡ / 🐢 / 🔥 how fast it went (call out a too-quick one) */}
+                  {(event.quick !== undefined || event.heat !== undefined || event.heldMs !== undefined) && (
+                    <Text
+                      style={[
+                        styles.speedTag,
+                        event.quick === true && styles.speedTagQuick,
+                        event.quick === false && styles.speedTagSlow,
+                      ]}
+                    >
+                      {event.quick === true
+                        ? `⚡ ${((event.heldMs ?? 0) / 1000).toFixed(1)}s · +${event.fp ?? 0} FP · did they really do it?`
+                        : event.quick === false
+                          ? `🐢 ${Math.round((event.heldMs ?? 0) / 1000)}s${event.fp ? ` · ${event.fp} FP` : ""}`
+                          : event.heat !== undefined
+                            ? `🔥 ${((event.heldMs ?? 0) / 1000).toFixed(1)}s · heat ${event.heat}%`
+                            : `⏱ ${((event.heldMs ?? 0) / 1000).toFixed(1)}s`}
+                    </Text>
+                  )}
                   {event.boomerang ? (
                     <>
                       <Text style={styles.journeyBoomerang}>
@@ -491,7 +557,7 @@ export default function BombReplayScreen({ group, playerId }: Props) {
               )}
             </View>
           </View>
-        </ScrollView>
+        </View>
 
         {(gameState.auctionLog ?? []).length > 0 && (
           <>
@@ -585,7 +651,9 @@ export default function BombReplayScreen({ group, playerId }: Props) {
             const isElim = gameState.ghosts.includes(player.id);
             return (
               <View key={player.id} style={styles.livesCard}>
-                <Text style={styles.livesPlayerName}>{player.name}</Text>
+                <Text style={styles.livesPlayerName} numberOfLines={1}>
+                  {player.name}
+                </Text>
                 {isElim ? (
                   <Text style={styles.ghostTag}>👻</Text>
                 ) : (
@@ -601,29 +669,67 @@ export default function BombReplayScreen({ group, playerId }: Props) {
             );
           })}
         </View>
+        </ScrollView>
       </Animated.View>
 
-      {isHost && (
-        <TouchableOpacity
-          style={[styles.nextBtn, gameOver && styles.nextBtnEnd]}
-          onPress={handleNext}
-          disabled={loading}
-        >
-          <Text style={styles.nextBtnText}>
-            {loading
-              ? "Loading..."
-              : gameOver
-                ? "See Final Results 🏆"
-                : "Next Round 💣"}
-          </Text>
+      {gameOver ? (
+        isHost ? (
+          <TouchableOpacity
+            style={[styles.nextBtn, styles.nextBtnEnd]}
+            onPress={handleNext}
+            disabled={loading}
+          >
+            <Text style={styles.nextBtnText}>
+              {loading ? "Loading..." : "See Final Results 🏆"}
+            </Text>
+          </TouchableOpacity>
+        ) : (
+          <Text style={styles.waitingText}>Waiting for the host to show the results...</Text>
+        )
+      ) : (
+        // Everyone moves on in their own time; the host opens the door.
+        <TouchableOpacity style={styles.nextBtn} onPress={() => setShowMovePrompt(true)}>
+          <Text style={styles.nextBtnText}>Continue →</Text>
         </TouchableOpacity>
       )}
-
-      {!isHost && (
-        <Text style={styles.waitingText}>
-          Waiting for host to start next round...
-        </Text>
+      </>
       )}
+
+      {/* 🛒 / 🚪 Where to next? */}
+      <Modal
+        visible={showMovePrompt}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowMovePrompt(false)}
+      >
+        <View style={styles.calloutBackdrop}>
+          <View style={styles.calloutCard}>
+            <Text style={styles.calloutTitle}>🛒 Head to the Pit Stop?</Text>
+            <Text style={styles.calloutBody}>
+              Shop for wire revealers and shields, and bet on the next round. You have{" "}
+              {gameState.fusePoints?.[playerId] ?? 0} FP to spend.
+            </Text>
+            <TouchableOpacity
+              style={styles.movePrimary}
+              onPress={() => {
+                setShowMovePrompt(false);
+                goTo("pitstop");
+              }}
+            >
+              <Text style={styles.movePrimaryText}>🛒 Yes, Pit Stop</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.moveSecondary}
+              onPress={() => {
+                setShowMovePrompt(false);
+                goTo("door");
+              }}
+            >
+              <Text style={styles.moveSecondaryText}>🚪 Straight to the door</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
 
       {/* 🏅 Everyone's achievements */}
       <Modal
@@ -853,13 +959,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#1A1A1A",
     borderRadius: 12,
-    padding: 12,
-    marginBottom: 16,
-    gap: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginBottom: 12,
+    gap: 10,
     borderWidth: 1,
     borderColor: "#FF4500",
   },
-  personalityEmoji: { fontSize: 28 },
+  personalityEmoji: { fontSize: 22 },
   personalityName: { color: "#FF4500", fontSize: 14, fontWeight: "600" },
   correctWireText: { color: "#888", fontSize: 12, marginTop: 2 },
   sectionLabel: {
@@ -868,7 +975,9 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     marginBottom: 10,
   },
-  journeyList: { flex: 1, marginBottom: 12 },
+  body: { flex: 1 },
+  bodyContent: { paddingBottom: 16 },
+  journeyList: { marginBottom: 16 },
   journeyStep: { flexDirection: "row", gap: 12, marginBottom: 4 },
   journeyLeft: { alignItems: "center", width: 20 },
   journeyDot: {
@@ -889,6 +998,13 @@ const styles = StyleSheet.create({
   journeyFrom: { color: "#888", fontSize: 13, marginBottom: 2 },
   journeyName: { color: "#fff", fontWeight: "600" },
   journeyInstruction: { color: "#555", fontSize: 11, fontStyle: "italic" },
+  speedTag: { color: "#888", fontSize: 11, fontWeight: "700", marginTop: 2 },
+  movePrimary: { backgroundColor: "#FF4500", borderRadius: 12, paddingVertical: 14, alignItems: "center", marginTop: 14 },
+  movePrimaryText: { color: "#fff", fontSize: 16, fontWeight: "900" },
+  moveSecondary: { borderRadius: 12, paddingVertical: 14, alignItems: "center", marginTop: 8, borderWidth: 1, borderColor: "#444" },
+  moveSecondaryText: { color: "#ddd", fontSize: 15, fontWeight: "800" },
+  speedTagQuick: { color: "#FFD60A" },
+  speedTagSlow: { color: "#FF6B6B" },
   journeyBoom: { color: "#FF4500", fontSize: 14, fontWeight: "bold" },
   journeyWire: { color: "#888", fontSize: 12, marginTop: 2 },
   calloutBtn: {
@@ -926,17 +1042,19 @@ const styles = StyleSheet.create({
   livesGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 8,
-    marginBottom: 16,
+    gap: 6,
+    marginBottom: 8,
   },
   livesCard: {
     backgroundColor: "#1A1A1A",
-    borderRadius: 10,
-    padding: 10,
+    borderRadius: 999,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    flexDirection: "row",
     alignItems: "center",
-    minWidth: 80,
+    gap: 6,
   },
-  livesPlayerName: { color: "#888", fontSize: 11, marginBottom: 4 },
+  livesPlayerName: { color: "#aaa", fontSize: 11, maxWidth: 90 },
   livesRow: { flexDirection: "row", gap: 2 },
   heart: { fontSize: 12 },
   ghostTag: { fontSize: 16 },
@@ -945,10 +1063,11 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 18,
     alignItems: "center",
+    marginTop: 8,
   },
   nextBtnEnd: { backgroundColor: "#FFD700" },
   nextBtnText: { color: "#fff", fontSize: 16, fontWeight: "bold" },
-  waitingText: { color: "#888", fontSize: 14, textAlign: "center" },
+  waitingText: { color: "#888", fontSize: 14, textAlign: "center", marginTop: 10 },
 
   journeyContentLive: {
     borderRadius: 10,

@@ -56,7 +56,7 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
 
       {showForm && writing ? (
         <>
-          <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} hint={drawMode ? "Draw here with your finger" : undefined} title={gs.prompt} />
+          <InkPad onChange={(v) => setInk(v)} onDrawing={setDrawing} hint={drawMode ? "Draw here with your finger" : undefined} title={gs.prompt} inkStyle={group.looks?.[playerId]?.ink} />
           <TouchableOpacity style={[styles.sendBtn, (!ink || busy) && styles.dim]} disabled={!ink || busy} onPress={() => send({ ink })}>
             <Text style={styles.sendText}>{busy ? "Sending…" : "Hand it in"}</Text>
           </TouchableOpacity>
@@ -122,7 +122,7 @@ export default function MtfAnswerScreen({ group, gs, playerId }: Props) {
       ) : (
         <View style={styles.doneCard}>
           <Text style={styles.doneLabel}>YOUR ANSWER</Text>
-          {mine.ink ? <InkView ink={mine.ink} lines zoomable /> : <Text style={styles.doneText}>{mine.text}</Text>}
+          {mine.ink ? <InkView ink={mine.ink} lines zoomable inkStyle={group.looks?.[playerId]?.ink} /> : <Text style={styles.doneText}>{mine.text}</Text>}
           {mine.preset && <Text style={styles.doneNote}>(a preset)</Text>}
           <TouchableOpacity onPress={() => setEditing(true)}>
             <Text style={styles.link}>Change it</Text>

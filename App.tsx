@@ -18,6 +18,7 @@ import QuizBoardFlowScreen from "./src/games/quiz-board/QuizBoardFlowScreen";
 import ClashFlowScreen from "./src/games/card-clash/ClashFlowScreen";
 import HoldemFlowScreen from "./src/games/clash-holdem/HoldemFlowScreen";
 import CotFlowScreen from "./src/games/court-of-thieves/CotFlowScreen";
+import LiveTestScreen from "./src/games/cot-live/LiveTestScreen";
 import MtfFlowScreen from "./src/games/match-the-following/MtfFlowScreen";
 import RrfFlowScreen from "./src/games/roof-race/RrfFlowScreen";
 import TimerPassScreen from "./src/games/stop-the-timer/TimerPassScreen";
@@ -29,6 +30,9 @@ import { useFonts } from "expo-font";
 import { FONT_FILES } from "./src/shared/theme/fonts";
 import GameIntro, { type CurrentRoute } from "./src/shared/components/GameIntro";
 import GamePauseLayer, { type PauseRoute } from "./src/shared/components/GamePauseLayer";
+import WinMomentLayer from "./src/shared/collectibles/WinMoment";
+import ReactionsLayer from "./src/shared/collectibles/Reactions";
+import GroupItemsLayer from "./src/shared/collectibles/GroupItemsLayer";
 import { VoiceProvider } from "./src/shared/voice/VoiceProvider";
 import VoiceBar from "./src/shared/voice/VoiceBar";
 
@@ -50,6 +54,7 @@ export type RootStackParamList = {
   ClashFlow: { groupId: string; playerId: string };
   HoldemFlow: { groupId: string; playerId: string };
   CotFlow: { groupId: string; playerId: string };
+  CotLive: { groupId: string; playerId: string; name: string };
   MtfFlow: { groupId: string; playerId: string };
   RrfFlow: { groupId: string; playerId: string };
 };
@@ -136,6 +141,7 @@ export default function App() {
           <Stack.Screen name="ClashFlow" component={ClashFlowScreen} />
           <Stack.Screen name="HoldemFlow" component={HoldemFlowScreen} />
           <Stack.Screen name="CotFlow" component={CotFlowScreen} />
+          <Stack.Screen name="CotLive" component={LiveTestScreen as any} options={{ gestureEnabled: false }} />
           <Stack.Screen name="MtfFlow" component={MtfFlowScreen} />
           <Stack.Screen name="RrfFlow" component={RrfFlowScreen} />
           {/* Pass-the-phone games: no swipe-back on iOS (one stray swipe would
@@ -148,6 +154,12 @@ export default function App() {
         <GameIntro route={route} />
         {/* ⏸ The host's pause, over every game */}
         <GamePauseLayer route={pauseRoute} />
+        {/* 🏆 The winner's celebration and pose, on every phone */}
+        <WinMomentLayer route={pauseRoute} />
+        {/* 💬 Reaction stickers during games */}
+        <ReactionsLayer route={pauseRoute} />
+        {/* 👥 Group buys: refunds, the winner's stage, "Unlocked together!" */}
+        <GroupItemsLayer route={pauseRoute} />
       </NavigationContainer>
       </VoiceProvider>
     </PaperProvider>

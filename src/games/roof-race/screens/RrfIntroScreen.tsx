@@ -2,7 +2,7 @@
 // teams and who holds the key first. The host can skip ahead.
 import { View, Text, StyleSheet } from 'react-native';
 import type { Group, RrfGameState } from '../../../shared/types';
-import { TEAM_IDS, here } from '../logic/engine';
+import { TEAM_IDS, here, difficultyOf } from '../logic/engine';
 import { presentOf, rrfSkip } from '../logic/game';
 import { scenarioById } from '../data/scenarios';
 import Ruin, { TimerPill } from '../components/Ruin';
@@ -24,7 +24,7 @@ export default function RrfIntroScreen({ group, gs, playerId }: Props) {
 
     return (
         <Ruin
-            kicker={`EXPEDITION ${gs.expedition} OF ${gs.expeditionsTotal}`}
+            kicker={`EXPEDITION ${gs.expedition} OF ${gs.expeditionsTotal} · ${difficultyOf(gs) === 'easy' ? 'EASY' : 'HARD'}`}
             right={<TimerPill text={clock(left)} />}
             footer={
                 isHost ? (

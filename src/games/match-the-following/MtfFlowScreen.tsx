@@ -4,7 +4,7 @@
 // The host's phone does them on time; every other phone steps in a little
 // later as backup. Each step re-checks the server clock in its transaction.
 import { useEffect, useRef } from "react";
-import { View, Text, StyleSheet, BackHandler, Alert } from "react-native";
+import { View, Text, StyleSheet, BackHandler, Alert, TouchableOpacity } from "react-native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RouteProp } from "@react-navigation/native";
 import { RootStackParamList } from "../../../App";
@@ -15,8 +15,8 @@ import { usePresence } from "../../shared/hooks/usePresence";
 import DroppedBanner from "../../shared/components/DroppedBanner";
 import { returnToMenu } from "../../shared/firebase/groups";
 import { getServerNow, resyncServerTimeOffset, syncServerTimeOffset } from "../../shared/firebase/time";
-import { allAnswered, allLocked } from "./logic/engine";
-import { endMtfEarly, isMtfState, mtfNextRound, mtfToMatch, mtfToReveal, mtfToRoundEnd } from "./logic/game";
+import { allAnswered, allLocked, isLockedIn } from "./logic/engine";
+import { endMtfEarly, isMtfState, mtfMoveOnWithout, mtfNextRound, mtfToMatch, mtfToReveal, mtfToRoundEnd } from "./logic/game";
 import MtfLobbyScreen from "./screens/MtfLobbyScreen";
 import MtfAnswerScreen from "./screens/MtfAnswerScreen";
 import MtfMatchScreen from "./screens/MtfMatchScreen";
@@ -59,6 +59,15 @@ export default function MtfFlowScreen({ navigation, route }: Props) {
   const present = group?.players.map((p) => p.id) ?? [];
   const everyoneDone =
     !!gs && ((gs.phase === "answer" && allAnswered(gs, present)) || (gs.phase === "match" && allLocked(gs, present)));
+  // Host: everyone still playing is done, and the only ones not done have
+  // dropped out (closed the app, lost signal). Offer to move on now.
+  const notDone =
+    gs && (gs.phase === "answer" || gs.phase === "match")
+      ? gs.seats.filter((id) => present.includes(id) && !(gs.phase === "answer" ? !!gs.answers[id] : isLockedIn(gs, id)))
+      : [];
+  const waitingOnlyForAway =
+    isHost && !everyoneDone && notDone.length > 0 && notDone.every((id) => presence.awayIds.includes(id)) &&
+    gs!.seats.some((id) => present.includes(id) && !notDone.includes(id));
   const stepKey = gs ? `${gs.phase}:${gs.round}:${gs.seq}:${everyoneDone}` : "";
   useEffect(() => {
     if (!gs || gs.phase === "over") return;
@@ -161,6 +170,22 @@ export default function MtfFlowScreen({ navigation, route }: Props) {
     <View style={{ flex: 1 }}>
       {screen}
       <DroppedBanner names={presence.awayIds.map(nameOf)} meOffline={presence.meOffline} note="The timer carries on." />
+      {waitingOnlyForAway && (
+        <View style={styles.moveOn} pointerEvents="box-none">
+          <TouchableOpacity
+            style={styles.moveOnBtn}
+            activeOpacity={0.85}
+            onPress={() => mtfMoveOnWithout(group.id, playerId, gs.seq, notDone)}
+          >
+            <Text style={styles.moveOnTitle}>
+              ⏭ Move on without {notDone.map(nameOf).join(", ")}
+            </Text>
+            <Text style={styles.moveOnSub}>
+              Everyone else is done and they've dropped out: no need to wait for the timer.
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 }
@@ -168,4 +193,20 @@ export default function MtfFlowScreen({ navigation, route }: Props) {
 const styles = StyleSheet.create({
   center: { flex: 1, backgroundColor: MF.paper, alignItems: "center", justifyContent: "center", padding: 24 },
   loading: { color: MF.ink, fontSize: 16, textAlign: "center" },
+  moveOn: { position: "absolute", left: 12, right: 12, bottom: 28, alignItems: "center" },
+  moveOnBtn: {
+    backgroundColor: MF.ink,
+    borderRadius: 16,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    maxWidth: 420,
+    width: "100%",
+    shadowColor: "#000",
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 6,
+  },
+  moveOnTitle: { color: MF.paper, fontSize: 16, fontWeight: "900", textAlign: "center" },
+  moveOnSub: { color: MF.paper, opacity: 0.8, fontSize: 12, textAlign: "center", marginTop: 3 },
 });

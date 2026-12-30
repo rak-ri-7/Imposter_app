@@ -263,6 +263,21 @@ export function RoundOutcome({
         <Text style={styles.note}>Host ended this round early</Text>
       )}
 
+      {/* 🤐 5 questions in a row without answering */}
+      {!compact && !round.voided && Object.keys(round.quietFines ?? {}).length > 0 && (
+        <View style={styles.deltaList}>
+          {Object.entries(round.quietFines ?? {}).map(([id, d]) => (
+            <View key={id} style={styles.deltaRow}>
+              <Text style={displayText(14, QB.dim)}>
+                🤐 {ctx.teams ? ctx.teams.find((t) => t.memberIds.includes(id))?.name ?? nameOf(id) : nameOf(id)}
+                {id === playerId ? " (you)" : ""}: 5 quiet in a row
+              </Text>
+              <Text style={digitText(15, QB.red)}>−{formatRupees(Math.abs(d))}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
       {!compact && deltas.length > 0 && !round.voided && (
         <View style={styles.deltaList}>
           {deltas.map(([id, d]) => (

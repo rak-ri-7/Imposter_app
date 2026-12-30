@@ -125,11 +125,23 @@ export function ToxicBoomScreen({ group }: Props) {
       <Animated.Text style={[styles.toxicEmoji, { transform: [{ translateX: shake }] }]}>
         ☠️💥
       </Animated.Text>
-      <Text style={styles.toxicTitle}>THE TOXIC BOMB SNAPPED</Text>
-      <Text style={styles.toxicLine}>
-        {name} kept poking it. It blew up right in their hands.
-      </Text>
-      <Text style={styles.toxicHint}>"It hates being rushed."</Text>
+      {gameState.overheated ? (
+        <>
+          <Text style={styles.toxicTitle}>🔥 OVERHEATED</Text>
+          <Text style={styles.toxicLine}>
+            {name} held on too long. Their heat hit 100% and it blew up in their hands.
+          </Text>
+          <Text style={styles.toxicHint}>"Should've passed it."</Text>
+        </>
+      ) : (
+        <>
+          <Text style={styles.toxicTitle}>THE TOXIC BOMB SNAPPED</Text>
+          <Text style={styles.toxicLine}>
+            {name} kept poking it. It blew up right in their hands.
+          </Text>
+          <Text style={styles.toxicHint}>"It hates being rushed."</Text>
+        </>
+      )}
     </View>
   );
 }

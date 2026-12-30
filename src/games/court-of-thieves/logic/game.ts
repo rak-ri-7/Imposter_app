@@ -151,6 +151,17 @@ export const cotReply = (groupId: string, playerId: string, threadId: string, in
 export const cotRespond = (groupId: string, playerId: string, threadId: string, msgId: string, choice: E.OfferChoice) =>
     step(groupId, (gs) => E.respond(gs, playerId, threadId, msgId, choice));
 
+// ── Host: skip this phase now ────────────────────────────────────────
+// Guarded by seq, so a double tap (or the timer firing at the same moment)
+// only moves the game on once.
+export const cotHostSkip = (groupId: string, playerId: string, seq: number) =>
+    step(groupId, (gs, data) => {
+        if (data.hostId !== playerId) return { ok: false, reason: 'Only the host can skip.' };
+        if (gs.seq !== seq || !E.canHostSkip(gs)) return null;
+        const next = E.hostSkip(gs, getServerNow());
+        return next ? { ok: true, gs: next } : null;
+    });
+
 // ── Host: stop now ───────────────────────────────────────────────────
 export const endCotEarly = async (groupId: string): Promise<void> => {
     await step(groupId, (gs) => (gs.phase === 'over' ? null : { ok: true, gs: E.endEarly(gs) }));

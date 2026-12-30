@@ -1,15 +1,22 @@
 {
   "name": "wgawpt-functions",
-  "description": "Server-side helpers for the app (voice chat passes).",
-  "type": "module",
-  "main": "index.js",
+  "private": true,
+  "main": "lib/index.js",
   "engines": {
     "node": "22"
   },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --test && node lib/ops.test.js"
+  },
   "dependencies": {
     "firebase-admin": "^13.10.0",
-    "firebase-functions": "^7.4.0",
-    "livekit-server-sdk": "^2.19.2"
+    "firebase-functions": "^7.4.0"
   },
-  "private": true
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.24.0",
+    "typescript": "^7.0.2"
+  },
+  "description": "Coins and items, decided on the server (src/). index.js at the top is the old, unused voice-pass function: kept for reference, not deployed."
 }

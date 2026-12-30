@@ -1,7 +1,8 @@
 import { doc, updateDoc, runTransaction } from "firebase/firestore";
 import { db } from "../../../shared/firebase/config";
 import { Group, ImposterGameState, ImposterSettings } from "../../../shared/types";
-import { addScore, returnToMenu } from "../../../shared/firebase/groups";
+import { returnToMenu, scoreFields } from "../../../shared/firebase/groups";
+import { DEFAULT_ROUNDS, isLastRound, matchOf, matchStandings, newMatch, withRound } from "./match";
 import { resultFields } from "../../../shared/records/store";
 import { pickRandomWordEntry, getHint, findWordEntry } from '../data/words';
 
@@ -37,6 +38,8 @@ export const startGame = async (
     votingRound: 1,
     eliminatedPlayers: [],
     hintUsed: false,
+    // 🏆 A match of rounds: the leaderboard is paid once, at the end.
+    match: newMatch(settings.rounds ?? DEFAULT_ROUNDS, entry.word),
   };
 
 
@@ -181,63 +184,76 @@ export const imposterGuess = async (
 
 
 
-// Imposter — src/games/imposter/logic/game.ts
-export const awardPointsAndReturnToMenu = async (
-  group: Group
-): Promise<void> => {
-
-  const gameState = group.gameState as ImposterGameState;
-  const { imposterIds, eliminatedPlayers, settings, imposterGuessCorrect } =
-    gameState;
-
-  const caughtImposters = imposterIds.filter((id) =>
-    eliminatedPlayers.includes(id)
-  );
-  const allCaught = caughtImposters.length === settings.imposterCount;
-
-  const POINTS = {
-    PLAYER_WIN: 1,
-    IMPOSTER_ESCAPE: 1,
-    IMPOSTER_GUESS: 1,
-  };
-
-  if (allCaught) {
-    for (const player of group.players) {
-      if (!imposterIds.includes(player.id)) {
-        await addScore(group.id, player.id, POINTS.PLAYER_WIN, 'imposter');
-      }
-    }
-    if (imposterGuessCorrect) {
-      for (const imposterId of imposterIds) {
-        await addScore(group.id, imposterId, POINTS.IMPOSTER_GUESS, 'imposter');
-      }
-    }
-  } else {
-    for (const imposterId of imposterIds) {
-      if (!eliminatedPlayers.includes(imposterId)) {
-        await addScore(group.id, imposterId, POINTS.IMPOSTER_ESCAPE, 'imposter');
-      }
-    }
-  }
-
-  // 🏆 For records: who won the round, who was the Imposter, who escaped,
-  // who caught them. No score to compare in this game, just wins and counts.
-  const escaped = imposterIds.filter((id) => !eliminatedPlayers.includes(id));
-  const rows = group.players.map((p) => {
-    const imp = imposterIds.includes(p.id);
-    const won = allCaught ? !imp : imp && escaped.includes(p.id);
-    const counts: Record<string, number> = {};
-    if (imp) counts.imposter = 1;
-    if (imp && escaped.includes(p.id)) counts.escaped = 1;
-    if (imp && allCaught && imposterGuessCorrect) counts.guessed = 1;
-    if (!imp && allCaught) counts.caught = 1;
-    return { id: p.id, score: 0, rank: won ? 1 : 2, noScore: true, counts };
+// ── MATCH: next round, and the end ─────────────────────────────────
+// Counts this round's match points and deals a fresh round (new word, new
+// imposters, same settings). Only the first call while on the result
+// screen gets through.
+export const nextImposterRound = async (groupId: string): Promise<void> => {
+  await runTransaction(db, async (tx) => {
+    const ref = doc(db, "groups", groupId);
+    const snap = await tx.get(ref);
+    if (!snap.exists()) return;
+    const data = snap.data() as Group;
+    const gs = data.gameState as ImposterGameState;
+    if (data.status !== "result" || !gs?.imposterIds) return;
+    const m0 = matchOf(gs);
+    if (isLastRound(m0)) return; // the host finishes the match instead
+    const ids = data.players.map((p) => p.id);
+    const counted = withRound(gs, ids);
+    const entry = pickRandomWordEntry(counted.usedWords, gs.settings.wordSet ?? "india");
+    const next: ImposterGameState = {
+      word: entry.word,
+      category: entry.category,
+      imposterIds: pickImposters(ids, Math.min(gs.settings.imposterCount, Math.max(1, Math.floor(ids.length / 3)))),
+      votes: {},
+      currentTurn: 0,
+      settings: gs.settings,
+      votingRound: 1,
+      eliminatedPlayers: [],
+      hintUsed: false,
+      match: { ...counted, round: counted.round + 1, usedWords: [...counted.usedWords, entry.word].slice(-60) },
+    };
+    tx.update(ref, { status: "reveal", gameState: next });
   });
-  await updateDoc(doc(db, "groups", group.id), resultFields("imposter", rows, group.players)).catch(() => {});
+};
 
+// Ends the match: counts the round on screen, pays the leaderboard once by
+// place on match points (10 / 5 / 2; ended before the last round = the
+// leader only), writes the one result for records, then back to the menu.
+export const finishImposterMatch = async (group: Group): Promise<void> => {
+  await runTransaction(db, async (tx) => {
+    const ref = doc(db, "groups", group.id);
+    const snap = await tx.get(ref);
+    if (!snap.exists()) return;
+    const data = snap.data() as Group;
+    const gs = data.gameState as ImposterGameState;
+    if (!gs?.imposterIds || gs.leaderboardPaid) return;
+    const ids = data.players.map((p) => p.id);
+    // On the result screen the round is over and counts; ended mid-round, it doesn't.
+    const m = data.status === "result" ? withRound(gs, ids) : matchOf(gs);
+    const full = data.status === "result" && isLastRound(m);
+    const rows = matchStandings(m, ids, full);
+    const updates: Record<string, unknown> = { "gameState.leaderboardPaid": true, "gameState.match": m };
+    for (const r of rows) if (r.points > 0) Object.assign(updates, scoreFields("imposter", r.id, r.points));
+    // 🏆 For records: the match, placed on match points, with what each
+    // player did added up over its rounds.
+    if ((m.counted ?? 0) > 0) {
+      Object.assign(
+        updates,
+        resultFields(
+          "imposter",
+          rows.map((r) => ({ id: r.id, score: r.total, rank: r.rank, counts: m.counts[r.id] ?? {} })),
+          data.players,
+        ),
+      );
+    }
+    tx.update(ref, updates);
+  });
   await returnToMenu(group.id, {
     currentPlayers: group.players,
     benchedPlayers: group.benchedPlayers ?? [],
   });
 };
 
+// Older name, kept so nothing that still calls it breaks.
+export const awardPointsAndReturnToMenu = finishImposterMatch;

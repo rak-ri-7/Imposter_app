@@ -24,6 +24,7 @@
 //
 // 🎨 Draw mode: the same, but the round is a draw prompt ("Draw your dream
 // house") from data/drawPrompts.ts instead of a situation, with more time.
+import { placePoints } from '../../../shared/utils/leaderboard';
 import type { MtfAnswer, MtfDeck, MtfGameState, MtfMode, MtfRoundResult } from '../../../shared/types';
 import { QUESTIONS, type MtfQuestion } from '../data/questions';
 import { DRAW_PROMPTS } from '../data/drawPrompts';
@@ -458,7 +459,8 @@ export const rankRows = (gs: MtfGameState, ids: string[]) => {
 export const standings = (gs: MtfGameState, present?: string[]): MtfStanding[] => {
     const seats = present ? gs.seats.filter((id) => present.includes(id)) : gs.seats;
     const scores = roundsPlayed(gs) >= (gs.endedEarly ? MIN_ROUNDS_FOR_POINTS : 1);
-    return rankRows(gs, seats).map((r) => ({ ...r, points: !scores ? 0 : r.rank === 1 ? 10 : r.rank === 2 ? 5 : 2 }));
+    // 🏆 10 / 5 / 2 by place (shared/utils/leaderboard); ended early = the leader only.
+    return rankRows(gs, seats).map((r) => ({ ...r, points: !scores ? 0 : placePoints(r.rank, { sides: seats.length, full: !gs.endedEarly }) }));
 };
 
 // 🎭 Poker Face: fooled the biggest share of the boards they were on.

@@ -16,6 +16,19 @@ export type ImposterSettings = {
     hintsEnabled: boolean;
     /** Which words: India & Kerala (default) or Worldwide. */
     wordSet?: 'india' | 'world';
+    /** 🏆 Rounds in a match (3 / 5 / 7; missing = 5). */
+    rounds?: number;
+};
+
+// 🕵️ An Imposter match: rounds score match points; the leaderboard is paid
+// once at the end, by place (see games/imposter/logic/match.ts).
+export type ImposterMatch = {
+    round: number; // the round being played (1-based)
+    total: number; // rounds in the match
+    points: Record<string, number>; // match points from rounds counted so far
+    counts: Record<string, Record<string, number>>; // for records, added up
+    usedWords: string[];
+    counted?: number; // last round already added to `points`
 };
 
 export type GameStatus =
@@ -75,7 +88,7 @@ export type Group = {
     expireAt?: Timestamp;
     teams?: Team[];
     // 🏛️ Race Before the Roof Falls: the lobby's settings (teams come from `teams`).
-    rrfLobby?: { expeditions: number };
+    rrfLobby?: { expeditions: number; difficulty?: RrfDifficulty };
     // Server time of the last write to the race game (a floor for phones' clocks).
     rrfAt?: Timestamp;
     // What each key-holder has placed so far, for their explorers to follow.
@@ -97,12 +110,20 @@ export type Group = {
     bombCollection?: Record<string, { foundAt: number; foundBy: string }>;
     // Pass the Bomb: achievements this group has ever unlocked.
     achievementCollection?: Record<string, { foundAt: number; foundBy: string }>;
-    bombLobby?: { mode: 'timer' | 'pass' | null; passBudget: number; passAsTeams: boolean; hiddenPasses?: boolean; } | null;
+    bombLobby?: { mode: 'timer' | 'pass' | null; passBudget: number; passAsTeams: boolean; hiddenPasses?: boolean; passCards?: 'quiz' | 'prompts' | 'mix'; } | null;
     // Pass the Bomb: the group's setup answers, remembered between games.
     bombProfile?: BombGroupProfile;
     // 🏆 Records (see shared/records): the last finished game's result, the
     // crew this group belongs to, and the latest crew record to celebrate.
     lastResult?: GameResult;
+    // 🎨 What each player has on (bomb skin, card back), written by their own phone.
+    looks?: Record<string, Partial<Record<'bomb' | 'cardBack' | 'celebration' | 'pose' | 'buzzer' | 'ink' | 'watch', string>>>;
+    // 👥 Group items (shared/collectibles/groupBuy.ts): the buy in progress,
+    // what the group owns, what's switched on, and the last unlock.
+    groupBuy?: import('../collectibles/groupBuy').GroupBuy | null;
+    groupOwned?: import('../collectibles/groupBuy').GroupOwned;
+    groupLooks?: import('../collectibles/groupBuy').GroupLooks;
+    groupUnlock?: import('../collectibles/groupBuy').GroupUnlock;
     crewId?: string | null;
     recordNews?: RecordNews | null;
     // ⏸ The host's pause (any game). See shared/firebase/pause.ts.
@@ -152,6 +173,8 @@ export type ImposterGameState = {
     // Players the host chose to continue without while they were offline:
     // playerId -> their last check-in at that moment (see usePresence).
     awayIgnored?: Record<string, number>;
+    match?: ImposterMatch;
+    leaderboardPaid?: boolean;
 };
 
 export type TimerGameState = {
@@ -182,6 +205,11 @@ export type TimerGameState = {
     // game ends (every other game counts a game, not a round, as a play).
     tally?: TimerTally;
     resultWritten?: boolean;
+    // 🏆 How many rounds this game lasts (10 / 15 / 20); missing on games
+    // started before rounds were fixed (those run until the host ends them).
+    totalRounds?: number;
+    // Leaderboard points (10 / 5 / 2) paid at the end, once.
+    leaderboardPaid?: boolean;
 };
 export type TimerTally = {
     points: Record<string, number>;   // points earned this game
@@ -234,7 +262,10 @@ export type PassEvent = {
     boomerang?: boolean
     usedFallback?: boolean;
     fallback?: string; // the fallback text at the time, kept because it gets overwritten on the player's next hold
-
+    heldMs?: number;   // how long the passer held it (their phone's stopwatch)
+    quick?: boolean;   // ⚡ Pass Speed: passed inside the free window (call it out if they skipped the prompt)
+    fp?: number;       // ⚡ Pass Speed: FP this pass paid (+) or cost (−)
+    heat?: number;     // 🔥 Heat Meter: the passer's heat (%) as they let go
 };
 
 export type ClingyLock = {
@@ -344,6 +375,18 @@ export type RoundQuirk = { variant: string; playerId: string; detail?: QuirkDeta
 export type BombGameState = {
     // The group's setup answers, copied in when the game started.
     profile?: BombGroupProfile;
+    // ⚡/🔥 The anti-stall rule picked in the lobby (older games: none).
+    stallRule?: 'speed' | 'heat';
+    // 🚪 After the replay: who's waiting at the door / browsing the pit stop.
+    doorArrived?: string[];
+    pitStop?: string[];
+    // 🤠✂️🗣️ A live showdown (final duel or trial by combat): see showdownRules.ts.
+    showdown?: import('../../games/pass-the-bomb/logic/timer/showdownRules').Showdown;
+    combo?: number;                                       // ⚡ quick passes in a row this round
+    heatStore?: Record<string, { ms: number; at: number }>; // 🔥 each player's heat when they last let go
+    heat?: { holderId: string; base: number; since: number; graceMs?: number }; // 🔥 the holder's heat as they caught it; nothing builds for graceMs (their card's task time)
+    heatDeadline?: number;                                // 🔥 when the holder overheats (moves with pauses)
+    overheated?: boolean;                                 // 🔥 the round ended on an overheat
     // Players the host chose to continue without while they were offline:
     // playerId -> their last check-in at that moment (see usePresence).
     awayIgnored?: Record<string, number>;
@@ -401,7 +444,7 @@ export type BombGameState = {
     penaltyWireChoice?: 'red' | 'blue' | null;
     penaltyResult?: 'safe' | 'caught' | null;
     fffAwaitingManualPass?: boolean;
-    duelMode?: 'hot-potato' | 'fastest-finger' | 'hot-seat';
+    duelMode?: 'hot-potato' | 'showdown' | 'fastest-finger' | 'hot-seat'; // the last two: older games only
     duelFffLockedUntil?: number;      // holder locked (2s) after losing an exchange
     duelFffTimerStartedAt?: number;   // hidden — never rendered as a number
     duelFffTimerDuration?: number;    // hidden — total duration before explosion risk
@@ -462,7 +505,8 @@ export type BombGameState = {
     achievements?: Record<string, AchievementRecord>; // per player, this game
     achFeed?: AchievementUnlock[];    // latest unlocks (toasts on every phone)
     // Game end: every player's leftover FP turned into leaderboard points.
-    fpCashOut?: Record<string, { fp: number; points: number }>;
+    fpCashOut?: Record<string, { fp: number; points: number }>; // older games only
+    placeAwards?: Record<string, number>; // 🏆 leaderboard points by final place (10 / 5 / 2)
     ghostRevealEndsAt?: number;
     revealerItems?: Record<string, number[]>;   // per player: accuracy of each owned revealer, best first
     revealerPurchases?: Record<string, number>; // per player: how many bought (drives the decay)
@@ -620,6 +664,7 @@ export type PassQuestion = {
     questionId: string;
     prompt: string;
     options: { text: string; correct: boolean }[];
+    kind?: 'quiz' | 'prompt';   // 🎤 prompt: do it out loud, tap Done (no options)
 };
 
 export type PassTurn = {
@@ -633,6 +678,10 @@ export type PassTurn = {
     card?: { offered: QuizCategory[]; status: 'pending' | 'picked' | 'declined'; pick?: QuizCategory };
     // This side's question was sent in a category picked by the passer.
     sentCategory?: { category: QuizCategory; bySideId: string };
+    // 🎤 Prompt cards: the holder tapped Done; it passes after a short
+    // window in which the others can still call it out.
+    doneAt?: number;
+    doneBy?: string;
 };
 
 // A side is one player in solo play, or one team in team play.
@@ -654,6 +703,8 @@ export type PassReceipt = {
 export type PassGameState = {
     mode: 'pass';
     teamMode: boolean;
+    cards?: 'quiz' | 'prompts' | 'mix';   // 🎤 what the holder gets (older games: quiz)
+    profile?: BombGroupProfile;           // the group's setup answers, for prompts
     // Players the host chose to continue without while they were offline:
     // playerId -> their last check-in at that moment. Expires on its own
     // once they check in again, so a later drop-out pauses the game again.
@@ -718,6 +769,7 @@ export type QuizBoardPhase =
     | 'locking'   // short silent pause before the answer is revealed
     | 'judging'   // buzzer mode: answer shown, host picks who was right
     | 'result'    // round scored; Review / correct / void still possible
+    | 'tiebreak'  // the leader has no correct answers: 1st vs 2nd until one gets one right
     | 'final';    // board finished
 
 export type QuizBoardTile = {
@@ -739,7 +791,7 @@ export type QuizBoardCurrent = {
     answer: string;
     value?: number;         // what this question is worth (doubled / the bet)
     double?: boolean;       // picked during Double Money
-    golden?: { playerId: string; wager?: number }; // only this player answers
+    golden?: { playerId: string; wager?: number; at?: number }; // only this player answers; `at` = when it came up (server ms)
     goldenPassedBy?: string; // picker passed the golden tile: it plays as normal
     alsoAccepted?: string[]; // other right answers (shown in buzzer mode)
 };
@@ -762,6 +814,24 @@ export type QuizBoardRound = {
     reviewSeen?: boolean;             // host dismissed / handled the review
     changed?: boolean;                // host corrected the call
     voided?: boolean;
+    correct?: string[];               // who answered right (options: every right pick, fastest or not)
+    quietFines?: Record<string, number>;  // 🤐 −₹2,000 for 5 questions in a row without answering
+    quietBefore?: Record<string, number>; // the streaks before this round (so a void can put them back)
+};
+
+// 🎯 Tie-breaker: the leader finished with no correct answers, so they and
+// 2nd place answer multiple-choice questions until one of them gets one right.
+export type QuizTiebreak = {
+    players: [string, string];
+    n: number;                        // tie-breaker #n
+    questionId: string;
+    prompt: string;
+    options: { text: string; correct: boolean }[];
+    answer: string;
+    picks: Record<string, number>;    // this question's answers so far
+    last?: { n: number; answer: string; picks: Record<string, number> }; // the previous one nobody got
+    winnerId?: string | null;
+    seen?: string[];                  // questions used in this tie-breaker
 };
 
 // ── 🃏 CLASH CARDS ─────────────────────────────────────────────────
@@ -943,6 +1013,7 @@ export type QuizBoardGameState = {
     phase: QuizBoardPhase;
     categories: QuizCategory[];
     tiles: QuizBoardTile[];           // row-major: level 1 row first
+    endedEarly?: boolean;             // host ended it with tiles still on the board (leaderboard: the leader only)
     pickerId: string;
     current?: QuizBoardCurrent | null;
     windowMs: number;                 // question timer length
@@ -972,6 +1043,9 @@ export type QuizBoardGameState = {
     pointsAwarded?: boolean;
     // Team mode: one answer per team, money adds up per team.
     teams?: TeamSide[] | null;
+    // 🤐 Questions in a row each player (or team, in team mode) hasn't answered.
+    quiet?: Record<string, number>;
+    tiebreak?: QuizTiebreak | null;
 };
 
 
@@ -1141,6 +1215,8 @@ export type MtfGameState = {
 // hand on the treasure wins the expedition.
 // ═══════════════════════════════════════════════════════════════════
 export type RrfTeamId = 'tiger' | 'cobra';
+// Easy: smaller puzzles and forgiving rules, for casual groups. Hard: the original.
+export type RrfDifficulty = 'easy' | 'hard';
 export type RrfPhase = 'intro' | 'run' | 'seal' | 'finalClaim' | 'expeditionEnd' | 'over';
 // Where one team is during the run.
 export type RrfStage = 'door' | 'falling' | 'between' | 'vault' | 'buried';
@@ -1184,7 +1260,8 @@ export type RrfTeam = {
     gems: number;
     strikes: number;
     doorStrikes: number;
-    ropeUsed: boolean;
+    ropeUsed: boolean;                      // no rope left (Hard has 1, Easy 2)
+    ropesUsed?: number;                     // how many thrown this expedition
     retry: boolean;                         // this door is a retry after the rope: no gems
     frozenUntil: number;                    // shaken by a tremor
     tremorQueued: boolean;                  // a tremor waiting for this team's next door
@@ -1212,6 +1289,7 @@ export type RrfGameState = {
     seq: number;
     expedition: number;                     // 1-based
     expeditionsTotal: number;
+    difficulty?: RrfDifficulty;             // missing = 'hard' (games started before Easy existed)
     scenario: string;
     usedScenarios: string[];
     phaseEndsAt: number;

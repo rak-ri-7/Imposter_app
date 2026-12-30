@@ -9,7 +9,8 @@ import {
     submitVote,
     calculateMostVoted,
     eliminatePlayer,
-    awardPointsAndReturnToMenu,
+    finishImposterMatch,
+    nextImposterRound,
     useHint,
 } from './game';
 
@@ -120,11 +121,22 @@ export const useImposterGame = (group: Group | null, playerId: string) => {
         }
     };
 
+    // 🏆 Finish the match (pays the leaderboard once) and go back to the menu.
     const handleReturnToMenu = async () => {
         if (!group || !isHost) return;
         setLoading(true);
         try {
-            await awardPointsAndReturnToMenu(group);
+            await finishImposterMatch(group);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleNextRound = async () => {
+        if (!group || !isHost) return;
+        setLoading(true);
+        try {
+            await nextImposterRound(group.id);
         } finally {
             setLoading(false);
         }
@@ -151,5 +163,6 @@ export const useImposterGame = (group: Group | null, playerId: string) => {
         handleEliminate,
         handleUseHint,
         handleReturnToMenu,
+        handleNextRound,
     };
 };

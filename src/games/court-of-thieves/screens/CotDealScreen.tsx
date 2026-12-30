@@ -19,6 +19,7 @@ import { TEMPLATES, fillTemplate, type CotTemplate } from "../logic/templates";
 import { cotReply, cotRespond, cotSend } from "../logic/game";
 import { CT, rupees, seatColor } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
+import HostSkip from "../components/HostSkip";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = { group: Group; gs: CotGameState; playerId: string };
@@ -122,6 +123,7 @@ export default function CotDealScreen({ group, gs, playerId }: Props) {
       <View style={styles.purseRow}>
         <View style={[styles.dot, { backgroundColor: seatColor(gs.seats, playerId) }]} />
         <Text style={styles.purseText}>Your purse: {rupees(total(gs.purse[playerId]))}</Text>
+        <HostSkip group={group} gs={gs} playerId={playerId} label="End deals" style={{ marginLeft: "auto", paddingVertical: 5, paddingHorizontal: 12 }} />
       </View>
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.list}>

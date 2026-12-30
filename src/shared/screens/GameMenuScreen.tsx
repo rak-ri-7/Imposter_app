@@ -10,6 +10,7 @@ import {
   ScrollView,
   Share,
   Image,
+  Animated,
 } from "react-native";
 import { POSTER_BY_GAME } from "../assets/posters";
 import { TILE_ART_BY_GAME } from "../assets/tiles";
@@ -22,6 +23,7 @@ import { display, displaySemi } from "../theme/fonts";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RouteProp, useIsFocused } from "@react-navigation/native";
 import PixelAvatar from "../avatars/PixelAvatar";
+import GroupBuyCard from "../collectibles/GroupBuyCard";
 import { avatarIdFor } from "../avatars/sprites";
 import ChatSheet from "../components/ChatSheet";
 import ProfileSheet from "../components/ProfileSheet";
@@ -60,6 +62,11 @@ import BackLink from "../components/BackLink";
 import { haptics } from "../haptics";
 import { useBottomInset } from "../hooks/useSafeBottom";
 import CoachMarks from "../components/CoachMarks";
+import ShopSheet from "../collectibles/ShopSheet";
+import { Coin } from "../collectibles/Art";
+import { listenWallet } from "../collectibles/store";
+import { walletOf, type Wallet } from "../collectibles/wallet";
+import { CURRENCY } from "../collectibles/catalog";
 import type { ViewRef, ScrollRef } from "../utils/refs";
 
 // Leaderboard slides: 🏆 Session → one per game played this session →
@@ -74,14 +81,17 @@ type Props = {
 
 export default function GameMenuScreen({ navigation, route }: Props) {
   const { groupId, playerId } = route.params;
-  const { group, loading, personalBest, clearPersonalBest } = useGroup(groupId);
+  const { group, loading, personalBest, clearPersonalBest, coinsEarned, clearCoinsEarned } = useGroup(groupId);
+  // 🪙 My Couch Coins, live
+  const [wallet, setWallet] = useState<Wallet>(() => walletOf(undefined));
+  useEffect(() => (playerId ? listenWallet(playerId, setWallet) : undefined), [playerId]);
   const crew = useCrew(group?.crewId); // 🏆 this table's crew, if it's played before
   const [crewOpen, setCrewOpen] = useState(false);
   const [showModeModal, setShowModeModal] = useState(false);
   const [showPlayerSelect, setShowPlayerSelect] = useState(false);
   const [pendingGameId, setPendingGameId] = useState<GameType | null>(null);
   // The leaderboard and player list open as overlays, leaving the screen to the games.
-  const [sheet, setSheet] = useState<null | "board" | "players" | "chat" | "me" | "theme">(null);
+  const [sheet, setSheet] = useState<null | "board" | "players" | "chat" | "me" | "theme" | "shop">(null);
   const [leaving, setLeaving] = useState(false);
   const chat = useChat(groupId, playerId);
   // Who's here (and keeps this phone checked in while the menu is on top).
@@ -445,6 +455,14 @@ export default function GameMenuScreen({ navigation, route }: Props) {
         })()}
         <View style={{ flex: 1 }} />
         <TouchableOpacity
+          style={styles.coinChip}
+          onPress={() => setSheet("shop")}
+          accessibilityLabel={`Shop. You have ${wallet.coins} ${CURRENCY.name}`}
+        >
+          <Coin size={18} />
+          <Text style={styles.coinText}>{wallet.coins.toLocaleString("en-US")}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
           ref={tourTheme as any}
           style={styles.themeBtn}
           onPress={() => setSheet("theme")}
@@ -502,6 +520,9 @@ export default function GameMenuScreen({ navigation, route }: Props) {
 
       {/* 🏆 The crew's Hall of Fame, once this table has history */}
       {crew && <CrewCard crew={crew} group={group} compact onPress={() => setCrewOpen(true)} />}
+
+      {/* 👥 A group buy waiting on people to chip in */}
+      <GroupBuyCard group={group} playerId={playerId} wallet={wallet} />
 
       {!isHost && (() => {
         const host = group.players.find((p) => p.id === group.hostId);
@@ -923,6 +944,8 @@ export default function GameMenuScreen({ navigation, route }: Props) {
       {crew && <CrewSheet crew={crew} group={group} playerId={playerId} visible={crewOpen} onClose={() => setCrewOpen(false)} />}
       <RecordMoment news={group.recordNews} group={group} />
       <BestToast best={personalBest} onDone={clearPersonalBest} />
+      <CoinToast earned={coinsEarned} onDone={clearCoinsEarned} />
+      <ShopSheet visible={sheet === "shop"} onClose={() => setSheet(null)} playerId={playerId} groupId={groupId} wallet={wallet} currentAvatar={group.players.find((p) => p.id === playerId)?.avatar} group={group} />
 
       {/* Player selection modal — host picks who's actually playing before start */}
       <PlayerSelectModal
@@ -990,6 +1013,32 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   themeBtnText: { fontSize: 22 },
+  coinChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    height: 46,
+    paddingHorizontal: 10,
+    borderRadius: 23,
+    backgroundColor: "#1A1A2E",
+    flexShrink: 0,
+  },
+  coinText: { color: "#FFE08A", fontSize: 15, fontWeight: "900" },
+  coinToast: {
+    position: "absolute",
+    top: 54,
+    alignSelf: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: "#1A1A2E",
+    borderRadius: 999,
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderWidth: 1.5,
+    borderColor: "#F5C542",
+  },
+  coinToastText: { color: "#FFE08A", fontSize: 16, fontWeight: "900" },
   inviteChip: {
     alignItems: "center",
     backgroundColor: "#1A1A2E",
@@ -1536,3 +1585,27 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
+// 🪙 "+40 Couch Coins" after a game, for a few seconds.
+function CoinToast({ earned, onDone }: { earned: { amount: number; at: number } | null; onDone: () => void }) {
+  const y = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (!earned) return;
+    y.setValue(0);
+    Animated.sequence([
+      Animated.spring(y, { toValue: 1, friction: 6, useNativeDriver: true }),
+      Animated.delay(3200),
+      Animated.timing(y, { toValue: 0, duration: 250, useNativeDriver: true }),
+    ]).start(() => onDone());
+  }, [earned?.at]);
+  if (!earned) return null;
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.coinToast, { opacity: y, transform: [{ translateY: y.interpolate({ inputRange: [0, 1], outputRange: [-16, 0] }) }] }]}
+    >
+      <Coin size={22} />
+      <Text style={styles.coinToastText}>+{earned.amount} {CURRENCY.name}</Text>
+    </Animated.View>
+  );
+}

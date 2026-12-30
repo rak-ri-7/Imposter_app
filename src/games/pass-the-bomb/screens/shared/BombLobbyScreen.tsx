@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import { Group, BombTimerMode, BombGroupProfile } from "../../../../shared/types";
 import { startBombGame } from "../../logic/timer/game";
+import { STALL_RULES, StallRule } from "../../logic/timer/stallRules";
 import BombCollectionModal, { collectionCount } from "../timer/BombCollectionModal";
 import { ALL_QUIRK_VARIANTS } from "../../logic/timer/bombQuirks";
 import { setBombLobby, setBombProfile } from "../../../../shared/firebase/groups";
@@ -21,6 +22,8 @@ import HowToPlay, { type HowToTheme } from "../../../../shared/components/HowToP
 const BOMB_HOWTO: HowToTheme = { text: "#E8E8E8", muted: "#999", accent: "#FF4500", sheet: "#121212", panel: "#1E1E1E", sheetText: "#EDEDED", sheetMuted: "#999", numberText: "#FFFFFF" };
 import {
   startPassGame,
+  PASS_CARDS,
+  PassCards,
   PASS_STACK_DEFAULT,
   PASS_STACK_MIN,
   PASS_STACK_MAX,
@@ -47,13 +50,13 @@ const GAME_MODES: {
     id: "timer",
     emoji: "⏱️",
     label: "Timer Mode",
-    desc: "Secret instructions, panic wires, ghosts and chaos",
+    desc: "Follow your card, pass it fast, cut the right wire",
   },
   {
     id: "pass",
     emoji: "🔁",
     label: "Pass Mode",
-    desc: "No clock. Answer to pass — run out of passes and it blows",
+    desc: "No clock. Answer or dare to pass, run out of passes and it blows",
   },
 ];
 
@@ -73,12 +76,14 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
   const teamsAvailable = canPlayPassAsTeams(group);
   const [passAsTeams, setPassAsTeams] = useState(true);
   const [hiddenPasses, setHiddenPasses] = useState(false); // advanced: off by default
+  const [passCards, setPassCards] = useState<PassCards>("quiz");
   const [timerMode, setTimerMode] = useState<BombTimerMode>("on");
   const [loading, setLoading] = useState(false);
   const [seatingOrder, setSeatingOrder] = useState<string[]>(
     group.players.map((p) => p.id),
   );
-  const [strictMemoryMode, setStrictMemoryMode] = useState(true); // default ON
+  const strictMemoryMode = true; // memory instructions are gone; kept for startBombGame's signature
+  const [stallRule, setStallRule] = useState<StallRule>("speed");
   const isHost = group.hostId === playerId;
   // 👥 Group setup (timer mode). startAfterSetup: opened by "Light the Fuse".
   const [setupOpen, setSetupOpen] = useState(false);
@@ -96,6 +101,7 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
       passBudget: number;
       passAsTeams: boolean;
       hiddenPasses: boolean;
+      passCards: PassCards;
     }>,
   ) =>
     setBombLobby(group.id, {
@@ -103,8 +109,13 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
       passBudget: passStack,
       passAsTeams,
       hiddenPasses,
+      passCards,
       ...patch,
     });
+  const pickCards = (v: PassCards) => {
+    setPassCards(v);
+    share({ passCards: v });
+  };
   const pickMode = (m: GameMode) => {
     setGameMode(m);
     share({ mode: m });
@@ -130,6 +141,7 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
     ? passStack
     : (group.bombLobby?.passBudget ?? PASS_STACK_DEFAULT);
   const shownHidden = isHost ? hiddenPasses : !!group.bombLobby?.hiddenPasses;
+  const shownCards: PassCards = isHost ? passCards : group.bombLobby?.passCards ?? "quiz";
   const shownTeams =
     teamsAvailable &&
     (isHost ? passAsTeams : (group.bombLobby?.passAsTeams ?? true));
@@ -182,9 +194,10 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
           passStack,
           teamsAvailable && passAsTeams,
           hiddenPasses,
+          passCards,
         );
       } else {
-        await startBombGame(g, timerMode, seatingOrder, strictMemoryMode);
+        await startBombGame(g, timerMode, seatingOrder, strictMemoryMode, stallRule);
       }
       setBombLobby(group.id, null); // game's running — the lobby choice is done with
     } finally {
@@ -221,14 +234,19 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
   const passRules = (
     <HowToPlay
       game="pass-the-bomb"
-      hook="Pass mode: answer a question to pass the bomb on. Run out of passes and it blows up on you."
+      hook={`Pass mode: ${shownCards === "quiz" ? "answer a question" : shownCards === "prompts" ? "do a name-3 or a dare" : "answer a question or do a dare"} to pass the bomb on. Run out of passes and it blows up on you.`}
       detailsTitle="PASS MODE"
       details={[
         "💣 One player holds the bomb.",
-        "🎯 Pick who you're passing to, then answer a question.",
+        shownCards === "quiz"
+          ? "🎯 Pick who you're passing to, then answer a question."
+          : shownCards === "prompts"
+            ? "🎯 Pick who you're passing to, then do your card out loud (name 3, a dare…) and tap Done."
+            : "🎯 Pick who you're passing to, then answer a question or do a dare: card by card.",
         `🎒 ${shownBudget} passes each per round. Spend them on anyone.`,
-        "✅ Right answer: the bomb moves (costs 1 pass).",
+        "✅ Right answer (or card done): the bomb moves (costs 1 pass).",
         "❌ Wrong answer: lose 1 pass and try again.",
+        ...(shownCards !== "quiz" ? ["🐔 Won't do a card? Skip it for 1 pass. Faked it? The others call it out before it passes."] : []),
         "💥 Can't pay a pass? It blows up on you.",
         `🔁 New round: everyone is topped back up to ${shownBudget}.`,
         `❤️ ${shownLives} ${shownLives === 1 ? "life" : "lives"} each. Last one standing wins!`,
@@ -246,12 +264,14 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
     <>
       <HowToPlay
         game="pass-the-bomb"
-        hook="Timer mode: follow your secret instruction to pass the bomb, and cut the right wire when it panics."
+        hook="Timer mode: follow your card (who to pass to, or something to do first), pass it fast, and cut the right wire when it panics."
         detailsTitle="TIMER MODE"
         details={[
           "💣 One player holds the bomb.",
-          "📜 They get a secret instruction saying who they may pass it to.",
-          "🎯 Tap a player's name to pass.",
+          "🃏 They get a card. Either who to pass to (\"someone NOT wearing black\"), or something to do out loud first (name 3, an impression) and then pass to anyone.",
+          "🎯 Tap a player to pass (not straight back to whoever gave it to you).",
+          "⚡ Stall and it costs you (Pass Speed), or you overheat (Heat Meter).",
+          "😤 Wrong pass or faked a prompt? The room calls it out in the replay.",
           "⚠️ At panic time, cut the red or the blue wire.",
           "💥 Wrong wire or out of time: lose a life.",
           "❤️ 3 lives each. Last one standing wins!",
@@ -360,6 +380,24 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
               </View>
             )}
 
+            {/* 🎤 What the holder gets */}
+            <Text style={styles.sectionLabel}>CARDS</Text>
+            <View style={styles.timerModes}>
+              {(Object.keys(PASS_CARDS) as PassCards[]).map((id) => (
+                <TouchableOpacity
+                  key={id}
+                  style={[styles.modeBtn, passCards === id && styles.modeBtnActive]}
+                  onPress={() => pickCards(id)}
+                >
+                  <Text style={styles.modeEmoji}>{PASS_CARDS[id].emoji}</Text>
+                  <Text style={[styles.modeLabel, passCards === id && styles.modeLabelActive]}>
+                    {PASS_CARDS[id].label}
+                  </Text>
+                  <Text style={styles.modeDesc}>{PASS_CARDS[id].desc}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+
             <View style={styles.memoryModeBox}>
               <Text style={styles.memoryModeLabel}>DIFFICULTY</Text>
               <View style={styles.memoryModeRow}>
@@ -428,7 +466,7 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
                 <Text style={styles.vibeSub}>
                   {group.bombProfile
                     ? "Same crowd? Just light the fuse."
-                    : "3 quick questions so the instructions fit your group"}
+                    : "3 quick questions so the prompts fit your group"}
                 </Text>
               </View>
               <Text style={styles.vibeEdit}>{group.bombProfile ? "Edit" : "Set up"}</Text>
@@ -459,95 +497,29 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
               ))}
             </View>
 
-            <View style={styles.memoryModeBox}>
-              <Text style={styles.memoryModeLabel}>MEMORY INSTRUCTIONS</Text>
-              <View style={styles.memoryModeRow}>
-                <View style={styles.memoryModeTextCol}>
-                  <Text style={styles.memoryModeTitle}>
-                    {strictMemoryMode ? "🔒 Strict Mode" : "🎲 Casual Mode"}
+            {/* ⚡ / 🔥 How stalling is punished this game */}
+            <Text style={styles.sectionLabel}>STALLING RULE</Text>
+            <View style={styles.timerModes}>
+              {(Object.keys(STALL_RULES) as StallRule[]).map((id) => (
+                <TouchableOpacity
+                  key={id}
+                  style={[styles.modeBtn, stallRule === id && styles.modeBtnActive]}
+                  onPress={() => setStallRule(id)}
+                >
+                  <Text style={styles.modeEmoji}>{STALL_RULES[id].emoji}</Text>
+                  <Text style={[styles.modeLabel, stallRule === id && styles.modeLabelActive]}>
+                    {STALL_RULES[id].name}
                   </Text>
-                  <Text style={styles.memoryModeDesc}>
-                    {strictMemoryMode
-                      ? "Wrong memory-based passes trigger a clingy lock"
-                      : "Memory instructions are honor-system — no penalty for a wrong pass"}
-                  </Text>
-                </View>
-                <Switch
-                  value={strictMemoryMode}
-                  onValueChange={setStrictMemoryMode}
-                  trackColor={{ false: "#333", true: "#FF4500" }}
-                  thumbColor="#fff"
-                />
-              </View>
+                  <Text style={styles.modeDesc}>{STALL_RULES[id].short}</Text>
+                </TouchableOpacity>
+              ))}
             </View>
-
-            {strictMemoryMode && (
-              <>
-                <Text style={styles.sectionLabel}>
-                  SEATING ORDER (for left / right / opposite passes)
-                </Text>
-                <Text style={styles.seatingHint}>
-                  Arrange players in the order they're actually sitting, going
-                  around the circle. This lets the game check directional
-                  passes.
-                </Text>
-                <View style={styles.seatingList}>
-                  {seatingOrder.map((id, index) => {
-                    const p = group.players.find((pl) => pl.id === id);
-                    if (!p) return null;
-                    const isFirst = index === 0;
-                    const isLast = index === seatingOrder.length - 1;
-                    return (
-                      <View key={id} style={styles.seatRow}>
-                        <View style={styles.seatIndexCircle}>
-                          <Text style={styles.seatIndexText}>{index + 1}</Text>
-                        </View>
-                        <Text style={styles.seatName} numberOfLines={1}>
-                          {p.name}
-                          {p.id === playerId ? " (you)" : ""}
-                        </Text>
-                        <View style={styles.seatArrows}>
-                          <TouchableOpacity
-                            style={[
-                              styles.seatArrowBtn,
-                              isFirst && styles.seatArrowBtnDisabled,
-                            ]}
-                            onPress={() => moveSeat(index, -1)}
-                            disabled={isFirst}
-                          >
-                            <Text
-                              style={[
-                                styles.seatArrowText,
-                                isFirst && styles.seatArrowTextDisabled,
-                              ]}
-                            >
-                              ↑
-                            </Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            style={[
-                              styles.seatArrowBtn,
-                              isLast && styles.seatArrowBtnDisabled,
-                            ]}
-                            onPress={() => moveSeat(index, 1)}
-                            disabled={isLast}
-                          >
-                            <Text
-                              style={[
-                                styles.seatArrowText,
-                                isLast && styles.seatArrowTextDisabled,
-                              ]}
-                            >
-                              ↓
-                            </Text>
-                          </TouchableOpacity>
-                        </View>
-                      </View>
-                    );
-                  })}
-                </View>
-              </>
-            )}
+            <View style={styles.memoryModeBox}>
+              <Text style={styles.memoryModeTitle}>
+                {STALL_RULES[stallRule].emoji} {STALL_RULES[stallRule].name}
+              </Text>
+              <Text style={styles.memoryModeDesc}>{STALL_RULES[stallRule].how}</Text>
+            </View>
           </>
         )}
 
@@ -563,7 +535,7 @@ export default function BombLobbyScreen({ group, playerId }: Props) {
           <>
             <Text style={styles.chosenMode}>
               {shownMode === "pass"
-                ? `🔁 Pass Mode · ${shownBudget} passes${shownTeams ? " · teams" : ""}${shownHidden ? " · 🔒 hidden" : ""}`
+                ? `🔁 Pass Mode · ${PASS_CARDS[shownCards].emoji} ${PASS_CARDS[shownCards].label} · ${shownBudget} passes${shownTeams ? " · teams" : ""}${shownHidden ? " · 🔒 hidden" : ""}`
                 : "⏱️ Timer Mode"}
             </Text>
             {shownMode === "timer" && group.bombProfile && (

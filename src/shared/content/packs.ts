@@ -15,7 +15,7 @@ import { promptPlaceholders } from '../quiz';
 import type { MtfQuestion } from '../../games/match-the-following/data/questions';
 import type { WordEntry } from '../../games/imposter/data/words';
 import type { Instruction } from '../../games/pass-the-bomb/data/content';
-import { TASTES, fallbacks, instructions as BUILTIN_INSTRUCTIONS } from '../../games/pass-the-bomb/data/content';
+import { TASTES, fallbacks, dynamicOptions, instructions as BUILTIN_INSTRUCTIONS } from '../../games/pass-the-bomb/data/content';
 
 export const PACK_NAMES = ['quiz', 'mtf', 'timer', 'imposter', 'bomb'] as const;
 export type PackName = (typeof PACK_NAMES)[number];
@@ -191,7 +191,14 @@ export const checkImposterPack = (raw: unknown): Checked<ImposterPack> => {
 // ── 💣 Pass the Bomb ────────────────────────────────────────────────────
 // New instructions may only use the [TOKENS] the game already knows how to fill.
 const BOMB_TOKEN = /\[[A-Z_]+\]/g;
-const KNOWN_BOMB_TOKENS = new Set(BUILTIN_INSTRUCTIONS.flatMap((i) => i.text.match(BOMB_TOKEN) ?? []));
+// Every token the game can fill: the word lists, the group's topic, a player's name.
+const KNOWN_BOMB_TOKENS = new Set([
+    ...BUILTIN_INSTRUCTIONS.flatMap((i) => i.text.match(BOMB_TOKEN) ?? []),
+    ...Object.keys(dynamicOptions),
+    '[TOPIC]',
+    '[TOPIC_THING]',
+    '[PLAYER]',
+]);
 const CATEGORIES = ['observation', 'social', 'judgement', 'memory', 'chaos'];
 const KINDS = ['vote', 'race', 'choice', 'dare', 'confess', 'story', 'taste', 'wholesome', 'revenge'];
 const NEEDS = ['knows', 'close', 'names', 'notCouples'];

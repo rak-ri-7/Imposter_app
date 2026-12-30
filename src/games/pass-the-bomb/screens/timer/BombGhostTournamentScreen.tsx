@@ -294,14 +294,10 @@ export default function BombGhostTournamentScreen({ group, playerId }: Props) {
         </View>
 
         <Text style={styles.voteLabel}>
-          {amChallenger
-            ? challengers.length > 1
-              ? "PICK THE GAME — MAJORITY WINS"
-              : "PICK THE GAME"
-            : "THE CHALLENGERS ARE PICKING THE GAME"}
+          {amChallenger ? "TAP WHEN YOU'RE READY" : "WAITING FOR THE CHALLENGERS"}
         </Text>
         <View style={styles.voteRow}>
-          {(Object.keys(MODE_INFO) as TournamentMode[]).map((mode) => {
+          {(["hot-potato"] as TournamentMode[]).map((mode) => {
             const info = MODE_INFO[mode];
             const count = Object.values(votes).filter((v) => v === mode).length;
             const mine = myVote === mode;

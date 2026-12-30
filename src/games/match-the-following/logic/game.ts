@@ -143,6 +143,25 @@ export const mtfNextRound = (groupId: string, round: number, playerId?: string) 
         return { ok: true, gs: E.nextRound(gs, present(data), getServerNow()) };
     });
 
+// ── Host: move on without players who've dropped out ────────────────
+// Everyone still playing has answered (or locked in), and the only ones
+// left are players whose phones have dropped out: the host can move on
+// instead of waiting out the timer. `skipIds` are the dropped players, as
+// the host's phone sees them; everyone else must really be done. In the
+// answer phase they're taken off this round's boards (as if they'd left);
+// in the match phase their board counts as it is. They're back in from the
+// next round if they return.
+export const mtfMoveOnWithout = (groupId: string, hostId: string, seq: number, skipIds: string[]) =>
+    step(groupId, (gs, data) => {
+        if (data.hostId !== hostId || gs.seq !== seq || !skipIds.length) return null;
+        const rest = present(data).filter((id) => !skipIds.includes(id));
+        if (!rest.some((id) => gs.seats.includes(id))) return null;
+        if (gs.phase === 'answer' && E.allAnswered(gs, rest))
+            return { ok: true, gs: E.toMatch(gs, getServerNow(), Math.random, rest) };
+        if (gs.phase === 'match' && E.allLocked(gs, rest)) return { ok: true, gs: E.toReveal(gs, getServerNow()) };
+        return null;
+    });
+
 // ── Host: stop now ───────────────────────────────────────────────────
 export const endMtfEarly = async (groupId: string): Promise<void> => {
     await step(groupId, (gs) => (gs.phase === 'over' ? null : { ok: true, gs: E.endEarly(gs) }));

@@ -8,7 +8,9 @@ export type SoundKey =
     | 'panic-start1' | 'panic-start2'
     | 'ghost-presence1' | 'ghost-presence2'
     | 'ghost-bet-placed' | 'tbc-start' | 'wire-lock-in'
-    | 'wrong-answer' | 'right-answer';
+    | 'wrong-answer' | 'right-answer'
+    // 🔔 Quiz Board buzzers (shared/collectibles: the classic is everyone's)
+    | 'buzz-classic' | 'buzz-airhorn' | 'buzz-ding' | 'buzz-laser' | 'buzz-retro' | 'buzz-quack' | 'buzz-drumroll';
 
 const SOUND_SOURCES: Record<SoundKey, number> = {
     'reveal-1': require('../../../assets/sounds/reveal-1.mp3'),
@@ -26,7 +28,14 @@ const SOUND_SOURCES: Record<SoundKey, number> = {
     'tbc-start': require('../../../assets/sounds/tbc-start.mp3'),
     'wire-lock-in': require('../../../assets/sounds/wire-lock-in.mp3'),
     'wrong-answer': require('../../../assets/sounds/wrong-answer.mp3'),
-    'right-answer': require('../../../assets/sounds/right-answer.mp3')
+    'right-answer': require('../../../assets/sounds/right-answer.mp3'),
+    'buzz-classic': require('../../../assets/sounds/buzzers/classic.wav'),
+    'buzz-airhorn': require('../../../assets/sounds/buzzers/airhorn.wav'),
+    'buzz-ding': require('../../../assets/sounds/buzzers/ding.wav'),
+    'buzz-laser': require('../../../assets/sounds/buzzers/laser.wav'),
+    'buzz-retro': require('../../../assets/sounds/buzzers/retro.wav'),
+    'buzz-quack': require('../../../assets/sounds/buzzers/quack.wav'),
+    'buzz-drumroll': require('../../../assets/sounds/buzzers/drumroll.wav'),
 
 };
 

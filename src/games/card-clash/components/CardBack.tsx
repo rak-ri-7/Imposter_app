@@ -3,12 +3,26 @@ import { View, Text, StyleSheet } from "react-native";
 import Svg, { Defs, Pattern, Path, Rect, LinearGradient, Stop } from "react-native-svg";
 import { useRef } from "react";
 import { CC, SERIF } from "../theme";
+import { CardBackArt } from "../../../shared/collectibles/Art";
 
 let bid = 0;
 
 // `gold`: a ★ gold card face-down: gold edging and a glow.
-export default function CardBack({ width, height, gold }: { width: number; height: number; gold?: boolean }) {
+// `skin`: the owner's card back from the shop (none or "classic": this one).
+export default function CardBack({ width, height, gold, skin }: { width: number; height: number; gold?: boolean; skin?: string }) {
   const id = useRef(++bid).current;
+  if (skin && skin !== "classic") {
+    return (
+      <View style={[styles.skinned, gold && styles.skinnedGold, { width, height, borderRadius: width * 0.07 }]}>
+        <CardBackArt skin={skin} width={width} height={height} />
+        {gold && (
+          <View style={[styles.goldRim, { borderRadius: width * 0.07 }]} pointerEvents="none">
+            <Text style={[styles.goldStar, { fontSize: Math.max(12, width * 0.12), top: height * 0.05 }]}>★</Text>
+          </View>
+        )}
+      </View>
+    );
+  }
   const cell = Math.max(10, Math.round(width / 9));
   const small = width < 120;
   return (
@@ -51,6 +65,11 @@ const styles = StyleSheet.create({
     borderColor: CC.backTrim,
     backgroundColor: CC.backA,
   },
+  skinned: { overflow: "hidden" },
+  // gold over a shop back: the rim is drawn on top, so the art keeps its size
+  skinnedGold: { overflow: "visible", shadowColor: "#FFD54A", shadowOpacity: 1, shadowRadius: 10, elevation: 10 },
+  goldRim: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, borderWidth: 4, borderColor: "#FFE27A", alignItems: "center" },
+  goldStar: { position: "absolute", color: "#FFE27A", fontWeight: "900", textShadowColor: "#000", textShadowRadius: 4 },
   cardGold: { borderWidth: 5, borderColor: "#FFE27A", shadowColor: "#FFD54A", shadowOpacity: 1, shadowRadius: 10, elevation: 10 },
   inner: {
     position: "absolute", top: 0, left: 0, right: 0, bottom: 0,

@@ -12,9 +12,10 @@ type Props = {
   style?: ViewStyle;
   onFlipped?: () => void;
   gold?: boolean; // gold-edged back
+  back?: string;  // the owner's card back skin (shop)
 };
 
-export default function FlipCard({ flipped, front, duration = 420, delay = 0, style, onFlipped, gold }: Props) {
+export default function FlipCard({ flipped, front, duration = 420, delay = 0, style, onFlipped, gold, back }: Props) {
   const v = useRef(new Animated.Value(flipped ? 1 : 0)).current;
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function FlipCard({ flipped, front, duration = 420, delay = 0, st
             transform: [{ perspective: 1000 }, { rotateY: backRot }, { scale }],
           }}
         >
-          <CardBack width={size.w} height={size.h} gold={gold} />
+          <CardBack width={size.w} height={size.h} gold={gold} skin={back} />
         </Animated.View>
       )}
     </View>

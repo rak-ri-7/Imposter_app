@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Vibration } from 'react-native';
 import type { Group, RrfGameState, RrfItem, RrfTeam } from '../../../shared/types';
-import { GEM_MS, STRIKE_GEMS, rivalOf } from '../logic/engine';
+import { GEM_MS, rivalOf, ropesLeft, rulesOf } from '../logic/engine';
 import { draftFor, draftKey, rrfPush, rrfSaveDraft } from '../logic/game';
 import { GATE_KIND_NAMES, type GateKind } from '../logic/puzzles';
 import { scenarioById } from '../data/scenarios';
@@ -78,6 +78,9 @@ export default function RrfDoorScreen({ group, gs, playerId, team }: Props) {
     };
 
     const gemsNow = team.retry ? 0 : Math.max(0, Math.floor(left / GEM_MS));
+    const rules = rulesOf(gs);
+    const ropes = ropesLeft(gs, team);
+    const pushesLeft = rules.strikesToFall - team.doorStrikes;
 
     return (
         <Ruin
@@ -105,7 +108,7 @@ export default function RrfDoorScreen({ group, gs, playerId, team }: Props) {
             <View style={styles.chips}>
                 <Chip color={RR.gold}>💎 {team.gems}{team.retry ? '' : `  (+${gemsNow} if you open now)`}</Chip>
                 <Chip color={team.doorStrikes ? RR.danger : RR.sandMuted}>✖ {team.doorStrikes} strike{team.doorStrikes === 1 ? '' : 's'}</Chip>
-                <Chip color={team.ropeUsed ? RR.sandDim : RR.sand}>🪢 {team.ropeUsed ? 'rope used' : 'rope ready'}</Chip>
+                <Chip color={ropes ? RR.sand : RR.sandDim}>🪢 {ropes === 0 ? 'no rope left' : rules.ropes === 1 ? 'rope ready' : `${ropes} rope${ropes === 1 ? '' : 's'} left`}</Chip>
                 {team.torch && <Chip color={RR.torchLine}>🔦 your explorers have the torch</Chip>}
                 {team.retry && <Chip color={RR.sandMuted}>second try: no gems</Chip>}
             </View>
@@ -113,7 +116,8 @@ export default function RrfDoorScreen({ group, gs, playerId, team }: Props) {
             {team.doorStrikes > 0 && (
                 <View style={styles.warn}>
                     <Text style={styles.warnText}>
-                        Wrong! The walls tremble. −{STRIKE_GEMS} 💎. One more wrong push and the roof comes down.
+                        Wrong! The walls tremble. −{rules.strikeGems} 💎.{' '}
+                        {pushesLeft === 1 ? 'One more wrong push and the roof comes down.' : `${pushesLeft} more wrong pushes and the roof comes down.`}
                     </Text>
                 </View>
             )}

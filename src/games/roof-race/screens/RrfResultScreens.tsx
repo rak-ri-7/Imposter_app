@@ -163,7 +163,7 @@ export function RrfOverScreen({ group, gs, playerId }: Props) {
                 </View>
             )}
             <Text style={styles.small}>
-                {none ? (gs.endedEarly && gs.results.length ? `Ended before ${expeditionsForPoints(gs)} expeditions were finished: no points this time.` : 'No points this time.') : `Points: winning team ${POINTS.win} each, the others ${POINTS.lose}${w ? '' : ` (a draw: ${POINTS.draw} each)`}.`}
+                {none ? (gs.endedEarly && gs.results.length ? `Ended before ${expeditionsForPoints(gs)} expeditions were finished: no points this time.` : 'No points this time.') : (gs.endedEarly ? `Ended early: the winning team gets ${POINTS.win} each${w ? '' : ` (a draw: everyone ${POINTS.draw})`}, the others nothing.` : `Points: winning team ${POINTS.win} each, the others ${POINTS.lose}${w ? '' : ` (a draw: ${POINTS.draw} each)`}.`)}
             </Text>
         </Ruin>
     );

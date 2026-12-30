@@ -371,9 +371,8 @@ export const resolveTbcTimeout = async (group: Group): Promise<void> => {
             : challenge && loserId === challenge.opponentId
                 ? challenge.accusedId
                 : undefined;
-    if (winnerId) {
-        await addScore(group.id, winnerId, ROUND_WIN_SCORE, 'pass-the-bomb');
-    }
+    // 🏆 No leaderboard points per round: the game pays once, by place.
+    void winnerId;
 
 
     const updates: Record<string, unknown> = {
@@ -417,6 +416,7 @@ export const closeTrialByCombat = async (groupId: string): Promise<void> => {
         'gameState.tbcChallenge': deleteField(),
         'gameState.tbcHolderId': deleteField(),
         'gameState.tbcLoserId': deleteField(),
+        'gameState.showdown': deleteField(),
         'gameState.penaltyPlayerId': deleteField(),
         'gameState.penaltyAccuserIds': deleteField(),
         'gameState.penaltyCorrectWire': deleteField(),
@@ -491,7 +491,6 @@ export const explodeDuelFuse = async (group: Group): Promise<void> => {
         if (__DEV__) console.warn('[explodeDuelFuse] transaction failed', e);
     }
 
-    if (survivorId) {
-        await addScore(group.id, survivorId, ROUND_WIN_SCORE, 'pass-the-bomb');
-    }
+    // 🏆 No leaderboard points per round: the game pays once, by place.
+    void survivorId;
 };

@@ -87,6 +87,10 @@ export function liveLine(group: Group, playerId: string): { text: string; mine?:
       if (s.phase === "question" || s.phase === "locking") return { text: s.current?.value ? `Question for ₹${s.current.value}` : "Question on the board" };
       if (s.phase === "judging") return { text: "The quizmaster is judging" };
       if (s.phase === "final") return { text: "Final scores" };
+      if (s.phase === "tiebreak" && s.tiebreak) {
+        const mine = s.tiebreak.players?.includes(playerId);
+        return mine ? { text: `🎯 You're in tie-breaker #${s.tiebreak.n}!`, mine: true } : { text: `🎯 Tie-breaker #${s.tiebreak.n}` };
+      }
       return { text: `Scoring the round${tail}` };
     }
     case "card-clash": {

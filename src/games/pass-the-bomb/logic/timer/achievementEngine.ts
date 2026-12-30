@@ -95,7 +95,8 @@ export const applyGameEvent = (
                 if (n >= HOT_HANDS_PASSES) unlock(updates, gs, ownerId, rec, 'hothands');
             }
             // 🧊 a 10s+ hold, passed safely
-            if (event.heldMs >= ICE_COLD_MS) unlock(updates, gs, ownerId, rec, 'icecold');
+            // 🧊 Not with an anti-stall rule: it paid for exactly the stalling those punish.
+            if (event.heldMs >= ICE_COLD_MS && !gs.stallRule) unlock(updates, gs, ownerId, rec, 'icecold');
             break;
         }
         case 'defused': {

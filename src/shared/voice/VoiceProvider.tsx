@@ -20,7 +20,8 @@
 //   • A call that has run SESSION_MS → "Keep talking?", then hang up.
 //   • Leaving the group (or landing back on the start screen) hangs up.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AppState, Platform } from "react-native";
+import { AppState, NativeModules, Platform } from "react-native";
+import { isRunningInExpoGo } from "expo";
 
 // Android asks for the microphone at run time.
 async function askMic(): Promise<boolean> {
@@ -48,6 +49,19 @@ type LK = { client: typeof import("livekit-client"); rn: typeof import("@livekit
 let lk: LK | null | undefined; // undefined = not tried yet, null = not in this build
 function loadLiveKit(): LK | null {
   if (lk !== undefined) return lk;
+  // Check before touching LiveKit at all: in Expo Go its set-up gets halfway
+  // (changing app-wide globals) before failing, and that half-done set-up
+  // crashes the app later, outside this try.
+  let native = false;
+  try {
+    native = !isRunningInExpoGo() && !!NativeModules.LKRNWebRTCModule && !!NativeModules.LivekitReactNativeModule;
+  } catch {
+    native = false;
+  }
+  if (!native) {
+    lk = null;
+    return lk;
+  }
   try {
     // eslint-disable-next-line @typescript-eslint/no-var-requires
     const rn = require("@livekit/react-native") as LK["rn"];

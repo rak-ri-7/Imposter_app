@@ -27,7 +27,7 @@ export const BET_SCORE_CAP = 10;    // most leaderboard points betting can earn 
 // GAME-WINNER BET: pays leaderboard points only (FP can't be spent once the
 // game is over). Your FP stake stays locked until the game ends.
 export const WINNER_FLATTEN = 0.3;      // share of an "even field" blended into the odds: lives can come back
-export const WINNER_BET_SCORE_CAP = 12; // most leaderboard points one winner bet can pay (its own cap)
+export const WINNER_BET_SCORE_CAP = 3; // most leaderboard points one winner bet can pay (its own cap)
 
 // Bets that stay open across rounds instead of covering just the next one.
 // LIVE DUEL BET: spectators bet on who loses a life in the next duel round.

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { WatchFace } from "../../../shared/collectibles/WatchFace";
 import {
   View,
   Text,
@@ -9,7 +10,9 @@ import {
 } from "react-native";
 import { Group, TimerGameState } from "../../../shared/types";
 import { useTimerGame } from "../logic/useTimerGame";
-import { teamRanking, teamsStillPlaying } from "../logic/game";
+import { isLastRound, playedInFull, teamRanking, teamsStillPlaying } from "../logic/game";
+import { timerStandings } from "../logic/records";
+import { Alert } from "react-native";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = {
@@ -107,6 +110,55 @@ export default function TimerResultScreen({ group, playerId }: Props) {
     ? []
     : ranking.filter((r) => r.rank === 1 && !r.didNotStop);
   const nobodyStopped = !voided && ranking.length > 0 && ranking.every((r) => r.didNotStop);
+  // 🏆 Game standings: the tally so far plus this round (counted when the
+  // host moves on), so everyone sees where they stand right now.
+  const counted = gameState.pointsAwardedRound === gameState.roundNumber;
+  const thisRound: Record<string, number> = {};
+  if (!voided && !counted && !nobodyStopped) {
+    if (teamRows) Object.assign(thisRound, pointsByPlayer);
+    else for (const r of ranking) if (r.points > 0) thisRound[r.playerId] = r.points;
+  }
+  const ids = group.players.map((p) => p.id);
+  const totals: Record<string, number> = { ...(gameState.tally?.points ?? {}) };
+  for (const [id, n] of Object.entries(thisRound)) totals[id] = (totals[id] ?? 0) + n;
+  const lastRound = isLastRound(gameState);
+  const standings = timerStandings(
+    { points: totals, bestGap: {}, rounds: (gameState.tally?.rounds ?? 0) + (Object.keys(thisRound).length ? 1 : 0) },
+    ids,
+    teams ?? teamsStillPlaying(gameState.teams, group.players),
+    playedInFull(gameState),
+  );
+  const standingsPanel = standings.length > 0 && (
+    <View style={[styles.standings, lastRound && styles.standingsFinal]}>
+      <Text style={styles.standingsTitle}>
+        {lastRound
+          ? "FINAL STANDINGS"
+          : `STANDINGS · after round ${gameState.roundNumber}${gameState.totalRounds ? ` of ${gameState.totalRounds}` : ""}`}
+      </Text>
+      {standings.map((s) => (
+        <View key={s.id} style={styles.standingRow}>
+          <Text style={styles.standingRank}>{getRankLabel(s.rank, false)}</Text>
+          <Text style={[styles.standingName, s.id === playerId && styles.standingMe]} numberOfLines={1}>
+            {getPlayerName(s.id)}
+          </Text>
+          <Text style={styles.standingTotal}>{s.total} pts</Text>
+          {lastRound && s.points > 0 && <Text style={styles.standingLb}>+{s.points}</Text>}
+        </View>
+      ))}
+      {lastRound && <Text style={styles.standingsNote}>Leaderboard: 1st 10 · 2nd 5 · everyone else 2</Text>}
+    </View>
+  );
+  const confirmEndEarly = () =>
+    Alert.alert(
+      "End the game early?",
+      gameState.totalRounds
+        ? `It's round ${gameState.roundNumber} of ${gameState.totalRounds}. Ending now gives leaderboard points to the leader only (10).`
+        : "Ending now pays the leaderboard from the standings.",
+      [
+        { text: "Keep playing", style: "cancel" },
+        { text: "End game", style: "destructive", onPress: handleEndGame },
+      ],
+    );
   const stoppedEntries = ranking.filter((r) => r.stoppedAt !== null);
   const dp = Math.max(
     decimalsFor(stoppedEntries.map((r) => r.stoppedAt as number)),
@@ -122,7 +174,10 @@ export default function TimerResultScreen({ group, playerId }: Props) {
           flex: 1,
         }}
       >
-        <Text style={styles.title}>Round {gameState.roundNumber}</Text>
+        <Text style={styles.title}>
+          Round {gameState.roundNumber}
+          {gameState.totalRounds ? ` of ${gameState.totalRounds}` : ""}
+        </Text>
 
         {/* Question reminder */}
         <View style={styles.questionReminder}>
@@ -228,6 +283,7 @@ export default function TimerResultScreen({ group, playerId }: Props) {
           style={styles.rankingList}
           showsVerticalScrollIndicator={false}
         >
+          {lastRound && standingsPanel}
           {(voided ? [] : ranking).map((r) => {
             const isMe = r.playerId === playerId;
             const isWinner = r.rank === 1 && !r.didNotStop;
@@ -246,6 +302,9 @@ export default function TimerResultScreen({ group, playerId }: Props) {
                 </Text>
                 <View style={styles.rankInfo}>
                   <View style={styles.rankNameRow}>
+                    {!!group.looks?.[r.playerId]?.watch && group.looks[r.playerId].watch !== "classic" && (
+                      <WatchFace skin={group.looks[r.playerId].watch} size={22} label={null} />
+                    )}
                     <Text style={styles.rankName}>
                       {getPlayerName(r.playerId)}
                       {isMe ? " (you)" : ""}
@@ -279,24 +338,37 @@ export default function TimerResultScreen({ group, playerId }: Props) {
               </View>
             );
           })}
+          {!lastRound && standingsPanel}
         </ScrollView>
 
         {isHost ? (
           <View style={styles.hostBtns}>
-            <TouchableOpacity
-              style={[styles.nextBtn, loading && styles.btnDisabled]}
-              onPress={handleNextRound}
-              disabled={loading}
-            >
-              <Text style={styles.nextBtnText}>Next Round →</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.endBtn, loading && styles.btnDisabled]}
-              onPress={handleEndGame}
-              disabled={loading}
-            >
-              <Text style={styles.endBtnText}>End Game</Text>
-            </TouchableOpacity>
+            {lastRound ? (
+              <TouchableOpacity
+                style={[styles.nextBtn, loading && styles.btnDisabled]}
+                onPress={handleEndGame}
+                disabled={loading}
+              >
+                <Text style={styles.nextBtnText}>Finish game 🏆</Text>
+              </TouchableOpacity>
+            ) : (
+              <>
+                <TouchableOpacity
+                  style={[styles.nextBtn, loading && styles.btnDisabled]}
+                  onPress={handleNextRound}
+                  disabled={loading}
+                >
+                  <Text style={styles.nextBtnText}>Next Round →</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.endBtn, loading && styles.btnDisabled]}
+                  onPress={confirmEndEarly}
+                  disabled={loading}
+                >
+                  <Text style={styles.endBtnText}>End Game</Text>
+                </TouchableOpacity>
+              </>
+            )}
           </View>
         ) : (
           <View style={styles.waitingBox}>
@@ -424,6 +496,16 @@ const styles = StyleSheet.create({
   rankTimeValue: { color: "#fff", fontWeight: "600" },
   rankTimeMissed: { color: "#E63946", fontSize: 12 },
   hostBtns: { gap: 10 },
+  standings: { backgroundColor: "#13263A", borderRadius: 14, padding: 14, marginTop: 14, marginBottom: 10, gap: 6, borderWidth: 1, borderColor: "#2A3A4B" },
+  standingsFinal: { borderColor: "#4FC3F7", marginTop: 0 },
+  standingsTitle: { color: "#4FC3F7", fontSize: 12, fontWeight: "800", letterSpacing: 1.2, marginBottom: 2 },
+  standingRow: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 26 },
+  standingRank: { color: "#9AA7B5", fontSize: 14, width: 34 },
+  standingName: { color: "#E6EEF5", fontSize: 15, fontWeight: "600", flex: 1 },
+  standingMe: { color: "#4FC3F7" },
+  standingTotal: { color: "#E6EEF5", fontSize: 14, fontWeight: "700" },
+  standingLb: { color: "#0D1B2A", backgroundColor: "#4FC3F7", fontSize: 12, fontWeight: "800", borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, overflow: "hidden" },
+  standingsNote: { color: "#9AA7B5", fontSize: 11, marginTop: 4 },
   nextBtn: {
     backgroundColor: "#4FC3F7",
     borderRadius: 14,

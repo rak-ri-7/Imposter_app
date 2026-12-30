@@ -26,6 +26,7 @@ import {
   resumeQuestion,
 } from "../logic/game";
 import { RetroButton, RoundOutcome, WinnerPicker } from "../components";
+import { QUIET_FINE, QUIET_LIMIT, quietKeyOf } from "../logic/fairPlay";
 import { QB, bevel, digitText, displayText } from "../theme";
 import { haptics } from "../../../shared/haptics";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
@@ -73,6 +74,9 @@ export default function QuizQuestionScreen({ group, playerId, ctx }: Props) {
   const revealed = phase === "judging" || phase === "result";
   const round = phase === "result" ? ctx.lastRound : undefined;
   const secs = Math.ceil(remainingMs / 1000);
+  // 🤐 One more quiet question and it costs ₹2,000: say so while it's open.
+  const quietKey = quietKeyOf(playerId, gs.teams);
+  const quietWarn = phase === "question" && !golden && !watching && !!quietKey && (gs.quiet?.[quietKey] ?? 0) >= QUIET_LIMIT - 1;
   const pct = Math.max(0, Math.min(1, remainingMs / gs.windowMs));
   const correctIndex = current.options.findIndex((o) => o.correct);
 
@@ -140,8 +144,13 @@ export default function QuizQuestionScreen({ group, playerId, ctx }: Props) {
         </Text>
         <Text style={digitText(20)}>{formatRupees(value)}</Text>
       </View>
-      {(golden || current.double || current.goldenPassedBy) && (
+      {(golden || current.double || current.goldenPassedBy || quietWarn) && (
         <View style={styles.badgeRow}>
+          {quietWarn && (
+            <Text style={[displayText(13, QB.white, false), styles.quietBadge]}>
+              🤐 {QUIET_LIMIT - 1} quiet in a row{teams ? " for your team" : ""}: answer this one or lose {formatRupees(QUIET_FINE)}
+            </Text>
+          )}
           {current.goldenPassedBy && (
             <Text style={[displayText(13, QB.ink, false), styles.goldBadge]}>
               🌟 {current.goldenPassedBy === playerId ? "You" : nameOf(current.goldenPassedBy)}{" "}
@@ -409,6 +418,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     marginTop: 6,
   },
+  quietBadge: { backgroundColor: QB.redDark, paddingHorizontal: 10, paddingVertical: 4, overflow: "hidden" },
   goldBadge: {
     backgroundColor: QB.gold,
     paddingHorizontal: 10,

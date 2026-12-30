@@ -22,9 +22,13 @@ import {
     query,
     runTransaction,
     setDoc,
+    updateDoc,
     where,
 } from 'firebase/firestore';
 import { db } from './config';
+import { looksOf, walletOf, type Wallet } from '../collectibles/wallet';
+import { callServer } from './server';
+import type { Looks } from '../collectibles/catalog';
 import type { GameType, Group } from '../types';
 import { applyCrewRecord, applyToRecords, type PersonalBest, type Records } from '../records/logic';
 
@@ -42,6 +46,7 @@ export type Profile = {
     updatedAt: number;
     records?: Records;   // 🏆 bests, wins, awards, game nights (shared/records)
     movedTo?: string;    // 🏷️ moved to a new phone with the player tag: that uid has it all now
+    wallet?: Wallet;     // 🪙 Couch Coins and collectibles (shared/collectibles)
 };
 
 export const nameKeyOf = (name: string): string => name.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -61,7 +66,7 @@ const emptyProfile = (uid: string): Profile => ({
 // result), or null if nothing changed. `best`: a personal best just beaten.
 export const nextProfile = (prev: Profile | null, group: Group, uid: string): Profile | null => nextProfileWithNews(prev, group, uid).profile;
 
-export const nextProfileWithNews = (prev: Profile | null, group: Group, uid: string): { profile: Profile | null; best?: PersonalBest } => {
+export const nextProfileWithNews = (prev: Profile | null, group: Group, uid: string): { profile: Profile | null; best?: PersonalBest; coins?: number } => {
     const p: Profile = prev
         ? { ...emptyProfile(uid), ...prev, games: { ...(prev.games ?? {}) }, synced: { ...(prev.synced ?? {}) }, circle: { ...(prev.circle ?? {}) } }
         : emptyProfile(uid);
@@ -108,6 +113,8 @@ export const nextProfileWithNews = (prev: Profile | null, group: Group, uid: str
             changed = true;
         }
     }
+    // 🪙 Couch Coins are paid by the server (syncAllTime asks it).
+    const coins: number | undefined = undefined;
     const cr = applyCrewRecord(p.records ?? {}, group.recordNews, uid);
     if (cr) {
         p.records = cr;
@@ -115,23 +122,39 @@ export const nextProfileWithNews = (prev: Profile | null, group: Group, uid: str
     }
     if (!changed) return { profile: null };
     p.updatedAt = Date.now();
-    return { profile: p, best };
+    return { profile: p, best, coins };
 };
 
-// Returns a personal best this sync just set, if any (for a toast).
-export const syncAllTime = async (group: Group, uid: string): Promise<PersonalBest | undefined> => {
+// Returns a personal best this sync just set and the coins just earned, if
+// any (for toasts), and what this player has on (for the group to show).
+export type SyncNews = { best?: PersonalBest; coins?: number; looks: Looks };
+export const syncAllTime = async (group: Group, uid: string): Promise<SyncNews | undefined> => {
     if (!uid || !group?.id) return;
     try {
-        return await runTransaction(db, async (tx) => {
+        const news = await runTransaction(db, async (tx) => {
             const snap = await tx.get(profileRef(uid));
-            const { profile, best } = nextProfileWithNews(snap.exists() ? (snap.data() as Profile) : null, group, uid);
+            const prev = snap.exists() ? (snap.data() as Profile) : null;
+            const { profile, best, coins } = nextProfileWithNews(prev, group, uid);
             if (profile) tx.set(profileRef(uid), profile);
-            return best;
+            return { best, coins, looks: looksOf((profile ?? prev)?.wallet), wallet: (profile ?? prev)?.wallet };
         });
+        // 🪙🎨 The server pays this game's coins (once) and tells the group
+        // what I have on. Only asked when there's something to do, so it's
+        // about one call per game.
+        const w = walletOf(news.wallet);
+        const res = group.lastResult;
+        const unpaid = !!res?.key && res.rows.some((r) => r.id === uid) && !w.seen.includes(res.key);
+        const looksOff = JSON.stringify(group.looks?.[uid] ?? {}) !== JSON.stringify(news.looks);
+        if (unpaid || looksOff) {
+            const r = await callServer<{ coins: number; looks: Looks }>('syncMe', { groupId: group.id });
+            if (r.ok && r.data.coins > 0) return { best: news.best, coins: r.data.coins, looks: r.data.looks };
+        }
+        return { best: news.best, looks: news.looks };
     } catch (e) {
         if (__DEV__) console.warn('[profiles] sync failed (check the Firestore rule for /profiles)', e);
     }
 };
+const profileGroupRef = (groupId: string) => doc(db, 'groups', groupId);
 
 export const getProfile = async (uid: string): Promise<Profile | null> => {
     const snap = await getDoc(profileRef(uid));

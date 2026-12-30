@@ -41,6 +41,7 @@ import { hintFor, HINT_KIND } from "../data/hints";
 import ClashCardView from "../components/ClashCardView";
 import FlipCard from "../components/FlipCard";
 import PileBar, { Rect } from "../components/PileBar";
+import SpectatorView from "../components/SpectatorView";
 import FlyingCards, { Flight } from "../components/FlyingCards";
 import { CC, SERIF } from "../theme";
 import { haptics } from "../../../shared/haptics";
@@ -369,10 +370,7 @@ export default function ClashCallScreen({ group, gs, playerId }: Props) {
 
         <View ref={deckRef} collapsable={false}>
           {out || !myCard ? (
-            <View style={styles.outBox}>
-              <Text style={styles.outTitle}>You're out of cards 👻</Text>
-              <Text style={styles.outText}>Watch the clashes until someone wins.</Text>
-            </View>
+            <SpectatorView group={group} gs={gs} playerId={playerId} />
           ) : (
             <Animated.View
               style={{
@@ -385,6 +383,7 @@ export default function ClashCallScreen({ group, gs, playerId }: Props) {
               }}
             >
               <FlipCard
+                back={group.looks?.[playerId]?.cardBack}
                 flipped={flipped}
                 gold={myGold}
                 front={
@@ -468,7 +467,7 @@ export default function ClashCallScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 16, paddingTop: 48, paddingBottom: 40, gap: 12 },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   round: { color: CC.gold, fontSize: 22, fontWeight: "900", fontFamily: SERIF, letterSpacing: 2 },
@@ -531,7 +530,7 @@ const styles = StyleSheet.create({
   hintValue: { color: CC.text, fontSize: 15, fontWeight: "900" },
   wildText: { color: CC.wild, fontSize: 13, fontWeight: "900", letterSpacing: 0.5 },
   wildTextOn: { color: "#1A0F2E" },
-  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.bg, borderTopWidth: 1, borderTopColor: CC.line },
+  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.footer, borderTopWidth: 1, borderTopColor: CC.line },
   clashBtn: {
     backgroundColor: CC.gold,
     borderRadius: 16,

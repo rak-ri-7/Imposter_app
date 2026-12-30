@@ -9,7 +9,9 @@
 // shows it once with useCelebrateOnce(key) and passes its own ranking.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Easing, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
-import Svg, { Defs, Ellipse, LinearGradient, RadialGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Defs, Ellipse, LinearGradient, RadialGradient, Rect, Stop, SvgXml } from "react-native-svg";
+import { useActiveStage } from "../collectibles/activeStage";
+import { stageBackdropXml } from "../collectibles/groupArt";
 import PixelAvatar from "../avatars/PixelAvatar";
 import { playSound, stopSound } from "../audio/sounds";
 import { haptics } from "../haptics";
@@ -73,6 +75,9 @@ export default function WinnerPodium({ visible, title, subtitle, entries, onDone
   const bottomInset = useBottomInset(); // clear of the phone's bottom bar
   const { width, height } = useWindowDimensions();
   const clock = useRef(new Animated.Value(0)).current;
+  // 👥 The group's stage (shop → Group items), behind the spotlights.
+  const stageSkin = useActiveStage();
+  const stageXml = useMemo(() => stageBackdropXml(stageSkin, Math.round(width), Math.round(height)), [stageSkin, width, height]);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   // Group by rank: the top three distinct places get a step each.
@@ -249,11 +254,12 @@ export default function WinnerPodium({ visible, title, subtitle, entries, onDone
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onDone} statusBarTranslucent>
       <Pressable style={styles.stage} onPress={skipToEnd} accessibilityLabel="Skip to the end">
+        {stageXml && <SvgXml pointerEvents="none" xml={stageXml} width={width} height={height} style={StyleSheet.absoluteFill} />}
         {/* floor glow */}
         <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
           <Defs>
             <RadialGradient id="floorGlow" cx="50%" cy="100%" rx="75%" ry="55%">
-              <Stop offset="0" stopColor="#3A2A66" stopOpacity={0.9} />
+              <Stop offset="0" stopColor="#3A2A66" stopOpacity={stageXml ? 0.35 : 0.9} />
               <Stop offset="1" stopColor="#0C0A18" stopOpacity={0} />
             </RadialGradient>
           </Defs>

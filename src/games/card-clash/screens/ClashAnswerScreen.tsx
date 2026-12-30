@@ -13,6 +13,7 @@ import { formatStat } from "../data/types";
 import { ANSWER_MS, canCounter, canFold, counterCall, foldCall, markReady, openStats, scratchedStats } from "../logic/game";
 import ClashCardView from "../components/ClashCardView";
 import PileBar from "../components/PileBar";
+import SpectatorView from "../components/SpectatorView";
 import { FoilFill } from "../components/Foil";
 import { CC, GOLD_FRAME, SERIF } from "../theme";
 import { haptics } from "../../../shared/haptics";
@@ -203,7 +204,11 @@ export default function ClashAnswerScreen({ group, gs, playerId }: Props) {
             selectedKey={countering ? counterPick ?? undefined : undefined}
           />
         )}
-        {!myCard && <Text style={styles.watchText}>You're watching this one.</Text>}
+        {!myCard && ((gs.piles[playerId]?.length ?? 0) === 0 ? (
+          <SpectatorView group={group} gs={gs} playerId={playerId} />
+        ) : (
+          <Text style={styles.watchText}>You're watching this one.</Text>
+        ))}
       </ScrollView>
 
       <View style={styles.footer}>
@@ -276,7 +281,7 @@ export default function ClashAnswerScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 16, paddingTop: 48, paddingBottom: 40, gap: 12 },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   round: { color: CC.gold, fontSize: 22, fontWeight: "900", fontFamily: SERIF, letterSpacing: 2 },
@@ -308,7 +313,7 @@ const styles = StyleSheet.create({
   readyText: { color: CC.textMuted, fontSize: 13, fontWeight: "800" },
   readyTextOn: { color: CC.win },
   watchText: { color: CC.textMuted, textAlign: "center", marginTop: 20 },
-  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.bg, borderTopWidth: 1, borderTopColor: CC.line },
+  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.footer, borderTopWidth: 1, borderTopColor: CC.line },
   clashBtn: { backgroundColor: CC.gold, borderRadius: 16, borderWidth: 3, borderColor: CC.goldDeep, paddingVertical: 18, alignItems: "center" },
   clashText: { color: "#1A0F00", fontSize: 24, fontWeight: "900", fontFamily: SERIF, letterSpacing: 3 },
   waitBox: { backgroundColor: CC.panel, borderRadius: 16, paddingVertical: 16, paddingHorizontal: 12, alignItems: "center" },

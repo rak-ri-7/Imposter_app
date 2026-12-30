@@ -19,6 +19,7 @@ import type { GameResult, GameResultRow, GameType, Group } from '../types';
 import { applyToCrew, cleanTag, isLegacyTag, makeTag, mergeRecords, MIN_CREW, moveMember, newCrew, pickCrew, type Crew } from './logic';
 import { sha256Hex } from './sha256';
 import type { Profile } from '../firebase/profiles';
+import { callServer } from '../firebase/server';
 
 const crewRef = (id: string) => doc(db, 'crews', id);
 
@@ -105,6 +106,15 @@ export const renameCrew = async (id: string, name: string): Promise<void> => {
 // Firestore holds tags/{sha256(tag)} = { uid }: a doc you can only fetch if
 // you already know the tag (listing is blocked in the rules).
 const TAG_KEY = 'playerTag';
+const PENDING_WALLET_KEY = 'pendingWalletMove';
+
+// A wallet move that didn't reach the server last time: try again.
+export const retryWalletMove = async (): Promise<void> => {
+    const id = await AsyncStorage.getItem(PENDING_WALLET_KEY).catch(() => null);
+    if (!id) return;
+    const r = await callServer('claimTagWallet', { tagId: id });
+    if (r.ok) await AsyncStorage.removeItem(PENDING_WALLET_KEY).catch(() => {});
+};
 const tagId = (tag: string) => sha256Hex(`wgawpt-tag:${tag}`);
 const tagRef = (tag: string) => doc(db, 'tags', tagId(tag));
 
@@ -205,6 +215,9 @@ export const claimTag = async (raw: string, myUid: string): Promise<'ok' | 'miss
             synced: { ...(old?.synced ?? {}), ...(mine?.synced ?? {}) },
             circle: { ...(old?.circle ?? {}), ...(mine?.circle ?? {}) },
             records: mergeRecords(old?.records ?? {}, mine?.records ?? {}),
+            // 🪙 Coins and items move on the server (claimTagWallet, below):
+            // phones can't write wallets. Mine stays exactly as it is.
+            ...(mine?.wallet ? { wallet: mine.wallet } : {}),
             updatedAt: Date.now(),
         };
         delete merged.circle[myUid];
@@ -215,6 +228,10 @@ export const claimTag = async (raw: string, myUid: string): Promise<'ok' | 'miss
         return 'ok' as const;
     });
     if (result !== 'ok') return result;
+    // 🪙 The old phone's coins and items, moved by the server (it checks
+    // the tag now points here). If it fails, it's tried again next launch.
+    const moved = await callServer('claimTagWallet', { tagId: tagId(tag) });
+    if (!moved.ok) await AsyncStorage.setItem(PENDING_WALLET_KEY, tagId(tag)).catch(() => {});
     // The claimed tag now opens this phone's records. If it was a short or
     // weak one, it's saved as weak so it gets swapped for a strong one.
     await AsyncStorage.setItem(TAG_KEY, `${tag}|${myUid}|${isLegacyTag(tag) ? 'weak' : 'strong'}`);

@@ -26,6 +26,7 @@ import BombFastestFingerScreen from "../timer/FastestFingerScreen";
 import BombDuelFastestFingerScreen from "../timer/BombDuelFastestFingerScreen";
 import BombGhostTournamentScreen from "../timer/BombGhostTournamentScreen";
 import BombHotPotatoScreen from "../timer/BombHotPotatoScreen";
+import BombShowdownScreen from "../timer/BombShowdownScreen";
 import PassPlayScreen from "../pass/PassPlayScreen";
 import PassRoundEndScreen from "../pass/PassRoundEndScreen";
 
@@ -35,6 +36,7 @@ import {
   resumeTimer,
   completePendingPass,
   resolvePanicOutcome,
+  overheatBomb,
   PANIC_THRESHOLD,
   FAILSAFE_GRACE_MS,
   FAILSAFE_RETRY_MS,
@@ -359,6 +361,23 @@ export default function BombFlowScreen({ navigation, route }: Props) {
   // Timed from when THIS phone saw it open (phone clocks may disagree).
   // Host on time, every other phone as backup; the auction id makes the
   // transaction settle it once.
+  // 🔥 Heat Meter: the holder overheats at heatDeadline (host on time,
+  // everyone else as backup). Waits while the fuse is frozen.
+  useEffect(() => {
+    if (!group || phase !== "playing" || !gameState?.heatDeadline || gameState.isPaused) return;
+    const fireAt = gameState.heatDeadline + (isHost ? 0 : FAILSAFE_GRACE_MS);
+    let lastAttempt = 0;
+    const check = () => {
+      const now = Date.now();
+      if (now < fireAt || now - lastAttempt < FAILSAFE_RETRY_MS) return;
+      lastAttempt = now;
+      overheatBomb(group.id);
+    };
+    check();
+    const interval = setInterval(check, 200);
+    return () => clearInterval(interval);
+  }, [isHost, group?.id, phase, gameState?.heatDeadline, gameState?.isPaused]);
+
   const auctionSeenRef = useRef<{ id: string; at: number } | null>(null);
   useEffect(() => {
     const auction = gameState?.auction;
@@ -460,7 +479,10 @@ export default function BombFlowScreen({ navigation, route }: Props) {
     );
   } else if (phase === "duel") {
     content =
-      gameState!.duelMode === "fastest-finger" ? (
+      gameState!.duelMode === "showdown" ? (
+        <BombShowdownScreen group={group} playerId={playerId} />
+      ) : gameState!.duelMode === "fastest-finger" ? (
+        // an older game already mid-quiz-duel
         <BombDuelFastestFingerScreen group={group} playerId={playerId} />
       ) : gameState!.duelMode === "hot-seat" ? (
         <BombHotSeatDuelScreen group={group} playerId={playerId} />

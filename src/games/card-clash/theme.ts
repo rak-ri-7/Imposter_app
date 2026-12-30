@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 
 export const CC = {
     bg: '#1A1033',         // the table
+    footer: 'rgba(15,9,32,0.72)', // bars over the table (any table skin)
     bgDeep: '#0F0920',
     panel: '#2A1B4D',
     line: '#4A3577',

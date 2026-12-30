@@ -1,9 +1,9 @@
 // 💥 The roof is coming down. The explorers have a few seconds to throw the
-// team's one rope to the key-holder. And if nobody does: buried.
+// team's rope (one in Hard, two in Easy) to the key-holder. And if nobody does: buried.
 import { useEffect } from 'react';
 import { View, Text, StyleSheet, Vibration } from 'react-native';
 import type { Group, RrfGameState, RrfTeam } from '../../../shared/types';
-import { RETRY_MS, STRIKE_GEMS, rivalOf } from '../logic/engine';
+import { rivalOf, ropesLeft, rulesOf } from '../logic/engine';
 import { rrfRope } from '../logic/game';
 import { scenarioById } from '../data/scenarios';
 import Ruin, { TimerPill } from '../components/Ruin';
@@ -19,6 +19,8 @@ export function RrfFallingScreen({ group, gs, playerId, team }: Props) {
     const kh = group.players.find((p) => p.id === team.keyHolder)?.name ?? 'your key-holder';
     const isKey = team.keyHolder === playerId;
     const left = team.stageEndsAt - now;
+    const rules = rulesOf(gs);
+    const ropes = ropesLeft(gs, team);
     useEffect(() => {
         Vibration.vibrate([0, 300, 150, 300]);
     }, []);
@@ -36,7 +38,8 @@ export function RrfFallingScreen({ group, gs, playerId, team }: Props) {
                     <View style={styles.card}>
                         <Text style={styles.cardTitle}>🪢 Throw your rescue rope to {kh}?</Text>
                         <Text style={styles.cardText}>
-                            The team survives and tries this door again with a new lock ({RETRY_MS / 1000} s, no gems for it), and takes a strike (−{STRIKE_GEMS} 💎). One rope per expedition.
+                            The team survives and tries this door again with a new lock ({rules.retryMs / 1000} s, no gems for it), and takes a strike (−{rules.strikeGems} 💎).{' '}
+                            {rules.ropes === 1 ? 'One rope per expedition.' : ropes === 1 ? 'This is your last rope.' : `You have ${ropes} ropes left.`}
                         </Text>
                     </View>
                     <GoldButton label="Throw the rope 🪢" onPress={() => rrfRope(group.id, playerId)} />

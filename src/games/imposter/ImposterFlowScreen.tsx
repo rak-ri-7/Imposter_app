@@ -38,6 +38,7 @@ export default function ImposterFlowScreen({ navigation, route }: Props) {
     imposterCount: 1,
     hintsEnabled: true,
     wordSet: "india",
+    rounds: 5,
   });
 
   // ── When a player drops out ───────────────────────────────────────

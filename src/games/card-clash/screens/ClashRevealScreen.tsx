@@ -250,7 +250,7 @@ export default function ClashRevealScreen({ group, gs, playerId }: Props) {
       if (pending === 0) setFlights([...out]);
     };
     ids.forEach((pid, i) => {
-      const add = (from: Rect) => out.push({ id: `${seenKey}-${pid}`, from, to: target, delay: i * 120 });
+      const add = (from: Rect) => out.push({ id: `${seenKey}-${pid}`, from, to: target, delay: i * 120, skin: group.looks?.[pid]?.cardBack });
       const node = slotRefs.current[pid];
       // On screen: fly from the card. Not shown (defence pot): from their pile.
       if (node) {
@@ -358,6 +358,7 @@ export default function ClashRevealScreen({ group, gs, playerId }: Props) {
                 >
                   {p.card && (
                     <FlipCard
+                      back={group.looks?.[p.pid]?.cardBack}
                       flipped={elapsed >= tl.flipStart + i * tl.flipGap}
                       gold={goldSet.has(cardId ?? "")}
                       front={
@@ -466,7 +467,7 @@ export default function ClashRevealScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 16, paddingTop: 48, paddingBottom: 40, gap: 12 },
   statBanner: { borderRadius: 12, paddingVertical: 10, alignItems: "center", overflow: "hidden" },
   caller: { color: "#1A0F00", fontSize: 12, fontWeight: "800" },

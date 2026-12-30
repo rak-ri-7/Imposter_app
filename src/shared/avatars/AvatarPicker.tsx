@@ -1,10 +1,14 @@
 // src/shared/avatars/AvatarPicker.tsx
 // A sheet of every avatar to choose from. Ones already taken by someone in
 // the group are dimmed and can't be picked, so everyone stays easy to tell
-// apart.
+// apart. 🦸 Special editions this player owns (from the shop) come first.
+import { useEffect, useState } from "react";
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import PixelAvatar from "./PixelAvatar";
-import { AVATARS } from "./sprites";
+import { AVATARS, EDITION_AVATARS } from "./sprites";
+import { auth } from "../firebase/config";
+import { listenWallet } from "../collectibles/store";
+import { owns, type Wallet } from "../collectibles/wallet";
 import { padBottom, useBottomInset } from "../hooks/useSafeBottom";
 
 type Props = {
@@ -22,6 +26,13 @@ export default function AvatarPicker({ visible, selected, taken = {}, onPick, on
     const { width } = useWindowDimensions();
     const inner = Math.min(width, 520) - 40 - 2; // sheet padding and border
     const cell = Math.floor((inner - (COLS - 1) * 12) / COLS) - 1;
+    const [wallet, setWallet] = useState<Wallet | null>(null);
+    useEffect(() => {
+        const uid = auth.currentUser?.uid;
+        if (!visible || !uid) return;
+        return listenWallet(uid, setWallet);
+    }, [visible]);
+    const mine = EDITION_AVATARS.filter((a) => owns(wallet ?? undefined, `avatar:${a.id}`));
     return (
         <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <View style={styles.overlay}>
@@ -35,7 +46,7 @@ export default function AvatarPicker({ visible, selected, taken = {}, onPick, on
                         </TouchableOpacity>
                     </View>
                     <ScrollView contentContainerStyle={styles.grid}>
-                        {AVATARS.map((a) => {
+                        {[...mine, ...AVATARS].map((a) => {
                             const owner = taken[a.id];
                             const on = a.id === selected;
                             return (

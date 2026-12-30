@@ -18,13 +18,13 @@ export default function QuizFinalScreen({ group, playerId, ctx }: Props) {
   const [busy, setBusy] = useState(false);
   if (!gs) return null;
 
-  const rows = standings(gs.money, group.players);
+  const rows = standings(gs.money, group.players, !gs.endedEarly, gs.tiebreak?.winnerId);
   const played = (gs.rounds ?? []).some((r) => !r.voided);
   // Team mode: teams are ranked and score; players are shown for interest.
   // Solo games with session teams still show the teams' totals.
   const teamMode = !!gs.teams?.length;
   const teams = teamMode
-    ? teamStandings(gs.money, gs.teams!).map((r) => ({ ...r.team, money: r.money, rank: r.rank, points: r.points }))
+    ? teamStandings(gs.money, gs.teams!, !gs.endedEarly).map((r) => ({ ...r.team, money: r.money, rank: r.rank, points: r.points }))
     : group.teamsEnabled && group.teams?.length
       ? [...group.teams]
           .map((t) => ({
@@ -46,7 +46,7 @@ export default function QuizFinalScreen({ group, playerId, ctx }: Props) {
   const podium = !played
     ? []
     : teamMode
-      ? teamStandings(gs.money, gs.teams!).filter((r) => r.rank <= 3).map((r) => ({
+      ? teamStandings(gs.money, gs.teams!, !gs.endedEarly).filter((r) => r.rank <= 3).map((r) => ({
           id: r.team.id,
           name: r.team.name,
           rank: r.rank,
@@ -67,6 +67,11 @@ export default function QuizFinalScreen({ group, playerId, ctx }: Props) {
           {played && !teamMode && rows[0] && (
             <Text style={displayText(16)}>
               {nameOf(rows[0].playerId)} takes the crown!
+            </Text>
+          )}
+          {played && !teamMode && gs.tiebreak?.winnerId && (
+            <Text style={styles.tbNote}>
+              🎯 Won tie-breaker #{gs.tiebreak.n} against {nameOf(gs.tiebreak.players.find((id) => id !== gs.tiebreak!.winnerId) ?? "")}
             </Text>
           )}
         </View>
@@ -163,4 +168,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   footer: { padding: 16, paddingBottom: 28, borderTopWidth: 2, borderTopColor: QB.tileDark },
   note: { color: QB.dim, textAlign: "center", fontSize: 14 },
+  tbNote: { color: QB.gold, fontSize: 13, textAlign: "center", paddingHorizontal: 10 },
 });

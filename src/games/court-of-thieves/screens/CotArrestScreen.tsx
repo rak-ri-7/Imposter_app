@@ -5,10 +5,11 @@
 import { useState } from "react";
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import type { CotGameState, Group } from "../../../shared/types";
-import { HUNCH_REWARD, WRONG_ARREST_FINE } from "../logic/engine";
+import { HUNCH_REWARD, WRONG_ARREST_FINE, policeOf } from "../logic/engine";
 import { cotPick } from "../logic/game";
 import { CT, rupees, seatColor } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
+import HostSkip from "../components/HostSkip";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = { group: Group; gs: CotGameState; playerId: string };
@@ -24,6 +25,9 @@ export default function CotArrestScreen({ group, gs, playerId }: Props) {
   const name = (id: string) => group.players.find((p) => p.id === id)?.name ?? "Someone";
   const pickedCount = gs.seats.filter((id) => !!gs.picks?.[id]).length;
   const others = gs.seats.filter((id) => id !== playerId);
+  // For the host's skip: says only whether the Police has locked in, not who they are.
+  const police = policeOf(gs);
+  const policePicked = !!police && !!gs.picks?.[police];
 
   const lockIn = async () => {
     if (!choice || busy) return;
@@ -44,6 +48,13 @@ export default function CotArrestScreen({ group, gs, playerId }: Props) {
           <Text style={[styles.timerText, secs <= 10 && { color: CT.bad }]}>{secs}s</Text>
         </View>
       </View>
+      <HostSkip
+        group={group}
+        gs={gs}
+        playerId={playerId}
+        label="Close the vote"
+        armed={policePicked ? "Tap again to close" : "Tap again: Police hasn't picked, no arrest"}
+      />
       <Text style={styles.body}>
         Point at your suspect. It's secret. Only the Police's pick is an arrest (and reveals them). Guess the Thief right and earn{" "}
         {rupees(HUNCH_REWARD)}.

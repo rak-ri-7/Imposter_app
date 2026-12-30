@@ -7,7 +7,7 @@ import CardBack from "./CardBack";
 import type { Rect } from "./PileBar";
 import type { ViewRef } from "../../../shared/utils/refs";
 
-export type Flight = { id: string; from: Rect; to: Rect; delay: number };
+export type Flight = { id: string; from: Rect; to: Rect; delay: number; skin?: string };
 
 const DURATION = 650;
 
@@ -51,7 +51,7 @@ function Flyer({ f, origin, onDone }: { f: Flight; origin: { x: number; y: numbe
         ],
       }}
     >
-      <CardBack width={w} height={h} />
+      <CardBack width={w} height={h} skin={f.skin} />
     </Animated.View>
   );
 }

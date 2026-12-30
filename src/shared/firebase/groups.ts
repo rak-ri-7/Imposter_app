@@ -11,10 +11,10 @@ import {
     runTransaction,
     increment,
     Timestamp,
-    DocumentReference
-} from 'firebase/firestore';
+    DocumentReference, deleteField } from 'firebase/firestore';
 import { signInAnonymously } from 'firebase/auth';
 import { db, auth } from './config';
+import { clearPresence } from './presence';
 import { BombGroupProfile, GameType, Group, Player, emptyImposterState, Team } from '../types';
 import { getDoc } from 'firebase/firestore';
 
@@ -149,6 +149,11 @@ export const createGroup = async (
     return { group, playerId: user.uid };
 };
 
+// 👥 A group holds at most this many people (playing and sitting out).
+// Every phone writes to and listens to the one group document, so past
+// about a dozen the simultaneous moments start to clash.
+export const MAX_GROUP = 12;
+
 export const joinGroup = async (
     groupCode: string,
     playerName: string,
@@ -167,6 +172,7 @@ export const joinGroup = async (
         joined = g;
         const everyone = [...g.players, ...(g.benchedPlayers ?? [])];
         if (everyone.some((p) => p.id === user.uid)) return; // already in: just come back
+        if (everyone.length >= MAX_GROUP) throw new Error(`This group is full (${MAX_GROUP} players). Ask someone to make a new one.`);
         const clash = everyone.find((p) => sameName(p.name, name));
         if (clash) throw new Error(`Someone in this group is already called ${clash.name}. Add an initial or a nickname.`);
         // Someone already has this avatar: join without one (a steady stand-in
@@ -254,6 +260,7 @@ export const leaveGroup = async (
 ): Promise<void> => {
     // (The extra arguments are ignored: the group is re-read inside a transaction.)
     await dropFromGroup(groupId, playerId);
+    clearPresence(groupId, playerId); // their "who's here" check-in goes too
 };
 // Leaderboard points as update fields: the session total plus that game's
 // share (for the per-game slides). Every award goes through here.
@@ -442,7 +449,7 @@ export const setBombProfile = async (groupId: string, profile: BombGroupProfile)
 
 export const setBombLobby = async (
     groupId: string,
-    settings: { mode: 'timer' | 'pass' | null; passBudget: number; passAsTeams: boolean; hiddenPasses?: boolean } | null
+    settings: { mode: 'timer' | 'pass' | null; passBudget: number; passAsTeams: boolean; hiddenPasses?: boolean; passCards?: 'quiz' | 'prompts' | 'mix' } | null
 ): Promise<void> => {
     try {
         await updateDoc(doc(db, 'groups', groupId), { bombLobby: settings });

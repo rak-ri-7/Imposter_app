@@ -38,6 +38,8 @@ import ClashAnswerScreen from "./screens/ClashAnswerScreen";
 import ClashFoldScreen from "./screens/ClashFoldScreen";
 import ClashOverScreen from "./screens/ClashOverScreen";
 import { CC } from "./theme";
+import { TableBackdrop } from "../../shared/collectibles/GroupBackdrop";
+import { groupLook } from "../../shared/collectibles/groupBuy";
 
 type Props = {
   navigation: NativeStackNavigationProp<RootStackParamList, "ClashFlow">;
@@ -171,24 +173,31 @@ export default function ClashFlowScreen({ navigation, route }: Props) {
   if (group.currentGame === "menu") return null;
   if (!gs) return <ClashLobbyScreen group={group} playerId={playerId} />;
 
-  if (gs.phase === "calling") return <ClashCallScreen group={group} gs={gs} playerId={playerId} />;
-  if (gs.phase === "reveal" && gs.last)
-    return <ClashRevealScreen key={`${gs.round}:${stage}`} group={group} gs={gs} playerId={playerId} />;
-  if (gs.phase === "answering" && gs.called)
-    return (
-      <ClashAnswerScreen
-        key={`${gs.round}:${callStage}:${gs.called.counterBy ?? ""}`}
-        group={group}
-        gs={gs}
-        playerId={playerId}
-      />
-    );
-  if ((gs.phase === "fold-decide" || gs.phase === "fold-pick" || gs.phase === "fold-result") && gs.fold)
-    return <ClashFoldScreen key={`${gs.round}:${gs.phase}`} group={group} gs={gs} playerId={playerId} />;
-  if (gs.phase === "defending" && gs.defence)
-    return <ClashDefenceScreen key={gs.round} group={group} gs={gs} playerId={playerId} />;
-  if (gs.phase === "over") return <ClashOverScreen group={group} gs={gs} playerId={playerId} />;
-  return null;
+  // 👥 The group's table (shop → Group items) under every game screen.
+  const screen = playScreen();
+  return screen ? <TableBackdrop skin={groupLook(group, "table")} base={CC.bg}>{screen}</TableBackdrop> : null;
+
+  function playScreen() {
+    if (!group || !gs) return null;
+    if (gs.phase === "calling") return <ClashCallScreen group={group} gs={gs} playerId={playerId} />;
+    if (gs.phase === "reveal" && gs.last)
+      return <ClashRevealScreen key={`${gs.round}:${stage}`} group={group} gs={gs} playerId={playerId} />;
+    if (gs.phase === "answering" && gs.called)
+      return (
+        <ClashAnswerScreen
+          key={`${gs.round}:${callStage}:${gs.called.counterBy ?? ""}`}
+          group={group}
+          gs={gs}
+          playerId={playerId}
+        />
+      );
+    if ((gs.phase === "fold-decide" || gs.phase === "fold-pick" || gs.phase === "fold-result") && gs.fold)
+      return <ClashFoldScreen key={`${gs.round}:${gs.phase}`} group={group} gs={gs} playerId={playerId} />;
+    if (gs.phase === "defending" && gs.defence)
+      return <ClashDefenceScreen key={gs.round} group={group} gs={gs} playerId={playerId} />;
+    if (gs.phase === "over") return <ClashOverScreen group={group} gs={gs} playerId={playerId} />;
+    return null;
+  }
 }
 
 const styles = StyleSheet.create({

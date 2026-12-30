@@ -49,18 +49,21 @@ import {
 } from '../../data/content';
 import { applyGameEvent, applyRoundEndEvents } from './achievementEngine';
 import { potCapFor, potForHold } from './bombPot';
+import { HEAT_MAX_MS, StallRule, heatAfterHold, heatAt, heatPct, speedOutcome } from './stallRules';
+import { allowanceFor } from '../../data/prompts';
 import { buildActiveQuiz } from './Fastestfinger';
 import { FUSE_POINTS, applyFusePoints, auctionRefundUpdates, ROUND_WIN_SCORE, GAME_WIN_SCORE_BONUS, RUNNER_UP_SCORE_BONUS, markDisputeOutcome, addAlleyReceipt } from './bombHelpers';
 import { settleBets, settleWinnerBets } from './betEngine';
 import { FP_PER_POINT } from '../../data/betOdds';
 import { payGhostStipends } from './ghostEconomy';
 import { isBoomerangPass } from './boomerang';
-import { getRunnerUp } from './placings';
+import { getRunnerUp, standingsOrder } from './placings';
+import { placePoints } from '../../../../shared/utils/leaderboard';
+import { scoreFields } from '../../../../shared/firebase/groups';
 import { addScore } from '../../../../shared/firebase/groups';
 import { resultFields } from '../../../../shared/records/store';
 import { buildHotPotatoStart, hotPotatoResetFields } from './hotPotatoDuel';
-import { startDuelFastestFinger } from './duelFastestFinger';
-import { startHotSeatDuel } from './hotSeatDuel';
+import { duelShowdownFields } from './showdown';
 
 
 
@@ -144,11 +147,17 @@ const refundActiveBets = (gameState: BombGameState): Record<string, unknown> => 
     return updates;
 };
 
+// 🎤 id → name, for prompts that mention someone in the room.
+const namesOf = (players?: { id: string; name: string }[]): Record<string, string> | undefined =>
+    players ? Object.fromEntries(players.map((p) => [p.id, p.name])) : undefined;
+
 const buildEligibilityContext = (
     gameState: BombGameState,
     holderId: string,
-    activePlayerIds: string[]
+    activePlayerIds: string[],
+    players?: { id: string; name: string }[]
 ): EligibilityContext => ({
+    playerNames: namesOf(players),
     passHistoryLength: gameState.passHistory.length,
     roundNumber: gameState.roundNumber,
     chainPassed: gameState.chainPassed,
@@ -475,7 +484,8 @@ export const startBombGame = async (
     group: Group,
     timerMode: 'on' | 'off' | 'mixed',
     seatingOrder: string[],
-    strictMemoryMode: boolean = true
+    strictMemoryMode: boolean = true,
+    stallRule: StallRule = 'speed'
 ): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
     const playerIds = group.players.map((p) => p.id);
@@ -501,6 +511,7 @@ export const startBombGame = async (
         wireCutters: [],
         passCounts: {},
         profile: group.bombProfile,
+        playerNames: namesOf(group.players),
     };
     const texts: Record<string, string> = {};
     const ids: Record<string, string> = {};
@@ -571,7 +582,9 @@ export const startBombGame = async (
         freeBettingClaimed: {},
         freeTbcClaimed: {},
         roundStartLives: lives,
-
+        stallRule,
+        combo: 0,
+        heatStore: {},
     };
 
     // Quiz Bomb: fold the very first question directly into this same
@@ -598,6 +611,65 @@ export const startBombGame = async (
     });
 };
 
+// ── 🔥 HEAT ──────────────────────────────────────────────────────
+// The new holder's heat as they catch it, and when they'd overheat.
+// Heat only starts building once the card's task time (graceMs) runs out.
+const heatCatch = (
+    gs: BombGameState,
+    holderId: string,
+    now: number,
+    store?: BombGameState['heatStore'],
+    graceMs: number = allowanceFor(gs.instructionIds?.[holderId])
+): Record<string, unknown> => {
+    if (gs.stallRule !== 'heat' || gs.duelRound) return {};
+    const base = heatAt(store ?? gs.heatStore, holderId, now);
+    return {
+        'gameState.heat': { holderId, base, since: now, graceMs },
+        'gameState.heatDeadline': now + graceMs + (HEAT_MAX_MS - base),
+    };
+};
+
+// Overheat: the holder hit 100%. The panic countdown starts with the bomb
+// stuck to them: no passing, they have to cut a wire (50/50). A slow dare
+// isn't instant death, but stalling still puts you on the spot.
+// Any phone may call it; guarded.
+export const overheatBomb = async (groupId: string): Promise<void> => {
+    const groupRef = doc(db, 'groups', groupId);
+    try {
+        await runTransaction(db, async (transaction) => {
+            const snap = await transaction.get(groupRef);
+            if (!snap.exists()) return;
+            const gs = snap.data().gameState as BombGameState;
+            if (gs.stallRule !== 'heat' || gs.duelRound) return;
+            if (gs.phase !== 'playing' || gs.isPaused || gs.pendingPass || gs.toxicBoom) return;
+            if (!gs.heat || !gs.heatDeadline || gs.heat.holderId !== gs.currentHolderId) return;
+            const now = Date.now();
+            if (gs.quirkReveal && now < gs.quirkReveal.endsAt) return;
+            if (now < gs.heatDeadline - CLOCK_TOLERANCE_MS) return;
+            const updates: Record<string, unknown> = {
+                'gameState.phase': 'panic',
+                'gameState.overheated': true,
+                'gameState.panicStartedAt': now,
+                'gameState.panicSeq': (gs.panicSeq ?? 0) + 1,
+                'gameState.timerStartedAt': now,
+                'gameState.timerDuration': PANIC_THRESHOLD,
+                'gameState.isPaused': false,
+                'gameState.pausedAt': deleteField(),
+                'gameState.pauseResumeAt': deleteField(),
+                'gameState.ghostWindowEndsAt': deleteField(),
+                'gameState.ghostRevealEndsAt': deleteField(),
+                'gameState.activeBets': {},
+                'gameState.ghostResponded': [],
+                'gameState.heatStore': { ...(gs.heatStore ?? {}), [gs.currentHolderId]: { ms: HEAT_MAX_MS, at: now } },
+            };
+            if (gs.auction) Object.assign(updates, auctionRefundUpdates(gs), { 'gameState.auction': deleteField() });
+            transaction.update(groupRef, updates);
+        });
+    } catch (e) {
+        if (__DEV__) console.warn('[overheatBomb] transaction failed', e);
+    }
+};
+
 // ── PASS BOMB ────────────────────────────────────────────────────
 export type PassResult =
     | { success: true; pending?: boolean; woke?: boolean }
@@ -612,6 +684,8 @@ export type PassResult =
         | 'toxic-boom'     // toxic: the 3rd impatient tap blew it
         | 'cuddled'        // cuddler: stuck in a hug for a few seconds
         | 'rebound'        // rebound: the pass bounced straight back
+        | 'no-pass-back'   // can't hand it straight back to whoever gave it to you
+        | 'overheated'     // 🔥 heat hit 100%: stuck with it, cut a wire
         | 'auction';       // auction round: Pass opens an auction instead
         penaltySeconds?: number;
         remainingLockMs?: number;
@@ -744,7 +818,8 @@ const fleeBombTo = (
     activePlayerIds: string[],
     strangerId: string,
     fleeId: string,
-    now: number
+    now: number,
+    players?: { id: string; name: string }[]
 ) => {
     const history = (updates['gameState.passHistory'] as PassEvent[] | undefined) ?? gs.passHistory;
     const chain = (updates['gameState.chainPassed'] as string[] | undefined) ?? gs.chainPassed;
@@ -760,7 +835,8 @@ const fleeBombTo = (
     const ctx = buildEligibilityContext(
         { ...gs, passHistory: newHistory, chainPassed: newChain, holdCounts: newHolds },
         fleeId,
-        activePlayerIds
+        activePlayerIds,
+        players
     );
     const instruction = getRandomInstruction(used, ctx);
     const texts = (updates['gameState.instructions'] as Record<string, string> | undefined) ?? gs.instructions;
@@ -775,6 +851,7 @@ const fleeBombTo = (
     updates['gameState.instructions'] = { ...texts, [fleeId]: instruction.text };
     updates['gameState.instructionIds'] = { ...ids, [fleeId]: instruction.id };
     updates['gameState.instructionFallbacks'] = { ...fallbacks, [fleeId]: instruction.fallbackText ?? '' };
+    Object.assign(updates, heatCatch(gs, fleeId, now, undefined, allowanceFor(instruction.id))); // 🔥 whoever it fled to
 };
 
 // After a real pass from → to lands: what does the bomb make of it?
@@ -833,7 +910,7 @@ const applyArrivalQuirks = (
     const others = activePlayerIds.filter((id) => id !== toId);
     if (others.length > 0 && Math.random() < strangerFleeChance(variant)) {
         const fleeId = others[Math.floor(Math.random() * others.length)];
-        fleeBombTo(updates, gs, activePlayerIds, toId, fleeId, now);
+        fleeBombTo(updates, gs, activePlayerIds, toId, fleeId, now, data.players);
         applyGameEvent(updates, gs, toId, { kind: 'bomb-fled', playerId: toId });
         revealQuirk(updates, gs, data, variant, toId, now, { fledTo: fleeId });
         return;
@@ -863,6 +940,28 @@ export const applyPassSuccess = (
         .filter((p) => !gameState.ghosts.includes(p.id))
         .map((p) => p.id);
     const rewards = opts.rewards !== false;
+    // How long the passer held it: measured on their own phone when it sent
+    // one (immune to clock differences between phones and to pauses), else
+    // since the last pass to them / the round start.
+    const heldMs = opts.heldMs ?? Math.max(0, now - heldSince(gameState, fromId));
+
+    // ⚡ / 🔥 Anti-stall: only in normal live rounds (not duels, not auctions).
+    const stallLive = !isDuel && !gameState.duelRound && !!gameState.stallRule &&
+        gameState.personalityEffect !== 'auction' && (gameState.phase === 'playing' || gameState.phase === 'panic');
+    // ⏱ The passer's card's task time: inside it, neither rule bites.
+    const allowance = allowanceFor(gameState.instructionIds?.[fromId]);
+    const speed = stallLive && rewards && gameState.stallRule === 'speed' && gameState.phase === 'playing'
+        ? speedOutcome(heldMs, gameState.combo ?? 0, gameState.fusePoints?.[fromId] ?? 0, allowance)
+        : null;
+    let passerHeat: number | null = null;
+    let heatStoreAfter: BombGameState['heatStore'] | null = null;
+    if (stallLive && gameState.stallRule === 'heat') {
+        const base = gameState.heat?.holderId === fromId ? gameState.heat.base : heatAt(gameState.heatStore, fromId, now);
+        passerHeat = heatAfterHold(base, heldMs, allowance);
+        heatStoreAfter = { ...(gameState.heatStore ?? {}), [fromId]: { ms: passerHeat, at: now } };
+        updates['gameState.heatStore'] = heatStoreAfter;
+        // (the receiver's heat is set once their new card is dealt, below)
+    }
 
     const fallbackText = gameState.instructionFallbacks?.[fromId] ?? '';
     const passEvent = {
@@ -870,6 +969,9 @@ export const applyPassSuccess = (
         to: toId,
         timestamp: now,
         instruction: opts.label ?? gameState.instructions[fromId] ?? '',
+        ...(rewards ? { heldMs: Math.round(heldMs) } : {}),
+        ...(speed ? { quick: speed.quick, fp: speed.fp } : {}),
+        ...(passerHeat !== null ? { heat: heatPct(passerHeat) } : {}),
         ...(opts.boomerang
             ? { boomerang: true }
             : opts.usedFallback && fallbackText
@@ -877,7 +979,7 @@ export const applyPassSuccess = (
                 : {}),
     };
 
-    const newCtx = buildEligibilityContext(gameState, toId, activePlayerIds);
+    const newCtx = buildEligibilityContext(gameState, toId, activePlayerIds, group.players);
     const newInstruction = getRandomInstruction(gameState.usedInstructions, newCtx);
     const newInstructions = {
         ...gameState.instructions,
@@ -887,6 +989,8 @@ export const applyPassSuccess = (
         ...gameState.instructionIds,
         [toId]: newInstruction.id,
     };
+    // 🔥 The receiver starts heating up after their new card's task time.
+    if (heatStoreAfter) Object.assign(updates, heatCatch(gameState, toId, now, heatStoreAfter, allowanceFor(newInstruction.id)));
     const newInstructionFallbacks = {
         ...gameState.instructionFallbacks,
         [toId]: newInstruction.fallbackText ?? '',
@@ -1022,16 +1126,28 @@ export const applyPassSuccess = (
 
     if (!rewards) return;
 
-    // How long the passer held it: measured on their own phone when it sent
-    // one (immune to clock differences between phones and to pauses), else
-    // since the last pass to them / the round start.
-    const heldMs = opts.heldMs ?? Math.max(0, now - heldSince(gameState, fromId));
-
     applyGameEvent(updates, gameState, fromId, {
         kind: 'pass',
         fromId,
         heldMs,
     });
+
+    // ⚡ Pass Speed replaces the old flat +2: quick pays, slow costs.
+    if (speed) {
+        updates['gameState.combo'] = speed.combo;
+        if (speed.fp !== 0) {
+            applyFusePoints(
+                updates,
+                gameState,
+                fromId,
+                speed.fp,
+                speed.quick
+                    ? `⚡ Quick pass${speed.combo > 1 ? ` · combo x${speed.combo}` : ''}${speed.clean ? ' · clean' : ''}`
+                    : `🐢 Held ${Math.floor(heldMs / 1000)}s`
+            );
+        }
+        return;
+    }
 
     applyFusePoints(
         updates,
@@ -1043,12 +1159,30 @@ export const applyPassSuccess = (
 
     // 💰 The pot: banked as the pass lands, but only in normal play. If the
     // panic countdown started first (e.g. during a lazy pass), it burned.
-    if (!isDuel && gameState.phase === 'playing') {
+    // Never with an anti-stall rule: paying for long holds is what made
+    // stalling the smart play.
+    if (!isDuel && gameState.phase === 'playing' && !gameState.stallRule) {
         const pot = potForHold(heldMs, potCapFor(gameState));
         if (pot > 0) {
             applyFusePoints(updates, gameState, fromId, pot, `💰 Pot banked (${Math.floor(heldMs / 1000)}s hold)`);
         }
     }
+};
+
+// 🎤 Whoever gave you the bomb can't get it straight back, while 3+ are
+// still in (with 2 left there's nobody else). Boomerang bombs keep their
+// one-off send-back.
+export const passBackBlocked = (
+    gs: Pick<BombGameState, 'passHistory' | 'personalityEffect' | 'boomerangUsed' | 'duelRound'>,
+    aliveCount: number,
+    fromId: string,
+    toId: string
+): boolean => {
+    if (gs.duelRound || aliveCount < 3) return false;
+    const last = gs.passHistory[gs.passHistory.length - 1];
+    if (!last || last.to !== fromId || last.from !== toId) return false;
+    if (gs.personalityEffect === 'boomerang' && !gs.boomerangUsed?.[fromId]) return false;
+    return true;
 };
 
 // Leeway when checking a phone's hold time against the shared timestamps.
@@ -1139,6 +1273,19 @@ export const passBomb = async (
             }
 
             if (gameState.wireChoice) return;
+
+            // 🔥 Overheated: it's stuck to you. Cut a wire.
+            if (gameState.overheated && gameState.phase === 'panic') {
+                result = { success: false, reason: 'overheated' };
+                return;
+            }
+
+            // 🎤 No handing it straight back to whoever just gave it to you
+            // (the Boomerang bomb's one-off send-back excepted).
+            if (!isDuel && passBackBlocked(gameState, group.players.filter((p) => !gameState.ghosts.includes(p.id)).length, fromId, toId)) {
+                result = { success: false, reason: 'no-pass-back' };
+                return;
+            }
 
             // Validate against the instruction's objective answer, if any
             const instructionId = gameState.instructionIds?.[fromId];
@@ -1393,6 +1540,14 @@ export const completePendingPass = async (group: Group): Promise<void> => {
 
 // Fields every new round (and a force-end) wipes clean.
 const quirkRoundResets = (): Record<string, unknown> => ({
+    'gameState.doorArrived': [],
+    'gameState.pitStop': [],
+    'gameState.showdown': deleteField(),
+    'gameState.combo': 0,
+    'gameState.heatStore': {},
+    'gameState.heat': deleteField(),
+    'gameState.heatDeadline': deleteField(),
+    'gameState.overheated': deleteField(),
     'gameState.auction': deleteField(),
     'gameState.bombQuirks': deleteField(),
     'gameState.pendingPass': deleteField(),
@@ -1740,10 +1895,9 @@ export const resolvePanicOutcome = async (group: Group, seenSeq?: number): Promi
         transaction.update(groupRef, updates);
     });
 
-    // Outside the transaction: only the call that actually resolved the bomb scores.
-    if (scoreDefuserId) {
-        await addScore(group.id, scoreDefuserId, ROUND_WIN_SCORE, 'pass-the-bomb');
-    }
+    // 🏆 No leaderboard points per round any more: the game pays once, by
+    // final place, when it ends (shared/utils/leaderboard).
+    void scoreDefuserId;
 };
 
 export const startReplay = async (groupId: string): Promise<void> => {
@@ -1824,6 +1978,10 @@ export const toggleDisputeVote = async (
                 'gameState.penaltyResult': deleteField(),
             };
             applyFusePoints(disputeUpdates, gameState, dispute.accusedId, FUSE_POINTS.CALLOUT_VOTED_OUT, 'Called out!');
+            // ⚡ A quick pass made without doing the prompt: its reward goes too.
+            if ((passEvent.fp ?? 0) > 0) {
+                applyFusePoints(disputeUpdates, gameState, dispute.accusedId, -(passEvent.fp ?? 0), '⚡ Quick-pass reward taken back');
+            }
             transaction.update(groupRef, disputeUpdates);
         } else {
             transaction.update(groupRef, { 'gameState.disputes': updatedDisputes });
@@ -2032,7 +2190,7 @@ export const markDuelReady = async (
 // the old mode's rules, not these.
 export const setDuelMode = async (
     groupId: string,
-    mode: 'hot-potato' | 'fastest-finger' | 'hot-seat'
+    mode: 'hot-potato' | 'showdown'
 ): Promise<void> => {
     const groupRef = doc(db, 'groups', groupId);
     await runTransaction(db, async (transaction) => {
@@ -2048,15 +2206,12 @@ export const setDuelMode = async (
     });
 };
 
-// Host only: starts the duel once every duellist is ready. Hot Potato
-// starts inside the transaction; the quiz duels first claim the start for
-// this round (duelStartClaimed), so a double tap can't start them twice.
+// Host only: starts the duel once every duellist is ready: a Hot Potato
+// fuse, or a showdown (reflex / wire bluff / Name 3, no quiz). Both start
+// inside the transaction, so a double tap can't start it twice.
 export const startDuel = async (group: Group): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
-    let mode: 'hot-potato' | 'fastest-finger' | 'hot-seat' | null = null;
-
     await runTransaction(db, async (transaction) => {
-        mode = null; // a retried attempt must not inherit the last one's result
         const snap = await transaction.get(groupRef);
         if (!snap.exists()) return;
         const gameState = snap.data().gameState as BombGameState;
@@ -2068,41 +2223,51 @@ export const startDuel = async (group: Group): Promise<void> => {
         const ready = gameState.duelReadyPlayers ?? [];
         if (!duellists.every((id) => ready.includes(id))) return;
 
-        const chosen = gameState.duelMode ?? 'hot-potato';
-        if (chosen !== 'hot-potato') {
-            if (gameState.duelStartClaimed === gameState.roundNumber) return;
-            transaction.update(groupRef, { 'gameState.duelStartClaimed': gameState.roundNumber });
-        } else {
+        // The old quiz duels (an older game) play as a showdown now.
+        const chosen = (gameState.duelMode ?? 'hot-potato') === 'hot-potato' ? 'hot-potato' : 'showdown';
+        if (chosen === 'showdown' && duellists.length === 2) {
             transaction.update(groupRef, {
-                'gameState.phase': 'duel',
-                ...buildHotPotatoStart({
-                    now: Date.now(),
-                    players: duellists,
-                    holderId: gameState.currentHolderId,
-                    context: 'duel',
-                }),
+                'gameState.duelMode': 'showdown',
+                ...duelShowdownFields(gameState, players, duellists),
             });
+            return;
         }
-        mode = chosen;
+        transaction.update(groupRef, {
+            'gameState.phase': 'duel',
+            'gameState.duelMode': 'hot-potato',
+            ...buildHotPotatoStart({
+                now: Date.now(),
+                players: duellists,
+                holderId: gameState.currentHolderId,
+                context: 'duel',
+            }),
+        });
     });
-
-    // The quiz duels build their first question in their own start functions.
-    // Re-read so they get the latest state (e.g. the used-question list).
-    if (mode === 'fastest-finger' || mode === 'hot-seat') {
-        const fresh = await getDoc(groupRef);
-        if (!fresh.exists()) return;
-        const latest = { ...group, ...(fresh.data() as Group), id: group.id };
-        if ((latest.gameState as BombGameState).phase !== 'duel-intro') return;
-        try {
-            if (mode === 'fastest-finger') await startDuelFastestFinger(latest);
-            else await startHotSeatDuel(latest);
-        } catch (e) {
-            // let the host tap Start again
-            await updateDoc(groupRef, { 'gameState.duelStartClaimed': deleteField() }).catch(() => {});
-            throw e;
-        }
-    }
 };
+
+// ── 🚪 THE DOOR / 🛒 THE PIT STOP ─────────────────────────────────
+// After the replay everyone moves on in their own time: to the pit stop
+// (shop + bets) or straight to the door, where the next round waits for
+// the host to open it. Only while the replay is up.
+export type DoorSpot = 'replay' | 'pitstop' | 'door';
+export const moveToSpot = async (groupId: string, playerId: string, spot: DoorSpot): Promise<void> => {
+    const groupRef = doc(db, 'groups', groupId);
+    await runTransaction(db, async (tx) => {
+        const snap = await tx.get(groupRef);
+        if (!snap.exists()) return;
+        const gs = snap.data().gameState as BombGameState;
+        if (gs.phase !== 'replay') return;
+        const door = (gs.doorArrived ?? []).filter((id) => id !== playerId);
+        const pit = (gs.pitStop ?? []).filter((id) => id !== playerId);
+        if (spot === 'door') door.push(playerId);
+        if (spot === 'pitstop') pit.push(playerId);
+        tx.update(groupRef, { 'gameState.doorArrived': door, 'gameState.pitStop': pit });
+    });
+};
+
+// Where a player is right now (the replay if they haven't moved on).
+export const spotOf = (gs: Pick<BombGameState, 'doorArrived' | 'pitStop'>, playerId: string): DoorSpot =>
+    (gs.doorArrived ?? []).includes(playerId) ? 'door' : (gs.pitStop ?? []).includes(playerId) ? 'pitstop' : 'replay';
 
 // ── NEXT ROUND ───────────────────────────────────────────────────
 export const startNextRound = async (group: Group): Promise<void> => {
@@ -2181,6 +2346,7 @@ const advanceRound = async (staleGroup: Group): Promise<void> => {
         wireCutters: gameState.wireCutters ?? [],
         passCounts: gameState.passCounts ?? {},
         profile: gameState.profile,
+        playerNames: namesOf(group.players),
     };
     const texts: Record<string, string> = {};
     const ids: Record<string, string> = {};
@@ -2313,9 +2479,9 @@ export const endBombGame = async (group: Group): Promise<void> => {
     let claimed = false;
     let winnerId: string | undefined;
     let runnerUpId: string | undefined;
-    let cashOut: Record<string, { fp: number; points: number }> = {};
+    let placeAwards: Record<string, number> = {};
 
-    // Settle the last duel round's bets first, so their FP counts in the cash-out.
+    // Settle the last duel round's bets first.
     await settleBets(group).catch(() => {});
 
     // Claim the end of the game atomically: only the first call gets through,
@@ -2325,7 +2491,7 @@ export const endBombGame = async (group: Group): Promise<void> => {
         claimed = false;
         winnerId = undefined;
         runnerUpId = undefined;
-        cashOut = {};
+        placeAwards = {};
 
         const snap = await transaction.get(groupRef);
         if (!snap.exists()) return;
@@ -2343,14 +2509,18 @@ export const endBombGame = async (group: Group): Promise<void> => {
         // Firestore rejects undefined, so the runner-up is only written when there is one.
         if (runnerUpId) endUpdates['gameState.runnerUpId'] = runnerUpId;
 
-        // Leftover FP is worth nothing once the game is over, so it's cashed
-        // into leaderboard points: FP_PER_POINT FP = 1 point, rounded down.
-        for (const p of group.players) {
-            const fp = Math.max(0, Math.floor(gameState.fusePoints?.[p.id] ?? 0));
-            const points = Math.floor(fp / FP_PER_POINT);
-            if (points > 0) cashOut[p.id] = { fp, points };
-        }
-        endUpdates['gameState.fpCashOut'] = cashOut;
+        // 🏆 The leaderboard, once, by final place: the last one standing,
+        // then everyone in the order they went out (10 / 5 / 2). Fuse Points
+        // are this game's own currency and stay in the game.
+        const ids = group.players.map((p) => p.id);
+        standingsOrder(ids, winnerId, gameState.ghostEvents, gameState.lives ?? {}).forEach((id, i) => {
+            const pts = placePoints(i + 1, { sides: ids.length });
+            if (pts > 0) {
+                placeAwards[id] = pts;
+                Object.assign(endUpdates, scoreFields('pass-the-bomb', id, pts));
+            }
+        });
+        endUpdates['gameState.placeAwards'] = placeAwards;
         if (winnerId) {
             applyFusePoints(endUpdates, gameState, winnerId, FUSE_POINTS.GAME_WIN, 'Last one standing!');
         }
@@ -2376,16 +2546,10 @@ export const endBombGame = async (group: Group): Promise<void> => {
 
     if (!claimed) return;
 
-    // Running leaderboard totals: each award, and the winner-bet payouts that
-    // follow, build on the one before instead of a stale snapshot.
+    // A correct winner bet adds a small capped bonus on top (the one
+    // exception to "places only").
     const scores: Record<string, number> = { ...(group.scores ?? {}) };
-    const award = async (playerId: string, points: number) => {
-        await addScore(group.id, playerId, points, 'pass-the-bomb');
-        scores[playerId] = (scores[playerId] ?? 0) + points;
-    };
-    if (winnerId) await award(winnerId, GAME_WIN_SCORE_BONUS);
-    if (runnerUpId) await award(runnerUpId, RUNNER_UP_SCORE_BONUS);
-    for (const [id, c] of Object.entries(cashOut)) await award(id, c.points);
+    for (const [id, pts] of Object.entries(placeAwards)) scores[id] = (scores[id] ?? 0) + pts;
     await settleWinnerBets(group, winnerId, scores);
 };
 
@@ -2429,11 +2593,19 @@ export const resumeTimer = async (groupId: string): Promise<void> => {
         const now = Date.now();
         if (gameState.pauseResumeAt && now < gameState.pauseResumeAt - CLOCK_TOLERANCE_MS) return;
 
+        const paused = now - gameState.pausedAt;
         transaction.update(groupRef, {
             'gameState.isPaused': false,
             'gameState.pausedAt': deleteField(),
             'gameState.pauseResumeAt': deleteField(),
-            'gameState.timerStartedAt': gameState.timerStartedAt + (now - gameState.pausedAt),
+            'gameState.timerStartedAt': gameState.timerStartedAt + paused,
+            // 🔥 Heat doesn't build while the fuse is frozen.
+            ...(gameState.heat && gameState.heatDeadline
+                ? {
+                      'gameState.heat': { ...gameState.heat, since: gameState.heat.since + paused },
+                      'gameState.heatDeadline': gameState.heatDeadline + paused,
+                  }
+                : {}),
         });
     });
 };
@@ -2578,6 +2750,7 @@ export const endPersonalityReveal = async (groupId: string): Promise<void> => {
             'gameState.phase': 'playing',
             'gameState.revealEndsAt': deleteField(),
             'gameState.timerStartedAt': now, // the real countdown starts HERE, not before
+            ...heatCatch(gameState, gameState.currentHolderId, now),
         });
     });
 };

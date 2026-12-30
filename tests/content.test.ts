@@ -90,6 +90,7 @@ const check = (ok: boolean, what: string) => { if (ok) pass++; else { fail++; co
 // ── 💣 Pass the Bomb ──
 {
     const n = instructions.length;
+    const firstId = instructions[0].id;
     const { pack, problems } = CHECKS.bomb({
         add: [
             { id: 'on-b1', text: 'Pass to the person who would survive longest without their phone', category: 'judgement', kind: 'vote' },
@@ -101,7 +102,7 @@ const check = (ok: boolean, what: string) => { if (ok) pass++; else { fail++; co
     });
     check(pack.add.length === 2 && problems.length === 2, `bomb: unknown tokens and categories are dropped (${problems.join(' | ')})`);
     applyBombPack(pack);
-    check(instructions.length === n + 1 && !instructions.some((x) => x.id === 'i1'), 'bomb: added and retired');
+    check(instructions.length === n + 1 && !instructions.some((x) => x.id === firstId), 'bomb: added and retired');
     applyBombPack({ add: [], retire: [] });
     check(instructions.length === n, 'bomb: empty pack restores');
 }

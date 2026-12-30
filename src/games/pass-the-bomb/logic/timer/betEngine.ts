@@ -315,11 +315,9 @@ export const settleBets = async (group: Group): Promise<void> => {
 
                 const payout = payoutFor(bet.stake, bet.multiplier);
                 applyFusePoints(updates, gameState, bet.bettorId, payout, 'Bet won!');
-                // Duel bets: the winnings are FP, cashed into points at game end.
-                const points =
-                    bet.market === 'duel-loser'
-                        ? 0
-                        : scoreFor(payout - bet.stake, earned[bet.bettorId] ?? 0);
+                // 🏆 Bets pay Fuse Points only: the leaderboard is paid once,
+                // by final place (only the game-winner bet adds a small bonus).
+                const points = 0;
                 earned[bet.bettorId] = (earned[bet.bettorId] ?? 0) + points;
                 if (points > 0) awards.push({ playerId: bet.bettorId, points });
                 return { ...bet, status: 'won', payout, scorePoints: points, settledRound };

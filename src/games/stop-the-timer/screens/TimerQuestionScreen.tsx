@@ -55,7 +55,7 @@ export default function TimerQuestionScreen({ group, playerId }: Props) {
   return (
     <View style={[styles.container, padBottom(styles.container, bottomInset)]}>
       <View style={styles.header}>
-        <Text style={styles.roundLabel}>ROUND {gameState.roundNumber}</Text>
+        <Text style={styles.roundLabel}>ROUND {gameState.roundNumber}{gameState.totalRounds ? ` OF ${gameState.totalRounds}` : ""}</Text>
         <View style={[styles.diffBadge, { borderColor: difficultyColor }]}>
           <Text style={[styles.diffText, { color: difficultyColor }]}>
             {gameState.difficulty.toUpperCase()}

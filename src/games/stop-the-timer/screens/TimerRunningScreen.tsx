@@ -13,6 +13,7 @@ import { useRunningDistractions } from "../hooks/useRunningDistractions";
 import DistractionOverlay from "../components/DistractionOverlay";
 import { useAmbientSounds } from "../hooks/useAmbientSounds";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
+import { WatchFace } from "../../../shared/collectibles/WatchFace";
 
 type Props = {
   group: Group;
@@ -25,6 +26,7 @@ export default function TimerRunningScreen({ group, playerId }: Props) {
   const [pulseAnim] = useState(new Animated.Value(1));
   const stoppedCount = Object.keys(gameState?.stops ?? {}).length;
   const totalPlayers = group.players.length;
+  const watch = group.looks?.[playerId]?.watch;
 
   const { current } = useRunningDistractions({
     enabled: gameState?.distractionsEnabled ?? false,
@@ -66,9 +68,16 @@ export default function TimerRunningScreen({ group, playerId }: Props) {
           </Text>
 
           <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
-            <TouchableOpacity style={styles.stopBtn} onPress={handleStop}>
-              <Text style={styles.stopBtnText}>STOP</Text>
-            </TouchableOpacity>
+            {watch && watch !== "classic" ? (
+              // ⏱️ This player's watch face (shop). Never shows a time.
+              <TouchableOpacity onPress={handleStop} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Stop">
+                <WatchFace skin={watch} size={220} />
+              </TouchableOpacity>
+            ) : (
+              <TouchableOpacity style={styles.stopBtn} onPress={handleStop}>
+                <Text style={styles.stopBtnText}>STOP</Text>
+              </TouchableOpacity>
+            )}
           </Animated.View>
 
           <Text style={styles.subHint}>

@@ -12,6 +12,7 @@ import {
     LEAVE_GRACE_MS,
     PRESENCE_EVERY_MS,
     PresenceEntry,
+    armDisconnectMark,
     listenToPresence,
     sendPresence,
 } from '../firebase/presence';
@@ -70,7 +71,7 @@ export const usePresence = (
     // Has a check-in from this phone ever been accepted? Until one has, we
     // can't tell "offline" from "presence not working", so never claim offline.
     const everAckedRef = useRef(false);
-    // Check-ins rejected (usually Firestore rules): stop sending every few
+    // Check-ins rejected (usually database rules not deployed): stop sending every few
     // seconds, retry now and then in case the rules get fixed.
     const blockedUntilRef = useRef(0);
     const [result, setResult] = useState<{ awayIds: string[]; meOffline: boolean }>({
@@ -99,7 +100,7 @@ export const usePresence = (
                     blockedUntilRef.current = 0;
                 })
                 // A rejection is the server answering, so we ARE online.
-                // Usually the Firestore rules don't allow the presence path:
+                // Usually the Realtime Database rules are not deployed yet:
                 // pausing can't work, but the game must carry on normally.
                 .catch((e) => {
                     lastAckRef.current = Date.now();
@@ -107,13 +108,14 @@ export const usePresence = (
                     if (__DEV__ && !warnedBlocked) {
                         warnedBlocked = true;
                         console.log(
-                            `[presence] check-ins rejected (${e?.code ?? e}): allow groups/{groupId}/presence/{playerId} in Firestore rules. Games won't pause for drop-outs until then.`
+                            `[presence] check-ins rejected (${e?.code ?? e}): deploy hosting/database.rules.json (firebase deploy --only database). Games won't pause for drop-outs until then.`
                         );
                     }
                 });
         };
         beat();
         const interval = setInterval(beat, PRESENCE_EVERY_MS);
+        const disarm = armDisconnectMark(groupId, playerId);
 
         // Leaving the app: say goodbye at once so the others pause quickly.
         // Coming back: check in at once (which clears the goodbye), and don't
@@ -128,6 +130,7 @@ export const usePresence = (
         });
         return () => {
             clearInterval(interval);
+            disarm(); // stops listening; the server-side mark stays armed, which is right
             sub.remove();
         };
     }, [groupId, playerId]);

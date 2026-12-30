@@ -275,6 +275,7 @@ export default function BombPanicScreen({ group, playerId }: Props) {
     (player) => !gameState.ghosts.includes(player.id),
   );
   const canPassTo = (id: string) =>
+    !gameState.overheated && // 🔥 stuck to you: cut a wire
     id !== playerId &&
     !gameState.ghosts.includes(id) &&
     !(
@@ -731,6 +732,11 @@ export default function BombPanicScreen({ group, playerId }: Props) {
                   </TouchableOpacity>
                 ) : null}
 
+                {gameState.overheated && (
+                  <Text style={styles.overheatBanner}>
+                    🔥 OVERHEATED — it's stuck to you. Cut a wire!
+                  </Text>
+                )}
                 {/* Equal-priority split: pass list left, wires right */}
                 <View style={styles.actionSplit}>
                   <View style={styles.passColumn}>
@@ -897,6 +903,13 @@ export default function BombPanicScreen({ group, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
+  overheatBanner: {
+    color: "#FF3B30",
+    fontSize: 15,
+    fontWeight: "900",
+    textAlign: "center",
+    marginBottom: 8,
+  },
   container: {
     flex: 1,
     padding: 16,

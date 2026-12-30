@@ -1,0 +1,44 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presence": {
+      "$groupId": {
+        ".read": "auth != null",
+        "$playerId": {
+          ".write": "auth != null && (auth.uid === $playerId || (!newData.exists() && (!data.child('lastSeen').exists() || data.child('lastSeen').val() < now - 172800000)))",
+          "lastSeen": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "leftAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "reactions": {
+      "$groupId": {
+        ".read": "auth != null",
+        "$playerId": {
+          ".write": "auth != null && auth.uid === $playerId",
+          ".validate": "newData.hasChildren(['s', 'at'])",
+          "s": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

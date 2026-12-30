@@ -7,11 +7,12 @@ import type { CotGameState, Group } from "../../../shared/types";
 import { ROLE_INFO, total } from "../logic/engine";
 import { CT, rupees, seatColor } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
+import HostSkip from "../components/HostSkip";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = { group: Group; gs: CotGameState; playerId: string };
 
-export default function CotRoleScreen({ gs, playerId }: Props) {
+export default function CotRoleScreen({ group, gs, playerId }: Props) {
   const bottomInset = useBottomInset(); // clear of the phone's bottom bar
   const now = useServerNow(250);
   const [hidden, setHidden] = useState(false);
@@ -50,6 +51,7 @@ export default function CotRoleScreen({ gs, playerId }: Props) {
       </Text>
       <Text style={styles.warn}>This card won't show again. Remember it.</Text>
       <Text style={styles.count}>Lights out in {secs + 3}…</Text>
+      <HostSkip group={group} gs={gs} playerId={playerId} label="Skip to lights out" />
     </View>
   );
 }

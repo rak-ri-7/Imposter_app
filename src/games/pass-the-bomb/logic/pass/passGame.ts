@@ -1,4 +1,5 @@
 import { doc, updateDoc, runTransaction } from 'firebase/firestore';
+import { placePoints } from '../../../../shared/utils/leaderboard';
 import { scoreFields } from '../../../../shared/firebase/groups';
 import { resultFields } from '../../../../shared/records/store';
 import { db } from '../../../../shared/firebase/config';
@@ -19,6 +20,7 @@ import {
     publishTicketNews,
     TicketNewsItem,
 } from './passPerks';
+import { getRandomInstruction } from '../../data/content';
 
 // ── PASS MODE ────────────────────────────────────────────────────────
 // Turn-based, no clocks anywhere. Every change is a player's tap, applied in
@@ -173,6 +175,54 @@ const drawQuestion = (used: string[], category?: QuizCategory) => {
     };
 };
 
+// ── 🎤 PROMPT CARDS ───────────────────────────────────────────────────
+// Besides quiz questions, the host can deal prompt cards (name 3, dares,
+// quick confessions): the holder does it out loud and taps Done. It passes
+// after PROMPT_OBJECT_MS, a window in which the others can still call it out.
+export type PassCards = 'quiz' | 'prompts' | 'mix';
+export const PASS_CARDS: Record<PassCards, { emoji: string; label: string; desc: string }> = {
+    quiz: { emoji: '🧠', label: 'Quiz', desc: 'Answer a question to pass' },
+    prompts: { emoji: '🎤', label: 'Name 3 & dares', desc: 'Do it out loud, then pass' },
+    mix: { emoji: '🎲', label: 'Mix', desc: 'Either, card by card' },
+};
+export const PROMPT_OBJECT_MS = 4000;      // after Done: last chance to call it out
+export const PROMPT_CALLOUT_HOLD_MS = 15000; // a live callout holds the pass this long, at most
+const PROMPT_PREFIX = 'prompt:';
+
+export const isPromptTurn = (t: PassTurn | undefined): boolean => t?.question.kind === 'prompt';
+
+const drawPrompt = (gs: PassGameState) => {
+    const used = gs.usedQuestionIds.filter((id) => id.startsWith(PROMPT_PREFIX)).map((id) => id.slice(PROMPT_PREFIX.length));
+    const ins = getRandomInstruction(used, {
+        passHistoryLength: 0,
+        roundNumber: gs.round,
+        chainPassed: [],
+        activePlayerIds: passAlive(gs),
+        holderId: gs.holderId,
+        everGhosted: [],
+        seatingOrder: [],
+        holdCounts: {},
+        wireCutters: [],
+        passCounts: {},
+        profile: gs.profile,
+        promptsOnly: true, // the target's already picked: "do this" cards only
+        // Solo: name another player. Teams: team names make odd prompts, so none.
+        playerNames: gs.teamMode ? undefined : Object.fromEntries(gs.sides.map((x) => [x.id, x.name])),
+    });
+    return {
+        question: { questionId: PROMPT_PREFIX + ins.id, prompt: ins.text, options: [], kind: 'prompt' as const },
+        used: [...gs.usedQuestionIds, PROMPT_PREFIX + ins.id].slice(-MAX_USED_QUESTIONS),
+    };
+};
+
+// Quiz or prompt, by the game's setting. A category picked by the passer
+// always means a quiz question.
+const drawCard = (gs: PassGameState, sent?: PassTurn['sentCategory']) => {
+    const cards = gs.cards ?? 'quiz';
+    const prompt = !sent && (cards === 'prompts' || (cards === 'mix' && Math.random() < 0.5));
+    return prompt ? drawPrompt(gs) : drawQuestion(gs.usedQuestionIds, sent?.category);
+};
+
 // With only one other side alive there's no choice to make — pick it.
 const autoTarget = (gs: PassGameState, holderId: string): string | null => {
     const options = passAlive(gs).filter((id) => id !== holderId);
@@ -184,7 +234,7 @@ const autoTarget = (gs: PassGameState, holderId: string): string | null => {
 // which is when Hush Gloves are checked and one of their turns is used up.
 // A new question within the same stint (a callout) keeps the current muffle.
 const withFreshTurn = (gs: PassGameState, seq: number, newStint: boolean, sent?: PassTurn['sentCategory']): PassGameState => {
-    const { question, used } = drawQuestion(gs.usedQuestionIds, sent?.category);
+    const { question, used } = drawCard(gs, sent);
     let muffled = !newStint && !!gs.turn?.muffled;
     let glovesTurns = gs.glovesTurns;
     if (newStint && gs.hiddenPasses) {
@@ -195,7 +245,7 @@ const withFreshTurn = (gs: PassGameState, seq: number, newStint: boolean, sent?:
         }
     }
     // Deal a Category Card? (Needs at least 2 categories worth choosing between.)
-    const offered = newStint && Math.random() < CARD_CHANCE ? cardCategories(used) : [];
+    const offered = newStint && (question as PassTurn['question']).kind !== 'prompt' && Math.random() < CARD_CHANCE ? cardCategories(used) : [];
     const turn: PassTurn = {
         seq,
         targetId: autoTarget(gs, gs.holderId),
@@ -309,7 +359,8 @@ export const startPassGame = async (
     group: Group,
     stackSize: number,
     asTeams: boolean,
-    hiddenPasses: boolean
+    hiddenPasses: boolean,
+    cards: PassCards = 'quiz'
 ): Promise<void> => {
     const teamSides = asTeams ? buildTeamSides(group) : [];
     const teamMode = teamSides.length >= 2;
@@ -331,6 +382,8 @@ export const startPassGame = async (
         mode: 'pass',
         teamMode,
         hiddenPasses,
+        cards,
+        ...(group.bombProfile ? { profile: group.bombProfile } : {}),
         phase: 'pass-playing',
         budget,
         sides,
@@ -452,41 +505,8 @@ export const answerPassQuestion = async (
 
             let next: PassGameState;
             if (option.correct) {
-                // Earnings for clean play.
-                const wrongBefore = t.wrongPicks.length;
-                const streak = wrongBefore === 0 ? (gs.streak?.[from] ?? 0) + 1 : 0;
-                let earned =
-                    wrongBefore === 0 ? EARN_FIRST_TRY : wrongBefore === 1 ? EARN_SECOND_TRY : 0;
-                if (wrongBefore === 0 && streak % EARN_STREAK_EVERY === 0) earned += EARN_STREAK_BONUS;
-
-                next = withFreshTurn(
-                    {
-                        ...gs,
-                        stacks: withStack(gs, from, totalPassesLeft(gs, from) - 1),
-                        holderId: to,
-                        stats: bumpStat(gs.stats, playerId, 'passes'),
-                        lastPass: { from, to, seq: t.seq, byPlayerId: playerId },
-                        wallet: {
-                            ...(gs.wallet ?? {}),
-                            [from]: walletOf(gs, from) + earned,
-                            [to]: walletOf(gs, to) + EARN_HAZARD, // hazard pay
-                        },
-                        streak: { ...(gs.streak ?? {}), [from]: streak },
-                        lastEarn: { sideId: from, amount: earned, streak, seq: t.seq },
-                    },
-                    t.seq + 1,
-                    true,
-                    // Category Card: the receiver's question comes from the picked category.
-                    t.card?.status === 'picked' && t.card.pick
-                        ? { category: t.card.pick, bySideId: from }
-                        : undefined
-
-                );
-                // Lucky Centre: this side's ticket, if any.
-                next = settleTicketOnAnswer(next, from, wrongBefore === 0 ? 'first-try' : 'correct', news);
+                next = passOnCorrect(gs, playerId, news);
                 result = 'correct';
-                // The receiver may have nothing left to pass with — it goes off in their hands.
-                if (totalPassesLeft(next, to) === 0) next = explode(next, to, news);
             } else {
                 // Only the first miss on a question costs a pass.
                 const costs = true;
@@ -514,6 +534,128 @@ export const answerPassQuestion = async (
         if (__DEV__) console.warn('[answerPassQuestion] failed', e);
     }
     return result;
+};
+
+// A right answer (or a done prompt): the bomb moves on to the target.
+const passOnCorrect = (gs: PassGameState, playerId: string, news: TicketNewsItem[]): PassGameState => {
+    const t = gs.turn;
+    const from = gs.holderId;
+    const to = t.targetId!;
+    // Earnings for clean play.
+    const wrongBefore = t.wrongPicks.length;
+    const streak = wrongBefore === 0 ? (gs.streak?.[from] ?? 0) + 1 : 0;
+    let earned = wrongBefore === 0 ? EARN_FIRST_TRY : wrongBefore === 1 ? EARN_SECOND_TRY : 0;
+    if (wrongBefore === 0 && streak % EARN_STREAK_EVERY === 0) earned += EARN_STREAK_BONUS;
+
+    let next = withFreshTurn(
+        {
+            ...gs,
+            stacks: withStack(gs, from, totalPassesLeft(gs, from) - 1),
+            holderId: to,
+            stats: bumpStat(gs.stats, playerId, 'passes'),
+            lastPass: { from, to, seq: t.seq, byPlayerId: playerId },
+            wallet: {
+                ...(gs.wallet ?? {}),
+                [from]: walletOf(gs, from) + earned,
+                [to]: walletOf(gs, to) + EARN_HAZARD, // hazard pay
+            },
+            streak: { ...(gs.streak ?? {}), [from]: streak },
+            lastEarn: { sideId: from, amount: earned, streak, seq: t.seq },
+        },
+        t.seq + 1,
+        true,
+        // Category Card: the receiver's question comes from the picked category.
+        t.card?.status === 'picked' && t.card.pick ? { category: t.card.pick, bySideId: from } : undefined
+    );
+    // Lucky Centre: this side's ticket, if any.
+    next = settleTicketOnAnswer(next, from, wrongBefore === 0 ? 'first-try' : 'correct', news);
+    // The receiver may have nothing left to pass with — it goes off in their hands.
+    if (totalPassesLeft(next, to) === 0) next = explode(next, to, news);
+    return next;
+};
+
+// ── 🎤 PROMPT: done / passes / skipped ───────────────────────────────
+// The holder did it: start the last-chance window.
+export const promptDone = async (group: Group, playerId: string, seq: number): Promise<void> => {
+    const groupRef = doc(db, 'groups', group.id);
+    try {
+        await runTransaction(db, async (tx) => {
+            const snap = await tx.get(groupRef);
+            if (!snap.exists()) return;
+            const gs = snap.data().gameState as PassGameState | undefined;
+            if (!holderGuard(gs, playerId)) return;
+            const t = gs.turn;
+            if (t.seq !== seq || !t.targetId || !isPromptTurn(t) || t.doneAt) return;
+            tx.update(groupRef, { 'gameState.turn.doneAt': Date.now(), 'gameState.turn.doneBy': playerId });
+        });
+    } catch (e) {
+        if (__DEV__) console.warn('[promptDone] failed', e);
+    }
+};
+
+// When the window's over and nobody's (still) calling it out, it passes.
+// Any phone may call this; the transaction makes it happen once.
+export const promptPassDue = (t: PassTurn, calloutLive: boolean, now: number): boolean => {
+    if (!isPromptTurn(t) || !t.doneAt) return false;
+    if (now < t.doneAt + PROMPT_OBJECT_MS) return false;
+    return !calloutLive || now >= t.doneAt + PROMPT_CALLOUT_HOLD_MS;
+};
+
+export const completePromptPass = async (group: Group, seq: number): Promise<void> => {
+    const groupRef = doc(db, 'groups', group.id);
+    try {
+        await runTransaction(db, async (tx) => {
+            const news: TicketNewsItem[] = [];
+            const snap = await tx.get(groupRef);
+            if (!snap.exists()) return;
+            const gs = snap.data().gameState as PassGameState | undefined;
+            if (gs?.mode !== 'pass' || gs.phase !== 'pass-playing') return;
+            const t = gs.turn;
+            if (t.seq !== seq || !t.targetId) return;
+            const live = gs.callout?.seq === seq && (gs.callout.voterIds?.length ?? 0) > 0;
+            if (!promptPassDue(t, live, Date.now() + 300)) return;
+            let next = passOnCorrect(gs, t.doneBy ?? gs.holderId, news);
+            next = publishTicketNews(next, news);
+            tx.update(groupRef, { gameState: next });
+        });
+    } catch (e) {
+        if (__DEV__) console.warn('[completePromptPass] failed', e);
+    }
+};
+
+// Won't do it? Costs a pass (like a wrong answer), and a new card for the same target.
+export const skipPrompt = async (group: Group, playerId: string, seq: number): Promise<void> => {
+    const groupRef = doc(db, 'groups', group.id);
+    try {
+        await runTransaction(db, async (tx) => {
+            const news: TicketNewsItem[] = [];
+            const snap = await tx.get(groupRef);
+            if (!snap.exists()) return;
+            const gs = snap.data().gameState as PassGameState | undefined;
+            if (!holderGuard(gs, playerId)) return;
+            const t = gs.turn;
+            if (t.seq !== seq || !t.targetId || !isPromptTurn(t) || t.doneAt) return;
+            const holder = gs.holderId;
+            let next = withFreshTurn(
+                {
+                    ...gs,
+                    stacks: withStack(gs, holder, totalPassesLeft(gs, holder) - 1),
+                    stats: bumpStat(gs.stats, playerId, 'wrong'),
+                    streak: { ...(gs.streak ?? {}), [holder]: 0 },
+                },
+                seq + 1,
+                false
+            );
+            next = { ...next, turn: { ...next.turn, targetId: t.targetId } };
+            next = settleTicketOnAnswer(next, holder, 'wrong', news);
+            next = catchFumble(next); // a haunting ghost catches the dropped pass, as with a wrong answer
+            if (totalPassesLeft(next, holder) === 0) next = explode(next, holder, news);
+            next = publishTicketNews(next, news);
+            tx.update(groupRef, { gameState: next });
+        });
+    } catch (e) {
+        if (__DEV__) console.warn('[skipPrompt] failed', e);
+    }
 };
 
 // ── CHEAT CALLOUT ─────────────────────────────────────────────────────
@@ -713,11 +855,15 @@ export const continuePassGame = async (group: Group): Promise<void> => {
                         Object.assign(updates, scoreFields('pass-the-bomb', id, points));
                     }
                 };
-                award(winnerId, PASS_WIN_SCORE);
+                // 🏆 The leaderboard by final place (10 / 5 / 2): the last side
+                // standing, then sides in the order they went out (last out = 2nd).
+                const people = gs.sideIds.reduce((n, sid) => n + (sideById(gs, sid)?.memberIds.length ?? 0), 0);
+                const order = [winnerId, ...[...gs.eliminationOrder].reverse()].filter((s, i, a): s is string => !!s && a.indexOf(s) === i);
+                for (const sid of gs.sideIds) if (!order.includes(sid)) order.push(sid);
+                order.forEach((sid, i) => award(sid, placePoints(i + 1, { sides: gs.sideIds.length, players: people })));
                 // Runner-up = the last side knocked out. With only 2 sides that's
                 // just the loser, so it only counts with 3 or more.
                 const runnerUp = gs.sideIds.length >= 3 ? gs.eliminationOrder[gs.eliminationOrder.length - 1] : undefined;
-                if (runnerUp) award(runnerUp, PASS_RUNNER_UP_SCORE);
                 // 🏆 For records (basic for now): the last side standing wins
                 const players = ((snap.data() as { players?: { id: string; name: string }[] }).players ?? []);
                 const rows = gs.sideIds.flatMap((sid) =>
@@ -888,7 +1034,10 @@ export const applyPassItem = async (
             // Swap: new question, same target. The seq bump voids any tap still
             // aimed at the old question. A live cheating call carries over —
             // swapping isn't a way to dodge one.
-            const { question, used } = drawQuestion(gs.usedQuestionIds, t.sentCategory?.category);
+            // 🎤 A prompt swaps for another prompt; a question for another question.
+            const { question, used } = isPromptTurn(t)
+                ? drawPrompt(gs)
+                : drawQuestion(gs.usedQuestionIds, t.sentCategory?.category);
             const live = gs.callout?.seq === seq ? gs.callout : null;
             tx.update(groupRef, {
                 ...spend,

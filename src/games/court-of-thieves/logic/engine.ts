@@ -34,6 +34,7 @@
 //
 // Everything here is deterministic given `rng` and the times passed in, so
 // it's tested without Firestore (logic/game.ts wraps it in transactions).
+import { placePoints } from '../../../shared/utils/leaderboard';
 import type {
     CotGameState,
     CotHeistAction,
@@ -51,7 +52,7 @@ import { TEMPLATES, type CotTemplate } from './templates';
 
 // ── Numbers to tune ─────────────────────────────────────────────────
 export const PAYDAY = 5000;
-export const MIN_PLAYERS = 4;
+export const MIN_PLAYERS = 3;
 export const ROLE_MS = 9000;            // the secret role card
 export const OUTAGE_LEAD_MS = 3000;     // "lights out in 3…"
 export const OUTAGE_MIN_MS = 20000;
@@ -239,6 +240,44 @@ export const startRound = (gs: CotGameState, present: string[], now: number, rng
 
 export const toOutage = (gs: CotGameState): CotGameState =>
     gs.phase === 'roles' ? { ...gs, phase: 'outage', phaseEndsAt: gs.lightsAt, seq: gs.seq + 1 } : gs;
+
+// ── Host: skip ahead ────────────────────────────────────────────────
+// The host can cut a phase short instead of waiting for its timer. Not
+// the blackout (that's the Thief's turn) and not the verdict (the Judge's
+// call: skipping it would decide the trial). The round summary already
+// has its own "Next round" button.
+export type SkippablePhase = 'roles' | 'lights' | 'deals' | 'arrest' | 'trial';
+export const canHostSkip = (gs: CotGameState): gs is CotGameState & { phase: SkippablePhase } =>
+    gs.phase === 'roles' || gs.phase === 'lights' || gs.phase === 'deals' || gs.phase === 'arrest' || gs.phase === 'trial';
+
+export const hostSkip = (gs: CotGameState, now: number): CotGameState | null => {
+    switch (gs.phase) {
+        case 'roles': {
+            // Bring the whole blackout forward: lights out in 3 s as usual,
+            // same length, flashes moved with it.
+            const shift = Math.max(0, (gs.phaseEndsAt ?? now) - now);
+            const move = (t?: number) => (t === undefined ? t : t - shift);
+            return toOutage({
+                ...gs,
+                phaseEndsAt: now,
+                outageAt: move(gs.outageAt),
+                lightsAt: move(gs.lightsAt),
+                flashes: (gs.flashes ?? []).map((t) => t - shift),
+            });
+        }
+        case 'lights':
+            return toDeals(gs, now);
+        case 'deals':
+            return endDeals(gs, now);
+        case 'arrest':
+            // Only the Police's pick counts; no pick yet means no arrest.
+            return closeArrest(gs, now);
+        case 'trial':
+            return gs.trial ? endTurn(gs, gs.trial.turn, now) : null;
+        default:
+            return null;
+    }
+};
 
 // ── The heist ───────────────────────────────────────────────────────
 const spotSeat = (gs: CotGameState, spot: CotSpot): string => (spot === 'home' ? thiefOf(gs)! : spot);
@@ -938,6 +977,7 @@ export const standings = (gs: CotGameState, present?: string[]): CotStanding[] =
     rows.sort((a, b) => b.real - a.real || b.shown - a.shown);
     rows.forEach((r, i) => (r.rank = i === 0 ? 1 : r.real === rows[i - 1].real ? rows[i - 1].rank : rows[i - 1].rank + 1));
     const scores = roundsPlayed(gs) >= (gs.endedEarly ? MIN_ROUNDS_FOR_POINTS : 1);
-    for (const r of rows) r.points = !scores ? 0 : r.rank === 1 ? 10 : r.rank === 2 ? 5 : 2;
+    // 🏆 10 / 5 / 2 by place (shared/utils/leaderboard); ended early = the leader only.
+    for (const r of rows) r.points = !scores ? 0 : placePoints(r.rank, { sides: rows.length, full: !gs.endedEarly });
     return rows;
 };

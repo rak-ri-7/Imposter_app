@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { BombArt } from "../../../../shared/collectibles/Art";
+import { roundBomb } from "../../../../shared/collectibles/looks";
 import {
   View,
   Text,
@@ -34,6 +36,8 @@ export default function BombExplodedScreen({ group, playerId }: Props) {
     (p) => p.id === gameState.explodedPlayerId,
   );
   const isMe = gameState.explodedPlayerId === playerId;
+  // 🎨 Whose bomb skin blew up this round, if anyone has one
+  const skinBomb = roundBomb(group, gameState.roundNumber);
   const isGhost = gameState.ghosts.includes(gameState.explodedPlayerId ?? "");
   const livesLeft = gameState.lives[gameState.explodedPlayerId ?? ""] ?? 0;
   const wasImmune = gameState.ghostImmunePlayers.includes(
@@ -180,13 +184,27 @@ export default function BombExplodedScreen({ group, playerId }: Props) {
           </>
         ) : (
           <>
-            <Text style={styles.emoji}>💥</Text>
+            {skinBomb ? (
+              <View style={styles.skinBoom}>
+                <Text style={styles.skinBurst}>💥</Text>
+                <View style={styles.skinArt}>
+                  <BombArt skin={skinBomb.skin} size={120} />
+                </View>
+              </View>
+            ) : (
+              <Text style={styles.emoji}>💥</Text>
+            )}
             <Text style={styles.title}>BOOM!</Text>
             <Text style={styles.subtitle}>
               {isMe
                 ? "The bomb exploded in your hands!"
                 : `The bomb exploded on ${explodedPlayer?.name}!`}
             </Text>
+            {skinBomb && (
+              <Text style={styles.skinCaption}>
+                {skinBomb.owner === playerId ? "Your" : `${group.players.find((p) => p.id === skinBomb.owner)?.name ?? "Someone"}'s`} {skinBomb.name} bomb
+              </Text>
+            )}
 
             {gameState.wireChoice && (
               <View style={styles.wireReveal}>
@@ -281,6 +299,10 @@ const styles = StyleSheet.create({
   },
   content: { alignItems: "center", width: "100%" },
   emoji: { fontSize: 96, marginBottom: 16 },
+  skinBoom: { width: 200, height: 170, alignItems: "center", justifyContent: "center", marginBottom: 8 },
+  skinBurst: { position: "absolute", fontSize: 150, opacity: 0.9 },
+  skinArt: { transform: [{ rotate: "-12deg" }] },
+  skinCaption: { color: "#B9A9D9", fontSize: 13, fontWeight: "600", textAlign: "center", marginTop: 6 },
   title: {
     color: "#FF4500",
     fontSize: 40,

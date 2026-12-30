@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Modal, PanResponder, Pressable, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View, type GestureResponderEvent } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Line, Path } from "react-native-svg";
+import Svg, { Defs, Line, LinearGradient, Path, Stop } from "react-native-svg";
 import { decodeInk, encodeInk, INK_H, INK_W, strokePath, type Stroke } from "../logic/ink";
 import { MF } from "../theme";
 
@@ -47,36 +47,70 @@ const useBigCard = () => {
   return { w, h: w * 2 };
 };
 
-const Strokes = ({ strokes, color = MF.ink }: { strokes: Stroke[]; color?: string }) => (
-  <>
-    {strokes.map((s, i) => (
-      <Path key={i} d={strokePath(s)} stroke={color} strokeWidth={PEN} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    ))}
-  </>
-);
+// ✍️ Ink styles from the shop: each is one or more passes over every stroke
+// (widest first). Only ever shown where everyone already knows whose
+// writing it is: never on the anonymous matching board.
+type Pass = { w: number; c: string; o?: number; dash?: string };
+const INK_PASSES: Record<string, Pass[]> = {
+  marker: [{ w: 17, c: "#1E1E24", o: 0.92 }],
+  crayon: [{ w: 13, c: "#E4572E", o: 0.9 }, { w: 13, c: "#FFF7E8", o: 0.35, dash: "1 5" }],
+  gold: [{ w: 14, c: "#7A4E08" }, { w: 8, c: "#F5C542" }, { w: 3, c: "#FFF0A8", o: 0.8 }],
+  neon: [{ w: 28, c: "#00E5FF", o: 0.22 }, { w: 14, c: "#00D4F0", o: 0.75 }, { w: 5, c: "#007A99" }],
+  rainbow: [{ w: 11, c: "url(#inkRainbow)" }],
+};
+// Typed answers at the reveal, in the same ink.
+export const inkTextStyle = (style?: string) =>
+  style === "gold" ? { color: "#B8860B" }
+  : style === "neon" ? { color: "#00A8C0", textShadowColor: "#00E5FF", textShadowRadius: 8 }
+  : style === "crayon" ? { color: "#E4572E" }
+  : style === "marker" ? { color: "#1E1E24", fontWeight: "900" as const }
+  : style === "rainbow" ? { color: "#C2185B" }
+  : undefined;
+
+const Strokes = ({ strokes, color = MF.ink, inkStyle, weight = 1 }: { strokes: Stroke[]; color?: string; inkStyle?: string; weight?: number }) => {
+  const passes = (inkStyle && INK_PASSES[inkStyle]) || [{ w: PEN, c: color }];
+  return (
+    <>
+      {inkStyle === "rainbow" && (
+        <Defs>
+          <LinearGradient id="inkRainbow" x1="0" y1="0" x2={INK_W} y2="0" gradientUnits="userSpaceOnUse">
+            {["#E53935", "#FB8C00", "#FDD835", "#43A047", "#1E88E5", "#8E24AA"].map((c, i) => (
+              <Stop key={c} offset={i / 5} stopColor={c} />
+            ))}
+          </LinearGradient>
+        </Defs>
+      )}
+      {passes.map((p, k) =>
+        strokes.map((s, i) => (
+          <Path key={`${k}-${i}`} d={strokePath(s)} stroke={p.c} strokeOpacity={p.o ?? 1} strokeWidth={p.w * weight} strokeDasharray={p.dash && weight !== 1 ? p.dash.split(" ").map((n) => +n * weight).join(" ") : p.dash} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        )),
+      )}
+    </>
+  );
+};
 
 /** A written answer, scaled to the width it's given (height follows, 2 : 1).
  *  `zoomable`: a small 🔍 in the corner opens it phone-sized, to read it. */
-export function InkView({ ink, color = MF.ink, lines = false, zoomable = false }: { ink: string; color?: string; lines?: boolean; zoomable?: boolean }) {
+export function InkView({ ink, color = MF.ink, lines = false, zoomable = false, inkStyle, weight }: { ink: string; color?: string; lines?: boolean; zoomable?: boolean; inkStyle?: string; /** Thicker strokes (the shop's small sample). */ weight?: number }) {
   const strokes = useMemo(() => decodeInk(ink), [ink]);
   const [zoom, setZoom] = useState(false);
   return (
     <View style={{ width: "100%", aspectRatio: INK_W / INK_H }}>
       <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${INK_H}`}>
         {lines && <Rules />}
-        <Strokes strokes={strokes} color={color} />
+        <Strokes strokes={strokes} color={color} inkStyle={inkStyle} weight={weight} />
       </Svg>
       {zoomable && (
         <Pressable style={styles.zoomBtn} onPress={() => setZoom(true)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Zoom in">
           <Text style={styles.zoomText}>🔍</Text>
         </Pressable>
       )}
-      {zoom && <ZoomedInk strokes={strokes} color={color} onClose={() => setZoom(false)} />}
+      {zoom && <ZoomedInk strokes={strokes} color={color} inkStyle={inkStyle} onClose={() => setZoom(false)} />}
     </View>
   );
 }
 
-function ZoomedInk({ strokes, color, onClose }: { strokes: Stroke[]; color: string; onClose: () => void }) {
+function ZoomedInk({ strokes, color, inkStyle, onClose }: { strokes: Stroke[]; color: string; inkStyle?: string; onClose: () => void }) {
   const { w, h } = useBigCard();
   return (
     <Modal visible transparent animationType="fade" statusBarTranslucent onRequestClose={onClose}>
@@ -91,7 +125,7 @@ function ZoomedInk({ strokes, color, onClose }: { strokes: Stroke[]; color: stri
             <View style={styles.bigCard}>
               <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${INK_H}`}>
                 <Rules />
-                <Strokes strokes={strokes} color={color} />
+                <Strokes strokes={strokes} color={color} inkStyle={inkStyle} />
               </Svg>
             </View>
           </Turned>
@@ -110,11 +144,13 @@ type PadProps = {
   hint?: string;
   /** The question or prompt, repeated on the big pad's toolbar. */
   title?: string;
+  /** This player's ink style (shop), for their own pad. */
+  inkStyle?: string;
 };
 
 /** The white card you write on with a finger. Undo, Clear and ⤢ Bigger
  *  underneath; Bigger opens the same card phone-sized, turned sideways. */
-export function InkPad({ onChange, onDrawing, hint = "Write here with your finger", title }: PadProps) {
+export function InkPad({ onChange, onDrawing, hint = "Write here with your finger", title, inkStyle }: PadProps) {
   const [strokes, setStrokes] = useState<Stroke[]>([]);
   const [live, setLive] = useState<Stroke | null>(null);
   const [big, setBig] = useState(false);
@@ -209,7 +245,7 @@ export function InkPad({ onChange, onDrawing, hint = "Write here with your finge
       >
         <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${INK_H}`} pointerEvents="none">
           <Rules />
-          <Strokes strokes={big ? strokes : shown} />
+          <Strokes strokes={big ? strokes : shown} inkStyle={inkStyle} />
         </Svg>
         {empty && !live && (
           <Text style={styles.hint} pointerEvents="none">
@@ -259,7 +295,7 @@ export function InkPad({ onChange, onDrawing, hint = "Write here with your finge
                   <View style={styles.bigCard} pointerEvents="none">
                     <Svg width="100%" height="100%" viewBox={`0 0 ${INK_W} ${INK_H}`}>
                       <Rules />
-                      <Strokes strokes={shown} />
+                      <Strokes strokes={shown} inkStyle={inkStyle} />
                     </Svg>
                     {empty && !live && <Text style={[styles.hint, { fontSize: 18 }]}>{hint}</Text>}
                   </View>

@@ -10,7 +10,7 @@ import { useState } from "react";
 import { Group } from "../../../shared/types";
 import { sessionTeamSides } from "../../../shared/utils/teams";
 import { useTimerGame } from "../logic/useTimerGame";
-import { startTimerGame } from "../logic/game";
+import { DEFAULT_ROUNDS, ROUND_OPTIONS, startTimerGame } from "../logic/game";
 import HowToPlay from "../../../shared/components/HowToPlay";
 import PixelAvatar from "../../../shared/avatars/PixelAvatar";
 import { avatarIdFor } from "../../../shared/avatars/sprites";
@@ -28,12 +28,13 @@ export default function TimerLobbyScreen({ group, playerId }: Props) {
   const teams = sessionTeamSides(group);
   const [asTeams, setAsTeams] = useState(true);
   const playTeams = !!teams && asTeams;
+  const [rounds, setRounds] = useState<number>(DEFAULT_ROUNDS);
 
   const onStart = async () => {
     if (group.players.length < 2) {
       return Alert.alert("Need at least 2 players!");
     }
-    await startTimerGame(group, playTeams);
+    await startTimerGame(group, playTeams, rounds);
   };
 
   return (
@@ -71,6 +72,31 @@ export default function TimerLobbyScreen({ group, playerId }: Props) {
           </Text>
         </TouchableOpacity>
       )}
+
+      {/* 🏆 Game length: round points decide the places; the leaderboard pays 10 / 5 / 2 once */}
+      <View style={styles.roundsBox}>
+        <Text style={styles.roundsTitle}>ROUNDS</Text>
+        {isHost ? (
+          <View style={styles.roundsRow}>
+            {ROUND_OPTIONS.map((n) => (
+              <TouchableOpacity
+                key={n}
+                style={[styles.roundChip, rounds === n && styles.roundChipOn]}
+                onPress={() => setRounds(n)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: rounds === n }}
+              >
+                <Text style={[styles.roundChipText, rounds === n && styles.roundChipTextOn]}>{n}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        ) : (
+          <Text style={styles.roundsNote}>The host picks 10, 15 or 20 rounds.</Text>
+        )}
+        <Text style={styles.roundsNote}>
+          Score round points as you go. At the end: 1st 10, 2nd 5, everyone else 2 on the leaderboard.
+        </Text>
+      </View>
 
       <Text style={styles.playersLabel}>PLAYERS ({group.players.length})</Text>
       <FlatList
@@ -223,6 +249,14 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   teamToggleOn: { borderColor: "#4FC3F7" },
+  roundsBox: { backgroundColor: "#1B2A3B", borderRadius: 14, padding: 14, marginBottom: 16, gap: 8 },
+  roundsTitle: { color: "#9AA7B5", fontSize: 12, fontWeight: "700", letterSpacing: 1.5 },
+  roundsRow: { flexDirection: "row", gap: 10 },
+  roundChip: { flex: 1, minHeight: 44, borderRadius: 12, borderWidth: 1.5, borderColor: "#2A3A4B", alignItems: "center", justifyContent: "center" },
+  roundChipOn: { borderColor: "#4FC3F7", backgroundColor: "#12324A" },
+  roundChipText: { color: "#9AA7B5", fontSize: 17, fontWeight: "800" },
+  roundChipTextOn: { color: "#4FC3F7" },
+  roundsNote: { color: "#9AA7B5", fontSize: 12, lineHeight: 17 },
   teamToggleTitle: { color: "#fff", fontSize: 15, fontWeight: "700" },
   teamToggleText: { color: "#9AA7B5", fontSize: 13, lineHeight: 18 },
   startBtn: {

@@ -12,7 +12,10 @@ import { BombGameState } from '../../../../shared/types';
 export const POT_CAP_HIDDEN = 3;   // per-second cap, hidden-timer games
 export const POT_CAP_OTHER = 5;    // per-second cap, mixed games / Liar rounds
 
-export const potCapFor = (gs: Pick<BombGameState, 'timerMode' | 'personalityEffect' | 'duelRound'>): number => {
+// Never with an anti-stall rule (every new game has one): paying for long
+// holds made stalling the smart play.
+export const potCapFor = (gs: Pick<BombGameState, 'timerMode' | 'personalityEffect' | 'duelRound'> & { stallRule?: BombGameState['stallRule'] }): number => {
+    if (gs.stallRule) return 0;
     if (gs.duelRound || gs.personalityEffect === 'quiz' || gs.personalityEffect === 'auction') return 0;
     if (gs.timerMode === 'off') return POT_CAP_HIDDEN;
     if (gs.timerMode === 'mixed') return POT_CAP_OTHER;
@@ -20,7 +23,7 @@ export const potCapFor = (gs: Pick<BombGameState, 'timerMode' | 'personalityEffe
     return 0;
 };
 
-export const potRound = (gs: Pick<BombGameState, 'timerMode' | 'personalityEffect' | 'duelRound'>): boolean =>
+export const potRound = (gs: Parameters<typeof potCapFor>[0]): boolean =>
     potCapFor(gs) > 0;
 
 // FP in the pot after holding for `heldMs`: whole seconds only.

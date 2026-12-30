@@ -1,0 +1,22 @@
+# live-worker/wrangler.toml
+# 🕵️ The live game server for the new Court of Thieves: one small room per
+# group, holding every pawn's true position and running the clock 20 times a
+# second. Runs on Cloudflare Durable Objects (works on the free Workers plan).
+# Deploy with `npx wrangler deploy` from this folder. See README.md.
+name = "wgawpt-live"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "imposter-game-a588f"
+# Local testing only: lets test clients join without a Firebase sign-in.
+# Must stay "0" for the real server.
+ALLOW_GUESTS = "0"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

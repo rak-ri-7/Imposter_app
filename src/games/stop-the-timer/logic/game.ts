@@ -5,7 +5,7 @@ import { Group, TeamSide, TimerGameState, TimerTally } from '../../../shared/typ
 import { rankTeams, sessionTeamSides } from '../../../shared/utils/teams';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
 import { resultFields } from '../../../shared/records/store';
-import { addRoundToTally, tallyResultRows } from './records';
+import { addRoundToTally, tallyResultRows, timerStandings } from './records';
 import { generateQuestionForRound } from '../data/questions';
 
 export const COUNTDOWN_SECONDS = 10;
@@ -23,9 +23,19 @@ export const toMillis = (ts: Timestamp | number | null | undefined): number | nu
     return ts.toMillis();
 };
 
+// 🏆 How long a game lasts. Round points stay inside the game and decide
+// the places; the leaderboard is paid once at the end (10 / 5 / 2).
+export const ROUND_OPTIONS = [10, 15, 20] as const;
+export const DEFAULT_ROUNDS = 10;
+
+// The game played to the end (all its rounds)? Older games without a set
+// length count as finished whenever the host ends them.
+export const playedInFull = (gs: TimerGameState): boolean => !gs.totalRounds || gs.roundNumber >= gs.totalRounds;
+export const isLastRound = (gs: TimerGameState): boolean => !!gs.totalRounds && gs.roundNumber >= gs.totalRounds;
+
 // asTeams: play as the session's teams (each team scores its average
 // distance from the answer). Ignored if there aren't 2 teams to play.
-export const startTimerGame = async (group: Group, asTeams = false): Promise<void> => {
+export const startTimerGame = async (group: Group, asTeams = false, totalRounds: number = DEFAULT_ROUNDS): Promise<void> => {
     const groupRef = doc(db, 'groups', group.id);
     const question = generateQuestionForRound(1);
 
@@ -42,6 +52,7 @@ export const startTimerGame = async (group: Group, asTeams = false): Promise<voi
         distractionsEnabled: true,
         recentTemplates: [question.templateId],
         teams: asTeams ? sessionTeamSides(group) : null,
+        totalRounds,
     };
 
     await updateDoc(groupRef, {
@@ -117,8 +128,9 @@ export const revealResults = async (groupId: string, playerIds: string[]): Promi
     });
 };
 
-// Points for the current round as scores.* increments, plus the game's
-// running tally (for records), or null when the round was already awarded.
+// The current round's points, added to the game's running tally (the
+// in-game scoreboard), or null when the round was already counted. Nothing
+// goes to the leaderboard here: that's paid once, when the game ends.
 const buildAwardUpdates = (data: Group, gameState: TimerGameState) => {
     if (gameState.pointsAwardedRound === gameState.roundNumber) return null;
     const updates: Record<string, unknown> = {
@@ -138,19 +150,13 @@ const buildAwardUpdates = (data: Group, gameState: TimerGameState) => {
         anyStopped = ranked.some((t) => t.anyStopped);
         for (const t of ranked) {
             if (t.points <= 0 || !t.anyStopped) continue;
-            for (const id of t.team.memberIds) {
-                Object.assign(updates, scoreFields('stop-the-timer', id, t.points));
-                roundPoints[id] = t.points;
-            }
+            for (const id of t.team.memberIds) roundPoints[id] = t.points;
         }
     } else {
         const ranking = calculateRanking(stops, gameState.answer, data.players);
         anyStopped = ranking.some((r) => !r.didNotStop);
         for (const r of ranking) {
-            if (r.points > 0) {
-                Object.assign(updates, scoreFields('stop-the-timer', r.playerId, r.points));
-                roundPoints[r.playerId] = r.points;
-            }
+            if (r.points > 0) roundPoints[r.playerId] = r.points;
         }
     }
     if (anyStopped) updates['gameState.tally'] = addRoundToTally(gameState.tally, data.players.map((p) => p.id), roundPoints, gapOf);
@@ -163,6 +169,7 @@ export const nextRound = async (groupId: string): Promise<void> => {
         const cur = await readTimerState(tx, groupId);
         if (!cur || cur.gameState.phase !== 'result') return;
         const { gameState, data } = cur;
+        if (isLastRound(gameState)) return; // the game is over: the host finishes it
         const recent = gameState.recentTemplates ?? [];
         const question = generateQuestionForRound(gameState.roundNumber + 1, recent);
 
@@ -344,7 +351,8 @@ export const teamRanking = (
     }));
 };
 
-// Awards the final round's points exactly once, then returns to the menu.
+// Counts the final round, pays the leaderboard once (10 / 5 / 2 by place
+// on round points; ended early = the leader only), then returns to the menu.
 export const endTimerGame = async (group: Group): Promise<void> => {
     await runTransaction(db, async (tx) => {
         const cur = await readTimerState(tx, group.id);
@@ -352,6 +360,13 @@ export const endTimerGame = async (group: Group): Promise<void> => {
         const updates = buildAwardUpdates(cur.data, cur.gameState) ?? {};
         // 🏆 The whole game, once, for records (plays, wins, bests, crews).
         const tally = (updates['gameState.tally'] as TimerTally | undefined) ?? cur.gameState.tally;
+        if (!cur.gameState.leaderboardPaid) {
+            const teams = teamsStillPlaying(cur.gameState.teams, cur.data.players);
+            for (const s of timerStandings(tally, cur.data.players.map((p) => p.id), teams, playedInFull(cur.gameState))) {
+                if (s.points > 0) Object.assign(updates, scoreFields('stop-the-timer', s.id, s.points));
+            }
+            updates['gameState.leaderboardPaid'] = true;
+        }
         if (!cur.gameState.resultWritten && tally && tally.rounds > 0) {
             Object.assign(updates, resultFields('stop-the-timer', tallyResultRows(tally, cur.data.players.map((p) => p.id)), cur.data.players));
             updates['gameState.resultWritten'] = true;

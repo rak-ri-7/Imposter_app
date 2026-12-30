@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet, Switch } from "react-native";
 import { ImposterSettings } from "../../../shared/types";
 import { WORD_SETS } from "../data/words";
+import { DEFAULT_ROUNDS, ROUND_OPTIONS } from "../logic/match";
 
 type Props = {
   settings: ImposterSettings;
@@ -77,6 +78,32 @@ export default function ImposterSettingsPanel({
               </Text>
             </TouchableOpacity>
           ))}
+        </View>
+      </View>
+
+      <View style={styles.divider} />
+
+      {/* 🏆 A match of rounds: match points decide the places, the leaderboard pays 10 / 5 / 2 at the end */}
+      <View style={styles.row}>
+        <View style={styles.labelBox}>
+          <Text style={styles.label}>Rounds</Text>
+          <Text style={styles.labelSub}>A match: most match points wins</Text>
+        </View>
+        <View style={styles.countBtns}>
+          {ROUND_OPTIONS.map((n) => {
+            const on = (settings.rounds ?? DEFAULT_ROUNDS) === n;
+            return (
+              <TouchableOpacity
+                key={n}
+                style={[styles.countBtn, on && styles.countBtnActive]}
+                onPress={() => onChange({ ...settings, rounds: n })}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: on }}
+              >
+                <Text style={[styles.countBtnText, on && styles.countBtnTextActive]}>{n}</Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </View>
 

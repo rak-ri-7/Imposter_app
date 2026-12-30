@@ -98,7 +98,7 @@ export default function BombGroupSetup({ visible, initial, onCancel, onDone }: P
           {step === 1 && (
             <>
               <Text style={styles.q}>How savage?</Text>
-              <Text style={styles.hint}>Spicier instructions still wait until round 2 or 3.</Text>
+              <Text style={styles.hint}>Spicier prompts still wait until round 2 or 3.</Text>
               <View style={styles.col}>
                 {SPICES.map((s) => (
                   <TouchableOpacity
@@ -155,7 +155,7 @@ export default function BombGroupSetup({ visible, initial, onCancel, onDone }: P
           {step === 3 && (
             <>
               <Text style={styles.big}>{poolSizeFor(profile)}</Text>
-              <Text style={styles.bigSub}>instructions picked for your group</Text>
+              <Text style={styles.bigSub}>prompts picked for your group</Text>
               <Text style={styles.summary}>{profileSummary(profile)}</Text>
               {!tastes.length && <Text style={styles.hint}>No topics picked: we'll use a broad mix.</Text>}
               <View style={styles.nav}>

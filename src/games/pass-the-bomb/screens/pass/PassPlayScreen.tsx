@@ -33,7 +33,15 @@ import {
   STORE,
   glovesLeft,
 } from "../../logic/pass/passGame";
-import { pickPassCategory } from "../../logic/pass/passGame";
+import {
+  pickPassCategory,
+  promptDone,
+  completePromptPass,
+  skipPrompt,
+  isPromptTurn,
+  promptPassDue,
+  PROMPT_OBJECT_MS,
+} from "../../logic/pass/passGame";
 import { QUIZ_CATEGORIES, QuizCategory } from "../../data/quizQuestions";
 import PassStoreSheet from "./PassStoreSheet";
 import PassReceiptsSheet from "./PassReceiptsSheet";
@@ -236,6 +244,46 @@ export default function PassPlayScreen({ group, playerId }: Props) {
   const cheatingVotes = callout?.voterIds ?? [];
   const letGoVotes = callout?.againstIds ?? [];
   const calloutLive = cheatingVotes.length > 0;
+
+  // ── 🎤 Prompt cards ─────────────────────────────────────────────────
+  const promptTurn = isPromptTurn(turn);
+  const doneAt = turn.doneAt;
+  const [tickNow, setTickNow] = useState(Date.now());
+  useEffect(() => {
+    if (!doneAt) return;
+    const id = setInterval(() => setTickNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [doneAt]);
+  // Every phone moves it on once the window's over (host first, the rest
+  // as backup); the transaction makes it happen once.
+  useEffect(() => {
+    if (!doneAt || !promptTurn) return;
+    const grace = group.hostId === playerId ? 0 : 1500;
+    let last = 0;
+    const id = setInterval(() => {
+      const now = Date.now();
+      if (now - last < 1000) return;
+      if (!promptPassDue(turn, calloutLive, now - grace)) return;
+      last = now;
+      completePromptPass(group, turn.seq);
+    }, 300);
+    return () => clearInterval(id);
+  }, [doneAt, turn.seq, calloutLive, promptTurn]);
+  const promptSecsLeft = doneAt ? Math.max(0, Math.ceil((doneAt + PROMPT_OBJECT_MS - tickNow) / 1000)) : 0;
+  const onPromptDone = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await promptDone(group, playerId, turn.seq);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const onPromptSkip = () =>
+    Alert.alert("Skip this card?", "It costs 1 pass, and you get a new card.", [
+      { text: "I'll do it", style: "cancel" },
+      { text: "Skip (−1 pass)", style: "destructive", onPress: () => skipPrompt(group, playerId, turn.seq) },
+    ]);
   const iSaidCheating = cheatingVotes.includes(playerId);
   const iSaidLetGo = letGoVotes.includes(playerId);
   const votesNeeded = calloutVotesNeeded(gs);
@@ -453,7 +501,7 @@ export default function PassPlayScreen({ group, playerId }: Props) {
           💣 {You} {team ? "has" : "have"} the bomb!
         </Text>
         <Text style={styles.subLine}>
-          Pick who {you} {team ? "is" : "are"} passing to, then answer to pass.
+          Pick who {you} {team ? "is" : "are"} passing to, then {promptTurn ? "do your card" : "answer"} to pass.
           {canSeeCount(gs.holderId) ? ` ${holderTotal} passes left.` : ""}
         </Text>
         {card && (
@@ -519,7 +567,9 @@ export default function PassPlayScreen({ group, playerId }: Props) {
             🎯 Sending them {catLabel(card.pick)}
           </Text>
         )}
-        <Text style={styles.subLine}>Every wrong answer costs a pass</Text>
+        <Text style={styles.subLine}>
+          {promptTurn ? "Do it out loud, then tap Done" : "Every wrong answer costs a pass"}
+        </Text>
         {muffled && (
           <Text style={styles.glovesNote}>
             🧤 Hush Gloves on — your fumbles are silent
@@ -529,7 +579,33 @@ export default function PassPlayScreen({ group, playerId }: Props) {
           </Text>
         )}
         {calloutStatus}
-        {question}
+        {promptTurn ? (
+          <View style={styles.promptBox}>
+            <Text style={styles.promptLabel}>🎤 DO THIS, THEN PASS</Text>
+            <Text style={styles.promptText}>{turn.question.prompt}</Text>
+            {doneAt ? (
+              <Text style={styles.promptWait}>
+                {calloutLive
+                  ? "🚨 They're calling it out… hold on"
+                  : `Passing in ${promptSecsLeft}… the others can still call it out`}
+              </Text>
+            ) : (
+              <>
+                <TouchableOpacity style={styles.promptDoneBtn} disabled={busy} onPress={onPromptDone}>
+                  <Text style={styles.promptDoneText}>✅ Done, pass it!</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.promptSkipBtn} disabled={busy} onPress={onPromptSkip}>
+                  <Text style={styles.promptSkipText}>🐔 Skip it (−1 pass)</Text>
+                </TouchableOpacity>
+              </>
+            )}
+            {team && !doneAt && (
+              <Text style={styles.teamHint}>Anyone on your team can do it, and tap Done.</Text>
+            )}
+          </View>
+        ) : (
+          question
+        )}
       </>
     );
   } else {
@@ -563,12 +639,25 @@ export default function PassPlayScreen({ group, playerId }: Props) {
               ? "🤔 Answering…"
               : "Choosing a target…"}
         </Text>
-        {targetId && !muffled && (
+        {targetId && promptTurn && !cardPending ? (
+          // 🎤 Everyone sees the card: they're the judges.
+          <View style={styles.promptBox}>
+            <Text style={styles.promptLabel}>🎤 {holderName.toUpperCase()} HAS TO</Text>
+            <Text style={styles.promptText}>{turn.question.prompt}</Text>
+            {doneAt && (
+              <Text style={styles.promptWait}>
+                {calloutLive
+                  ? "🚨 Callout in progress"
+                  : `Passing in ${promptSecsLeft}… did they really do it?`}
+              </Text>
+            )}
+          </View>
+        ) : targetId && !muffled ? (
           <Text style={styles.answering}>
             🤔 Answering…
             {wrongCount > 0 ? `  ❌ ${wrongCount} wrong so far` : ""}
           </Text>
-        )}
+        ) : null}
         {isOut && (
           <Text style={styles.outNote}>👻 You're out — enjoy the show</Text>
         )}
@@ -805,6 +894,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#333",
   },
+  promptBox: {
+    backgroundColor: "#1A1208",
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: "#FF8A50",
+    padding: 16,
+    gap: 10,
+    marginVertical: 8,
+  },
+  promptLabel: { color: "#FF8A50", fontSize: 11, fontWeight: "900", letterSpacing: 2 },
+  promptText: { color: "#fff", fontSize: 20, fontWeight: "900", lineHeight: 26 },
+  promptWait: { color: "#FFD60A", fontSize: 13, fontWeight: "700" },
+  promptDoneBtn: { backgroundColor: "#1B8E3E", borderRadius: 12, paddingVertical: 14, alignItems: "center" },
+  promptDoneText: { color: "#fff", fontSize: 16, fontWeight: "900" },
+  promptSkipBtn: { paddingVertical: 8, alignItems: "center" },
+  promptSkipText: { color: "#aaa", fontSize: 13, fontWeight: "700" },
   questionText: {
     color: "#fff",
     fontSize: 16,

@@ -12,6 +12,7 @@ import type { CotGameState, Group } from "../../../shared/types";
 import Room from "../components/Room";
 import { CT, rupees } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
+import HostSkip from "../components/HostSkip";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 import { FLAG_CHOICES, SPOT_REWARD, thiefOf, type FlagChoice } from "../logic/engine";
 import { cotFlag } from "../logic/game";
@@ -102,6 +103,7 @@ export default function CotLightsScreen({ group, gs, playerId }: Props) {
         )}
       </View>
       <Text style={styles.next}>Deals open in {secs}… Talk it out!</Text>
+      <HostSkip group={group} gs={gs} playerId={playerId} label="Open deals now" light />
 
       <Modal visible={sheet && canFlag} transparent animationType="fade" onRequestClose={() => setSheet(false)}>
         <View style={styles.backdrop}>

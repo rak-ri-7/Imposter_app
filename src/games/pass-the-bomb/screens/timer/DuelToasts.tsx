@@ -94,8 +94,7 @@ export function DuelAnnounceToast({
           </Text>
           <Text style={styles.spectate}>
             👻 Everyone else: pull up a chair. Bet your FP on who loses each
-            round, or sit tight. Every 5 FP you still hold at the end becomes 1
-            leaderboard point.
+            round, or sit tight.
           </Text>
         </>
       ) : (

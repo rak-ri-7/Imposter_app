@@ -10,6 +10,8 @@ import { Group, ImposterGameState } from "../../../shared/types";
 import { useImposterGame } from "../logic/useImposterGame";
 import { EndPodium, type PodiumEntry } from "../../../shared/components/WinnerPodium";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
+import { isLastRound, matchStandings, withRound } from "../logic/match";
+import { Alert, ScrollView } from "react-native";
 
 type Props = {
   group: Group;
@@ -18,7 +20,7 @@ type Props = {
 
 export default function ResultScreen({ group, playerId }: Props) {
   const bottomInset = useBottomInset(); // clear of the phone's bottom bar
-  const { isHost, handleReturnToMenu } = useImposterGame(group, playerId);
+  const { isHost, handleReturnToMenu, handleNextRound, loading } = useImposterGame(group, playerId);
   const [fadeAnim] = useState(new Animated.Value(0));
   const [scaleAnim] = useState(new Animated.Value(0.5));
   const gameState = group.gameState as ImposterGameState;
@@ -97,6 +99,21 @@ export default function ResultScreen({ group, playerId }: Props) {
   };
 
   const config = resultConfig[resultForMe];
+
+  // 🏆 Match standings, including this round.
+  const match = withRound(gameState, players.map((p) => p.id));
+  const lastRound = isLastRound(match);
+  const table = matchStandings(match, players.map((p) => p.id), lastRound);
+  const nameOf = (id: string) => players.find((p) => p.id === id)?.name ?? "Someone";
+  const confirmEndEarly = () =>
+    Alert.alert(
+      "End the match early?",
+      `It's round ${match.round} of ${match.total}. Ending now gives leaderboard points to the leader only (10).`,
+      [
+        { text: "Keep playing", style: "cancel" },
+        { text: "End match", style: "destructive", onPress: handleReturnToMenu },
+      ],
+    );
 
   // 🏆 The winning side takes the top step.
   const crew = players.filter((p) => !gameState.imposterIds.includes(p.id));
@@ -229,13 +246,47 @@ export default function ResultScreen({ group, playerId }: Props) {
         )}
       </Animated.View>
 
+      {match.total > 1 && (
+        <View style={styles.matchCard}>
+          <Text style={styles.matchTitle}>
+            {lastRound ? "FINAL MATCH STANDINGS" : `MATCH · after round ${match.round} of ${match.total}`}
+          </Text>
+          <ScrollView style={{ maxHeight: 150 }} nestedScrollEnabled>
+            {table.map((r) => (
+              <View key={r.id} style={styles.matchRow}>
+                <Text style={styles.matchRank}>{r.rank === 1 ? "🥇" : r.rank === 2 ? "🥈" : r.rank === 3 ? "🥉" : `${r.rank}.`}</Text>
+                <Text style={[styles.matchName, r.id === playerId && styles.matchMe]} numberOfLines={1}>{nameOf(r.id)}</Text>
+                <Text style={styles.matchPts}>{r.total} pts</Text>
+                {lastRound && r.points > 0 && <Text style={styles.matchLb}>+{r.points}</Text>}
+              </View>
+            ))}
+          </ScrollView>
+          <Text style={styles.matchNote}>
+            Crew catches them: +1 each · Imposter escapes: +2 · Caught but guessed the word: +1
+            {lastRound ? "\nLeaderboard: 1st 10 · 2nd 5 · everyone else 2" : ""}
+          </Text>
+        </View>
+      )}
+
       {isHost ? (
-        <TouchableOpacity
-          style={styles.playAgainBtn}
-          onPress={handleReturnToMenu}
-        >
-          <Text style={styles.playAgainText}>Back to Game Menu 🎮</Text>
-        </TouchableOpacity>
+        lastRound ? (
+          <TouchableOpacity
+            style={styles.playAgainBtn}
+            onPress={handleReturnToMenu}
+            disabled={loading}
+          >
+            <Text style={styles.playAgainText}>{match.total > 1 ? "Finish match 🏆" : "Back to Game Menu 🎮"}</Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={{ gap: 8 }}>
+            <TouchableOpacity style={styles.playAgainBtn} onPress={handleNextRound} disabled={loading}>
+              <Text style={styles.playAgainText}>Next round ({match.round + 1} of {match.total}) →</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.endEarlyBtn} onPress={confirmEndEarly} disabled={loading}>
+              <Text style={styles.endEarlyText}>End match</Text>
+            </TouchableOpacity>
+          </View>
+        )
       ) : (
         <View style={styles.waitingBox}>
           <Text style={styles.waitingText}>
@@ -249,6 +300,17 @@ export default function ResultScreen({ group, playerId }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, paddingTop: 60 },
+  matchCard: { backgroundColor: "#16213E", borderRadius: 16, padding: 14, marginTop: 12, marginBottom: 12, gap: 6, borderWidth: 1, borderColor: "#2A3560" },
+  matchTitle: { color: "#FFD700", fontSize: 12, fontWeight: "800", letterSpacing: 1.2 },
+  matchRow: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 26 },
+  matchRank: { width: 30, color: "#AAB", fontSize: 14 },
+  matchName: { flex: 1, color: "#EEE", fontSize: 15, fontWeight: "600" },
+  matchMe: { color: "#FFD700" },
+  matchPts: { color: "#EEE", fontSize: 14, fontWeight: "700" },
+  matchLb: { color: "#1A1A2E", backgroundColor: "#FFD700", fontSize: 12, fontWeight: "800", borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2, overflow: "hidden" },
+  matchNote: { color: "#889", fontSize: 11, lineHeight: 15 },
+  endEarlyBtn: { minHeight: 44, borderRadius: 14, borderWidth: 1, borderColor: "#E63946", alignItems: "center", justifyContent: "center" },
+  endEarlyText: { color: "#E63946", fontSize: 15, fontWeight: "600" },
   resultCard: { alignItems: "center", marginBottom: 24 },
   emoji: { fontSize: 72, marginBottom: 12 },
   title: { fontSize: 36, fontWeight: "bold", marginBottom: 8 },

@@ -53,5 +53,23 @@
   },
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "functions": {
+    "source": "functions",
+    "predeploy": [
+      "npm --prefix functions run build"
+    ],
+    "ignore": [
+      "node_modules",
+      "test",
+      "src",
+      "index.js",
+      "build.mjs",
+      "tsconfig.json",
+      ".gitignore"
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
   }
 }

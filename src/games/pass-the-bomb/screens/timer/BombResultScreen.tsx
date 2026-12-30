@@ -113,7 +113,12 @@ export default function BombResultScreen({ group, playerId }: Props) {
                     {player.name}
                     {player.id === playerId ? " (you)" : ""}
                   </Text>
-                  {isRunnerUp && (
+                  {!!gameState.placeAwards?.[player.id] && (
+                    <Text style={styles.runnerUpTag}>
+                      +{gameState.placeAwards[player.id]} pts
+                    </Text>
+                  )}
+                  {!gameState.placeAwards && isRunnerUp && (
                     <Text style={styles.runnerUpTag}>
                       +{RUNNER_UP_SCORE_BONUS} pts
                     </Text>

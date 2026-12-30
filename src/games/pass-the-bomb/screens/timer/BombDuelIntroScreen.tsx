@@ -20,8 +20,8 @@ type Props = {
   playerId: string;
 };
 
-type DuelMode = "hot-potato" | "fastest-finger" | "hot-seat";
-const DUEL_MODES: DuelMode[] = ["hot-potato", "fastest-finger", "hot-seat"];
+type DuelMode = "hot-potato" | "showdown";
+const DUEL_MODES: DuelMode[] = ["hot-potato", "showdown"];
 
 // Shown on every phone: duellists and spectators read the same rules.
 const DUEL_RULES: Record<DuelMode, { title: string; lines: string[] }> = {
@@ -33,24 +33,14 @@ const DUEL_RULES: Record<DuelMode, { title: string; lines: string[] }> = {
       "The fuse is hidden, and the bomb hates how you play. Rush it, it gets angry. Hog it, it gets lazy. Bore it, it falls asleep.",
     ],
   },
-  "fastest-finger": {
-    title: "⚡ FASTEST FINGER",
+  showdown: {
+    title: "🤠 SHOWDOWN",
     lines: [
-      "A question pops up on both phones. Both of you can answer.",
-      "Holding the bomb? Answer right, then tap Pass to send it over with a new question.",
-      "Not holding it? Answer right before the holder does and they're stuck with it for 3s.",
-      "Holder answers wrong: locked with the bomb for 3s.",
-      "Nobody gets it in 8s? A new question appears.",
-      "The fuse is hidden (25–45s). Holding it when it blows costs you a life.",
-    ],
-  },
-  "hot-seat": {
-    title: "🪑 HOT SEAT",
-    lines: [
-      "Only the player holding the bomb answers. The other one watches and sweats.",
-      "Answer right, then tap Pass: the bomb and a fresh question go to your opponent.",
-      "Wrong answer: that option is crossed out and you're locked out for 3s, then 5s, then 8s for each mistake on the same question.",
-      "The fuse is hidden (25–45s). Holding it when it blows costs you a life.",
+      "One quick face-off each round. The loser's bomb goes off (a life).",
+      "🤠 Reflex Standoff: wait for TAP!, first tap wins. Tap early and you lose.",
+      "✂️ Wire Bluff: one hides the detonator under red or blue, the other cuts one.",
+      "🗣️ Name 3: both shout 3 answers. The ghosts vote who did it better.",
+      "No quiz, no general knowledge. Nerves, bluffing and big mouths only.",
     ],
   },
 };
@@ -72,7 +62,7 @@ export default function BombDuelIntroScreen({ group, playerId }: Props) {
   const [starting, setStarting] = useState(false);
 
   const isHost = group.hostId === playerId;
-  const duelMode: DuelMode = gameState.duelMode ?? "hot-potato";
+  const duelMode: DuelMode = (gameState.duelMode ?? "hot-potato") === "hot-potato" ? "hot-potato" : "showdown";
   const hostName =
     group.players.find((p) => p.id === group.hostId)?.name ?? "The host";
 

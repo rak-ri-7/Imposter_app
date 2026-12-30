@@ -3,7 +3,7 @@
 // key, the clock, gems, strikes and the rope, and every hand on the chest.
 import { View, Text, StyleSheet } from 'react-native';
 import type { Group, RrfGameState, RrfTeam } from '../../../shared/types';
-import { TEAM_IDS, here } from '../logic/engine';
+import { TEAM_IDS, here, ropesLeft, rulesOf } from '../logic/engine';
 import { presentOf } from '../logic/game';
 import { scenarioById } from '../data/scenarios';
 import Ruin from '../components/Ruin';
@@ -69,7 +69,7 @@ export default function RrfWatchScreen({ group, gs, playerId }: Props) {
                                 <DoorPath names={[...sc.doors]} small at={t.stage === 'vault' ? 3 : t.door} done={opened} />
                                 <Text style={styles.where}>{where(t)}</Text>
                                 <Text style={styles.small}>
-                                    ✖ {t.strikes} strike{t.strikes === 1 ? '' : 's'} · 🪢 {t.ropeUsed ? 'rope used' : 'rope ready'}
+                                    ✖ {t.strikes} strike{t.strikes === 1 ? '' : 's'} · 🪢 {ropesLeft(gs, t) === 0 ? 'no rope left' : rulesOf(gs).ropes === 1 ? 'rope ready' : `${ropesLeft(gs, t)} ropes left`}
                                     {t.interruptUsed ? ' · interrupt used' : ''}
                                 </Text>
                             </>

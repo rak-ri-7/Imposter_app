@@ -11,7 +11,7 @@ import { db } from '../../../shared/firebase/config';
 import { getServerNow, isTimeSynced, syncServerTimeOffset } from '../../../shared/firebase/time';
 import { returnToMenu, scoreFields } from '../../../shared/firebase/groups';
 import { resultFields } from '../../../shared/records/store';
-import type { Group, RrfGameState, RrfTeam, RrfTeamId } from '../../../shared/types';
+import type { Group, RrfDifficulty, RrfGameState, RrfTeam, RrfTeamId } from '../../../shared/types';
 import * as E from './engine';
 
 export const isRrfState = (gs: unknown): gs is RrfGameState => !!gs && (gs as { game?: string }).game === 'roof-race';
@@ -56,7 +56,7 @@ const step = async (groupId: string, fn: (gs: RrfGameState, data: Group, now: nu
 
 // ── Lobby ────────────────────────────────────────────────────────────
 // Teams come from the session ("👥 Play as Teams"); the lobby only holds
-// the number of expeditions.
+// the number of expeditions and the difficulty.
 export const rrfSetExpeditions = async (groupId: string, actorId: string, expeditions: number): Promise<void> => {
     if (!(E.EXPEDITION_OPTIONS as readonly number[]).includes(expeditions)) return;
     try {
@@ -66,7 +66,25 @@ export const rrfSetExpeditions = async (groupId: string, actorId: string, expedi
             const data = snap.data() as Group;
             if (data.hostId !== actorId) return;
             if (isRrfState(data.gameState) && data.gameState.phase !== 'over') return; // a game is on
-            tx.update(groupRef(groupId), { rrfLobby: { expeditions } });
+            tx.update(groupRef(groupId), { 'rrfLobby.expeditions': expeditions });
+        });
+    } catch (e) {
+        if (__DEV__) console.warn('[roof-race] lobby update failed', e);
+    }
+};
+
+export const rrfSetDifficulty = async (groupId: string, actorId: string, difficulty: RrfDifficulty): Promise<void> => {
+    if (!E.DIFFICULTIES.includes(difficulty)) return;
+    try {
+        await runTransaction(db, async (tx) => {
+            const snap = await tx.get(groupRef(groupId));
+            if (!snap.exists()) return;
+            const data = snap.data() as Group;
+            if (data.hostId !== actorId) return;
+            if (isRrfState(data.gameState) && data.gameState.phase !== 'over') return; // a game is on
+            tx.update(groupRef(groupId), {
+                rrfLobby: { expeditions: data.rrfLobby?.expeditions ?? E.DEFAULT_EXPEDITIONS, difficulty },
+            });
         });
     } catch (e) {
         if (__DEV__) console.warn('[roof-race] lobby update failed', e);
@@ -95,7 +113,8 @@ export const startRrf = async (group: Group): Promise<string | null> => {
                 return;
             }
             const expeditions = data.rrfLobby?.expeditions ?? E.DEFAULT_EXPEDITIONS;
-            const gs = E.newGame(from.teams, expeditions, E.judgedNow(getServerNow(), lastWrite(data)), Math.random, from.sides);
+            const difficulty = data.rrfLobby?.difficulty ?? E.DEFAULT_DIFFICULTY;
+            const gs = E.newGame(from.teams, expeditions, E.judgedNow(getServerNow(), lastWrite(data)), Math.random, from.sides, difficulty);
             tx.update(groupRef(group.id), { gameState: clean(gs), status: 'playing', rrfAt: serverTimestamp(), rrfDrafts: {} });
         });
     } catch (e) {

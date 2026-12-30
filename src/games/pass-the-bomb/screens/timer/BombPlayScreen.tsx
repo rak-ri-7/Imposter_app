@@ -1,4 +1,6 @@
 import { useEffect, useState, useRef } from "react";
+import { BombArt } from "../../../../shared/collectibles/Art";
+import { roundBomb } from "../../../../shared/collectibles/looks";
 import {
   View,
   Text,
@@ -13,12 +15,15 @@ import {
 import { Group, BombGameState } from "../../../../shared/types";
 import {
   passBomb,
+  passBackBlocked,
   pauseTimer,
   forceEndRound,
   computeRoundRemaining,
 } from "../../logic/timer/game";
 import { liarOffset, liarDisplayedRemaining } from "../../logic/timer/liarClock";
 import BombAlleyScreen from "./BombAlleyScreen";
+import StallMeter from "./StallMeter";
+import { isPrompt } from "../../data/prompts";
 import { QUIRK_INFO, QuirkVariant } from "../../logic/timer/bombQuirks";
 import { potCapFor, potForHold, potPreview, POT_RULE } from "../../logic/timer/bombPot";
 import { isAuctionRound } from "../../logic/timer/bombAuction";
@@ -38,12 +43,15 @@ export default function BombPlayScreen({ group, playerId }: Props) {
   const gameState = group.gameState as BombGameState;
   const isHost = group.hostId === playerId;
   const isHolder = gameState.currentHolderId === playerId;
+  // 🎨 This round's bomb skin (players take turns), if anyone has one
+  const skinBomb = roundBomb(group, gameState.roundNumber);
   const isGhost = gameState.ghosts.includes(playerId);
   // 🔨 Auction rounds: no instructions, no target list, one Pass button.
   const auctionRound = isAuctionRound(gameState);
   const myLives = gameState.lives[playerId] ?? 0;
   const myInstruction = gameState.instructions[playerId] ?? "";
   const myFallback = gameState.instructionFallbacks?.[playerId] ?? "";
+  const myIsPrompt = isPrompt(gameState.instructionIds?.[playerId]);
 
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [passing, setPassing] = useState(false);
@@ -326,6 +334,8 @@ export default function BombPlayScreen({ group, playerId }: Props) {
         flash("🪃 It bounced straight back into your hands!", 2500);
       } else if (res.reason === "in-transit") {
         flash("😴 It's still on its way…");
+      } else if (res.reason === "no-pass-back") {
+        flash("↩️ No straight pass-backs. Pick someone else!");
       }
     } finally {
       setPassing(false);
@@ -343,6 +353,7 @@ export default function BombPlayScreen({ group, playerId }: Props) {
   const canPassTo = (pid: string) => {
     if (pid === playerId) return false;
     if (gameState.ghosts.includes(pid)) return false;
+    if (passBackBlocked(gameState, activePlayers.length, playerId, pid)) return false;
     if (
       gameState.personalityEffect === "chain" &&
       gameState.chainPassed.includes(pid)
@@ -448,7 +459,7 @@ export default function BombPlayScreen({ group, playerId }: Props) {
             { transform: [{ scale: pulseAnim }, { translateX: shakeAnim }] },
           ]}
         >
-          <Text style={styles.statusBombEmoji}>💣</Text>
+          <BombArt skin={skinBomb?.skin} size={38} />
         </Animated.View>
         <View style={styles.statusMiddle}>
           <Text style={styles.statusPersonality} numberOfLines={1}>
@@ -458,6 +469,11 @@ export default function BombPlayScreen({ group, playerId }: Props) {
           <Text style={styles.statusHolder} numberOfLines={1}>
             {isHolder ? "YOU HAVE THE BOMB" : `${getHolderName()} has it`}
           </Text>
+          {skinBomb && (
+            <Text style={styles.statusSkin} numberOfLines={1}>
+              {skinBomb.owner === playerId ? "Your" : `${getPlayerName(skinBomb.owner)}'s`} {skinBomb.name} bomb
+            </Text>
+          )}
         </View>
         <View style={styles.statusTimerBox}>
           <Text
@@ -497,6 +513,15 @@ export default function BombPlayScreen({ group, playerId }: Props) {
           )}
         </View>
       )}
+
+      <StallMeter
+        gameState={gameState}
+        playerId={playerId}
+        isHolder={isHolder && !isGhost}
+        fuseRunning={fuseRunningForMe}
+        readHoldMs={readHoldMs}
+        nameOf={getPlayerName}
+      />
 
       {potCap > 0 && (
         <View style={[styles.potBox, isHolder && styles.potBoxHolder]}>
@@ -546,7 +571,9 @@ export default function BombPlayScreen({ group, playerId }: Props) {
       {isHolder && !isGhost && !auctionRound && (
         <View style={styles.instructionBox}>
           <View style={styles.instructionHeader}>
-            <Text style={styles.instructionLabel}>YOUR INSTRUCTION</Text>
+            <Text style={styles.instructionLabel}>
+              {myIsPrompt ? "DO THIS, THEN PASS" : "YOUR INSTRUCTION"}
+            </Text>
             {myFallback !== "" && (
               <Text style={styles.instructionPage}>
                 {instructionSlide === 0 ? "1/2" : "2/2"}
@@ -556,6 +583,11 @@ export default function BombPlayScreen({ group, playerId }: Props) {
 
           <Text style={styles.instructionText}>
             {instructionSlide === 0 ? myInstruction : myFallback}
+          </Text>
+          <Text style={styles.promptHint}>
+            {myIsPrompt
+              ? "Out loud, then tap anyone. Fake it and the room can call you out in the replay."
+              : "Pass to whoever fits. A wrong pass can be called out in the replay."}
           </Text>
           {instructionSlide === 1 && myFallback !== "" && (
             <Text style={styles.fallbackHint}>
@@ -669,7 +701,9 @@ export default function BombPlayScreen({ group, playerId }: Props) {
               activeOpacity={showAsPassable ? 0.6 : 1}
             >
               {blocked && !isMe && (
-                <Text style={styles.gridBlockedTag}>🔗</Text>
+                <Text style={styles.gridBlockedTag}>
+                  {passBackBlocked(gameState, activePlayers.length, playerId, item.id) ? "↩️" : "🔗"}
+                </Text>
               )}
               {hasBomb && <Text style={styles.gridBombTag}>💣</Text>}
               {hasBomb && gameState.clingy?.holderId === item.id && (
@@ -786,6 +820,7 @@ const styles = StyleSheet.create({
     borderColor: "#333",
   },
   statusBombEmoji: { fontSize: 26 },
+  statusSkin: { color: "#B9A9D9", fontSize: 11, fontWeight: "600" },
   statusMiddle: { flex: 1, gap: 2 },
   statusPersonality: { color: "#888", fontSize: 11, fontWeight: "600" },
   statusHolder: { color: "#FF4500", fontSize: 14, fontWeight: "700" },
@@ -818,6 +853,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   instructionLabel: { color: "#FF4500", fontSize: 10, letterSpacing: 2 },
+  promptHint: { color: "#888", fontSize: 11, marginTop: 6 },
   instructionPage: { color: "#888", fontSize: 10 },
   instructionText: {
     color: "#fff",

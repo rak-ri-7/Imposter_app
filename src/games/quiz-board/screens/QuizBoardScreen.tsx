@@ -19,6 +19,26 @@ import { MoneyStrip, RetroButton, RoundOutcome } from "../components";
 import { QB, bevel, digitText, displayText } from "../theme";
 import { haptics } from "../../../shared/haptics";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
+import { groupLook } from "../../../shared/collectibles/groupBuy";
+import { BOARD_SKINS, type BoardSkin } from "../../../shared/collectibles/groupArt";
+
+// 👥 A board the group owns (shop → Group items), as style overrides.
+// Text without the 90s drop shadow (dark text on light tiles).
+const noShadow = <T extends object>({ textShadowColor: _c, textShadowOffset: _o, textShadowRadius: _r, ...rest }: T & { textShadowColor?: unknown; textShadowOffset?: unknown; textShadowRadius?: unknown }) => rest;
+const skinStyles = (k: BoardSkin) => {
+  const edges = k.dashed
+    ? { borderColor: k.edgeLight, borderStyle: "dashed" as const, borderWidth: 2 }
+    : { borderTopColor: k.edgeLight, borderLeftColor: k.edgeLight, borderBottomColor: k.edgeDark, borderRightColor: k.edgeDark };
+  return {
+    container: { backgroundColor: k.bg },
+    board: { backgroundColor: k.frame, borderColor: k.frameEdge },
+    cat: { backgroundColor: k.head, ...edges },
+    catText: { color: k.headText },
+    tile: { backgroundColor: k.tile, ...edges },
+    used: { backgroundColor: k.used, borderColor: k.used, borderTopColor: k.used, borderLeftColor: k.used, borderBottomColor: k.used, borderRightColor: k.used },
+    shadow: k.valueShadow,
+  };
+};
 
 type Props = { group: Group; playerId: string; ctx: QuizBoardCtx };
 
@@ -28,6 +48,8 @@ const SIDE = 10;
 export default function QuizBoardScreen({ group, playerId, ctx }: Props) {
   const bottomInset = useBottomInset(); // clear of the phone's bottom bar
   const { gs, isHost, canPick, nameOf, lastRound } = ctx;
+  const board = BOARD_SKINS[groupLook(group, "board")];
+  const sk = board ? skinStyles(board) : null;
   const { width } = useWindowDimensions();
   const [busy, setBusy] = useState(false);
   if (!gs) return null;
@@ -64,7 +86,7 @@ export default function QuizBoardScreen({ group, playerId, ctx }: Props) {
     );
 
   return (
-    <View style={[styles.container, padBottom(styles.container, bottomInset)]}>
+    <View style={[styles.container, sk?.container, padBottom(styles.container, bottomInset)]}>
       <View style={styles.header}>
         <Text style={displayText(myPick ? 22 : 16, myPick ? QB.gold : QB.white)}>
           {myPick ? "Your pick!" : `${nameOf(gs.pickerId)} is picking`}
@@ -85,16 +107,16 @@ export default function QuizBoardScreen({ group, playerId, ctx }: Props) {
       )}
 
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.board}>
+        <View style={[styles.board, sk?.board]}>
           {/* category headers */}
           <View style={styles.row}>
             {gs.categories.map((c) => (
-              <View key={c} style={[styles.catCell, { width: tileW }]}>
+              <View key={c} style={[styles.catCell, sk?.cat, { width: tileW }]}>
                 <Text style={styles.catEmoji}>{QUIZ_CATEGORIES[c].emoji}</Text>
                 <Text
                   numberOfLines={2}
                   adjustsFontSizeToFit
-                  style={[displayText(10), styles.catText]}
+                  style={[sk ? noShadow(displayText(10)) : displayText(10), styles.catText, sk?.catText]}
                 >
                   {QUIZ_CATEGORIES[c].label}
                 </Text>
@@ -117,15 +139,17 @@ export default function QuizBoardScreen({ group, playerId, ctx }: Props) {
                     activeOpacity={0.7}
                     style={[
                       styles.tile,
+                      sk?.tile,
                       { width: tileW, height: Math.min(64, tileW * 0.8) },
                       tile.used && styles.tileUsed,
+                      tile.used && sk?.used,
                     ]}
                   >
                     {!tile.used && (
                       <Text
                         numberOfLines={1}
                         adjustsFontSizeToFit
-                        style={digitText(valueSize)}
+                        style={sk && !sk.shadow ? noShadow(digitText(valueSize, board?.value)) : digitText(valueSize, board?.value)}
                       >
                         {formatRupees(tile.value * (double ? 2 : 1))}
                       </Text>

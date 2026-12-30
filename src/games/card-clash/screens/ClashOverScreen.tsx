@@ -86,7 +86,7 @@ export default function ClashOverScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 20, paddingTop: 64, paddingBottom: 40, gap: 10 },
   trophy: { fontSize: 64, textAlign: "center" },
   title: { color: CC.gold, fontSize: 30, fontWeight: "900", textAlign: "center", fontFamily: SERIF },

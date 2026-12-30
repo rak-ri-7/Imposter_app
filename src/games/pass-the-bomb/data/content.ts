@@ -1,4 +1,5 @@
 import type { BombCrowd, BombGroupProfile, BombSpice, BombTasteId } from '../../../shared/types';
+import { PROMPTS, needsPlayer, NOT_CHANCE, isPrompt } from './prompts';
 
 
 
@@ -43,6 +44,8 @@ export type Instruction = {
     tastes?: TasteId[];
     fallback?: keyof typeof fallbacks;
     fallbackText?: string; // the fallback with its [TOKENS] filled in, set when an instruction is picked
+    time?: 'quick' | 'medium' | 'long'; // ⏱ fair task time (prompts.ts)
+    nots?: string[];                     // NOT twists: one may be added when dealt (prompts.ts)
 };
 
 // ── GROUP PROFILE (answered before the game; types live in shared/types) ──
@@ -52,19 +55,19 @@ export type TasteId = BombTasteId;
 export type GroupProfile = BombGroupProfile;
 
 // label: "a fan of [TOPIC]" · thing: "name a [TOPIC_THING]"
-export const TASTES: Record<TasteId, { label: string; thing: string; emoji: string }> = {
+export const TASTES: Record<TasteId, { label: string; thing: string; things?: string; emoji: string }> = {
     cricket: { label: 'cricket', thing: 'cricketer', emoji: '🏏' },
     football: { label: 'football', thing: 'footballer', emoji: '⚽' },
     bollywood: { label: 'Bollywood', thing: 'Bollywood movie', emoji: '🎬' },
     south: { label: 'South Indian movies', thing: 'South Indian movie', emoji: '🎥' },
-    hollywood: { label: 'Hollywood and Netflix', thing: 'Hollywood movie or Netflix show', emoji: '🍿' },
-    kpop: { label: 'K-pop and K-dramas', thing: 'K-pop group or K-drama', emoji: '💜' },
-    anime: { label: 'anime', thing: 'anime', emoji: '🍥' },
+    hollywood: { label: 'Hollywood and Netflix', thing: 'Hollywood movie or Netflix show', things: 'Hollywood movies or Netflix shows', emoji: '🍿' },
+    kpop: { label: 'K-pop and K-dramas', thing: 'K-pop group or K-drama', things: 'K-pop groups or K-dramas', emoji: '💜' },
+    anime: { label: 'anime', thing: 'anime', things: 'anime shows', emoji: '🍥' },
     gaming: { label: 'gaming', thing: 'video game', emoji: '🎮' },
     biggboss: { label: 'Bigg Boss', thing: 'Bigg Boss contestant', emoji: '📺' },
     pets: { label: 'pets', thing: 'dog breed', emoji: '🐶' },
     fitness: { label: 'fitness', thing: 'exercise', emoji: '💪' },
-    food: { label: 'food', thing: 'dish', emoji: '🍕' },
+    food: { label: 'food', thing: 'dish', things: 'dishes', emoji: '🍕' },
     politics: { label: 'politics', thing: 'politician', emoji: '🗳️' },
     festivals: { label: 'festivals and devotion', thing: 'festival', emoji: '🙏' },
     music: { label: 'music', thing: 'singer', emoji: '🎵' },
@@ -126,10 +129,24 @@ const fillTopic = (texts: string[], p: GroupProfile): string[] => {
     if (!texts.some((t) => t.includes('[TOPIC'))) return texts;
     const pool = groupTastes(p);
     const t = TASTES[pool[Math.floor(Math.random() * pool.length)]];
-    return texts.map((x) => x.split('[TOPIC_THING]').join(t.thing).split('[TOPIC]').join(t.label));
+    return texts.map((x) =>
+        x
+            .split('[TOPIC_THINGS]').join(t.things ?? `${t.thing}s`)
+            .split('[TOPIC_THING]').join(t.thing)
+            .split('[TOPIC]').join(t.label)
+    );
 };
 
 
+
+// ── 🔢 COUNTS ("Name {n} {thing|things}") ──────────────────────────
+// 1 is the lucky easy card; 3 the full one.
+export const pickCount = (rng: () => number = Math.random): 1 | 2 | 3 => {
+    const r = rng();
+    return r < 0.25 ? 1 : r < 0.6 ? 2 : 3;
+};
+export const applyCount = (text: string, n: number): string =>
+    text.split('{n}').join(String(n)).replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_m, one, many) => (n === 1 ? one : many));
 
 // ── ELIGIBILITY CONTEXT ─────────────────────────────────────────
 // Declared up top since getRandomInstruction references it below.
@@ -156,6 +173,10 @@ export type EligibilityContext = {
     lifeBuyers?: string[];
     // 👥 what the group told us before the game (DEFAULT_GROUP_PROFILE if not asked)
     profile?: GroupProfile;
+    // 🎤 names for [PLAYER] prompts (id → name); without them those prompts are skipped
+    playerNames?: Record<string, string>;
+    // 🎤 only "do this, then pass" cards (pass mode: the target's already picked)
+    promptsOnly?: boolean;
 };
 
 // ── BOMB PERSONALITIES ──────────────────────────────────────────
@@ -217,13 +238,7 @@ export const bombPersonalities: BombPersonality[] = [
         effect: 'normal',
     },
 
-    {
-        id: 'quiz',
-        name: 'THE QUIZ BOMB',
-        emoji: '🧠',
-        description: 'Every pass is decided by a Fastest Finger First question',
-        effect: 'quiz',
-    },
+    // (The Quiz Bomb is gone: general knowledge isn't what this game is about.)
     {
         id: 'auction',
         name: 'THE AUCTION BOMB',
@@ -257,6 +272,15 @@ export const AUCTION_MIN_PLAYERS = 3;
 export const fallbacks = {
 
     // ── GENERAL ────────────────────────────────────────────────
+
+    // 🎤 Prompt cards: the easier way out when you're stuck.
+    stuckName1: 'Stuck? Name just 1, then do 3 squats.',
+    stuckPlayer: 'Stuck? Say one nice thing about [PLAYER] instead.',
+    stuckPerform: 'Too shy? Do 3 seconds of your best robot dance instead.',
+    stuckConfess: 'Rather not say? Do your loudest villain laugh instead.',
+    stuckOpinion: 'Can\'t decide? Name your all-time favourite snack instead.',
+    stuckMake: 'Blank? Make your best funny face for 3 seconds instead.',
+    stuckFinish: 'Blank? Say your favourite word instead.',
 
     anyone: 'If nobody qualifies, pass the bomb to anyone you want.',
 
@@ -309,8 +333,7 @@ export const fallbacks = {
     genreFan:
         'If nobody is a fan, pass to the person most likely to become one.',
 
-    videoApp:
-        'If nobody watched it today, pass to whoever watches it the most.',
+    videoApp: 'If nobody fits, pass to whoever watches it the most.',
 
     // ── PHONE / NUMBERS ───────────────────────────────────────
 
@@ -441,7 +464,7 @@ export const dynamicOptions: Record<string, string[]> = {
         'third',
     ],
 
-    '[NOT]': ['', ' not'],
+    '[NOT]': ['', ' NOT'], // half the time the card flips: "wearing black" / "NOT wearing black"
 
     '[FIRST_ALPHABET]': [
         'A',
@@ -641,6 +664,9 @@ export const dynamicOptions: Record<string, string[]> = {
         'most devotional',
     ],
 
+    // 🎤 places to name things from ("Name 3 things you find in [PLACE]")
+    '[PLACE]': ['the kitchen', 'a school bag', 'a hospital', 'a wedding', 'a train station', 'a cinema hall', 'a classroom', 'a supermarket', 'a beach', 'an airport'],
+
     '[LOCATION]': [
         'a door',
         'a window',
@@ -765,7 +791,7 @@ const resolveTexts = (texts: string[]): string[] => {
 
 // ── PASS INSTRUCTIONS ──────────────────────────────────────────
 
-export const instructions: Instruction[] = [
+const LOOK_DECK: Instruction[] = [
 
     // ═══════════════════════════════════════════════════════════
     // OBSERVATION
@@ -800,7 +826,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'i5',
-        text: 'Pass to someone who has their arms [ARM_POSTURE]',
+        text: 'Pass to someone[NOT] sitting with their arms [ARM_POSTURE]',
         category: 'observation',
         fallback: 'takeMattersIntoYourOwnHands',
     },
@@ -809,14 +835,14 @@ export const instructions: Instruction[] = [
 
     {
         id: 'i6',
-        text: 'Pass to someone wearing [ACCESSORY]',
+        text: 'Pass to someone[NOT] wearing [ACCESSORY]',
         category: 'observation',
         fallback: 'hostDefusal',
     },
 
     {
         id: 'i7',
-        text: 'Pass to someone wearing or carrying [ACCESSORY_2]',
+        text: 'Pass to someone[NOT] wearing or carrying [ACCESSORY_2]',
         category: 'observation',
         fallback: 'interestingAccessory',
     },
@@ -1288,7 +1314,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'j25',
-        text: 'Pass to someone whose [FIRST_LAST] letter in their name is a [LETTER_TYPE] [OTHER_PLAYERS]',
+        text: 'Pass to someone whose [FIRST_LAST] letter in their name is[NOT] a [LETTER_TYPE] [OTHER_PLAYERS]',
         category: 'judgement',
         needs: ['names'],
         fallback: 'nameFallback',
@@ -1296,7 +1322,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'j26',
-        text: 'Pass to someone whose first letter in their name is [FIRST_ALPHABET] [OTHER_PLAYERS]',
+        text: 'Pass to someone whose first letter in their name is[NOT] [FIRST_ALPHABET] [OTHER_PLAYERS]',
         category: 'judgement',
         needs: ['names'],
         fallback: 'nameFallback',
@@ -1304,7 +1330,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'j27',
-        text: 'Pass to someone whose last letter in their name is [LAST_ALPHABET] [OTHER_PLAYERS]',
+        text: 'Pass to someone whose last letter in their name is[NOT] [LAST_ALPHABET] [OTHER_PLAYERS]',
         category: 'judgement',
         needs: ['names'],
         fallback: 'nameFallback',
@@ -1337,7 +1363,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'c1',
-        text: 'Pass to whoever is smiling right now',
+        text: 'Pass to someone who is[NOT] smiling right now',
         category: 'chaos',
         fallback: 'anyone',
     },
@@ -1371,7 +1397,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'c6',
-        text: 'Pass to someone who is [RELATIONSHIP_STATUS] [OTHER_PLAYERS]',
+        text: 'Pass to someone who is[NOT] [RELATIONSHIP_STATUS] [OTHER_PLAYERS]',
         category: 'chaos',
         spice: 'cheeky',
         needs: ['notCouples'],
@@ -1409,7 +1435,7 @@ export const instructions: Instruction[] = [
 
     {
         id: 'c11',
-        text: 'Pass to someone who watched [SHORT_VIDEO_APP] today',
+        text: 'Pass to someone who has[NOT] watched [SHORT_VIDEO_APP] today',
         category: 'chaos',
         fallback: 'videoApp',
     },
@@ -2379,6 +2405,29 @@ export const instructions: Instruction[] = [
 
 
 // ── ANSWER TYPES ─────────────────────────────────────────────────
+
+// 🚫 Dropped from the old deck: anything that needs OTHER players to act
+// before you can pass ("whoever says okay next", raise a hand, everyone
+// point on 3, races, staring contests, deals). Everyone knows it's a trap,
+// so they freeze and the holder is stuck. What stays: things you decide by
+// looking, remembering or judging, plus the solo dares.
+export const DROPPED_IDS = new Set([
+    'c2', 'c3', 'c13', 'c17', 'c19', 'c23', 'c24', 'c26', 'c27', 'c28', 'c29', 'c31', 'c32', 'c33', 'c34', 'c35', 'c36', 'c37',
+    'c46', 'c47', 'c48', 'c49',
+    'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16',
+    'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8', 'n9', 'n10', 'n11', 'n12', 'n13', 'n14', 'n15', 'n16',
+    'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10', 'r11',
+    'rv2', 'td4', 'td5', 'td8',
+    // Shop, bet, auction and life-buying memory cards: too much for a group
+    // playing for fun to keep track of.
+    'm14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20', 'm21', 'm22',
+]);
+
+// 🎤 The live deck: "pass to someone who…" cards (decided by looking,
+// remembering or judging) plus "do this, then pass" prompts (prompts.ts).
+// Kept as a mutable array: the online bank (data/remote.ts) refills it in place.
+export const instructions: Instruction[] = [...LOOK_DECK.filter((i) => !DROPPED_IDS.has(i.id)), ...PROMPTS];
+
 export type InstructionAnswerType =
     | 'seat-left'
     | 'seat-right'
@@ -2437,9 +2486,14 @@ export const instructionAnswerTypes: Record<string, InstructionAnswerType> = {
 
 // Instructions that need SOME history to make sense, but stay honor-system
 // (no answer validation — just excluded from the pool too early).
-export const instructionEligibilityGates: Record<string, 'requires-pass' | 'requires-multi-round'> = {
+// 'requires-round-3': cards about wires, lives and ghosts mean little until a
+// couple of rounds have actually happened.
+export const instructionEligibilityGates: Record<string, 'requires-pass' | 'requires-multi-round' | 'requires-round-3'> = {
+    m6: 'requires-round-3',
+    m7: 'requires-round-3',
+    m8: 'requires-round-3',
+    m11: 'requires-round-3',
     rv1: 'requires-multi-round',
-    rv2: 'requires-multi-round',
     rv3: 'requires-multi-round',
     rv4: 'requires-multi-round',
     rv5: 'requires-multi-round',
@@ -2461,10 +2515,13 @@ export const isInstructionEligible = (
     if (instruction.category === 'memory' && ctx.roundNumber === 1) {
         return false;
     }
+    // …nor the first card of any round (nothing has happened in it yet).
+    if (instruction.category === 'memory' && ctx.passHistoryLength === 0) return false;
 
     const gate = instructionEligibilityGates[instruction.id];
     if (gate === 'requires-pass' && ctx.passHistoryLength === 0) return false;
     if (gate === 'requires-multi-round' && ctx.roundNumber < 2) return false;
+    if (gate === 'requires-round-3' && ctx.roundNumber < 3) return false;
 
     // Group fit + escalation (spicier ones unlock in later rounds).
     if (!fitsGroup(instruction, ctx.profile ?? DEFAULT_GROUP_PROFILE, ctx.roundNumber)) return false;
@@ -2658,12 +2715,18 @@ export const getRandomInstruction = (
     usedIds: string[],
     ctx?: EligibilityContext
 ): Instruction => {
-    let available = instructions.filter((i) => !usedIds.includes(i.id));
+    // [PLAYER] prompts need someone else in the round, by name.
+    const others = ctx ? ctx.activePlayerIds.filter((id) => id !== ctx.holderId && ctx.playerNames?.[id]) : [];
+    const deck = instructions.filter(
+        (i) => (!needsPlayer(i) || others.length > 0) && (!ctx?.promptsOnly || isPrompt(i.id))
+    );
+    const usedBase = new Set(usedIds.map((id) => id.split('~')[0])); // a twisted card counts as its base
+    let available = deck.filter((i) => !usedBase.has(i.id));
     if (ctx) {
         available = available.filter((i) => isInstructionEligible(i, ctx));
     }
-    const pool = available.length > 0 ? available : instructions.filter((i) => !ctx || isInstructionEligible(i, ctx));
-    const finalPool = pool.length > 0 ? pool : instructions;
+    const pool = available.length > 0 ? available : deck.filter((i) => !ctx || isInstructionEligible(i, ctx));
+    const finalPool = pool.length > 0 ? pool : deck;
     const chosen = pickWeighted(finalPool);
     const profile = ctx?.profile ?? DEFAULT_GROUP_PROFILE;
 
@@ -2672,10 +2735,23 @@ export const getRandomInstruction = (
     // human-readable instruction — id/category stay untouched so
     // eligibility and answer-type lookups (which key off `.id`) are
     // unaffected.
+    const someone = others.length ? ctx?.playerNames?.[others[Math.floor(Math.random() * others.length)]] ?? '' : '';
+    // 🔢 "Name {n} {thing|things}": 1, 2 or 3, by luck (id "pn1~c2").
+    const count = chosen.text.includes('{n}') ? pickCount() : 0;
+    const counted = count ? applyCount(chosen.text, count) : chosen.text;
+    // 🚫 Sometimes a NOT twist ("…, but NOT the famous ones"): id "pn1~n0".
+    // With a count of 1, twists about several answers don't apply.
+    const twists = (chosen.nots ?? [])
+        .map((t, k) => ({ t, k }))
+        .filter(({ t }) => count !== 1 || !/\btwo\b|same letter/i.test(t));
+    const pick = twists.length && Math.random() < NOT_CHANCE ? twists[Math.floor(Math.random() * twists.length)] : null;
+    const twistAt = pick ? pick.k : -1;
+    const baseText = pick ? `${counted}, ${pick.t}` : counted;
     const [text, fallbackText] = resolveTexts(
-        fillTopic([chosen.text, chosen.fallback ? fallbacks[chosen.fallback] : ''], profile)
-    );
-    return { ...chosen, text, fallbackText };
+        fillTopic([baseText, chosen.fallback ? fallbacks[chosen.fallback] : ''], profile)
+    ).map((t) => t.split('[PLAYER]').join(someone));
+    const id = `${chosen.id}${count ? `~c${count}` : ''}${twistAt >= 0 ? `~n${twistAt}` : ''}`;
+    return { ...chosen, id, text, fallbackText };
 };
 
 // Votes and races come up more often than quiet solo decisions.

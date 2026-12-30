@@ -77,14 +77,10 @@ export const tournamentChallengers = (t: {
     wireCutterId: string;
 }): string[] => t.contenderIds.filter((id) => id !== t.wireCutterId);
 
-// Majority of the challengers' votes; a tie or no votes is a coin flip.
-const decideMode = (votes: Record<string, TournamentMode>): TournamentMode => {
-    const counts = { quiz: 0, 'hot-potato': 0 };
-    for (const v of Object.values(votes)) counts[v] += 1;
-    if (counts.quiz > counts['hot-potato']) return 'quiz';
-    if (counts['hot-potato'] > counts.quiz) return 'hot-potato';
-    return Math.random() < 0.5 ? 'quiz' : 'hot-potato';
-};
+// The quiz mode is gone (it punished whoever had the least GK, the same
+// people every time): every ghost challenge is a hot potato now. The
+// intro's vote is just everyone saying they're ready.
+const decideMode = (_votes: Record<string, TournamentMode>): TournamentMode => 'hot-potato';
 
 const introFields = (now: number) => ({
     stage: 'intro',
@@ -187,7 +183,7 @@ export const advanceTournamentStage = async (groupId: string): Promise<void> => 
                 mode = decideMode(votes);
             } else if (t.stage === 'between') {
                 if (t.nextStageAt && now < t.nextStageAt) return;
-                mode = (t.mode ?? 'quiz') as TournamentMode;
+                mode = 'hot-potato'; // (an older game mid-quiz switches over too)
             } else {
                 return;
             }
@@ -291,9 +287,7 @@ export const resolveTournamentQuestion = async (
                 // with one; the wire-cutter gets back the life the bomb took
                 // (and un-ghosts if it was their last).
                 applyLifeGain(updates, gameState, winnerId);
-                if (winnerId !== t.wireCutterId) {
-                    Object.assign(updates, scoreFields('pass-the-bomb', winnerId, ROUND_WIN_SCORE));
-                }
+                // 🏆 No leaderboard points per round: the game pays once, by place.
             }
 
             transaction.update(groupRef, updates);

@@ -11,6 +11,7 @@ import { getServerNow, syncServerTimeOffset } from "../../shared/firebase/time";
 import { returnToMenu } from "../../shared/firebase/groups";
 import { preloadSounds } from "../../shared/sounds/soundManager";
 import { useQuizBoard } from "./logic/useQuizBoard";
+import { useBuzzSounds } from "./logic/useBuzzSounds";
 import { QB_CLIENT_VERSION } from "./logic/board";
 import { doc, updateDoc } from "firebase/firestore";
 import { db } from "../../shared/firebase/config";
@@ -26,6 +27,7 @@ import QuizLobbyScreen from "./screens/QuizLobbyScreen";
 import QuizBoardScreen from "./screens/QuizBoardScreen";
 import QuizQuestionScreen from "./screens/QuizQuestionScreen";
 import QuizFinalScreen from "./screens/QuizFinalScreen";
+import QuizTiebreakScreen from "./screens/QuizTiebreakScreen";
 import QuizGoldenWagerScreen from "./screens/QuizGoldenWagerScreen";
 
 type Props = {
@@ -45,6 +47,7 @@ export default function QuizBoardFlowScreen({ navigation, route }: Props) {
   // resumes by itself once they're back. The locking pause, judging and
   // the result screen need nobody's input, so they carry on.
   const gs = ctx.gs;
+  useBuzzSounds(group, gs ?? null); // 🔔 everyone hears each buzz
   const waitPhase =
     ctx.phase === "board" ||
     ctx.phase === "golden-wager" ||
@@ -143,6 +146,8 @@ export default function QuizBoardFlowScreen({ navigation, route }: Props) {
       <QuizBoardScreen group={group} playerId={playerId} ctx={ctx} />
     ) : phase === "final" ? (
       <QuizFinalScreen group={group} playerId={playerId} ctx={ctx} />
+    ) : phase === "tiebreak" ? (
+      <QuizTiebreakScreen group={group} playerId={playerId} ctx={ctx} />
     ) : phase === "golden-wager" ? (
       <QuizGoldenWagerScreen group={group} playerId={playerId} ctx={ctx} />
     ) : (

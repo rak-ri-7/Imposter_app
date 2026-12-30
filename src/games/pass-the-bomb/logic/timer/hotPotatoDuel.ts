@@ -486,9 +486,7 @@ const tournamentOutcome = (gs: BombGameState, victim: string): Record<string, un
     };
     if (!t.debug && winnerId) {
         applyLifeGain(updates, gs, winnerId);
-        if (winnerId !== t.wireCutterId) {
-            Object.assign(updates, scoreFields('pass-the-bomb', winnerId, ROUND_WIN_SCORE));
-        }
+        // 🏆 No leaderboard points per round: the game pays once, by place.
     }
     return updates;
 };

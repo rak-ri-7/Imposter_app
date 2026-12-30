@@ -65,7 +65,7 @@ const MARKET_INFO: Record<BetMarket, { title: string; blurb: string }> = {
   "game-winner": {
     title: "🏆 WHO WINS THE GAME?",
     blurb:
-      "Last one standing. Pays leaderboard points, not FP. Your stake's locked till the end. One bet a game.",
+      "Last one standing. Pays up to 3 bonus leaderboard points, not FP. Your stake's locked till the end. One bet a game.",
   },
 };
 

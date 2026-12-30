@@ -105,7 +105,7 @@ export const clampWager = (wager: number, max: number): number => {
 
 // Bump whenever a change only works if EVERY phone has it (timer and clock
 // handling especially). The lobby flags phones reporting an older number.
-export const QB_CLIENT_VERSION = 3;
+export const QB_CLIENT_VERSION = 4; // 4: tie-breaker phase + quiet fines
 
 export const DEFAULT_WINDOW_MS = 30_000;
 export const LOCK_MS = 3_000;          // silent pause before the reveal

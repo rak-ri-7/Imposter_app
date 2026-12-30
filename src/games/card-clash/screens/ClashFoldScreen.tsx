@@ -117,6 +117,7 @@ export default function ClashFoldScreen({ group, gs, playerId }: Props) {
                 {next && stat && (
                   <View style={styles.side}>
                     <FlipCard
+                      back={group.looks?.[f.folderId]?.cardBack}
                       flipped={flipped}
                       gold={!!gs.gold?.[next.id]}
                       front={
@@ -262,7 +263,7 @@ export default function ClashFoldScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 16, paddingTop: 48, paddingBottom: 40, gap: 12 },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   round: { color: CC.gold, fontSize: 22, fontWeight: "900", fontFamily: SERIF, letterSpacing: 2 },
@@ -285,7 +286,7 @@ const styles = StyleSheet.create({
   statBtnOn: { backgroundColor: CC.gold },
   statBtnText: { color: CC.ink, fontSize: 14, fontWeight: "800", fontFamily: SERIF },
   statBtnTextOn: { fontWeight: "900" },
-  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, gap: 8, backgroundColor: CC.bg, borderTopWidth: 1, borderTopColor: CC.line },
+  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, gap: 8, backgroundColor: CC.footer, borderTopWidth: 1, borderTopColor: CC.line },
   acceptBtn: { backgroundColor: CC.gold, borderRadius: 16, borderWidth: 3, borderColor: CC.goldDeep, paddingVertical: 15, alignItems: "center" },
   acceptText: { color: "#1A0F00", fontSize: 18, fontWeight: "900", fontFamily: SERIF, letterSpacing: 1.5 },
   bluffBtn: { backgroundColor: CC.panel, borderRadius: 16, borderWidth: 2, borderColor: CC.wild, paddingVertical: 14, alignItems: "center" },

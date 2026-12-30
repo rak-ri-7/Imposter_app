@@ -70,8 +70,7 @@ export default function DuelBetCard({ group, playerId }: Props) {
 
       {isSpectator && (
         <Text style={styles.bag}>
-          Your bag: {fp} FP · worth {Math.floor(fp / FP_PER_POINT)} pts if you
-          keep it
+          Your bag: {fp} FP
         </Text>
       )}
 
@@ -133,8 +132,8 @@ export default function DuelBetCard({ group, playerId }: Props) {
         !canBet && <Text style={styles.note}>No bets on this round yet.</Text>
       )}
       <Text style={styles.note}>
-        Bets close when the host starts the duel. Leftover FP becomes
-        leaderboard points at the end ({FP_PER_POINT} FP = 1 pt).
+        Bets close when the host starts the duel. Fuse Points stay in this
+        game: the leaderboard pays by final place.
       </Text>
     </View>
   );

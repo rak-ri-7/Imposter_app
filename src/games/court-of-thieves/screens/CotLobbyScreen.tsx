@@ -1,6 +1,7 @@
 // Host picks how many rounds and how long the deal phase lasts.
 import { useState } from "react";
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Alert } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import type { Group } from "../../../shared/types";
 import { DEAL_OPTIONS, DEFAULT_DEAL_MS, DEFAULT_ROUNDS, MAX_PARTNERS, MIN_PLAYERS, PAYDAY, ROUND_OPTIONS } from "../logic/engine";
 import { startCot } from "../logic/game";
@@ -32,6 +33,8 @@ export default function CotLobbyScreen({ group, playerId }: Props) {
   const [dealMs, setDealMs] = useState<number>(DEFAULT_DEAL_MS);
   const [starting, setStarting] = useState(false);
   const enough = group.players.length >= MIN_PLAYERS;
+  const navigation = useNavigation<any>();
+  const myName = group.players.find((p) => p.id === playerId)?.name ?? "Player";
 
   const start = async () => {
     if (starting) return;
@@ -48,6 +51,10 @@ export default function CotLobbyScreen({ group, playerId }: Props) {
     <ScrollView style={styles.container} contentContainerStyle={[styles.content, padBottom(styles.content, bottomInset)]}>
       <Text style={styles.title}>⚖️ Court of Thieves</Text>
       <Text style={styles.sub}>{group.players.length} players · the heist, the deals, the court</Text>
+      <TouchableOpacity style={styles.liveTest} onPress={() => navigation.navigate("CotLive", { groupId: group.id, playerId, name: myName })}>
+        <Text style={styles.liveTestTitle}>🧪 Try the new Court of Thieves</Text>
+        <Text style={styles.liveTestSub}>Movement test: walk the dark house, try the torch. Everyone in the group can join.</Text>
+      </TouchableOpacity>
       <HowToPlay game="court-of-thieves" details={RULES} theme={{ text: CT.text, muted: CT.textMuted, accent: CT.gold, sheet: CT.bg, panel: CT.panel, sheetText: CT.text, sheetMuted: CT.textMuted }} />
 
       <Text style={styles.label}>ROUNDS</Text>
@@ -89,6 +96,9 @@ export default function CotLobbyScreen({ group, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
+  liveTest: { backgroundColor: CT.panel, borderColor: CT.gold, borderWidth: 1, borderRadius: 14, padding: 14, marginVertical: 10 },
+  liveTestTitle: { color: CT.gold, fontSize: 16, fontWeight: "700" },
+  liveTestSub: { color: CT.textMuted, fontSize: 13, marginTop: 4 },
   container: { flex: 1, backgroundColor: CT.bg },
   content: { padding: 20, paddingTop: 60, paddingBottom: 40 },
   title: { color: CT.gold, fontSize: 30, fontWeight: "900", textAlign: "center", letterSpacing: 0.5 },

@@ -1,6 +1,8 @@
 // src/games/quiz-board/screens/QuizGoldenWagerScreen.tsx
 // A golden tile was picked: big reveal, then the picker bets before seeing
-// the question, or passes and it plays as a normal tile. Everyone else watches.
+// the question, or passes and it plays as a normal tile. Only the picker can
+// bet: everyone else, the host included, watches. If the picker goes quiet
+// for a minute, the host can pass for them (never bet for them).
 import { useEffect, useRef, useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from "react-native";
 import { QUIZ_CATEGORIES, formatRupees } from "../../../shared/quiz";
@@ -13,7 +15,7 @@ import {
   clampWager,
   goldenMaxWager,
 } from "../logic/board";
-import { passGoldenTile, placeGoldenWager } from "../logic/game";
+import { GOLDEN_HOST_WAIT_MS, hostMayPassGolden, passGoldenTile, placeGoldenWager } from "../logic/game";
 import { RetroButton } from "../components";
 import { QB, bevel, digitText, displayText } from "../theme";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
@@ -31,6 +33,15 @@ export default function QuizGoldenWagerScreen({ group, playerId, ctx }: Props) {
     clampWager(gs?.current?.value ?? tile?.value ?? 1000, max),
   );
   const [busy, setBusy] = useState(false);
+  // The host's "pass for them" appears only after the picker has been quiet
+  // for a while: tick once a second until then.
+  const [, setTick] = useState(0);
+  const hostWaiting = isHost && !!golden && golden.playerId !== playerId;
+  useEffect(() => {
+    if (!hostWaiting) return;
+    const t = setInterval(() => setTick((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [hostWaiting]);
   const glow = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -49,7 +60,10 @@ export default function QuizGoldenWagerScreen({ group, playerId, ctx }: Props) {
 
   const isPicker = golden.playerId === playerId;
   const cat = QUIZ_CATEGORIES[tile.category];
-  const canBet = isPicker || isHost;
+  const canBet = isPicker;
+  const now = getServerNow();
+  const hostCanPass = isHost && !isPicker && hostMayPassGolden(golden, now);
+  const hostWaitLeft = golden.at === undefined ? 0 : Math.max(0, Math.ceil((golden.at + GOLDEN_HOST_WAIT_MS - now) / 1000));
   const set = (n: number) => setWager(clampWager(n, max));
 
   const run = async (fn: () => Promise<void>) => {
@@ -89,11 +103,6 @@ export default function QuizGoldenWagerScreen({ group, playerId, ctx }: Props) {
 
       {canBet ? (
         <View style={styles.betBox}>
-          {!isPicker && (
-            <Text style={styles.note}>
-              Betting for {nameOf(golden.playerId)} (host)
-            </Text>
-          )}
           <Text style={styles.note}>
             Money: {formatRupees(money)} · Bet {formatRupees(500)} – {formatRupees(max)}
           </Text>
@@ -147,9 +156,23 @@ export default function QuizGoldenWagerScreen({ group, playerId, ctx }: Props) {
           />
         </View>
       ) : (
-        <Text style={[displayText(16, QB.dim), styles.center, styles.waiting]}>
-          {nameOf(golden.playerId)} is placing a bet…
-        </Text>
+        <View style={styles.waiting}>
+          <Text style={[displayText(16, QB.dim), styles.center]}>
+            {nameOf(golden.playerId)} is placing a bet…
+          </Text>
+          {hostCanPass ? (
+            <RetroButton
+              label={`${nameOf(golden.playerId)} not responding? Play it as a normal tile`}
+              variant="ghost"
+              disabled={busy}
+              onPress={pass}
+            />
+          ) : isHost && !isPicker && hostWaitLeft > 0 ? (
+            <Text style={styles.note}>
+              If {nameOf(golden.playerId)} doesn't respond, you can play it as a normal tile in {hostWaitLeft}s.
+            </Text>
+          ) : null}
+        </View>
       )}
     </View>
   );
@@ -196,5 +219,5 @@ const styles = StyleSheet.create({
   amount: { flex: 1, textAlign: "center" },
   row: { flexDirection: "row", gap: 8 },
   flex: { flex: 1 },
-  waiting: { marginTop: 30 },
+  waiting: { marginTop: 30, gap: 16 },
 });

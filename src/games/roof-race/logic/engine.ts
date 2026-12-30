@@ -28,11 +28,18 @@
 //
 // Score: gems left + 25 for the treasure, added up over the expeditions.
 //
+// Two difficulties (the host picks in the lobby). The numbers above are
+// Hard, the original. Easy (see RULES) gives 2 minutes a door, three wrong
+// pushes before the roof falls, a cheaper strike, two ropes and longer to
+// throw them, and the torch at every door; its puzzles are smaller too
+// (puzzles.ts).
+//
 // Everything here is deterministic given `rng` and the times passed in, so
 // it's tested without Firestore (logic/game.ts wraps it in transactions).
 // `present` is who is still in the group: players who left don't count for
 // holds, keys or pages.
-import type { RrfGameState, RrfHold, RrfResult, RrfStats, RrfTeam, RrfTeamId } from '../../../shared/types';
+import type { RrfDifficulty, RrfGameState, RrfHold, RrfResult, RrfStats, RrfTeam, RrfTeamId } from '../../../shared/types';
+import { LEADERBOARD, placePoints } from '../../../shared/utils/leaderboard';
 import { SCENARIOS } from '../data/scenarios';
 import { dealPages, isCorrect, makeDoorPuzzle, makeSeal, shuffle, type Rng } from './puzzles';
 
@@ -66,6 +73,27 @@ export const EXPEDITION_END_MS = 25000;
 export const EXPEDITION_OPTIONS = [1, 3, 5] as const;
 export const DEFAULT_EXPEDITIONS = 3;
 export const TEAM_IDS: RrfTeamId[] = ['tiger', 'cobra'];
+
+// ── Difficulty ──────────────────────────────────────────────────────
+export const DIFFICULTIES: RrfDifficulty[] = ['easy', 'hard'];
+export const DEFAULT_DIFFICULTY: RrfDifficulty = 'easy';
+export type RrfRules = {
+    doorMs: number;
+    retryMs: number;
+    strikesToFall: number;      // wrong pushes at one door that bring the roof down
+    strikeGems: number;
+    ropes: number;              // per expedition
+    ropeWindowMs: number;
+    torchAlways: boolean;       // the torch at every door, not only for the team behind
+};
+export const RULES: Record<RrfDifficulty, RrfRules> = {
+    hard: { doorMs: DOOR_MS, retryMs: RETRY_MS, strikesToFall: STRIKES_TO_FALL, strikeGems: STRIKE_GEMS, ropes: 1, ropeWindowMs: ROPE_WINDOW_MS, torchAlways: false },
+    easy: { doorMs: 120000, retryMs: 90000, strikesToFall: 3, strikeGems: 1, ropes: 2, ropeWindowMs: 10000, torchAlways: true },
+};
+export const difficultyOf = (gs: Pick<RrfGameState, 'difficulty'>): RrfDifficulty => gs.difficulty ?? 'hard';
+export const rulesOf = (gs: Pick<RrfGameState, 'difficulty'>): RrfRules => RULES[difficultyOf(gs)];
+export const ropesLeft = (gs: Pick<RrfGameState, 'difficulty'>, t: Pick<RrfTeam, 'ropeUsed' | 'ropesUsed'>): number =>
+    Math.max(0, rulesOf(gs).ropes - (t.ropesUsed ?? (t.ropeUsed ? 1 : 0)));
 
 export type Teams = Record<RrfTeamId, string[]>;
 export type Result = { ok: true; gs: RrfGameState } | { ok: false; reason: string };
@@ -155,13 +183,14 @@ const blankTeam = (id: RrfTeamId, members: string[], keyTurn: number): RrfTeam =
 });
 
 // ── A new game, a new expedition ────────────────────────────────────
-export const newGame = (teams: Teams, expeditionsTotal: number, now: number, rng: Rng = Math.random, sides?: Sides): RrfGameState => {
+export const newGame = (teams: Teams, expeditionsTotal: number, now: number, rng: Rng = Math.random, sides?: Sides, difficulty?: RrfDifficulty): RrfGameState => {
     const gs: RrfGameState = {
         game: 'roof-race',
         phase: 'intro',
         seq: 0,
         expedition: 0,
         expeditionsTotal,
+        ...(difficulty ? { difficulty } : {}),
         scenario: '',
         usedScenarios: [],
         phaseEndsAt: 0,
@@ -219,14 +248,15 @@ const startDoor = (gs: RrfGameState, id: RrfTeamId, door: number, now: number, p
     t.door = door;
     t.stage = 'door';
     t.retry = retry;
-    t.puzzle = makeDoorPuzzle(door, rng);
+    const rules = rulesOf(gs);
+    t.puzzle = makeDoorPuzzle(door, rng, difficultyOf(gs));
     const explorers = people.filter((p) => p !== t.keyHolder);
     t.pages = dealPages(t.puzzle.clues.length, explorers.length ? explorers : [t.keyHolder], rng);
     t.draft = [];
     t.doorStrikes = 0;
-    if (!retry) t.torch = progress(rival) > door * 2;
+    if (!retry) t.torch = rules.torchAlways || progress(rival) > door * 2;
     t.doorStartedAt = now;
-    t.doorEndsAt = now + (retry ? RETRY_MS : DOOR_MS);
+    t.doorEndsAt = now + (retry ? rules.retryMs : rules.doorMs);
     t.stageEndsAt = 0;
     t.tremorProposal = null;
     if (t.tremorQueued) {
@@ -243,7 +273,7 @@ const beginRun = (gs: RrfGameState, now: number, present: string[], rng: Rng): R
 
 const fall = (t: RrfTeam, now: number, gs: RrfGameState) => {
     t.stage = 'falling';
-    t.stageEndsAt = now + ROPE_WINDOW_MS;
+    t.stageEndsAt = now + rulesOf(gs).ropeWindowMs;
     t.tremorProposal = null;
     dropHolds(gs, t.id);
 };
@@ -307,7 +337,7 @@ const startSeal = (gs: RrfGameState, now: number, present: string[], rng: Rng): 
     for (const id of TEAM_IDS) {
         const t = gs.teams[id];
         const people = here(t, present);
-        const s = makeSeal(people, rng);
+        const s = makeSeal(people, rng, difficultyOf(gs));
         t.seal = { tiles: s.tiles, answer: s.answer, placed: {}, lockedUntil: 0, wrong: 0 };
         t.tremorProposal = null;
         t.frozenUntil = 0;
@@ -483,9 +513,9 @@ export const pushDoor = (gs0: RrfGameState, pid: string, answer: string[], now: 
         if (!isCorrect(t.puzzle, answer)) {
             t.doorStrikes += 1;
             t.strikes += 1;
-            t.gems = Math.max(0, t.gems - STRIKE_GEMS);
+            t.gems = Math.max(0, t.gems - rulesOf(gs).strikeGems);
             st.strikes += 1;
-            if (t.doorStrikes >= STRIKES_TO_FALL) fall(t, now, gs);
+            if (t.doorStrikes >= rulesOf(gs).strikesToFall) fall(t, now, gs);
             return gs;
         }
         const gems = t.retry ? 0 : Math.max(0, Math.floor((t.doorEndsAt - now) / GEM_MS));
@@ -509,11 +539,12 @@ export const pushDoor = (gs0: RrfGameState, pid: string, answer: string[], now: 
 export const throwRope = (gs0: RrfGameState, pid: string, now: number, present: string[], rng: Rng = Math.random): Result =>
     move(gs0, pid, now, present, rng, ['run'], (gs, t) => {
         if (t.stage !== 'falling') return fail('Nobody’s falling.');
-        if (t.ropeUsed) return fail('The rope is gone.');
+        if (ropesLeft(gs, t) <= 0) return fail('The rope is gone.');
         if (t.keyHolder === pid) return fail('You can’t throw the rope to yourself!');
-        t.ropeUsed = true;
+        t.ropesUsed = (t.ropesUsed ?? (t.ropeUsed ? 1 : 0)) + 1;
+        t.ropeUsed = ropesLeft(gs, t) <= 0;
         t.strikes += 1;
-        t.gems = Math.max(0, t.gems - STRIKE_GEMS);
+        t.gems = Math.max(0, t.gems - rulesOf(gs).strikeGems);
         t.doorLog.push({ door: t.door, gems: 0, how: 'rope' });
         (gs.stats[pid] ??= { opened: 0, clean: 0, ropes: 0, strikes: 0 }).ropes += 1;
         startDoor(gs, t.id, t.door, now, present, rng, true);
@@ -668,14 +699,18 @@ export const awards = (gs: RrfGameState, present: string[]): { keyHolder: string
 // Leaderboard points for the app: the night's winning team 10 each, the
 // other team 4; a drawn night 6 each. A game ended early only scores if at
 // least half its expeditions were finished (1 of 1, 2 of 3, 3 of 5).
-export const POINTS = { win: 10, lose: 4, draw: 6 };
+// 🏆 Leaderboard by place (shared/utils/leaderboard): winning team 10,
+// losing team 2; a draw shares 1st. Ended early = the winning team only.
+export const POINTS = { win: LEADERBOARD.win, lose: LEADERBOARD.played, draw: LEADERBOARD.win };
 export const expeditionsForPoints = (gs: RrfGameState): number => (gs.endedEarly ? Math.ceil(gs.expeditionsTotal / 2) : 1);
 export const playerPoints = (gs: RrfGameState, present: string[]): Record<string, number> => {
     const out: Record<string, number> = {};
     if (gs.results.length < expeditionsForPoints(gs)) return out;
     const w = nightWinner(gs);
     for (const id of TEAM_IDS) {
-        const pts = w === null ? POINTS.draw : w === id ? POINTS.win : POINTS.lose;
+        const rank = w === null || w === id ? 1 : 2;
+        const people = TEAM_IDS.reduce((n, t) => n + gs.teams[t].members.filter((m) => present.includes(m)).length, 0);
+        const pts = placePoints(rank, { sides: TEAM_IDS.length, players: people, full: !gs.endedEarly });
         for (const p of gs.teams[id].members) if (present.includes(p)) out[p] = pts;
     }
     return out;

@@ -8,6 +8,8 @@
 // To add an avatar: add an entry to SPECS (or a custom shape) and give it a
 // unique id. Ids are saved with players, so never rename an existing one.
 
+import { makeEditions, type EditionSprite } from './editions';
+
 export type Pixel = string | null; // a colour, or transparent
 export type Sprite = { id: string; name: string; bg: string; grid: Pixel[][] };
 
@@ -199,7 +201,12 @@ const CUSTOM: Sprite[] = [
 
 export const AVATARS: Sprite[] = [...SPECS.map(animal), ...CUSTOM];
 export const DEFAULT_AVATAR = "cat";
-export const avatarById = (id: string | undefined | null): Sprite | null => AVATARS.find((a) => a.id === id) ?? null;
+// 🦸 Special editions (bought in the shop): not in AVATARS, so they're never
+// handed out at random and only owners see them in the picker.
+export const EDITION_AVATARS: EditionSprite[] = makeEditions(AVATARS);
+export const isEdition = (id: string | undefined | null): boolean => !!id && EDITION_AVATARS.some((a) => a.id === id);
+export const avatarById = (id: string | undefined | null): Sprite | null =>
+    AVATARS.find((a) => a.id === id) ?? EDITION_AVATARS.find((a) => a.id === id) ?? null;
 
 // A stable pick for players who never chose one (from their id), avoiding
 // any avatar in `inUse` when there's a free one.

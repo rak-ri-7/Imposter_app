@@ -81,7 +81,7 @@ export default function ClashLobbyScreen({ group, playerId }: Props) {
             >
               <View style={styles.fan}>
                 <View style={styles.fanBack}>
-                  <CardBack width={86} height={124} />
+                  <CardBack width={86} height={124} skin={group.looks?.[playerId]?.cardBack} />
                 </View>
                 {cardById(SHOWCASE[id].id) && (
                   <MiniCard

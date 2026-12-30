@@ -8,6 +8,7 @@ import { JUDGE_REWARD } from "../logic/engine";
 import { cotDecide, cotEndTurn } from "../logic/game";
 import { CT, seatColor } from "../theme";
 import { useServerNow } from "../../../shared/hooks/useServerNow";
+import HostSkip from "../components/HostSkip";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
 
 type Props = { group: Group; gs: CotGameState; playerId: string };
@@ -91,6 +92,7 @@ export default function CotTrialScreen({ group, gs, playerId }: Props) {
               <Text style={styles.doneText}>I'm done</Text>
             </TouchableOpacity>
           )}
+          {!mySpeech && <HostSkip group={group} gs={gs} playerId={playerId} label="Skip speaker" style={{ marginTop: 8 }} />}
         </View>
       ) : (
         <View style={styles.floor}>

@@ -10,6 +10,7 @@ import { formatStat } from "../data/types";
 import { CALL_MS, callDefence } from "../logic/game";
 import ClashCardView, { MiniCard } from "../components/ClashCardView";
 import PileBar from "../components/PileBar";
+import SpectatorView from "../components/SpectatorView";
 import { FoilFill } from "../components/Foil";
 import { CC, GOLD_FRAME, SERIF } from "../theme";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
@@ -26,6 +27,8 @@ export default function ClashDefenceScreen({ group, gs, playerId }: Props) {
   const { width: screenW } = useWindowDimensions();
   const isDefender = d.defenderId === playerId;
   const isChallenger = d.challengerId === playerId;
+  // Out of cards (or not in this game): sees both cards in the defence.
+  const spectator = (gs.piles[playerId]?.length ?? 0) === 0;
   const goldCard = cardById(d.goldCard);
   const chalCard = cardById(d.challengerCard);
   const first = statByKey(gs.deck, d.firstStatKey);
@@ -101,7 +104,7 @@ export default function ClashDefenceScreen({ group, gs, playerId }: Props) {
         </Animated.View>
 
         {/* The face-off, with the first clash's numbers. */}
-        {goldCard && chalCard && !isDefender && (
+        {goldCard && chalCard && !isDefender && !spectator && (
           <View style={styles.faceoff}>
             <View style={styles.side}>
               <MiniCard card={goldCard} deck={gs.deck} width={miniW} gold label={first?.label ?? ""} value={fmt(d.firstValues[d.defenderId] ?? 0)} />
@@ -156,6 +159,7 @@ export default function ClashDefenceScreen({ group, gs, playerId }: Props) {
           </View>
         )}
         {isChallenger && chalCard && <ClashCardView card={chalCard} deck={gs.deck} width={bigW} />}
+        {spectator && <SpectatorView group={group} gs={gs} playerId={playerId} />}
       </ScrollView>
       {isDefender && (
         <View style={styles.footer}>
@@ -176,7 +180,7 @@ export default function ClashDefenceScreen({ group, gs, playerId }: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: CC.bg },
+  container: { flex: 1, backgroundColor: "transparent" } /* the table is drawn behind (ClashFlowScreen) */,
   content: { padding: 16, paddingTop: 48, paddingBottom: 40, gap: 12 },
   header: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   round: { color: CC.gold, fontSize: 22, fontWeight: "900", fontFamily: SERIF, letterSpacing: 2 },
@@ -195,7 +199,7 @@ const styles = StyleSheet.create({
   waitBox: { backgroundColor: CC.panel, borderRadius: 14, padding: 14, gap: 6 },
   waitText: { color: CC.text, fontSize: 15, fontWeight: "800", textAlign: "center" },
   waitSub: { color: CC.textMuted, fontSize: 13, textAlign: "center" },
-  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.bg, borderTopWidth: 1, borderTopColor: CC.line },
+  footer: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 18, backgroundColor: CC.footer, borderTopWidth: 1, borderTopColor: CC.line },
   clashBtn: { backgroundColor: CC.gold, borderRadius: 16, borderWidth: 3, borderColor: CC.goldDeep, paddingVertical: 16, alignItems: "center" },
   clashBtnOff: { backgroundColor: CC.panel, borderColor: CC.line },
   clashText: { color: "#1A0F00", fontSize: 20, fontWeight: "900", fontFamily: SERIF, letterSpacing: 2 },

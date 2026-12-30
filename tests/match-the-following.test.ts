@@ -250,5 +250,33 @@ section('🎨 draw mode');
     check(picks.size <= 2 && !picks.has('x3'), 'all seen: never this game\'s, oldest first');
 }
 
+
+// ── Moving on without a dropped player (host) ─────────────────────────
+{
+    let g = E.newGame(P, 3, 'cheeky', 0, rng);
+    for (const id of ['a', 'b', 'c']) {
+        const r = E.submitAnswer(g, id, { text: `answer ${id}` }, 1);
+        if (r.ok) g = r.gs;
+    }
+    check(!E.allAnswered(g, P), 'd (dropped) hasn’t answered: not everyone done');
+    const rest = P.filter((id) => id !== 'd');
+    check(E.allAnswered(g, rest), 'everyone but d has answered');
+    const m = E.toMatch(g, 10, rng, rest);
+    check(m.phase === 'match' && !m.seats.includes('d') && m.seats.length === 3, 'moving on without d: d is off this round’s boards');
+    // Match phase: three lock in, d doesn't.
+    let mm = m;
+    for (const id of mm.seats) {
+        const names = mm.targets[id] ?? [];
+        const answers = mm.order[id] ?? [];
+        const board = Object.fromEntries(names.map((n, i) => [n, answers[i]]));
+        const r = E.submitBoard(mm, id, board, true, 1);
+        if (r.ok) mm = r.gs;
+        else console.error('   lock failed', id, r.reason);
+    }
+    check(E.allLocked(mm, rest), 'everyone still playing has locked in');
+    const nr = E.nextRound(E.toRoundEnd(E.toReveal(mm, 20, rng), 30), P, 40, rng);
+    check(nr.seats.includes('d'), 'd is back in from the next round');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) throw new Error(`${failed} test(s) failed`);

@@ -754,5 +754,94 @@ section('dropped phones');
     check(E.playerPoints({ ...g, phase: 'over', away: ['rakesh'] }, ALL).rakesh === E.POINTS.win, 'a dropped player still gets their team’s points');
 }
 
+
+// ── Easy mode ───────────────────────────────────────────────────────
+section('easy puzzles');
+{
+    let gates = 0, vaults = 0, crossings = 0, seals = 0;
+    let maxClues = 0, decoys = 0, hardWords = 0, ats = 0, lens = new Set<number>();
+    for (let i = 0; i < 400; i++) {
+        for (const door of [0, 1, 2]) {
+            const p = Z.makeDoorPuzzle(door, rng, 'easy');
+            maxClues = Math.max(maxClues, p.clues.length);
+            decoys += p.clues.filter((c) => c.decoy).length;
+            if (p.type === 'crossing') {
+                lens.add(p.items.length);
+                const sol = solveCrossing(p);
+                if (sol && sol.join() === p.answer.join()) crossings++;
+                else console.error('   easy crossing', JSON.stringify(p));
+                hardWords += p.clues.filter((c) => /−|biggest|smallest|odd|swap/.test(c.text)).length;
+            } else {
+                lens.add(p.items.length);
+                const sols = solveOrder(p);
+                if (sols && sols.length === 1 && sols[0].join() === p.answer.join()) door === 0 ? gates++ : vaults++;
+                else console.error('   easy order', JSON.stringify(p), sols?.length);
+                hardWords += p.clues.filter((c) => /between|never touch|not at either end\.$/.test(c.text) && !/^No /.test(c.text)).length;
+                ats += p.clues.filter((c) => /^(\S+) is (first|second|third|last)\.$|letter comes right/.test(c.text)).length > 2 ? 1 : 0;
+            }
+        }
+        const players = ['a', 'b', 'c', 'd', 'e'].slice(0, 2 + (i % 4));
+        const s = Z.makeSeal(players, rng, 'easy');
+        const sols = solveSeal(s.tiles);
+        if (sols && sols.length === 1 && sols[0].join() === s.answer.join()) seals++;
+    }
+    check(gates === 400, `easy gates: one answer, read from the clues (${gates}/400)`);
+    check(vaults === 400, `easy vaults: one answer (${vaults}/400)`);
+    check(crossings === 400, `easy crossings: the code works out (${crossings}/400)`);
+    check(seals === 400, `easy seals: one answer (${seals}/400)`);
+    check(maxClues <= Z.EASY_MAX_CLUES, `easy: at most ${Z.EASY_MAX_CLUES} clues (max seen ${maxClues})`);
+    check(decoys === 0, 'easy: no fake clues');
+    check(hardWords === 0, 'easy: no between / never touch / minus / swap clues');
+    check(ats === 0, 'easy: at most two exact-place clues');
+    check([...lens].every((n) => n === 4 || n === 3), `easy: 4 tiles, 3 symbols (${[...lens].join(',')})`);
+    check(Z.EASY_VAULT_WORDS.every((w) => w.length === 4 && new Set(w).size === 4), 'easy words: 4 different letters');
+    // Easy seals tell more players their place than hard ones.
+    const placed = (d: 'easy' | 'hard') => {
+        let k = 0;
+        for (let i = 0; i < 300; i++) k += Z.makeSeal(['a', 'b', 'c', 'd'], rng, d).tiles.filter((t) => /^I am (first|second|third|last)\.$/.test(t.clue)).length;
+        return k;
+    };
+    check(placed('easy') > placed('hard') * 1.5, 'easy seals have more "I am first / last" clues');
+}
+
+section('easy rules');
+{
+    const t0 = 1_000_000;
+    const A = ['a', 'b', 'c'], B = ['d', 'e', 'f'], P = [...A, ...B];
+    let g = E.newGame({ tiger: A, cobra: B }, 1, t0, rng, undefined, 'easy');
+    check(g.difficulty === 'easy' && E.rulesOf(g).ropes === 2, 'an easy game remembers it');
+    check(E.difficultyOf(E.newGame({ tiger: A, cobra: B }, 1, t0, rng)) === 'hard', 'no difficulty = hard (older games)');
+    g = E.advance(g, t0 + E.INTRO_MS, P, rng);
+    const tg = () => g.teams.tiger;
+    check(tg().doorEndsAt - tg().doorStartedAt === 120000, 'easy: 2 minutes a door');
+    check(tg().torch && g.teams.cobra.torch, 'easy: both teams get the torch at the first door');
+    check(tg().puzzle!.items.length === 4, 'easy: a 4-tile gate');
+    const now = tg().doorStartedAt + 1000;
+    const wrong = (a: string[]) => [a[1], a[0], ...a.slice(2)];
+    g.teams.tiger.gems = 5;
+    g = ok(E.pushDoor(g, tg().keyHolder, wrong(tg().puzzle!.answer), now, P, rng), 'wrong 1');
+    check(tg().gems === 4 && tg().stage === 'door', 'easy: a wrong push costs 1 gem');
+    g = ok(E.pushDoor(g, tg().keyHolder, wrong(tg().puzzle!.answer), now + 10, P, rng), 'wrong 2');
+    check(tg().stage === 'door', 'easy: two wrong pushes and the roof still stands');
+    g = ok(E.pushDoor(g, tg().keyHolder, wrong(tg().puzzle!.answer), now + 20, P, rng), 'wrong 3');
+    check(tg().stage === 'falling' && tg().stageEndsAt === now + 20 + 10000, 'easy: the third wrong push brings it down, 10 s to throw the rope');
+    check(E.ropesLeft(g, tg()) === 2, 'easy: two ropes');
+    const thrower = () => A.find((p) => p !== tg().keyHolder)!;
+    g = ok(E.throwRope(g, thrower(), now + 30, P, rng), 'rope 1');
+    check(tg().stage === 'door' && tg().retry && tg().doorEndsAt - (now + 30) === 90000, 'easy: the retry has 90 s');
+    check(E.ropesLeft(g, tg()) === 1 && !tg().ropeUsed, 'one rope left');
+    g = E.advance(g, tg().doorEndsAt, P, rng);
+    check(tg().stage === 'falling', 'time runs out: falling again');
+    g = ok(E.throwRope(g, thrower(), tg().doorEndsAt + 100, P, rng), 'rope 2');
+    check(E.ropesLeft(g, tg()) === 0 && tg().ropeUsed, 'no ropes left');
+    g = E.advance(g, tg().doorEndsAt, P, rng);
+    check(!E.throwRope(g, thrower(), tg().doorEndsAt + 100, P, rng).ok, 'easy: no third rope');
+    g = E.advance(g, tg().stageEndsAt, P, rng);
+    check(tg().stage === 'buried', 'then buried');
+    // Hard keeps the original numbers.
+    let h = E.advance(E.newGame({ tiger: A, cobra: B }, 1, t0, rng, undefined, 'hard'), t0 + E.INTRO_MS, P, rng);
+    check(h.teams.tiger.doorEndsAt - h.teams.tiger.doorStartedAt === E.DOOR_MS && !h.teams.tiger.torch && h.teams.tiger.puzzle!.items.length === 5, 'hard: unchanged');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

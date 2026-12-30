@@ -16,6 +16,8 @@ export const useGroup = (groupId: string) => {
     const [group, setGroup] = useState<Group | null>(null);
     const [loading, setLoading] = useState(true);
     const [personalBest, setPersonalBest] = useState<PersonalBest | null>(null);
+    // 🪙 Couch Coins just earned (for a toast)
+    const [coinsEarned, setCoinsEarned] = useState<{ amount: number; at: number } | null>(null);
     const lastSig = useRef('');
     const lastCrewSig = useRef('');
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -51,13 +53,15 @@ export const useGroup = (groupId: string) => {
                 updatedGroup.players.map((p) => p.id + p.name),
                 updatedGroup.lastResult?.key ?? '',
                 updatedGroup.recordNews?.key ?? '',
+                updatedGroup.looks?.[uid] ?? null,
             ]);
             if (sig === lastSig.current) return;
             lastSig.current = sig;
             if (timer.current) clearTimeout(timer.current);
             timer.current = setTimeout(async () => {
-                const best = await syncAllTime(updatedGroup, uid);
-                if (best) setPersonalBest(best);
+                const news = await syncAllTime(updatedGroup, uid);
+                if (news?.best) setPersonalBest(news.best);
+                if (news?.coins) setCoinsEarned({ amount: news.coins, at: Date.now() });
             }, 1500);
         });
 
@@ -68,5 +72,12 @@ export const useGroup = (groupId: string) => {
         };
     }, [groupId]);
 
-    return { group, loading, personalBest, clearPersonalBest: () => setPersonalBest(null) };
+    return {
+        group,
+        loading,
+        personalBest,
+        clearPersonalBest: () => setPersonalBest(null),
+        coinsEarned,
+        clearCoinsEarned: () => setCoinsEarned(null),
+    };
 };

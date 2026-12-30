@@ -1,11 +1,12 @@
 // The lobby. Teams come from the session ("👥 Play as Teams" in the game
 // menu): the first of the two becomes ☀️ Team Sun, the second 🌙 Team Moon. The
-// host picks how many expeditions, or goes back to edit the teams.
+// host picks Easy or Hard and how many expeditions, or goes back to edit
+// the teams.
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useState } from 'react';
-import type { Group } from '../../../shared/types';
-import { DEFAULT_EXPEDITIONS, EXPEDITION_OPTIONS, TEAM_IDS } from '../logic/engine';
-import { rrfSetExpeditions, sessionTeams, startRrf } from '../logic/game';
+import type { Group, RrfDifficulty } from '../../../shared/types';
+import { DEFAULT_DIFFICULTY, DEFAULT_EXPEDITIONS, DIFFICULTIES, EXPEDITION_OPTIONS, RULES as TUNING, TEAM_IDS } from '../logic/engine';
+import { rrfSetDifficulty, rrfSetExpeditions, sessionTeams, startRrf } from '../logic/game';
 import Ruin from '../components/Ruin';
 import { GoldButton, GhostButton } from '../components/Bits';
 import { CARVED, RR, TEAM } from '../theme';
@@ -13,20 +14,30 @@ import HowToPlay from '../../../shared/components/HowToPlay';
 
 type Props = { group: Group; playerId: string; onEditTeams: () => void };
 
-const RULES = [
-    'Your two teams race through the same crumbling ruin: three doors, then the treasure.',
-    'At each door one of you holds the 🔑 key and sees the lock. Everyone else holds a page of clues, but can’t see the lock. Talk!',
-    'The key passes on at every door. Open fast: every 5 seconds left is a 💎 gem.',
-    'A wrong push costs 2 gems. Two wrong pushes, or running out of time, and the roof comes down… unless a teammate throws your one 🪢 rope.',
-    'Between doors, spend 3 gems to send a 🌋 tremor and shake the other team’s lock.',
-    'Open the vault, then every one of you must hold the chest together. The other team can stop you once, if all of them hold together first.',
-    '🏆 Score: gems left + 25 for the treasure. Winning team 10 pts each, the others 4.',
-];
+const ropeWord = (n: number) => (n === 1 ? 'your one 🪢 rope' : `one of your ${n} 🪢 ropes`);
+const pushWord = (n: number) => ['', 'One wrong push', 'Two wrong pushes', 'Three wrong pushes'][n] ?? `${n} wrong pushes`;
+const rulesFor = (d: RrfDifficulty) => {
+    const r = TUNING[d];
+    return [
+        'Your two teams race through the same crumbling ruin: three doors, then the treasure.',
+        'At each door one of you holds the 🔑 key and sees the lock. Everyone else holds a page of clues, but can’t see the lock. Talk!',
+        'The key passes on at every door. Open fast: every 5 seconds left is a 💎 gem.',
+        `A wrong push costs ${r.strikeGems} gem${r.strikeGems === 1 ? '' : 's'}. ${pushWord(r.strikesToFall)} at a door, or running out of time, and the roof comes down… unless a teammate throws ${ropeWord(r.ropes)}.`,
+        'Between doors, spend 3 gems to send a 🌋 tremor and shake the other team’s lock.',
+        'Open the vault, then every one of you must hold the chest together. The other team can stop you once, if all of them hold together first.',
+        '🏆 Score: gems left + 25 for the treasure. Winning team 10 pts each, the others 2.',
+    ];
+};
+export const DIFFICULTY_INFO: Record<RrfDifficulty, { label: string; sub: string }> = {
+    easy: { label: '🙂 Easy', sub: 'Smaller locks, 2 min a door, 2 ropes' },
+    hard: { label: '🔥 Hard', sub: 'Bigger locks, trick clues, 1 rope' },
+};
 
 export default function RrfLobbyScreen({ group, playerId, onEditTeams }: Props) {
     const isHost = group.hostId === playerId;
     const from = sessionTeams(group);
     const expeditions = group.rrfLobby?.expeditions ?? DEFAULT_EXPEDITIONS;
+    const difficulty = group.rrfLobby?.difficulty ?? DEFAULT_DIFFICULTY;
     const [starting, setStarting] = useState(false);
     const [problem, setProblem] = useState<string | null>(null);
     const nameOf = (id: string) => (id === playerId ? 'You' : group.players.find((p) => p.id === id)?.name ?? 'Someone');
@@ -61,7 +72,7 @@ export default function RrfLobbyScreen({ group, playerId, onEditTeams }: Props) 
         >
             <Text style={styles.title}>Race Before the Roof Falls!</Text>
             <Text style={styles.sub}>Two teams. Three doors. One treasure. The walls are already shaking.</Text>
-            <HowToPlay game="roof-race" details={RULES} theme={{ text: RR.sand, muted: RR.sandMuted, accent: RR.gold, sheet: RR.bg, panel: RR.panel, sheetText: RR.sand, sheetMuted: RR.sandMuted, numberText: RR.goldInk }} />
+            <HowToPlay game="roof-race" details={rulesFor(difficulty)} theme={{ text: RR.sand, muted: RR.sandMuted, accent: RR.gold, sheet: RR.bg, panel: RR.panel, sheetText: RR.sand, sheetMuted: RR.sandMuted, numberText: RR.goldInk }} />
 
             {from.ok ? (
                 <>
@@ -107,6 +118,19 @@ export default function RrfLobbyScreen({ group, playerId, onEditTeams }: Props) 
                 </View>
             )}
 
+            <Text style={styles.label}>DIFFICULTY</Text>
+            <View style={styles.row}>
+                {DIFFICULTIES.map((d) => {
+                    const on = difficulty === d;
+                    return (
+                        <TouchableOpacity key={d} style={[styles.opt, on && styles.optOn]} disabled={!isHost} onPress={() => rrfSetDifficulty(group.id, playerId, d)}>
+                            <Text style={[styles.optMid, on && { color: RR.gold }]}>{DIFFICULTY_INFO[d].label}</Text>
+                            <Text style={[styles.optSub, styles.optSubWide]}>{DIFFICULTY_INFO[d].sub}</Text>
+                        </TouchableOpacity>
+                    );
+                })}
+            </View>
+
             <Text style={styles.label}>EXPEDITIONS</Text>
             <View style={styles.row}>
                 {EXPEDITION_OPTIONS.map((n) => {
@@ -145,6 +169,8 @@ const styles = StyleSheet.create({
     optOn: { borderColor: RR.gold, backgroundColor: RR.panelHi },
     optBig: { color: RR.sand, fontSize: 22, fontWeight: '900' },
     optSub: { color: RR.sandDim, fontSize: 11, fontWeight: '700' },
+    optMid: { color: RR.sand, fontSize: 18, fontWeight: '900' },
+    optSubWide: { textAlign: 'center', paddingHorizontal: 8, marginTop: 2 },
     rule: { color: RR.sand, fontSize: 14, lineHeight: 20 },
     problem: { color: RR.danger, textAlign: 'center', fontWeight: '800' },
     waiting: { color: RR.sandMuted, textAlign: 'center', paddingVertical: 8 },
