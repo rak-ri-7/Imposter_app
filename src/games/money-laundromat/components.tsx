@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, StyleProp } from "react-native";
 import type { Group, MlGameState } from "../../shared/types";
 import { ML, SEAT_COLORS, display, semi, typed, rupees } from "./theme";
+import * as R from "./logic/rules";
 
 export const seatColor = (gs: MlGameState, id: string) => SEAT_COLORS[Math.max(0, gs.order.indexOf(id)) % SEAT_COLORS.length];
 
@@ -31,6 +32,11 @@ export function PlayerStrip({ gs, group, playerId, highlight }: { gs: MlGameStat
             <Text style={semi(12)} numberOfLines={1}>{name}</Text>
             <View style={styles.white}><Text style={semi(11, ML.ink)}>{rupees(gs.white[id] ?? 0)}</Text></View>
             {wash && <View style={styles.black}><Text style={semi(11, "#E7E7E7")}>{rupees(gs.black[id] ?? 0)}</Text></View>}
+            {R.usesPasses(gs) && (
+              <View style={[styles.passes, R.passesOf(gs, id) <= 1 && styles.passesLow]}>
+                <Text style={semi(11, R.passesOf(gs, id) <= 1 ? "#FFF" : ML.ink)}>🎟️ {R.passesOf(gs, id)}</Text>
+              </View>
+            )}
           </View>
         );
       })}
@@ -140,6 +146,8 @@ const styles = StyleSheet.create({
   chipLit: { borderColor: ML.soap },
   white: { alignSelf: "stretch", backgroundColor: ML.machine, borderRadius: 6, alignItems: "center", paddingVertical: 2 },
   black: { alignSelf: "stretch", backgroundColor: ML.black, borderColor: ML.blackEdge, borderWidth: 1, borderRadius: 6, alignItems: "center", paddingVertical: 2 },
+  passes: { alignSelf: "stretch", backgroundColor: "#FFF3C4", borderColor: "#D9B44A", borderWidth: 1, borderRadius: 6, alignItems: "center", paddingVertical: 2 },
+  passesLow: { backgroundColor: "#D64545", borderColor: "#9E2B2B" },
   key: { flexDirection: "row", justifyContent: "center", gap: 14 },
   keyItem: { flexDirection: "row", alignItems: "center", gap: 5 },
   swatch: { width: 10, height: 10, borderRadius: 3 },

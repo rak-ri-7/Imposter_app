@@ -42,7 +42,7 @@ export default function MlFinalScreen({ group, gs, playerId }: Props) {
       />
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={{ alignItems: "center", gap: 4 }}>
-          <Text style={semi(14, ML.muted)}>{gs.endedEarly ? "Closed early" : gs.endReason === "broke" ? "Closing time: nobody could afford another machine" : "Closing time"}</Text>
+          <Text style={semi(14, ML.muted)}>{gs.endedEarly ? "Closed early" : gs.endReason === "broke" ? (gs.mode === "tender" ? "Closing time: no tender passes left" : "Closing time: nobody could afford another machine") : "Closing time"}</Text>
           <Text style={[display(34, ML.soap), { textAlign: "center" }]}>
             {top && top.white > 0 ? `${top.playerId === playerId ? "You" : nameOf(top.playerId)} ${top.playerId === playerId ? "come" : "comes"} out cleanest` : "Nobody came out clean"}
           </Text>

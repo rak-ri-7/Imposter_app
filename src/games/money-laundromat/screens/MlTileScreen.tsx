@@ -1,7 +1,7 @@
 // src/games/money-laundromat/screens/MlTileScreen.tsx
 // One machine, start to finish: bidding, answering in line, the result.
 import { useState } from "react";
-import { View, Text, ScrollView, StyleSheet } from "react-native";
+import { View, Text, ScrollView, StyleSheet, Alert } from "react-native";
 import { QUIZ_CATEGORIES } from "../../../shared/quiz";
 import type { Group, MlGameState, MlTry } from "../../../shared/types";
 import { padBottom, useBottomInset } from "../../../shared/hooks/useSafeBottom";
@@ -44,7 +44,7 @@ function Bidding({ group, gs, playerId, now, category }: Part) {
   const [busy, setBusy] = useState(false);
   const inGame = gs.order.includes(playerId);
 
-  const bid = async (amount: number) => {
+  const send = async (amount: number) => {
     if (busy) return;
     setBusy(true);
     try {
@@ -53,17 +53,31 @@ function Bidding({ group, gs, playerId, now, category }: Part) {
       setBusy(false);
     }
   };
+  // Wash Cycle: past 2× the machine, ask first.
+  const cap = R.capFor(cur.value);
+  const bid = (amount: number) => {
+    if (!wash || amount <= cap) return send(amount);
+    Alert.alert(
+      `Go over ${R.WASH_CAP_TIMES}×?`,
+      `Bid ${rupees(amount)} on a ${rupees(cur.value)} machine? If you win the bid, ${rupees(amount)} of black money goes in the wash, right or wrong.`,
+      [
+        { text: "Not that high", style: "cancel" },
+        { text: `Bid ${rupees(amount)}`, style: "destructive", onPress: () => send(amount) },
+      ],
+    );
+  };
 
-  // Quick bids: one step, two steps, or straight to the cap / floor.
+  // Quick bids: one step, two steps, or the biggest jump allowed / the floor.
   const one = lim.next;
   const two = wash ? Math.min(lim.limit, lim.next + lim.step) : Math.max(lim.limit, lim.next - lim.step);
   const far = lim.limit;
+  const passes = R.passesOf(gs, playerId);
   const mainLabel = !best ? (wash ? `Bid ${rupees(one)}` : `Take it for ${rupees(one)}`) : wash ? `Raise to ${rupees(one)}` : `Undercut to ${rupees(one)}`;
   const passers = gs.order.filter((id) => cur.passed?.[id] && !cur.bids[id]);
 
   return (
     <>
-      <QuestionCard gs={gs} category={category} stamp={wash ? `Cap ${rupees(R.capFor(cur.value))}` : "OPEN"}>
+      <QuestionCard gs={gs} category={category} stamp={wash ? `${R.WASH_CAP_TIMES}× ${rupees(cap)}` : "OPEN"}>
         <View style={wash ? styles.grid : { gap: 6 }}>
           {cur.options.map((o, i) =>
             gs.answerMode === "options" ? (
@@ -80,7 +94,7 @@ function Bidding({ group, gs, playerId, now, category }: Part) {
 
       <View style={styles.panel}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-          <Countdown left={left} total={R.BID_OPEN_MS} size={74} />
+          <Countdown left={left} total={wash ? R.BID_OPEN_MS : R.TENDER_BID_MS} size={74} />
           <View style={{ flex: 1, gap: 3 }}>
             <Text style={semi(12, ML.muted)}>{wash ? "Top bid" : "Lowest bid · pays if right"}</Text>
             <Text style={display(30)}>{best ? rupees(best.amount) : "No bids yet"}</Text>
@@ -125,7 +139,7 @@ function Bidding({ group, gs, playerId, now, category }: Part) {
             {lim.canBid && (
               <View style={{ flexDirection: "row", gap: 8 }}>
                 {two !== one && <Btn kind="plain" style={{ flex: 1 }} label={rupees(two)} onPress={() => bid(two)} disabled={busy} />}
-                {far !== two && far !== one && <Btn kind="plain" style={{ flex: 1 }} label={`${wash ? "Max" : "Floor"} ${rupees(far)}`} onPress={() => bid(far)} disabled={busy} />}
+                {far !== two && far !== one && <Btn kind="plain" style={{ flex: 1 }} label={`${wash ? (far > cap ? "⚠️ " : "Jump ") : "Floor "}${rupees(far)}`} onPress={() => bid(far)} disabled={busy} />}
                 <Btn kind="ghost" style={{ flex: 1 }} label={cur.bids[playerId] ? "Stay" : "Pass"} onPress={() => mlPass(group.id, playerId)} disabled={busy} />
               </View>
             )}
@@ -135,8 +149,18 @@ function Bidding({ group, gs, playerId, now, category }: Part) {
                 <Text style={display(14)}>{rupees(gs.black[playerId] ?? 0)}</Text>
               </View>
             )}
+            {R.usesPasses(gs) && (
+              <View style={styles.blackRow}>
+                <Text style={semi(13, ML.machineFrame)}>Your tender passes</Text>
+                <Text style={display(14)}>{passes === 0 ? "None left" : `${"🎟️".repeat(Math.min(passes, 6))} ${passes} left`}</Text>
+              </View>
+            )}
             <Text style={[semi(11, ML.muted), { textAlign: "center" }]}>
-              {wash ? "Win the bid and it goes in the wash. Right: it comes back white. Wrong: it's seized." : "Lowest bid gets the job. A wrong answer costs nothing: it passes down the line."}
+              {wash
+                ? `Win the bid and it goes in the wash. Right: it comes back white. Wrong: it's seized. Past ${R.WASH_CAP_TIMES}× is allowed, but think twice.`
+                : R.usesPasses(gs)
+                  ? "The clock doesn't stop for new bids. Lowest bid answers with a tender pass: right keeps it, wrong loses it."
+                  : "The clock doesn't stop for new bids. Lowest bid gets the job; a miss passes down the line."}
             </Text>
           </View>
         ) : (
@@ -153,7 +177,7 @@ const missLine = (gs: MlGameState, t: MlTry, nameOf: (id: string) => string, pla
   const said = t.timedOut ? "ran out of time" : typeof t.option === "number" ? `said ${gs.current!.options[t.option]?.text}` : "got it wrong";
   return gs.mode === "wash"
     ? { title: `Raid! ${who} ${said}`, line: `${rupees(t.amount)} of black money seized` }
-    : { title: `Job botched: ${who} ${said}`, line: "No money lost. It passes down the line." };
+    : { title: `Job botched: ${who} ${said}`, line: R.usesPasses(gs) ? "A tender pass lost, no money. It passes down the line." : "No money lost. It passes down the line." };
 };
 
 function Answering({ group, gs, playerId, now, category }: Part) {

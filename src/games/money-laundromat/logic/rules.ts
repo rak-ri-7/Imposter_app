@@ -9,9 +9,13 @@
 //     money, used only for bids, and never topped up. The highest bid answers.
 //     Answering spends the bid, right or wrong. Right: it comes back as white
 //     money (the score). Wrong: it's seized, and the next highest bidder tries.
+//     2× the machine is a warning line, not a wall: bids can go past it (the
+//     phone asks first), up to your black money. One raise can add at most
+//     half the machine's value, so nobody can snap straight to the top.
 //  📉 Lowest Bid ('tender'): the machine's value is the most it pays. Players
-//     undercut each other; the lowest bid answers. Right pays the bid. Wrong
-//     costs nothing, and the next lowest bidder tries.
+//     undercut each other; the lowest bid answers. Right pays the bid. Bidding
+//     runs on a fixed clock that never resets. Answering spends one of your
+//     tender passes: right keeps it, wrong loses it. No passes, no bidding.
 //
 // In both, a wrong answer costs nothing beyond the bid itself, so people bid.
 // At most MAX_TRIES players answer a machine; if they all miss (or nobody
@@ -23,12 +27,16 @@ import type { QuizCategory } from '../../../shared/quiz';
 // ── NUMBERS ─────────────────────────────────────────────────────────
 export const BLACK_MONEY_START = 50_000;
 export const BLACK_MONEY_BOARD_SHARE = 1.5; // small games get more: at least 1.5× the board, shared out
-export const WASH_CAP_TIMES = 2;        // a Wash Cycle bid can go up to 2× the machine
+export const WASH_CAP_TIMES = 2;        // Wash Cycle: past 2× the machine, the phone asks before raising
+export const JUMP_SHARE = 0.5;          // Wash Cycle: one raise adds at most half the machine's value
 export const TENDER_FLOOR_SHARE = 0.2;  // a Lowest Bid can't go under 20% of the machine
 export const STEP_SHARE = 0.1;          // bids move in steps of 10% of the machine
 export const MAX_TRIES = 2;             // the best two bidders get a go; then it's unsold
 
 export const BID_OPEN_MS = 15_000;      // time to read the question and bid
+export const TENDER_BID_MS = 12_000;    // Lowest Bid: a fixed clock; bids don't add time
+export const TENDER_PASSES = 5;         // Lowest Bid: passes each player starts with
+export const TENDER_PASSES_SMALL = 4;   // on a Quick board, or with 7 or more players
 export const BID_BUMP_MS = 5_000;       // a new bid keeps bidding open at least this long
 export const BID_HARD_STOP_MS = 40_000; // bidding never runs longer than this
 export const ANSWER_MS = 20_000;        // time to answer
@@ -44,13 +52,21 @@ export const MODE_INFO: Record<MlMode, { name: string; short: string; blurb: str
     tender: {
         name: 'Lowest Bid',
         short: 'Undercut',
-        blurb: 'Bid the price down. Lowest bid answers and gets paid what they bid.',
+        blurb: 'Bid the price down, fast. Lowest bid answers and gets paid what they bid. A miss costs a tender pass.',
     },
 };
 
 // ── BIDDING LIMITS ──────────────────────────────────────────────────
 export const stepFor = (value: number) => Math.max(100, Math.round((value * STEP_SHARE) / 100) * 100);
-export const capFor = (value: number) => value * WASH_CAP_TIMES;
+export const capFor = (value: number) => value * WASH_CAP_TIMES;   // the warning line
+export const jumpFor = (value: number) => {
+    const step = stepFor(value);
+    return Math.max(step, Math.floor((value * JUMP_SHARE) / step) * step);
+};
+export const startingPasses = (size: QuizBoardSize, players: number) => (size === 'quick' || players >= 7 ? TENDER_PASSES_SMALL : TENDER_PASSES);
+// A Lowest Bid game started before passes existed has none stored: it plays on without them.
+export const usesPasses = (gs: MlGameState) => gs.mode === 'tender' && !!gs.passes;
+export const passesOf = (gs: MlGameState, id: string) => (usesPasses(gs) ? gs.passes![id] ?? 0 : Infinity);
 export const floorFor = (value: number) => Math.max(stepFor(value), Math.round((value * TENDER_FLOOR_SHARE) / 100) * 100);
 
 const bidEntries = (cur: MlCurrent) => Object.entries(cur.bids ?? {});
@@ -75,7 +91,7 @@ export type BidLimits = {
     canBid: boolean;
     reason?: string;    // why not, for the screen
     next: number;       // the smallest raise / biggest undercut you can make now
-    limit: number;      // Wash Cycle: the most you can bid; Lowest Bid: the floor
+    limit: number;      // Wash Cycle: the most you can bid now (jump limit or black money); Lowest Bid: the floor
     step: number;
     leading: boolean;   // you hold the best bid already
 };
@@ -91,15 +107,16 @@ export const bidLimits = (gs: MlGameState, playerId: string): BidLimits => {
     if (cur.passed?.[playerId]) return { ...none, step, leading, reason: 'You passed' };
     if (gs.mode === 'wash') {
         const black = gs.black[playerId] ?? 0;
-        const limit = Math.min(capFor(cur.value), Math.floor(black / step) * step);
+        const limit = Math.min((best ? best.amount : cur.value) + jumpFor(cur.value), Math.floor(black / step) * step);
         const next = best ? best.amount + step : cur.value;
         if (leading) return { canBid: false, next, limit, step, leading, reason: 'Your bid is on top' };
         if (black < cur.value) return { canBid: false, next, limit, step, leading, reason: 'Not enough black money for this machine' };
-        if (next > limit) return { canBid: false, next, limit, step, leading, reason: next > capFor(cur.value) ? 'Bid is at the cap' : 'Not enough black money to raise' };
+        if (next > limit) return { canBid: false, next, limit, step, leading, reason: 'Not enough black money to raise' };
         return { canBid: true, next, limit, step, leading };
     }
     const floor = floorFor(cur.value);
     const next = best ? best.amount - step : cur.value;
+    if (passesOf(gs, playerId) <= 0) return { canBid: false, next, limit: floor, step, leading, reason: 'No tender passes left' };
     if (leading) return { canBid: false, next, limit: floor, step, leading, reason: 'Your bid is the lowest' };
     if (next < floor) return { canBid: false, next, limit: floor, step, leading, reason: 'Bid is at the floor' };
     return { canBid: true, next, limit: floor, step, leading };
@@ -149,6 +166,7 @@ export const newGame = (o: {
         o.mode === 'wash'
             ? Object.fromEntries(o.order.map((id) => [id, startingBlack(o.tiles.reduce((n, t) => n + t.value, 0), o.order.length)]))
             : {},
+    ...(o.mode === 'tender' ? { passes: Object.fromEntries(o.order.map((id) => [id, startingPasses(o.size, o.order.length)])) } : {}),
     rounds: [],
 });
 
@@ -171,14 +189,14 @@ export const pickTile = (
         ...question,
         value: tile.value,
         openedAt: now,
-        hardStopAt: now + BID_HARD_STOP_MS,
+        hardStopAt: now + (gs.mode === 'tender' ? TENDER_BID_MS : BID_HARD_STOP_MS),
         bids: {},
         passed: {},
         tries: [],
         knocked: [],
     };
     if (!current.alsoAccepted) delete current.alsoAccepted;
-    return { ...gs, phase: 'bidding', current, endsAt: now + BID_OPEN_MS };
+    return { ...gs, phase: 'bidding', current, endsAt: now + (gs.mode === 'tender' ? TENDER_BID_MS : BID_OPEN_MS) };
 };
 
 // ── BID / PASS ──────────────────────────────────────────────────────
@@ -186,7 +204,8 @@ export const placeBid = (gs: MlGameState, playerId: string, amount: number, now:
     if (!gs.current || now >= (gs.endsAt ?? 0)) return null;
     if (!validBid(gs, playerId, amount)) return null;
     const cur = gs.current;
-    const endsAt = Math.min(cur.hardStopAt, Math.max(gs.endsAt ?? now, now + BID_BUMP_MS));
+    // Wash Cycle: a bid keeps bidding open a little longer. Lowest Bid: the clock never moves.
+    const endsAt = gs.mode === 'tender' ? gs.endsAt : Math.min(cur.hardStopAt, Math.max(gs.endsAt ?? now, now + BID_BUMP_MS));
     return { ...gs, endsAt, current: { ...cur, bids: { ...cur.bids, [playerId]: { amount, at: now } } } };
 };
 
@@ -212,14 +231,16 @@ export const closeBidding = (gs: MlGameState, now: number, present?: string[]): 
 };
 
 // The next player in line steps up. In Wash Cycle their bid goes in the wash
-// now: it's spent whether they're right or wrong.
+// now: it's spent whether they're right or wrong. In Lowest Bid they hand in
+// a tender pass; a right answer gives it back (see settle).
 const startTry = (gs: MlGameState, tryIndex: number, now: number): MlGameState => {
     const cur = gs.current!;
     const id = cur.line![tryIndex];
     const amount = cur.bids[id].amount;
     const black = gs.mode === 'wash' ? { ...gs.black, [id]: (gs.black[id] ?? 0) - amount } : gs.black;
+    const passes = usesPasses(gs) ? { ...gs.passes, [id]: Math.max(0, passesOf(gs, id) - 1) } : gs.passes;
     const wait = gs.answerMode === 'spoken' ? SPOKEN_WAIT_MS : ANSWER_MS;
-    return { ...gs, phase: 'answering', black, endsAt: now + wait, current: { ...cur, tryIndex } };
+    return { ...gs, phase: 'answering', black, ...(passes ? { passes } : {}), endsAt: now + wait, current: { ...cur, tryIndex } };
 };
 
 export const answeringNow = (gs: MlGameState): { playerId: string; amount: number } | null => {
@@ -290,6 +311,8 @@ const settle = (gs: MlGameState, winnerId: string | null, now: number): MlGameSt
     const cur = gs.current!;
     const paid = winnerId ? cur.bids[winnerId].amount : 0;
     const white = winnerId ? { ...gs.white, [winnerId]: (gs.white[winnerId] ?? 0) + paid } : gs.white;
+    // Lowest Bid: a right answer keeps your tender pass
+    const passes = usesPasses(gs) && winnerId ? { ...gs.passes, [winnerId]: passesOf(gs, winnerId) + 1 } : gs.passes;
     const tiles = gs.tiles.map((t, i) => (i === cur.tileIndex ? { ...t, used: true, winnerId } : t));
     const round: MlRound = {
         tileIndex: cur.tileIndex,
@@ -305,6 +328,7 @@ const settle = (gs: MlGameState, winnerId: string | null, now: number): MlGameSt
         ...gs,
         phase: 'result',
         white,
+        ...(passes ? { passes } : {}),
         tiles,
         rounds: [...gs.rounds, round],
         endsAt: now + RESULT_MS,
@@ -329,12 +353,14 @@ export const tilesLeft = (gs: MlGameState) => gs.tiles.filter((t) => !t.used).le
 
 // Wash Cycle: can anyone still in the game afford to open a machine that's
 // left? (A bid starts at the machine's value.) Lowest Bid has no budget.
+// Lowest Bid: does anyone still in the game have a tender pass?
 export const anyoneCanBuy = (gs: MlGameState, present?: string[]): boolean => {
-    if (gs.mode !== 'wash') return true;
+    const here = (id: string) => !present || present.includes(id);
     const left = gs.tiles.filter((t) => !t.used);
     if (left.length === 0) return false;
+    if (gs.mode === 'tender') return !usesPasses(gs) || gs.order.some((id) => here(id) && passesOf(gs, id) > 0);
     const cheapest = Math.min(...left.map((t) => t.value));
-    return gs.order.some((id) => (!present || present.includes(id)) && (gs.black[id] ?? 0) >= cheapest);
+    return gs.order.some((id) => here(id) && (gs.black[id] ?? 0) >= cheapest);
 };
 
 export const toBoard = (gs: MlGameState, now: number, present?: string[]): MlGameState | null => {

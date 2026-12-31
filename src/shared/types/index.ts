@@ -1055,103 +1055,12 @@ export type QuizBoardGameState = {
 
 
 // ── ⚖️ COURT OF THIEVES ─────────────────────────────────────────────
-// Hidden roles + a blackout heist + secret deals. Every purse holds real
-// and fake (counterfeit) rupees; only real rupees count at the end. The
-// Thief's payday is fake. See games/court-of-thieves/logic/engine.ts.
-export type CotRole = 'thief' | 'police' | 'judge' | 'advocate' | 'citizen';
-export type CotMoney = { real: number; fake: number };
-export type CotPhase = 'roles' | 'outage' | 'lights' | 'deals' | 'arrest' | 'trial' | 'verdict' | 'roundEnd' | 'over';
-// Where the Thief is: 'home' (their own seat) or a player's id (at that bag).
-export type CotSpot = string;
-export type CotHeistAction =
-    | { k: 'move'; from: CotSpot; to: CotSpot; mode: 'walk' | 'tiptoe'; at: number; until: number }
-    | { k: 'take'; bag: string; amount: number; at: number; until: number }
-    | { k: 'plant'; bag: string; amount: number; at: number; until: number };
-export type CotOfferKind = 'hush' | 'demand' | 'reveal';
-export type CotOfferStatus = 'open' | 'now' | 'later' | 'refused' | 'failed';
-export type CotMsg = {
-    id: string;
-    from: string;                     // playerId
-    at: number;
-    tpl: string;                      // template id (logic/templates.ts)
-    amount?: number;
-    about?: string;                   // a player the message names
-    offer?: { kind: CotOfferKind; status: CotOfferStatus };
-};
-export type CotThread = {
-    id: string;
-    a: string;                        // started it
-    b: string;                        // received it
-    to: string;                       // how A addressed B: a role ('thief'…), 'witness', or 'player'
-    bKnowsA?: boolean;                // B has learned who A is
-    aKnowsB?: boolean;                // A has learned who B is (true when addressed by name)
-    msgs: CotMsg[];
-};
-export type CotPromise = { from: string; to: string; amount: number; why: string };
-export type CotSpeaker = { id: string; as: 'police' | 'advocate' | 'accused' };
-export type CotTrial = {
-    accused: string;
-    policeId: string;
-    judgeId: string;                  // the Judge, or the Advocate standing in if the Judge is on trial
-    speakers: CotSpeaker[];           // in order; the accused always speaks last
-    turn: number;
-};
-export type CotPayout = { id: string; amount: number; why: string };   // + gained, − lost
-export type CotRoundResult = {
-    round: number;
-    thiefId: string;
-    caught: boolean;                  // red-handed (someone flagged them and the Police / Judge acted on it)
-    stranded?: boolean;               // still out of their seat at lights-on (the game doesn't call it)
-    caughtBy?: string;                // who spotted and arrested / convicted them
-    seen: boolean;                    // the thief was visible in the early-lights window
-    witnessIds: string[];
-    stolen: Record<string, number>;   // victim -> rupees taken (net, after the round)
-    planted: Record<string, CotMoney>;// target -> money planted
-    loot: CotMoney;                   // what reached the Thief's purse
-    before: Record<string, number>;   // balances shown before the outage
-    after: Record<string, number>;    // balances shown at lights-on (then after the round)
-    notes: string[];
-    // the court (stage 2)
-    policeId?: string;
-    accused?: string | null;          // null = no arrest
-    judgeId?: string;
-    guilty?: boolean;
-    convicted?: boolean;              // the real Thief, found guilty
-    payouts?: CotPayout[];
-};
+// The game itself runs live on the game server (live-worker/, rules in
+// games/cot-live/sim/game.ts). The group doc only remembers which finished
+// sessions have already paid the leaderboard, so each pays once.
 export type CotGameState = {
     game: 'court-of-thieves';
-    phase: CotPhase;
-    round: number;
-    roundsTotal: number;
-    dealMs: number;
-    seats: string[];                  // seating order round the room (also the colour order)
-    roles: Record<string, CotRole>;   // this round
-    purse: Record<string, CotMoney>;
-    phaseEndsAt?: number;             // server-clock ms when a timed phase ends
-    // the outage
-    outageAt?: number;                // lights go out (server ms)
-    lightsAt?: number;                // lights come back
-    flashes?: number[];               // ⚡ lightning (server ms)
-    witnessIds?: string[];            // early lights, 3 s before lightsAt
-    heist?: CotHeistAction[];
-    // the deal phase
-    threads?: CotThread[];
-    lastSentAt?: Record<string, number>;
-    promises?: CotPromise[];          // "pay on acquittal"
-    supporters?: Record<string, boolean>; // took money from the Thief this round
-    thiefPaid?: Record<string, CotMoney>;  // what each one got from the Thief (paid now)
-    // the court
-    picks?: Record<string, string>;   // everyone's secret suspect ('none' = nobody); only the Police's arrests
-    trial?: CotTrial;
-    roundStartPurse?: Record<string, CotMoney>; // before this round's payday (to undo an abandoned round)
-    preHeistPurse?: Record<string, CotMoney>;   // before the heist, while a stranded Thief may still be flagged
-    flags?: { by: string; choice: 'arrest' | 'convict' | 'bribe' | 'tip'; at: number }[]; // who spotted a stranded Thief, and what they did
-    last?: CotRoundResult;
-    history?: CotRoundResult[];
-    seq: number;
-    endedEarly?: boolean;
-    pointsAwarded?: boolean;
+    awarded: string[];                  // session keys already paid (newest last)
 };
 
 
@@ -1387,7 +1296,8 @@ export type MlGameState = {
     white: Record<string, number>;  // score
     black: Record<string, number>;  // Wash Cycle only: left to bid
     rounds: MlRound[];
-    endReason?: 'broke';            // Wash Cycle: nobody could afford a machine that was left
+    passes?: Record<string, number>;   // Lowest Bid: tender passes left (absent in games from before passes)
+    endReason?: 'broke';            // nobody could afford a machine (Wash Cycle) or had a tender pass left (Lowest Bid)
     endedEarly?: boolean;
     pointsAwarded?: boolean;
 };

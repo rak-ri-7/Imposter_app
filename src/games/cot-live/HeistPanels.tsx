@@ -40,7 +40,7 @@ const LINES = ["I know what you did.", "Leave my locker alone.", "I'll pay for y
 type Open = null | "here" | "shop" | "trader" | "phone" | "inbox" | "rattle" | "summons";
 type Focus = (p: { x: number; y: number } | null) => void;
 
-export default function HeistPanels({ conn, onFocus }: { conn: LiveConnection; onFocus?: Focus }) {
+export default function HeistPanels({ conn, onFocus, points }: { conn: LiveConnection; onFocus?: Focus; points?: Record<string, number> }) {
   const g = conn.game;
   const [open, setOpen] = useState<Open>(null);
   const [from, setFrom] = useState<number | null>(null);
@@ -57,7 +57,8 @@ export default function HeistPanels({ conn, onFocus }: { conn: LiveConnection; o
 
   useEffect(() => {
     const ev = g?.events.filter((e) => e.at > seenEvent.current).pop();
-    if (ev) { seenEvent.current = ev.at; setToast(ev.text); }
+    // in the lobby the screen itself says what to do (the host starts the heist)
+    if (ev) { seenEvent.current = ev.at; if (g?.phase !== "lobby") setToast(ev.text); }
   }, [g?.events]);
   useEffect(() => { if (conn.toast) { setToast(conn.toast); conn.toast = null; } });
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3800); return () => clearTimeout(t); }, [toast]);
@@ -323,7 +324,7 @@ export default function HeistPanels({ conn, onFocus }: { conn: LiveConnection; o
         </View>
       ) : null}
 
-      {g.phase === "over" && g.totals ? <Final g={g} name={name} clock={clock} /> : null}
+      {g.phase === "over" && g.totals ? <Final g={g} name={name} clock={clock} points={points} /> : null}
     </>
   );
 
@@ -599,7 +600,7 @@ function CaseRow({ x, g, conn, name, ruler }: { x: CaseView; g: GameView; conn: 
 }
 
 // ── the final count ──────────────────────────────────────────────────
-function Final({ g, name, clock }: { g: GameView; name: (id: string) => string; clock: string }) {
+function Final({ g, name, clock, points }: { g: GameView; name: (id: string) => string; clock: string; points?: Record<string, number> }) {
   const rows = Object.entries(g.totals!).sort((a, b) => b[1] - a[1]);
   const c = g.court;
   return (
@@ -615,9 +616,13 @@ function Final({ g, name, clock }: { g: GameView; name: (id: string) => string; 
               <Text style={styles.rankN}>{i + 1}</Text>
               <Text style={styles.goodsName}>{name(id)}</Text>
               {g.roles?.[id] ? <View style={styles.roleChip}><Text style={styles.roleChipText}>{ROLE[g.roles[id]].icon} {ROLE[g.roles[id]].name}</Text></View> : null}
-              <Text style={styles.rankM}>{inr(t)}</Text>
+              <View style={{ alignItems: "flex-end" }}>
+                <Text style={styles.rankM}>{inr(t)}</Text>
+                {points?.[id] ? <Text style={styles.small}>+{points[id]} pts</Text> : null}
+              </View>
             </View>
           ))}
+          {points && !Object.values(points).some((p) => p > 0) ? <Small>No leaderboard points: fewer than 3 people played.</Small> : null}
         </Panel>
         {c ? (
           <Panel dots="pink" style={{ padding: 12, gap: 6 }}>

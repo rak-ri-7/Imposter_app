@@ -39,7 +39,6 @@ const GAME_SCREENS = new Set([
   "QuizBoardFlow",
   "ClashFlow",
   "HoldemFlow",
-  "CotFlow",
   "MtfFlow",
   "RrfFlow",
   "MlFlow",

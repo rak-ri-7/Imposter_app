@@ -45,7 +45,16 @@ const open = (mode: MlMode, answerMode: 'options' | 'spoken' = 'options') => R.p
   ok(R.placeBid(g, 'b', 3300, 2100) === null, 'you cannot raise your own top bid');
   g = R.placeBid(g, 'c', 4500, 3000)!;
   ok(!!g && R.bestBid('wash', g.current!)!.playerId === 'c', 'a jump raise in steps is fine');
-  ok(R.placeBid(g, 'd', 6300, 3000) === null, 'never past the cap');
+  ok(R.jumpFor(3000) === 1500 && R.bidLimits(g, 'd').limit === 6000, 'one raise adds at most half the machine');
+  ok(R.placeBid(g, 'd', 6300, 3000) === null, 'a jump bigger than that is refused');
+  // past 2×: allowed now, step by step (the phone asks first)
+  let over = R.placeBid(g, 'd', 6000, 3000)!;
+  ok(!!over && !R.biddingDone(over, 3000), 'a bid at 2× no longer ends bidding');
+  over = R.placeBid(over, 'b', 7500, 3100)!;
+  ok(!!over && R.bestBid('wash', over.current!)!.amount === 7500, 'raising past 2× works');
+  ok(R.bidLimits(over, 'c').limit === 9000, 'and can keep going in jumps of half the machine');
+  const rich = { ...over, black: { ...over.black, c: 8000 } };
+  ok(R.bidLimits(rich, 'c').limit === 7800, 'up to the black money you have');
   ok(g.endsAt === 1000 + R.BID_OPEN_MS, 'an early bid does not shorten the clock');
   const late = R.placeBid(g, 'd', 4800, 15_000)!;
   ok(late.endsAt === 15_000 + R.BID_BUMP_MS, 'a late bid keeps bidding open 5 s more');
@@ -190,6 +199,44 @@ const open = (mode: MlMode, answerMode: 'options' | 'spoken' = 'options') => R.p
   ok(R.endEarly(open('wash')) === null, 'not in the middle of bidding');
   const s = R.standings({ ...b, white: { a: 5000, b: 9000, c: 5000, d: 0 } });
   ok(s.map((r) => r.playerId + r.rank).join() === 'b1,a2,c2,d4', 'ranked by white money, ties share a place');
+}
+
+// ── Lowest Bid: tender passes and a fixed clock ─────────────────────
+{
+  ok(R.startingPasses('full', 5) === 5 && R.startingPasses('quick', 5) === 4 && R.startingPasses('full', 7) === 4, '5 passes, 4 on Quick or with 7+');
+  let g = open('tender');
+  ok(R.passesOf(g, 'a') === 4 && R.usesPasses(g), 'everyone starts with their passes');
+  ok(g.endsAt === 1000 + R.TENDER_BID_MS, 'bidding runs 12 seconds');
+  g = R.placeBid(g, 'b', 3000, 11_000)!;
+  ok(g.endsAt === 1000 + R.TENDER_BID_MS, 'a late bid does not add time');
+  g = R.placeBid(g, 'c', 2700, 12_000)!;
+  ok(R.placeBid(g, 'd', 2400, 13_000) === null, 'no bids after the clock');
+  // c answers: hands in a pass; right gives it back
+  let a = R.closeBidding(g, 13_000)!;
+  ok(R.answeringNow(a)!.playerId === 'c' && R.passesOf(a, 'c') === 3, 'answering hands in a pass');
+  const correct = a.current!.options.findIndex((o) => o.correct);
+  const right = R.answerOption(a, 'c', correct, 14_000)!;
+  ok(R.passesOf(right, 'c') === 4 && right.white.c === 2700, 'right: paid, pass kept');
+  // wrong: pass gone, next in line hands in theirs
+  const wrongOpt = a.current!.options.findIndex((o) => !o.correct);
+  const miss = R.answerOption(a, 'c', wrongOpt, 14_000)!;
+  ok(R.passesOf(miss, 'c') === 3 && R.answeringNow(miss)!.playerId === 'b' && R.passesOf(miss, 'b') === 3, 'wrong: pass gone, next bidder hands in one');
+  const both = R.answerTimedOut(miss, miss.endsAt!)!;
+  ok(both.phase === 'result' && R.passesOf(both, 'b') === 3 && R.passesOf(both, 'c') === 3, 'two misses: both passes gone');
+  // no passes: cannot bid
+  const empty = { ...open('tender'), passes: { a: 4, b: 0, c: 4, d: 4 } };
+  ok(!R.bidLimits(empty, 'b').canBid && R.bidLimits(empty, 'b').reason === 'No tender passes left', 'no passes, no bidding');
+  ok(R.stillBidding(empty).length === 3, 'and they do not hold up bidding');
+  // closing time when nobody has a pass
+  const res = R.closeBidding(open('tender'), open('tender').endsAt!)!;
+  const dry = R.toBoard({ ...res, passes: { a: 0, b: 0, c: 0, d: 0 } }, res.endsAt!)!;
+  ok(dry.phase === 'final' && dry.endReason === 'broke', 'nobody has a pass: closing time');
+  ok(R.toBoard({ ...res, passes: { a: 0, b: 0, c: 0, d: 1 } }, res.endsAt!, ['a', 'b', 'c'])!.phase === 'final', 'the only one with a pass has left: closing time');
+  // a game started before passes existed plays on without them
+  const old = { ...open('tender') } as any; delete old.passes;
+  ok(!R.usesPasses(old) && R.bidLimits(old, 'b').canBid, 'an older game: no passes needed');
+  const oldA = R.closeBidding(R.placeBid(old, 'b', 3000, 2000)!, old.endsAt)!;
+  ok(oldA.passes === undefined, 'and none get written');
 }
 
 // ── Budget for small games, and running out of money ────────────────

@@ -107,10 +107,9 @@ export function liveLine(group: Group, playerId: string): { text: string; mine?:
       if (s.phase === "showdown") return { text: `${h}Showdown!` };
       return { text: `${h}Picking cards` };
     }
-    case "court-of-thieves": {
-      const label: Record<string, string> = { roles: "Roles dealt", outage: "🌑 Lights out!", lights: "💡 Lights on", deals: "Making deals", arrest: "Arrests", trial: "⚖️ On trial", verdict: "The verdict", roundEnd: "Round over", over: "Final purses" };
-      return { text: s.phase === "over" ? label.over : `${of(s.round, s.roundsTotal)}${label[s.phase] ?? "Playing"}` };
-    }
+    case "court-of-thieves":
+      // the game runs live on the game server: tap back in to see it
+      return { text: "🌑 In the house" };
     case "match-the-following": {
       const label: Record<string, string> = { answer: "Writing answers", match: "Matching friends to answers", reveal: "The reveal", roundEnd: "Round scores", over: "Final scores" };
       return { text: s.phase === "over" ? label.over : `${of(s.round, s.roundsTotal)}${label[s.phase] ?? "Playing"}` };

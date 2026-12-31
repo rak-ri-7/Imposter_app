@@ -14,11 +14,12 @@ import { ML, display, semi, rupees } from "../theme";
 
 type Props = { group: Group; playerId: string };
 
-const rulesFor = (start: number): Record<MlMode, string[]> => ({
+const rulesFor = (start: number, passes: number): Record<MlMode, string[]> => ({
   wash: [
     `Everyone starts with ${rupees(start)} of black money. It's only for bidding, and there are no top-ups.`,
     "Pick a machine: its question shows on every phone. Bids start at the machine's value and go up in steps.",
-    `A bid can go up to ${R.WASH_CAP_TIMES}× the machine, if you have the black money.`,
+    "One raise can add at most half the machine's value: no jumping straight to the top.",
+    `You can go past ${R.WASH_CAP_TIMES}× the machine (your phone asks first), as far as your black money goes. Big risk, big wash.`,
     "Highest bid answers. Winning the bid spends it, right or wrong.",
     "Right: it comes back as white money, your score. Wrong: it's seized, and the next highest bidder has a go.",
     "Two misses (or no bids) and the machine goes unsold.",
@@ -26,12 +27,13 @@ const rulesFor = (start: number): Record<MlMode, string[]> => ({
     "Leftover black money is worth nothing at the end. Most white money wins.",
   ],
   tender: [
+    `Everyone starts with ${passes} tender passes.`,
     "Pick a machine: its question shows on every phone. Its value is the most it pays.",
-    `Bid the price down in steps. Nobody can go under ${Math.round(R.TENDER_FLOOR_SHARE * 100)}% of the machine.`,
-    "Lowest bid answers. Right: you're paid your bid.",
-    "Wrong costs nothing: the next lowest bidder has a go.",
-    "Two misses (or no bids) and the machine goes unsold.",
-    "Most money at the end wins.",
+    `Bid the price down in steps, fast: bidding runs ${R.TENDER_BID_MS / 1000} seconds and new bids don't add time. Nobody can go under ${Math.round(R.TENDER_FLOOR_SHARE * 100)}% of the machine.`,
+    "Lowest bid answers, and hands in a tender pass to do it.",
+    "Right: you're paid your bid and keep your pass. Wrong: the pass is gone, and the next lowest bidder has a go.",
+    "No passes left, no bidding. Two misses (or no bids) and the machine goes unsold.",
+    "When nobody has a pass left, it's closing time. Most money at the end wins.",
   ],
 });
 
@@ -63,7 +65,7 @@ export default function MlLobbyScreen({ group, playerId }: Props) {
 
   const show = BOARD_SIZES[size];
   const boardTotal = show.rows.reduce((n, r) => n + r.value, 0) * show.categories;
-  const RULES = rulesFor(R.startingBlack(boardTotal, Math.max(2, group.players.length)));
+  const RULES = rulesFor(R.startingBlack(boardTotal, Math.max(2, group.players.length)), R.startingPasses(size, group.players.length));
   return (
     <View style={[styles.container, padBottom(styles.container, bottomInset)]}>
       <ScrollView contentContainerStyle={styles.scroll}>

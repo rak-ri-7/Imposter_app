@@ -18,7 +18,6 @@ import QuizBoardFlowScreen from "./src/games/quiz-board/QuizBoardFlowScreen";
 import ClashFlowScreen from "./src/games/card-clash/ClashFlowScreen";
 import HoldemFlowScreen from "./src/games/clash-holdem/HoldemFlowScreen";
 import CotFlowScreen from "./src/games/court-of-thieves/CotFlowScreen";
-import LiveTestScreen from "./src/games/cot-live/LiveTestScreen";
 import MtfFlowScreen from "./src/games/match-the-following/MtfFlowScreen";
 import RrfFlowScreen from "./src/games/roof-race/RrfFlowScreen";
 import MlFlowScreen from "./src/games/money-laundromat/MlFlowScreen";
@@ -55,7 +54,6 @@ export type RootStackParamList = {
   ClashFlow: { groupId: string; playerId: string };
   HoldemFlow: { groupId: string; playerId: string };
   CotFlow: { groupId: string; playerId: string };
-  CotLive: { groupId: string; playerId: string; name: string };
   MtfFlow: { groupId: string; playerId: string };
   RrfFlow: { groupId: string; playerId: string };
   MlFlow: { groupId: string; playerId: string };
@@ -142,8 +140,7 @@ export default function App() {
           />
           <Stack.Screen name="ClashFlow" component={ClashFlowScreen} />
           <Stack.Screen name="HoldemFlow" component={HoldemFlowScreen} />
-          <Stack.Screen name="CotFlow" component={CotFlowScreen} />
-          <Stack.Screen name="CotLive" component={LiveTestScreen as any} options={{ gestureEnabled: false }} />
+          <Stack.Screen name="CotFlow" component={CotFlowScreen} options={{ gestureEnabled: false }} />
           <Stack.Screen name="MtfFlow" component={MtfFlowScreen} />
           <Stack.Screen name="RrfFlow" component={RrfFlowScreen} />
           <Stack.Screen name="MlFlow" component={MlFlowScreen} />
